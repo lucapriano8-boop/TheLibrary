@@ -373,5 +373,23 @@
       "e": 6
     },
     "addedAt": "2026-11-25T14:03:03.134Z"
+  },
+  {
+    "id": "464bb58b-a6a9-4fe3-aecb-d0e6eb8b81e3",
+    "title": "Loki",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4e/Loki_%28TV_series%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2021,
+    "seasons": [
+      6,
+      6
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 1
+    },
+    "addedAt": "2026-11-30T11:35:07.228Z"
   }
 ]
