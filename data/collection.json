@@ -2789,5 +2789,16 @@
     "notes": "",
     "gameId": "9416f5bd-60f8-45bb-8ec8-86e099197199",
     "addedAt": "2026-12-01T22:48:04.341Z"
+  },
+  {
+    "id": "1dc26b02-1b7a-40c2-b9e5-fbf136abbde0",
+    "title": "Fallout: New Vegas",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/4/43/Free_depiction_of_the_Fallout_New_Vegas_Xbox_360_box_art_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 8,
+    "notes": "",
+    "addedAt": "2026-12-01T22:49:01.761Z"
   }
 ]
