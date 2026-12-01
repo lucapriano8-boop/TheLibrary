@@ -2501,5 +2501,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:29:03.726Z"
+  },
+  {
+    "id": "70d9c85e-332e-403b-985f-b32e2cfd1a98",
+    "title": "Final Fantasy XII",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/27/Final_Fantasy_XII_Box_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:29:44.680Z"
   }
 ]
