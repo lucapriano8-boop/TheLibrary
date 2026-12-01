@@ -2512,5 +2512,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:29:44.680Z"
+  },
+  {
+    "id": "5dd45137-c363-4db1-ab9c-89400c27ec2f",
+    "title": "Formula One 04",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/2e/Formula_1_2004-front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T22:30:14.082Z"
   }
 ]
