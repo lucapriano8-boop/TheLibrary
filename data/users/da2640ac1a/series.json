@@ -75,5 +75,23 @@
     },
     "addedAt": "2026-12-01T21:04:18.621Z",
     "updatedAt": "2026-12-01T21:04:26.506Z"
+  },
+  {
+    "id": "98b60a6c-e735-4e52-ae92-8db7ce76bbe7",
+    "title": "Kakegurui",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/70/Kakegurui_anime_key_visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2017,
+    "seasons": [
+      12,
+      12
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 96,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "addedAt": "2026-12-01T21:05:02.102Z"
   }
 ]
