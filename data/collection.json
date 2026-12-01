@@ -2729,5 +2729,17 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-01T22:43:00.339Z"
+  },
+  {
+    "id": "88d13053-bd1f-4f99-af72-ac39170df09f",
+    "title": "Dark Souls",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Dark_Souls_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
+    "addedAt": "2026-12-01T22:45:56.907Z"
   }
 ]
