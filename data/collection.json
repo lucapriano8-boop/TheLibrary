@@ -2705,5 +2705,16 @@
     "notes": "",
     "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
     "addedAt": "2026-12-01T22:41:24.516Z"
+  },
+  {
+    "id": "10c6edab-3fec-4a2d-9fe8-c3e6cfec01e0",
+    "title": "Assassin's Creed: Revelations",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d9/Assassins_Creed_Revelations_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:42:21.484Z"
   }
 ]
