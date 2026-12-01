@@ -2741,5 +2741,17 @@
     "notes": "",
     "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
     "addedAt": "2026-12-01T22:45:56.907Z"
+  },
+  {
+    "id": "b1ff2a5c-9821-439b-ae7a-74608e88d365",
+    "title": "Dark Souls II: Scholar of the First Sin",
+    "cover": "",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 35,
+    "notes": "",
+    "gameId": "c8790213-c517-4211-a04a-6f6e5e71c57f",
+    "addedAt": "2026-12-01T22:46:20.279Z"
   }
 ]
