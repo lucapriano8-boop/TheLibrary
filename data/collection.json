@@ -333,12 +333,13 @@
     "id": "c7ad5f36-6c66-4bd6-aaa5-1d53765059c4",
     "title": "Pokémon Rubino",
     "cover": "https://upload.wikimedia.org/wikipedia/en/b/be/PokemonRubySapphireBox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Nintendo",
+    "console": "Nintendo DS",
     "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "7d65811a-dcf8-4f5c-8491-910e81c155e0",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "69ae3d85-bdee-4ea3-8dd4-5bd031861382",
