@@ -2241,5 +2241,16 @@
     "value": 32,
     "notes": "",
     "addedAt": "2026-12-01T22:03:40.628Z"
+  },
+  {
+    "id": "d47b3fc7-fe46-4e75-a2e5-fad10f176ff5",
+    "title": "Mario Kart DS",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/86/Mario_Kart_DS_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 11,
+    "notes": "",
+    "addedAt": "2026-12-01T22:04:06.933Z"
   }
 ]
