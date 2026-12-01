@@ -310,5 +310,18 @@
       "1": "own"
     },
     "addedAt": "2026-12-01T13:40:58.087Z"
+  },
+  {
+    "id": "63d4cedb-2caa-4e81-95a2-e3692b8cbd2c",
+    "title": "Il pianeta verde",
+    "cover": "",
+    "author": "Keigo Shinzo",
+    "pub": "ended",
+    "total": 4,
+    "notes": "",
+    "vols": {
+      "1": "own"
+    },
+    "addedAt": "2026-12-01T13:42:50.847Z"
   }
 ]
