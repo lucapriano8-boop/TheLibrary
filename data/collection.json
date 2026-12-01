@@ -2207,5 +2207,17 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-01T22:01:46.706Z"
+  },
+  {
+    "id": "1b6ee923-12bc-411c-8453-be264bc771eb",
+    "title": "Final Fantasy III",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Final_Fantasy_III_2006_video_game_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "gameId": "c5e722b2-01fd-43ad-8e13-91e9311323ef",
+    "addedAt": "2026-12-01T22:02:28.664Z"
   }
 ]
