@@ -2693,5 +2693,17 @@
     "notes": "",
     "gameId": "166829db-c076-4954-9f29-22920303e7d1",
     "addedAt": "2026-12-01T22:40:50.328Z"
+  },
+  {
+    "id": "dccde002-d483-4e34-a9c0-3c945dd23ed8",
+    "title": "Assassin's Creed: Rogue",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/ae/Assassin%27s_Creed_Rogue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
+    "addedAt": "2026-12-01T22:41:24.516Z"
   }
 ]
