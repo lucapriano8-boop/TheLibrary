@@ -23,5 +23,29 @@
       "e": 1
     },
     "addedAt": "2026-12-01T21:03:13.042Z"
+  },
+  {
+    "id": "f12ee7de-33ad-4823-87f3-6aaeb085c5a7",
+    "title": "The Vampire Diaries",
+    "cover": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/The_Vampire_Diaries_Logo.svg/500px-The_Vampire_Diaries_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "seasons": [
+      22,
+      22,
+      22,
+      23,
+      22,
+      22,
+      22,
+      16
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 87,
+    "at": {
+      "s": 8,
+      "e": 16
+    },
+    "addedAt": "2026-12-01T21:03:50.113Z"
   }
 ]
