@@ -806,11 +806,12 @@
     "title": "Dragon Ball FighterZ",
     "cover": "https://upload.wikimedia.org/wikipedia/en/a/ad/DBFZ_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Ps4",
-    "format": "physical",
+    "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "cb1c934b-8f88-4b23-a5bf-5b3eb5188b6c",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "3db6a3d3-e187-4416-a030-783f18ff38c2",
