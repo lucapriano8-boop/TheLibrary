@@ -2855,5 +2855,16 @@
     "value": 67,
     "notes": "",
     "addedAt": "2026-12-01T22:51:57.608Z"
+  },
+  {
+    "id": "c3333ad1-b0e3-4c9e-b002-0835cc73e9ff",
+    "title": "God of War: Ascension",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/ba/God_of_War_Ascension.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 13,
+    "notes": "",
+    "addedAt": "2026-12-01T22:52:17.366Z"
   }
 ]
