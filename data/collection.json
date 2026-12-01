@@ -67,17 +67,6 @@
     "value": 12
   },
   {
-    "id": "05c312ef-246b-4446-a954-7555a8fe6568",
-    "title": "Final Fantasy X",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Ffxboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps4",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "f42d4624-9022-4a62-9ec5-783c923015ed",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "fa0c2397-fbf3-4d5a-96db-4238b6f9053f",
     "title": "Metal Gear Solid 2: Sons of Liberty",
     "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Metalgear2boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
