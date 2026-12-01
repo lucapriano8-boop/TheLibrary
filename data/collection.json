@@ -69,17 +69,6 @@
     "value": 12
   },
   {
-    "id": "fa0c2397-fbf3-4d5a-96db-4238b6f9053f",
-    "title": "Metal Gear Solid 2: Sons of Liberty",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Metalgear2boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "4ae2177a-1278-4936-8025-3aea11f960b2",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "ace147ea-017a-4d5e-9b42-3c28f5319bca",
     "title": "Sekiro: Shadows Die Twice",
     "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
