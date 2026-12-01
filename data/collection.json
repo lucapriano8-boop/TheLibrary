@@ -3030,5 +3030,16 @@
     "value": 9,
     "notes": "",
     "addedAt": "2026-12-01T23:04:41.716Z"
+  },
+  {
+    "id": "250d541c-963e-4d14-af59-f60edef208c9",
+    "title": "The Council",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/77/The_Conucil_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-01T23:05:14.589Z"
   }
 ]
