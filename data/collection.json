@@ -517,17 +517,6 @@
     "addedAt": "2026-11-16T12:20:49.645Z"
   },
   {
-    "id": "acdf4425-b5a6-4173-a9b0-47f0d242838e",
-    "title": "Final Fantasy",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d8/FF1_USA_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "beca1d0f-9938-43d2-8fc6-46c9912343ff",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "1ccc7adf-7ccf-4762-be38-94b16ba30810",
     "title": "Spider-Man: Miles Morales",
     "cover": "https://upload.wikimedia.org/wikipedia/en/a/a3/Spider-Man_Miles_Morales.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
