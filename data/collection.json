@@ -2670,5 +2670,16 @@
     "value": 34,
     "notes": "",
     "addedAt": "2026-12-01T22:39:20.054Z"
+  },
+  {
+    "id": "6f51f805-5ead-40f7-bec7-4d056fb8c85b",
+    "title": "Assassin's Creed",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/52/Assassin%27s_Creed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T22:40:06.464Z"
   }
 ]
