@@ -3142,5 +3142,16 @@
     "value": 11,
     "notes": "",
     "addedAt": "2026-12-01T23:18:06.333Z"
+  },
+  {
+    "id": "76a8915d-7c4a-44c5-8709-489f2d2174fe",
+    "title": "Final Fantasy XIV: A Realm Reborn",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a1/Final_Fantasy_XIV%2C_A_Realm_Reborn_box_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 20,
+    "notes": "",
+    "addedAt": "2026-12-01T23:19:22.902Z"
   }
 ]
