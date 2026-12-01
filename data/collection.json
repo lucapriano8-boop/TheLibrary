@@ -1022,11 +1022,12 @@
     "title": "Salt and Sacrifice",
     "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Salt_and_Sacrifice_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Ps5",
-    "format": "physical",
+    "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "e31d9163-0dbf-4aad-8314-df375defa11f",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "057c4c1c-253f-4698-b498-604f4ba81160",
