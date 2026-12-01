@@ -2219,5 +2219,16 @@
     "notes": "",
     "gameId": "c5e722b2-01fd-43ad-8e13-91e9311323ef",
     "addedAt": "2026-12-01T22:02:28.664Z"
+  },
+  {
+    "id": "a9706ba8-6825-4e67-ac89-e2c6282126b2",
+    "title": "Kung Fu Panda 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e3/Kung_fu_panda_2_xbox_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:02:58.332Z"
   }
 ]
