@@ -2346,5 +2346,16 @@
     "value": 50,
     "notes": "",
     "addedAt": "2026-12-01T22:18:44.397Z"
+  },
+  {
+    "id": "b66962e2-e275-41be-a489-6cd9832c8591",
+    "title": "Final Fantasy VIII",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5d/Final_Fantasy_8_ntsc-front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Playstation",
+    "format": "physical",
+    "edition": "",
+    "value": 19,
+    "notes": "",
+    "addedAt": "2026-12-01T22:19:52.331Z"
   }
 ]
