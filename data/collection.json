@@ -2961,5 +2961,17 @@
     "value": 6,
     "notes": "",
     "addedAt": "2026-12-01T22:57:53.045Z"
+  },
+  {
+    "id": "63dce7e9-81ff-4911-9c9e-e3ac918d10b4",
+    "title": "Uncharted 2: Il covo dei ladri",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7b/Uncharted_2_box_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "gameId": "82def446-e981-43e8-8d86-4b7dbbe6765f",
+    "addedAt": "2026-12-01T22:58:39.583Z"
   }
 ]
