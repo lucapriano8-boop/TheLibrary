@@ -2523,5 +2523,17 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T22:30:14.082Z"
+  },
+  {
+    "id": "3f20b183-d56c-4331-a1f1-8f99b4890bc1",
+    "title": "God of War",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/b5/God_of_War_%282005%29_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 21,
+    "notes": "",
+    "gameId": "70a5a21a-feec-4e7a-a413-836dd7a29d47",
+    "addedAt": "2026-12-01T22:30:43.842Z"
   }
 ]
