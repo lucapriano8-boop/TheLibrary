@@ -2776,5 +2776,17 @@
     "value": 6,
     "notes": "",
     "addedAt": "2026-12-01T22:47:02.591Z"
+  },
+  {
+    "id": "0a49edba-e587-4926-90ec-06437d34331a",
+    "title": "The Elder Scrolls IV: Oblivion",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4b/The_Elder_Scrolls_IV_Oblivion_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "9416f5bd-60f8-45bb-8ec8-86e099197199",
+    "addedAt": "2026-12-01T22:48:04.341Z"
   }
 ]
