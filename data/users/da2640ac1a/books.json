@@ -12,5 +12,18 @@
     "notes": "",
     "addedAt": "2026-12-01T20:57:19.235Z",
     "updatedAt": "2026-12-01T20:57:47.404Z"
+  },
+  {
+    "id": "c2b9e1fb-ed58-4b24-9f76-5b297390261c",
+    "title": "Fourth Wing",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/dd/Fourth_Wing_Cover_Art.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Rebecca Yarros",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ongoing",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-01T20:58:37.325Z"
   }
 ]
