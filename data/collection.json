@@ -2490,5 +2490,16 @@
     "notes": "",
     "gameId": "f42d4624-9022-4a62-9ec5-783c923015ed",
     "addedAt": "2026-12-01T22:28:36.386Z"
+  },
+  {
+    "id": "4be77c46-b727-4974-81a4-9c36931bd3e8",
+    "title": "Final Fantasy X-2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/b8/Final_Fantasy_X-2_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:29:03.726Z"
   }
 ]
