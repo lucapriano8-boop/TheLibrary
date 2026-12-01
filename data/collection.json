@@ -2086,5 +2086,16 @@
     "value": 8,
     "notes": "",
     "addedAt": "2026-12-01T21:50:08.881Z"
+  },
+  {
+    "id": "72c7bec4-28c2-4667-bd6a-bbe136be99df",
+    "title": "Dragon Ball Z: Il destino di Goku",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/Dragon_Ball_Z_-_The_Legacy_of_Goku_%28Game_Boy_Advance_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Game Boy Advance",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "addedAt": "2026-12-01T21:51:04.485Z"
   }
 ]
