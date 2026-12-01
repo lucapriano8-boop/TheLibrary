@@ -2323,5 +2323,17 @@
     "value": 12,
     "notes": "",
     "addedAt": "2026-12-01T22:16:50.690Z"
+  },
+  {
+    "id": "f08b7400-b755-4bd0-959a-3894de3935d2",
+    "title": "Grand Theft Auto V",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "physical",
+    "edition": "",
+    "value": 15,
+    "notes": "",
+    "gameId": "ad2aad10-2fcf-4949-9937-0b95dcdf6dcb",
+    "addedAt": "2026-12-01T22:17:31.255Z"
   }
 ]
