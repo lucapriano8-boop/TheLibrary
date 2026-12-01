@@ -2357,5 +2357,16 @@
     "value": 19,
     "notes": "",
     "addedAt": "2026-12-01T22:19:52.331Z"
+  },
+  {
+    "id": "0a8e98d9-9923-4cc6-a373-ed6ccdcc9e5b",
+    "title": "Final Fantasy IX",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/51/Ffixbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Playstation",
+    "format": "physical",
+    "edition": "",
+    "value": 22,
+    "notes": "",
+    "addedAt": "2026-12-01T22:20:33.658Z"
   }
 ]
