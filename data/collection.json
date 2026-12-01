@@ -2557,5 +2557,17 @@
     "value": 24,
     "notes": "",
     "addedAt": "2026-12-01T22:32:21.144Z"
+  },
+  {
+    "id": "21bebd8c-4eb0-456a-86b3-7bbd19549853",
+    "title": "Metal Gear Solid 2: Sons of Liberty",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Metalgear2boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "4ae2177a-1278-4936-8025-3aea11f960b2",
+    "addedAt": "2026-12-01T22:32:53.591Z"
   }
 ]
