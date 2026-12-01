@@ -2252,5 +2252,16 @@
     "value": 11,
     "notes": "",
     "addedAt": "2026-12-01T22:04:06.933Z"
+  },
+  {
+    "id": "23a99224-2a6d-479a-a97a-ff0c75221491",
+    "title": "MySims",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c2/Mysims_artbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:04:26.602Z"
   }
 ]
