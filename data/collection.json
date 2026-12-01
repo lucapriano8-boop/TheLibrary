@@ -2065,18 +2065,6 @@
     "addedAt": "2026-11-18T10:58:00.358Z"
   },
   {
-    "id": "abc22215-af5c-44f1-8ce0-7b64134dc318",
-    "title": "Pokémon Giallo",
-    "cover": "",
-    "console": "Game Boy",
-    "format": "physical",
-    "edition": "Loose",
-    "value": 51,
-    "notes": "",
-    "gameId": "10b1a108-85b9-4d98-9121-7e90d80e4497",
-    "addedAt": "2026-12-01T21:48:57.225Z"
-  },
-  {
     "id": "4a082dbc-8b6d-42fa-ac3b-066f6a206976",
     "title": "Disney's Tarzan: Return to the Jungle",
     "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/Disney%27s_Tarzan%2C_Return_to_the_Jungle.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
