@@ -2535,5 +2535,16 @@
     "notes": "",
     "gameId": "70a5a21a-feec-4e7a-a413-836dd7a29d47",
     "addedAt": "2026-12-01T22:30:43.842Z"
+  },
+  {
+    "id": "25d4edc2-ea97-4a47-80f1-4aa9e118a916",
+    "title": "God of War II",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/25/God_of_War_II_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 15,
+    "notes": "",
+    "addedAt": "2026-12-01T22:31:12.947Z"
   }
 ]
