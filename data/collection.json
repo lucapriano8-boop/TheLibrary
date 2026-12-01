@@ -2833,5 +2833,16 @@
     "value": 9,
     "notes": "",
     "addedAt": "2026-12-01T22:50:46.375Z"
+  },
+  {
+    "id": "7d7cc3a8-f0a1-4404-801b-25f9123aef38",
+    "title": "God Of War Collection",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/7/79/God_of_war_collection.jpg/500px-God_of_war_collection.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 26,
+    "notes": "",
+    "addedAt": "2026-12-01T22:51:14.845Z"
   }
 ]
