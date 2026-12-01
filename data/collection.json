@@ -2546,5 +2546,16 @@
     "value": 15,
     "notes": "",
     "addedAt": "2026-12-01T22:31:12.947Z"
+  },
+  {
+    "id": "255653c2-d93f-43d4-88a8-718ccb55a153",
+    "title": "Gunbird Special Edition",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Gunbird_SE.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 24,
+    "notes": "",
+    "addedAt": "2026-12-01T22:32:21.144Z"
   }
 ]
