@@ -2625,5 +2625,16 @@
     "value": 18,
     "notes": "",
     "addedAt": "2026-12-01T22:36:07.866Z"
+  },
+  {
+    "id": "ec9e3b46-63fe-4d8a-8c59-918b077ae06e",
+    "title": "I Simpson - Il videogioco",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Simpsons_Game_XBOX_360_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "addedAt": "2026-12-01T22:36:36.446Z"
   }
 ]
