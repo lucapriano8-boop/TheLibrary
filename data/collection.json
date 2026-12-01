@@ -2811,5 +2811,16 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T22:49:33.716Z"
+  },
+  {
+    "id": "26512550-0d60-4ad9-89fd-af0729a174b0",
+    "title": "Final Fantasy XIII",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/47/Final_Fantasy_XIII_EU_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T22:50:03.114Z"
   }
 ]
