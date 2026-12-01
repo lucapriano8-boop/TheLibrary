@@ -2994,5 +2994,16 @@
     "value": 12,
     "notes": "",
     "addedAt": "2026-12-01T23:02:32.457Z"
+  },
+  {
+    "id": "953a2581-1930-4e2b-bec5-5f4d38b8d8ff",
+    "title": "BioShock: The Collection",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e7/BioShock-_The_Collection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 11,
+    "notes": "",
+    "addedAt": "2026-12-01T23:03:21.071Z"
   }
 ]
