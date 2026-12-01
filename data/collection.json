@@ -3080,5 +3080,16 @@
     "value": 8,
     "notes": "",
     "addedAt": "2026-12-01T23:08:44.319Z"
+  },
+  {
+    "id": "dbbcf4c9-7fec-4fba-9084-458c6cefdfc1",
+    "title": "Dragon Age: Inquisition",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ce/Dragon_Age_Inquisition_BoxArt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T23:09:20.448Z"
   }
 ]
