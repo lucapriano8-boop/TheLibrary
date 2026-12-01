@@ -2911,5 +2911,17 @@
     "value": 8,
     "notes": "",
     "addedAt": "2026-12-01T22:54:47.054Z"
+  },
+  {
+    "id": "d5b3b2b3-2898-46a4-abff-04919e0b96b3",
+    "title": "The Last of Us",
+    "cover": "",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "c3def8d7-be59-4747-acb0-f3b438de1cd0",
+    "addedAt": "2026-12-01T22:55:13.745Z"
   }
 ]
