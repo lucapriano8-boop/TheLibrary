@@ -2636,5 +2636,17 @@
     "value": 6,
     "notes": "",
     "addedAt": "2026-12-01T22:36:36.446Z"
+  },
+  {
+    "id": "d530b8d7-8605-4793-ac4a-3c5b9186f75e",
+    "title": "Spider-Man 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/94/Spider-Man_2_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "8a55ce37-3162-485d-8ed4-9ed1ddef9b84",
+    "addedAt": "2026-12-01T22:37:06.848Z"
   }
 ]
