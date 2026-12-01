@@ -3006,5 +3006,17 @@
     "value": 11,
     "notes": "",
     "addedAt": "2026-12-01T23:03:21.071Z"
+  },
+  {
+    "id": "b28cf81e-9ab4-44df-9985-b3f862b14343",
+    "title": "Bloodborne",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 12,
+    "notes": "",
+    "gameId": "d816be37-4fd0-44f4-b5f4-941f48107b31",
+    "addedAt": "2026-12-01T23:03:56.858Z"
   }
 ]
