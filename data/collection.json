@@ -2822,5 +2822,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:50:03.114Z"
+  },
+  {
+    "id": "dbfa80b2-d713-4602-88c7-57422e2e1576",
+    "title": "Final Fantasy XIII-2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/90/Final_Fantasy_XIII-2_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-01T22:50:46.375Z"
   }
 ]
