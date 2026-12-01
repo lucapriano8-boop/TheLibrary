@@ -2274,5 +2274,16 @@
     "value": 93,
     "notes": "",
     "addedAt": "2026-12-01T22:05:22.470Z"
+  },
+  {
+    "id": "d553711b-13eb-4832-8ffd-281081211ce6",
+    "title": "Pokémon Platino",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ca/Pokemon_Platinum.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 72,
+    "notes": "",
+    "addedAt": "2026-12-01T22:05:49.146Z"
   }
 ]
