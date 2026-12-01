@@ -3119,5 +3119,16 @@
     "value": 80,
     "notes": "",
     "addedAt": "2026-12-01T23:16:14.743Z"
+  },
+  {
+    "id": "62de03af-9168-4c09-aa29-f4fa4f4b4308",
+    "title": "Final Fantasy X/X-2 HD Remaster",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5e/FFX-X-2_HD_Remaster_NA_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 14,
+    "notes": "",
+    "addedAt": "2026-12-01T23:17:10.993Z"
   }
 ]
