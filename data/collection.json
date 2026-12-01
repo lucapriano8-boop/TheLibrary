@@ -542,12 +542,13 @@
     "id": "622a5435-24e4-4c50-a3ba-92781f293fe3",
     "title": "Final Fantasy XVI",
     "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Final_Fantasy_XVI_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "PC",
+    "console": "PS5",
     "format": "physical",
     "edition": "",
     "notes": "",
     "gameId": "3e991ee3-01c4-42f3-b2e4-adebc8241f44",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "fb6cfbaa-bd64-416f-857c-17f60cec33e6",
