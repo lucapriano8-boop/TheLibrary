@@ -2569,5 +2569,17 @@
     "notes": "",
     "gameId": "4ae2177a-1278-4936-8025-3aea11f960b2",
     "addedAt": "2026-12-01T22:32:53.591Z"
+  },
+  {
+    "id": "4f793677-820f-45f5-badf-9a769d8e7ea5",
+    "title": "Metal Gear Solid 3: Snake Eater",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/b3/Mgs3box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "gameId": "9376b558-5336-4556-a8d2-32353d4a436d",
+    "addedAt": "2026-12-01T22:33:35.953Z"
   }
 ]
