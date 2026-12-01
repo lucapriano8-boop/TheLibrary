@@ -374,11 +374,12 @@
     "title": "Ghost of Tsushima",
     "cover": "https://upload.wikimedia.org/wikipedia/en/b/b6/Ghost_of_Tsushima.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "PS4",
-    "format": "physical",
+    "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "62bbc856-819f-4860-9a91-48f6ecd06b77",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "222340f5-fa73-4fe9-9ff3-7c1f757039ee",
