@@ -2308,5 +2308,16 @@
     "value": 10,
     "notes": "",
     "addedAt": "2026-12-01T22:10:28.077Z"
+  },
+  {
+    "id": "f3aac5e7-9c2d-4bd5-9a93-057e34e68859",
+    "title": "Subbuteo",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/a/af/Subbuteo_-_The_Computer_Game.png/500px-Subbuteo_-_The_Computer_Game.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbna",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T22:11:58.852Z"
   }
 ]
