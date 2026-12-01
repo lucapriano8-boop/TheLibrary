@@ -432,12 +432,13 @@
     "id": "d0d287a7-27bc-46a1-9cd0-2eb72654de6e",
     "title": "Pokémon Giallo",
     "cover": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Pok%C3%A9mon_Red_and_Blue_cover_art.webp/500px-Pok%C3%A9mon_Red_and_Blue_cover_art.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "console": "Nintendo",
-    "format": "digital",
+    "console": "Game Boy",
+    "format": "physical",
     "edition": "",
     "notes": "",
     "gameId": "10b1a108-85b9-4d98-9121-7e90d80e4497",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": 51
   },
   {
     "id": "29ffa450-4bae-4e1e-a382-0cb4318b1e0e",
