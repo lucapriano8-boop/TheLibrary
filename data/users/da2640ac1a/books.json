@@ -25,5 +25,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-01T20:58:37.325Z"
+  },
+  {
+    "id": "f1a4892a-523c-4d01-945e-ca9807aa1374",
+    "title": "The Love Hypothesis",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f3/The_Love_Hypothesis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Ali Hazelwood",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2024,
+    "notes": "",
+    "addedAt": "2026-12-01T21:00:19.382Z"
   }
 ]
