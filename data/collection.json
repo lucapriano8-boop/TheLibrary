@@ -3058,5 +3058,16 @@
     "value": 14,
     "notes": "",
     "addedAt": "2026-12-01T23:07:36.829Z"
+  },
+  {
+    "id": "52eae49d-79c4-40ea-9102-1d855d965efc",
+    "title": "Dishonored",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/65/Dishonored_box_art_Bethesda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 12,
+    "notes": "",
+    "addedAt": "2026-12-01T23:08:14.297Z"
   }
 ]
