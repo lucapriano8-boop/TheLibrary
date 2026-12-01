@@ -2230,5 +2230,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:02:58.332Z"
+  },
+  {
+    "id": "b3ca3ffd-a5b0-46ad-a9db-da7d14668db6",
+    "title": "The Legend of Zelda: Phantom Hourglass",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_Legend_of_Zelda_Phantom_Hourglass_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 32,
+    "notes": "",
+    "addedAt": "2026-12-01T22:03:40.628Z"
   }
 ]
