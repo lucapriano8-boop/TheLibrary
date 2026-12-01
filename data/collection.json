@@ -2603,5 +2603,16 @@
     "value": 6,
     "notes": "",
     "addedAt": "2026-12-01T22:34:37.810Z"
+  },
+  {
+    "id": "1de76b92-96b3-48b5-9804-0de23071895d",
+    "title": "Pirati dei Caraibi - Ai confini del mondo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/87/Pirates_of_the_Caribbean_At_World%27s_End_%28Video_Game_Cover%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T22:35:33.962Z"
   }
 ]
