@@ -3093,5 +3093,17 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-01T23:09:20.448Z"
+  },
+  {
+    "id": "18535fd5-db27-4b19-88f7-1d4bd215bd31",
+    "title": "Elden Ring Nightreign",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 30,
+    "notes": "",
+    "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
+    "addedAt": "2026-12-01T23:10:15.679Z"
   }
 ]
