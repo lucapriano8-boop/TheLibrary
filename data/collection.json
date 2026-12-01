@@ -2681,5 +2681,17 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T22:40:06.464Z"
+  },
+  {
+    "id": "06735b59-1a01-4add-bc3c-e06283349ccd",
+    "title": "Assassin's Creed III",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Assassin%27s_Creed_III_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "gameId": "166829db-c076-4954-9f29-22920303e7d1",
+    "addedAt": "2026-12-01T22:40:50.328Z"
   }
 ]
