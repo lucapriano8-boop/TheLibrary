@@ -2379,5 +2379,16 @@
     "value": 13,
     "notes": "",
     "addedAt": "2026-12-01T22:21:51.445Z"
+  },
+  {
+    "id": "8046514f-8a81-463f-b3aa-bd3fa00c7020",
+    "title": "Gran Turismo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4e/Gran_turismo_PSP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Playstation",
+    "format": "physical",
+    "edition": "",
+    "value": 12,
+    "notes": "",
+    "addedAt": "2026-12-01T22:22:15.839Z"
   }
 ]
