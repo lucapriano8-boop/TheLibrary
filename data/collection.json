@@ -342,17 +342,6 @@
     "addedAt": "2026-11-16T12:20:49.645Z"
   },
   {
-    "id": "93f9ee18-f40f-4c2b-92cc-6d2de800c1c5",
-    "title": "Final Fantasy V",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Final_Fantasy_V_Box_JAP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "eb6e92e6-b085-406e-a05f-75babe161353",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "759dbdac-583c-439e-9bbf-22b34c6d32f9",
     "title": "Ghost of Tsushima",
     "cover": "https://upload.wikimedia.org/wikipedia/en/b/b6/Ghost_of_Tsushima.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
