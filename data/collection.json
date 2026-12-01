@@ -3161,5 +3161,16 @@
     "value": 25,
     "notes": "",
     "addedAt": "2026-12-01T23:23:44.604Z"
+  },
+  {
+    "id": "58c662e5-a857-4d68-adcf-ef8419553e67",
+    "title": "Metal Gear Solid V: The Phantom Pain",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8f/Metal_Gear_Solid_V_The_Phantom_Pain_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 15,
+    "notes": "",
+    "addedAt": "2026-12-01T23:24:22.189Z"
   }
 ]
