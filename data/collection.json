@@ -2141,5 +2141,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T21:54:00.894Z"
+  },
+  {
+    "id": "6341dc1e-c947-4132-9fcc-daeb83bdd479",
+    "title": "Harry Potter e la camera dei segreti",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9c/Harry_Potter_and_the_Chamber_of_Secrets_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Game Boy Color",
+    "format": "physical",
+    "edition": "",
+    "value": 12,
+    "notes": "",
+    "addedAt": "2026-12-01T21:54:42.829Z"
   }
 ]
