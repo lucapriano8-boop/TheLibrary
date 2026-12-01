@@ -2716,5 +2716,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:42:21.484Z"
+  },
+  {
+    "id": "4170d7f4-91f5-4686-b827-7422fd845294",
+    "title": "Batman: Arkham Origins",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/Batman-Arkham-Origins-Box-Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T22:43:00.339Z"
   }
 ]
