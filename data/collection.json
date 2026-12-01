@@ -2467,5 +2467,16 @@
     "value": 3,
     "notes": "",
     "addedAt": "2026-12-01T22:27:26.787Z"
+  },
+  {
+    "id": "694dc6ef-6809-485a-80d0-7a43b93e1383",
+    "title": "FIFA Football 2004",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e3/FIFA_Football_2004_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 3,
+    "notes": "",
+    "addedAt": "2026-12-01T22:28:09.742Z"
   }
 ]
