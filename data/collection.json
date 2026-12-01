@@ -2312,5 +2312,16 @@
     "value": 42,
     "notes": "",
     "addedAt": "2026-12-01T22:14:32.094Z"
+  },
+  {
+    "id": "d6864e2a-6bee-4c82-8ecd-140a5a4ab913",
+    "title": "Final Fantasy XI",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/01/Final_Fantasy_XI_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "physical",
+    "edition": "The Vana’diel Collection",
+    "value": 12,
+    "notes": "",
+    "addedAt": "2026-12-01T22:16:50.690Z"
   }
 ]
