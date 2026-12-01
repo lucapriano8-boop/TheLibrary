@@ -2412,5 +2412,16 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-01T22:23:06.642Z"
+  },
+  {
+    "id": "80fb9f6c-2d5f-47ce-93ce-388e57fdbadc",
+    "title": "Armored Core 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4f/Armored_Core_2_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 20,
+    "notes": "",
+    "addedAt": "2026-12-01T22:23:47.750Z"
   }
 ]
