@@ -3185,5 +3185,16 @@
     "value": 22,
     "notes": "",
     "addedAt": "2026-12-01T23:25:01.708Z"
+  },
+  {
+    "id": "488063ac-7c21-488d-82f5-601e158a5190",
+    "title": "Prey",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Prey_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T23:25:24.951Z"
   }
 ]
