@@ -2800,5 +2800,16 @@
     "value": 8,
     "notes": "",
     "addedAt": "2026-12-01T22:49:01.761Z"
+  },
+  {
+    "id": "a27bf8c9-aa9f-43a0-a721-14a55d0e6600",
+    "title": "Far Cry 3",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c6/Far_Cry_3_PAL_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T22:49:33.716Z"
   }
 ]
