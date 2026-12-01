@@ -2368,5 +2368,16 @@
     "value": 22,
     "notes": "",
     "addedAt": "2026-12-01T22:20:33.658Z"
+  },
+  {
+    "id": "b2f9440e-4c19-4c89-836f-450afba62a98",
+    "title": "Final Fantasy VII",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c2/Final_Fantasy_VII_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Playstation",
+    "format": "physical",
+    "edition": "",
+    "value": 13,
+    "notes": "",
+    "addedAt": "2026-12-01T22:21:51.445Z"
   }
 ]
