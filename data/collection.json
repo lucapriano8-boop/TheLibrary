@@ -622,11 +622,12 @@
     "title": "Detroit: Become Human",
     "cover": "https://upload.wikimedia.org/wikipedia/en/e/ee/Detroit_Become_Human.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Ps4",
-    "format": "digital",
+    "format": "physical",
     "edition": "",
     "notes": "",
     "gameId": "8bceb1dc-470e-4d9d-adf8-284eb8a10d21",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": 14
   },
   {
     "id": "1a48b211-0078-493a-95ff-6db42caa820f",
