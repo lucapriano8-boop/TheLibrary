@@ -1780,12 +1780,13 @@
     "id": "8ec4bcaa-d7c8-4630-8ab7-88df38b3ccb4",
     "title": "The Elder Scrolls V: Skyrim",
     "cover": "https://static.wikia.nocookie.net/elderscrolls/images/b/b3/Copertina_Skyrim_1.png/revision/latest/scale-to-width-down/267?cb=20190819181745&path-prefix=it",
-    "console": "PC",
+    "console": "PS3",
     "format": "physical",
     "edition": "",
     "notes": "",
     "gameId": "6870f9b2-f90b-49aa-9a02-e3620b5db851",
-    "addedAt": "2026-11-18T10:58:00.358Z"
+    "addedAt": "2026-11-18T10:58:00.358Z",
+    "value": null
   },
   {
     "id": "d4b54ca0-0226-46a2-a125-bb57c0ace94a",
