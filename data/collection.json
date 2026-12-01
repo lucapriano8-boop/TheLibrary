@@ -3153,5 +3153,16 @@
     "value": 20,
     "notes": "",
     "addedAt": "2026-12-01T23:19:22.902Z"
+  },
+  {
+    "id": "f92ddb28-50a7-4c51-98f4-8ff13fd077a4",
+    "title": "Final Fantasy XV",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/FF_XV_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 8,
+    "notes": "",
+    "addedAt": "2026-12-01T23:19:47.807Z"
   }
 ]
