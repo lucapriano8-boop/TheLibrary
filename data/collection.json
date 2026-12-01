@@ -2130,5 +2130,16 @@
     "value": 9,
     "notes": "",
     "addedAt": "2026-12-01T21:53:25.943Z"
+  },
+  {
+    "id": "ef8719f3-bc0d-4e19-9626-62da92258ac4",
+    "title": "Rayman Raving Rabbids",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rrr-wii-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Game Boy Advance",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T21:54:00.894Z"
   }
 ]
