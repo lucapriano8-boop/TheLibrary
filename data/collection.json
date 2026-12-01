@@ -3213,5 +3213,16 @@
     "value": 8,
     "notes": "",
     "addedAt": "2026-12-01T23:27:26.199Z"
+  },
+  {
+    "id": "eee6352d-ee16-42d4-8a48-8407c8bbd87e",
+    "title": "Tom Clancy's Rainbow Six Siege",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/47/Tom_Clancy%27s_Rainbow_Six_Siege_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T23:30:05.849Z"
   }
 ]
