@@ -2185,5 +2185,16 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T21:56:57.617Z"
+  },
+  {
+    "id": "76faf408-7e75-4454-ba85-02a0fe401640",
+    "title": "Dr. Kawashima's Brain Training",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ef/NDS_BrainTrainingForAdults.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T21:58:10.342Z"
   }
 ]
