@@ -42,6 +42,10 @@
     "name": "CanineBell",
     "avatar": "slime",
     "dir": "data/users/da2640ac1a",
-    "createdAt": "2026-12-01T20:52:50.563Z"
+    "createdAt": "2026-12-01T20:52:50.563Z",
+    "sections": [
+      "games",
+      "books"
+    ]
   }
 ]
