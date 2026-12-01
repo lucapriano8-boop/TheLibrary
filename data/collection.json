@@ -567,18 +567,6 @@
     "addedAt": "2026-11-16T12:20:49.645Z"
   },
   {
-    "id": "835a777f-bb70-4de3-9f0f-e543dbbb258f",
-    "title": "Mafia II: Definitive Edition",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Mafia_II_Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps4",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "694ea43b-8da6-4acf-b9fa-4d257468ce35",
-    "addedAt": "2026-11-16T12:20:49.645Z",
-    "value": 20
-  },
-  {
     "id": "1ccc7adf-7ccf-4762-be38-94b16ba30810",
     "title": "Spider-Man: Miles Morales",
     "cover": "https://upload.wikimedia.org/wikipedia/en/a/a3/Spider-Man_Miles_Morales.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
