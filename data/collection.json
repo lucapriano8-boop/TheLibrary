@@ -2075,5 +2075,16 @@
     "notes": "",
     "gameId": "10b1a108-85b9-4d98-9121-7e90d80e4497",
     "addedAt": "2026-12-01T21:48:57.225Z"
+  },
+  {
+    "id": "4a082dbc-8b6d-42fa-ac3b-066f6a206976",
+    "title": "Disney's Tarzan: Return to the Jungle",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/Disney%27s_Tarzan%2C_Return_to_the_Jungle.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Game Boy Advance",
+    "format": "physical",
+    "edition": "",
+    "value": 8,
+    "notes": "",
+    "addedAt": "2026-12-01T21:50:08.881Z"
   }
 ]
