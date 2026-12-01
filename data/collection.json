@@ -2764,5 +2764,16 @@
     "value": 10,
     "notes": "",
     "addedAt": "2026-12-01T22:46:42.522Z"
+  },
+  {
+    "id": "566a70b3-7600-485b-8c31-35099296d126",
+    "title": "Dragon Age: Origins",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/89/Dragon_Age_Origins_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "addedAt": "2026-12-01T22:47:02.591Z"
   }
 ]
