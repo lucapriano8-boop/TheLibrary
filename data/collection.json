@@ -2263,5 +2263,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:04:26.602Z"
+  },
+  {
+    "id": "06fa75d1-83bf-44a5-a9ca-c2b2e6c61c1d",
+    "title": "Pokémon Mystery Dungeon: Esploratori del cielo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/63/Explorers_of_Sky_Cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 93,
+    "notes": "",
+    "addedAt": "2026-12-01T22:05:22.470Z"
   }
 ]
