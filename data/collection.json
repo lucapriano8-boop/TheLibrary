@@ -2196,5 +2196,16 @@
     "value": 14,
     "notes": "",
     "addedAt": "2026-12-01T21:59:01.570Z"
+  },
+  {
+    "id": "19ae90f5-9723-49ff-9472-feb8761573b6",
+    "title": "FIFA 11",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f5/Fifa11_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T22:01:46.706Z"
   }
 ]
