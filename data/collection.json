@@ -2119,5 +2119,16 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T21:52:39.193Z"
+  },
+  {
+    "id": "a52feb2d-4652-4b8c-8552-41f72e08f834",
+    "title": "Mario Kart: Super Circuit",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/90/Super_Circuit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Game Boy Advance",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-01T21:53:25.943Z"
   }
 ]
