@@ -2648,5 +2648,16 @@
     "notes": "",
     "gameId": "8a55ce37-3162-485d-8ed4-9ed1ddef9b84",
     "addedAt": "2026-12-01T22:37:06.848Z"
+  },
+  {
+    "id": "da169020-67bb-45af-ae8d-b97315f3952c",
+    "title": "SSX 3",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/43/SSX_3_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-01T22:37:29.877Z"
   }
 ]
