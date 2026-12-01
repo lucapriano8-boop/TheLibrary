@@ -44,7 +44,8 @@
     "dir": "data/users/da2640ac1a",
     "createdAt": "2026-12-01T20:52:50.563Z",
     "sections": [
-      "books"
+      "books",
+      "movies"
     ]
   }
 ]
