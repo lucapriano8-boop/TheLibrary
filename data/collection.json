@@ -2949,5 +2949,16 @@
     "notes": "",
     "gameId": "8d8e9132-bdbb-4117-8699-d60f18cea1a2",
     "addedAt": "2026-12-01T22:57:29.808Z"
+  },
+  {
+    "id": "21c33690-a11d-4a44-b693-5fce4870441a",
+    "title": "Red Dead Redemption",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Red_Dead_Redemption.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "addedAt": "2026-12-01T22:57:53.045Z"
   }
 ]
