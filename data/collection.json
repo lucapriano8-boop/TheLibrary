@@ -140,17 +140,6 @@
     "value": 17
   },
   {
-    "id": "ea76253f-c88d-4fff-a75d-7cd62f1a2269",
-    "title": "Metal Gear Solid",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/3/33/Metal_Gear_Solid_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "483b3397-2d51-493e-bfed-8d7b20885a41",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "2b0607f7-908a-4a8d-ac56-73cc5f4f9201",
     "title": "Shadow of the Colossus",
     "cover": "https://upload.wikimedia.org/wikipedia/en/a/a4/ShadowOfTheColossus2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
