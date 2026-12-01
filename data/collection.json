@@ -550,17 +550,6 @@
     "addedAt": "2026-11-16T12:20:49.645Z"
   },
   {
-    "id": "70489a51-ccf2-4c0e-8f4b-786cbb376537",
-    "title": "Final Fantasy II",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Ff2cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "8927edac-e2ec-4545-9745-de266ea1c827",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "3bca0670-b549-4378-b19e-0b06afdc5a31",
     "title": "Detroit: Become Human",
     "cover": "https://upload.wikimedia.org/wikipedia/en/e/ee/Detroit_Become_Human.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
