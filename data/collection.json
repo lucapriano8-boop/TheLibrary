@@ -3208,5 +3208,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T23:26:13.109Z"
+  },
+  {
+    "id": "b7c8bed7-109e-435e-bc80-f8afa08bd452",
+    "title": "Rise of the Tomb Raider",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Rise_of_the_Tomb_Raider.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-01T23:26:51.572Z"
   }
 ]
