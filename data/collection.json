@@ -2297,5 +2297,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-01T22:08:34.261Z"
+  },
+  {
+    "id": "b10beea4-b942-47a3-88be-c83a64cd0e6d",
+    "title": "The Sims 3",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6f/Sims3cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "addedAt": "2026-12-01T22:10:28.077Z"
   }
 ]
