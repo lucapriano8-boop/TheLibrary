@@ -2445,5 +2445,16 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-01T22:25:49.250Z"
+  },
+  {
+    "id": "aa303f54-88ea-428b-8999-4b87b0928851",
+    "title": "EyeToy: Play 3",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/EyeToy_-_Play_3_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T22:26:41.557Z"
   }
 ]
