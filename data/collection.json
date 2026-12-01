@@ -351,11 +351,12 @@
     "title": "Death Stranding",
     "cover": "https://upload.wikimedia.org/wikipedia/en/2/22/Death_Stranding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Ps4",
-    "format": "physical",
+    "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "bc4dac46-7289-4565-9e60-2799d695c1e2",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": null
   },
   {
     "id": "eb0bd7d1-e621-4124-9dfd-07d9aedc1834",
