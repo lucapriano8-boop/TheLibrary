@@ -2174,5 +2174,16 @@
     "value": 18,
     "notes": "",
     "addedAt": "2026-12-01T21:56:20.626Z"
+  },
+  {
+    "id": "398524a1-96c4-4ef6-8e61-90028dc8dc29",
+    "title": "Bolt",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/91/Bolt_VG_Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo DS",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-01T21:56:57.617Z"
   }
 ]
