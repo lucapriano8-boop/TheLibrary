@@ -209,17 +209,6 @@
     "addedAt": "2026-11-16T12:20:49.645Z"
   },
   {
-    "id": "a1c61b5d-4036-4bbe-a72b-8b9b68b0da5c",
-    "title": "Super Mario Galaxy",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/7/76/SuperMarioGalaxy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Nintendo Switch 2",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "29732a49-932e-4d91-ab5f-d3a2a6e63205",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "bd910b63-da37-4f27-86c2-d8a0176bc446",
     "title": "Armored Core VI: Fires of Rubicon",
     "cover": "https://upload.wikimedia.org/wikipedia/en/8/89/Armored_Core_VI_Fires_of_Rubicon_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
