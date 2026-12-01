@@ -2937,5 +2937,17 @@
     "value": 2,
     "notes": "",
     "addedAt": "2026-12-01T22:57:06.965Z"
+  },
+  {
+    "id": "a72c6999-0a77-4788-974a-2b7ada74dcc8",
+    "title": "Rage",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/bd/Rage_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "gameId": "8d8e9132-bdbb-4117-8699-d60f18cea1a2",
+    "addedAt": "2026-12-01T22:57:29.808Z"
   }
 ]
