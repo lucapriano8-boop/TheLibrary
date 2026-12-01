@@ -3108,5 +3108,16 @@
     "notes": "",
     "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
     "addedAt": "2026-12-01T23:10:15.679Z"
+  },
+  {
+    "id": "bbf0a807-0d45-4df2-ac75-593ecc6d7a5b",
+    "title": "Fallout 76",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/06/Fallout_76_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-01T23:12:04.565Z"
   }
 ]
