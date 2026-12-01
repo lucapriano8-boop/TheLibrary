@@ -2877,5 +2877,16 @@
     "value": 4,
     "notes": "",
     "addedAt": "2026-12-01T22:52:36.349Z"
+  },
+  {
+    "id": "a38c1b00-5386-4f06-86ac-3baf9804d7d4",
+    "title": "Gran Turismo 6",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fc/GranTurismo6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 22,
+    "notes": "",
+    "addedAt": "2026-12-01T22:52:51.968Z"
   }
 ]
