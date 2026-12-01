@@ -2914,5 +2914,17 @@
     "notes": "",
     "gameId": "c3def8d7-be59-4747-acb0-f3b438de1cd0",
     "addedAt": "2026-12-01T22:55:13.745Z"
+  },
+  {
+    "id": "cf3c8d1f-da5e-4678-b7ae-9532dfb1a5b8",
+    "title": "Metal Gear Solid HD Collection",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/MGS_HD_NA_Boxart_X360.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "format": "physical",
+    "edition": "",
+    "value": 30,
+    "notes": "",
+    "gameId": "483b3397-2d51-493e-bfed-8d7b20885a41",
+    "addedAt": "2026-12-01T22:56:49.965Z"
   }
 ]
