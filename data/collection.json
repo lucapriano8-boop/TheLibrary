@@ -208,17 +208,6 @@
     "value": 4
   },
   {
-    "id": "cdc4724b-3311-4bbf-9c4b-f885807a0bbf",
-    "title": "Metal Gear",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/b/bd/Metal_Gear_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps5",
-    "format": "physical",
-    "edition": "",
-    "notes": "",
-    "gameId": "9d436d62-e43c-42cf-8431-53c4ba02a101",
-    "addedAt": "2026-11-16T12:20:49.645Z"
-  },
-  {
     "id": "26652009-8d8e-4002-9509-ef8e45d4485a",
     "title": "Pokémon Oro",
     "cover": "https://upload.wikimedia.org/wikipedia/en/4/4c/Pok%C3%A9mon_box_art_-_Gold_Version.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
