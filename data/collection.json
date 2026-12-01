@@ -2478,5 +2478,17 @@
     "value": 3,
     "notes": "",
     "addedAt": "2026-12-01T22:28:09.742Z"
+  },
+  {
+    "id": "2b4ad2e5-b3eb-4b8b-8ab6-04c97411096b",
+    "title": "Final Fantasy X",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Ffxboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 6,
+    "notes": "",
+    "gameId": "f42d4624-9022-4a62-9ec5-783c923015ed",
+    "addedAt": "2026-12-01T22:28:36.386Z"
   }
 ]
