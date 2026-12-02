@@ -3367,5 +3367,16 @@
     "value": 9,
     "notes": "",
     "addedAt": "2026-12-02T01:53:06.872Z"
+  },
+  {
+    "id": "de921f0a-7f93-415f-b4bf-3c2353c89a0a",
+    "title": "Mario Kart Wii",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d6/Mario_Kart_Wii.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 15,
+    "notes": "",
+    "addedAt": "2026-12-02T01:53:38.401Z"
   }
 ]
