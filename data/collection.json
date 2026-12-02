@@ -3279,5 +3279,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:47:45.652Z"
+  },
+  {
+    "id": "9619de54-f515-40ea-a875-fa7a5c0655f7",
+    "title": "LEGO Pirati dei Caraibi: Il videogioco",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/ad/Lego_Pirates_of_the_Caribbean.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-02T01:48:26.201Z"
   }
 ]
