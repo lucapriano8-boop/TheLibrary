@@ -1257,11 +1257,12 @@
     "title": "Need for Speed: Shift",
     "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Need_for_Speed_Shift.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Psp",
-    "format": "digital",
+    "format": "physical",
     "edition": "",
     "notes": "",
     "gameId": "95661093-5659-4706-b1d2-f530929b2776",
-    "addedAt": "2026-11-16T12:20:49.645Z"
+    "addedAt": "2026-11-16T12:20:49.645Z",
+    "value": 4
   },
   {
     "id": "78fd4d22-386b-490a-906a-a4c06e8a2ed6",
