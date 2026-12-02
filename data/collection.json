@@ -3290,5 +3290,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:48:26.201Z"
+  },
+  {
+    "id": "f764c7f5-5bb2-4ebd-9c5a-444248e30e92",
+    "title": "Metal Gear Solid: Portable Ops",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d2/Metal_Gear_Solid_Portable_Ops_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-02T01:48:59.566Z"
   }
 ]
