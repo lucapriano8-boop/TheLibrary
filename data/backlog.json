@@ -547,5 +547,14 @@
       "complete": null
     },
     "addedAt": "2026-11-17T20:48:48.782Z"
+  },
+  {
+    "id": "2ebd821f-427f-4451-afe9-24ea1daa476e",
+    "title": "Astro Bot",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png",
+    "console": "PS5",
+    "notes": "",
+    "time": null,
+    "addedAt": "2026-12-02T01:59:35.526Z"
   }
 ]
