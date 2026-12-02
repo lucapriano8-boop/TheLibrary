@@ -3301,5 +3301,16 @@
     "value": 9,
     "notes": "",
     "addedAt": "2026-12-02T01:48:59.566Z"
+  },
+  {
+    "id": "2f1360f4-4735-462e-9772-c036689a26dc",
+    "title": "Open Season",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9e/Open_Season_Wii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 3,
+    "notes": "",
+    "addedAt": "2026-12-02T01:49:32.659Z"
   }
 ]
