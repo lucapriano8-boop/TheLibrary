@@ -3268,5 +3268,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:47:15.562Z"
+  },
+  {
+    "id": "d0db8ce2-aea7-43f5-a0b4-ceec7c1ba44f",
+    "title": "Invizimals: Le creature ombra",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3e/Invizimals_Shadow_Zone.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-02T01:47:45.652Z"
   }
 ]
