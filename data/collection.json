@@ -3323,5 +3323,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:50:04.412Z"
+  },
+  {
+    "id": "a4a2e7c2-b403-46db-9e20-e7b50fb12880",
+    "title": "Call of Duty: Black Ops",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/CoD_Black_Ops_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-02T01:50:56.122Z"
   }
 ]
