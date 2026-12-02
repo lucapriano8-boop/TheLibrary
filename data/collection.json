@@ -3389,5 +3389,16 @@
     "value": 23,
     "notes": "",
     "addedAt": "2026-12-02T01:54:02.495Z"
+  },
+  {
+    "id": "4ffe07b8-3882-48c4-91f6-2333189eb3e2",
+    "title": "Pokémon Battle Revolution",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/94/Pok%C3%A9mon_Battle_Revolution_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 20,
+    "notes": "",
+    "addedAt": "2026-12-02T01:54:30.280Z"
   }
 ]
