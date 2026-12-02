@@ -3312,5 +3312,16 @@
     "value": 3,
     "notes": "",
     "addedAt": "2026-12-02T01:49:32.659Z"
+  },
+  {
+    "id": "3ab46fec-841d-4cfe-b570-de5cdf05906e",
+    "title": "Ratchet & Clank: L'altezza non conta",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/44/Size_Matters.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-02T01:50:04.412Z"
   }
 ]
