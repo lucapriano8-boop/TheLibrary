@@ -3422,5 +3422,17 @@
     "value": 7,
     "notes": "",
     "addedAt": "2026-12-02T01:55:29.950Z"
+  },
+  {
+    "id": "93de354f-1acc-4ded-b302-cef30f2b21a6",
+    "title": "Super Mario Galaxy",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/76/SuperMarioGalaxy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 13,
+    "notes": "",
+    "gameId": "29732a49-932e-4d91-ab5f-d3a2a6e63205",
+    "addedAt": "2026-12-02T01:56:05.026Z"
   }
 ]
