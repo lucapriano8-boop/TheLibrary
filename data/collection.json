@@ -1608,11 +1608,12 @@
     "title": "Black Mith: Wukong",
     "cover": "https://tse4.mm.bing.net/th/id/OIP.65roSnp8EUN75Lmp_IiqygHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "console": "Ps5",
-    "format": "physical",
+    "format": "digital",
     "edition": "",
     "notes": "",
     "gameId": "736a18b0-c9b0-4b79-b78e-b19b896aae16",
-    "addedAt": "2026-11-18T10:58:00.358Z"
+    "addedAt": "2026-11-18T10:58:00.358Z",
+    "value": null
   },
   {
     "id": "ac9e1ea2-21b3-4527-ab06-1b31330d9d16",
