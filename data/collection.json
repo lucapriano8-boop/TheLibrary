@@ -3191,5 +3191,16 @@
     "value": 20,
     "notes": "",
     "addedAt": "2026-12-02T01:40:19.244Z"
+  },
+  {
+    "id": "c9a97f4a-942e-43b3-b3fe-d90b3420d2e3",
+    "title": "Assassin's Creed: Bloodlines",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Bloodlines.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "addedAt": "2026-12-02T01:43:36.108Z"
   }
 ]
