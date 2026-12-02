@@ -3356,5 +3356,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:52:39.936Z"
+  },
+  {
+    "id": "f1bb5b10-a460-4801-8e0b-78d25bb60b8b",
+    "title": "Link's Crossbow Training",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a1/Link%27s_Crossbow_Training_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 9,
+    "notes": "",
+    "addedAt": "2026-12-02T01:53:06.872Z"
   }
 ]
