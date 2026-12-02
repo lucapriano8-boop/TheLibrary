@@ -3434,5 +3434,16 @@
     "notes": "",
     "gameId": "29732a49-932e-4d91-ab5f-d3a2a6e63205",
     "addedAt": "2026-12-02T01:56:05.026Z"
+  },
+  {
+    "id": "09b33ef0-a4f3-4460-b6ef-6682b79fdde9",
+    "title": "UDraw Studio",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/UDraw_Studio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "addedAt": "2026-12-02T01:56:44.469Z"
   }
 ]
