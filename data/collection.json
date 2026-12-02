@@ -3345,5 +3345,16 @@
     "value": 5,
     "notes": "",
     "addedAt": "2026-12-02T01:52:16.229Z"
+  },
+  {
+    "id": "15f36944-67d0-4015-b1df-f81432d5655e",
+    "title": "Just Dance 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c2/Just_Dance_2_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "addedAt": "2026-12-02T01:52:39.936Z"
   }
 ]
