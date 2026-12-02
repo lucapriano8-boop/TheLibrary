@@ -3378,5 +3378,16 @@
     "value": 15,
     "notes": "",
     "addedAt": "2026-12-02T01:53:38.401Z"
+  },
+  {
+    "id": "5f8ffb2a-b7d7-40af-b5aa-32a0d263a3f0",
+    "title": "PokéPark Wii: La grande avventura di Pikachu",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/14/Pok%C3%A9Park_Wii_NA_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 23,
+    "notes": "",
+    "addedAt": "2026-12-02T01:54:02.495Z"
   }
 ]
