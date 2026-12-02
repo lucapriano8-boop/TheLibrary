@@ -3400,5 +3400,16 @@
     "value": 20,
     "notes": "",
     "addedAt": "2026-12-02T01:54:30.280Z"
+  },
+  {
+    "id": "40519fcc-8bae-4e8b-b75f-790ad02457e5",
+    "title": "PokéPark 2: Il mondo dei desideri",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d3/Pok%C3%A9Park_2_-_Wonders_Beyond_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 30,
+    "notes": "",
+    "addedAt": "2026-12-02T01:54:54.911Z"
   }
 ]
