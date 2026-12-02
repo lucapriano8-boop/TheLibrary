@@ -3093,5 +3093,17 @@
     "value": 10,
     "notes": "",
     "addedAt": "2026-12-01T23:30:32.721Z"
+  },
+  {
+    "id": "1d2b83cc-f93c-4e57-9762-d31163909810",
+    "title": "Death Stranding Director's Cut",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/22/Death_Stranding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "format": "physical",
+    "edition": "",
+    "value": 30,
+    "notes": "",
+    "gameId": "bc4dac46-7289-4565-9e60-2799d695c1e2",
+    "addedAt": "2026-12-02T01:28:24.182Z"
   }
 ]
