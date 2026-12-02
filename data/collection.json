@@ -3445,5 +3445,16 @@
     "value": 10,
     "notes": "",
     "addedAt": "2026-12-02T01:56:44.469Z"
+  },
+  {
+    "id": "24671e0c-080d-4c17-be10-e6b447eb17ac",
+    "title": "Wii Sports",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/54/Wii_Sports_Sleeve_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Wii",
+    "format": "physical",
+    "edition": "",
+    "value": 10,
+    "notes": "",
+    "addedAt": "2026-12-02T01:57:17.892Z"
   }
 ]
