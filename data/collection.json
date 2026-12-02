@@ -3165,5 +3165,16 @@
     "value": 27,
     "notes": "",
     "addedAt": "2026-12-02T01:37:33.765Z"
+  },
+  {
+    "id": "4401670a-e8e4-4e80-91f2-19eb61e1e64d",
+    "title": "Stranger of Paradise: Final Fantasy Origin",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/17/Stranger_of_Paradise_Final_Fantasy_Origin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "format": "physical",
+    "edition": "",
+    "value": 23,
+    "notes": "",
+    "addedAt": "2026-12-02T01:39:25.184Z"
   }
 ]
