@@ -3246,5 +3246,16 @@
     "value": 12,
     "notes": "",
     "addedAt": "2026-12-02T01:46:12.257Z"
+  },
+  {
+    "id": "5c982f4f-88c0-4d83-b0a8-65fad87d5964",
+    "title": "Invizimals",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/dc/Invizimals.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 4,
+    "notes": "",
+    "addedAt": "2026-12-02T01:46:39.204Z"
   }
 ]
