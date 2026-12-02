@@ -3213,5 +3213,16 @@
     "value": 15,
     "notes": "",
     "addedAt": "2026-12-02T01:44:21.174Z"
+  },
+  {
+    "id": "06cdf093-71be-4805-9b7d-623485248e2a",
+    "title": "Crash of the Titans",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/98/Crash_of_the_Titans_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PSP",
+    "format": "physical",
+    "edition": "",
+    "value": 7,
+    "notes": "",
+    "addedAt": "2026-12-02T01:44:55.635Z"
   }
 ]
