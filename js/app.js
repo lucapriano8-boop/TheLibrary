@@ -1081,6 +1081,20 @@
     return out;
   }
   const consoleHash = (name) => `#collezione/${encodeURIComponent(name)}`;
+  // "#collezione/scaffale": tutti i giochi di tutte le console, come su uno scaffale
+  const SHELF = 'scaffale';
+  const SHELF_PAL = [['#ff7eb3', '#3b2a6b'], ['#5aa0e0', '#1d2f5a'], ['#e0b85a', '#5a4320'], ['#c94a3a', '#3a1410'], ['#6b7f5a', '#2b2f22'],
+    ['#9a6ad6', '#2c1a4a'], ['#4fb0a0', '#123a34'], ['#ff9a4d', '#5a2a10'], ['#7fd36a', '#1f4a1a'], ['#5ad0e0', '#12404a']];
+  function shelfCell(it, showConsole) {
+    const f = FORMATS[it.format] || FORMATS.physical;
+    let h = 0; for (const ch of it.title || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const [a, b] = SHELF_PAL[h % SHELF_PAL.length];
+    const cover = it.cover
+      ? `<img class="shelf-cover" src="${esc(it.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-shelf-title="${esc(it.title)}" style="--a:${a};--b:${b}">`
+      : `<span class="shelf-cover ph" style="--a:${a};--b:${b}">${esc(it.title)}</span>`;
+    return `<button type="button" class="shelf-cell" data-coll-id="${esc(it.id)}" title="${esc(it.title)}" aria-label="${esc(it.title)} (${esc(consoleOf(it))}, ${f.label})">
+      ${cover}<span class="shelf-dot ${f.cls}" aria-hidden="true"></span>${showConsole ? `<span class="shelf-console">${esc(consoleOf(it))}</span>` : ''}</button>`;
+  }
   const countFormats = (list) => ({
     total: list.length,
     physical: list.filter((x) => x.format === 'physical').length,
@@ -1178,6 +1192,10 @@
       $('#coll-empty').hidden = all.length > 0;
       $('#coll-overview .coll-format').hidden = all.length === 0;
       const groups = groupByConsole(byFormat);
+      const withCover = all.filter((x) => x.cover).slice(-5).reverse();
+      $('#coll-shelf-link').hidden = all.length === 0;
+      $('#coll-shelf-link').innerHTML = `<span class="csl-covers" aria-hidden="true">${withCover.map((x) => `<img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>
+        <span class="csl-text"><strong>Tutta la collezione</strong><span>${all.length} giochi di tutte le console, sullo scaffale</span></span><span class="csl-go" aria-hidden="true">›</span>`;
       $('#coll-consoles').innerHTML = all.length ? groups.map((gr) => `<a class="chip-link" href="${consoleHash(gr.name)}">${esc(gr.name)} <span>${gr.items.length}</span></a>`).join('') : '';
       $('#coll-sections').innerHTML = groups.length
         ? groups.map((gr) => {
@@ -1195,10 +1213,15 @@
       return;
     }
 
-    // pagina di una console
+    // pagina di una console, oppure lo scaffale con tutta la collezione
+    const shelf = state.collConsole === SHELF;
     const key = state.collConsole.toLowerCase();
-    const consoleItems = all.filter((x) => consoleKey(x) === key);
-    $('#coll-console-name').textContent = consoleDisplayNames([...all, ...state.games]).get(key) || state.collConsole;
+    const consoleItems = shelf ? all : all.filter((x) => consoleKey(x) === key);
+    $('#coll-console').classList.toggle('shelf-mode', shelf);
+    $('#coll-sort-console').hidden = !shelf;
+    if (!shelf && state.collSort === 'console') state.collSort = 'title';
+    if (shelf && !state.shelfSortSet) { state.collSort = 'console'; state.shelfSortSet = true; }
+    $('#coll-console-name').textContent = shelf ? 'Tutta la collezione' : (consoleDisplayNames([...all, ...state.games]).get(key) || state.collConsole);
     $('#coll-console-meta').textContent = formatMeta(countFormats(consoleItems)) + valueMeta(consoleItems);
     $('#coll-console-format').innerHTML = formatTabs(countFormats(consoleItems));
     $('#coll-view-grid').setAttribute('aria-pressed', String(state.collView === 'grid'));
@@ -1212,8 +1235,21 @@
         recent: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''),
         value: (a, b) => (hasValue(b) ? b.value : -1) - (hasValue(a) ? a.value : -1) || collator.compare(a.title, b.title),
       }[state.collSort] || ((a, b) => collator.compare(a.title, b.title)));
-    $('#coll-items').className = state.collView === 'grid' ? 'coll-grid' : 'coll-list';
-    $('#coll-items').innerHTML = items.map(state.collView === 'grid' ? collTile : collRow).join('');
+    if (shelf) {
+      $('#coll-items').className = 'coll-shelves';
+      if (state.collSort === 'console') {
+        const names = consoleDisplayNames(all);
+        const groups = new Map();
+        items.slice().sort((a, b) => collator.compare(a.title, b.title)).forEach((x) => { const k = consoleKey(x); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+        $('#coll-items').innerHTML = [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+          .map(([k, list]) => `<section class="shelf-group"><h2>${esc(names.get(k) || consoleOf(list[0]))} <span class="muted">${list.length}</span></h2><div class="coll-shelf">${list.map((x) => shelfCell(x, false)).join('')}</div></section>`).join('');
+      } else {
+        $('#coll-items').innerHTML = `<div class="coll-shelf">${items.map((x) => shelfCell(x, true)).join('')}</div>`;
+      }
+    } else {
+      $('#coll-items').className = state.collView === 'grid' ? 'coll-grid' : 'coll-list';
+      $('#coll-items').innerHTML = items.map(state.collView === 'grid' ? collTile : collRow).join('');
+    }
     $('#coll-items-empty').hidden = items.length > 0;
     $('#coll-items-empty').textContent = consoleItems.length ? 'Nessun gioco corrisponde alla ricerca.' : 'Nessun gioco per questa console.';
   }
@@ -2725,6 +2761,15 @@
         img.replaceWith(span);
         return;
       }
+      if (img.tagName === 'IMG' && img.classList.contains('shelf-cover')) {
+        const span = document.createElement('span');
+        span.className = 'shelf-cover ph';
+        span.style.cssText = img.style.cssText;
+        span.textContent = img.dataset.shelfTitle || '';
+        img.replaceWith(span);
+        return;
+      }
+      if (img.tagName === 'IMG' && img.closest('.csl-covers')) { img.remove(); return; }
       if (img.tagName === 'IMG' && img.classList.contains('cover')) {
         const span = document.createElement('span');
         span.className = img.className + ' ph';

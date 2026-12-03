@@ -1264,3 +1264,48 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 .grid-2 > *, .stats > *, main > .view > * { min-width: 0; }
 .card-head { flex-wrap: wrap; }
 @media (max-width: 860px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- collezione: lo scaffale con tutti i giochi ---------- */
+.coll-shelf-link {
+  display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 22px;
+  background: var(--ink); color: #fff; text-decoration: none;
+}
+.coll-shelf-link:hover { text-decoration: none; background: #2c2c33; }
+.csl-covers { display: flex; flex: none; padding-left: 10px; }
+.csl-covers img { width: 34px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 5px; margin-left: -10px; box-shadow: 0 0 0 2px var(--ink); background: #33333b; }
+.csl-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.csl-text strong { font-size: 1.02rem; }
+.csl-text span { color: #b3b2bb; font-size: .84rem; }
+.csl-go { font-size: 1.6rem; color: #b3b2bb; line-height: 1; }
+#coll-console.shelf-mode .view-toggle { display: none; }
+.coll-shelves { display: flex; flex-direction: column; gap: 26px; }
+.shelf-group h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.shelf-group h2 .muted { font-weight: 600; margin-left: 4px; }
+.coll-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); column-gap: 0; row-gap: 26px; }
+.shelf-cell {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0;
+  padding: 0 8px 13px; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; min-width: 0;
+}
+.shelf-cell::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px;
+  background: linear-gradient(#ead8bb, #cfb48f); box-shadow: 0 8px 10px -6px rgba(70, 45, 10, .45);
+}
+.shelf-cover {
+  display: flex; align-items: flex-end; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 8px 14px rgba(22, 22, 26, .22); transition: transform .15s; position: relative; z-index: 1;
+  background: linear-gradient(160deg, var(--a), var(--b));
+}
+.shelf-cover.ph { padding: 8px; box-sizing: border-box; color: #fff; font-weight: 750; font-size: .78rem; line-height: 1.2; overflow: hidden; overflow-wrap: anywhere; }
+.shelf-cell:hover .shelf-cover, .shelf-cell:focus-visible .shelf-cover { transform: translateY(-5px); }
+.shelf-cell:focus-visible { outline: none; }
+.shelf-cell:focus-visible .shelf-cover { outline: 3px solid var(--accent); outline-offset: 2px; }
+.shelf-dot { position: absolute; z-index: 2; top: 6px; right: 14px; width: 12px; height: 12px; border-radius: 4px; border: 2px solid rgba(255, 255, 255, .9); background: #ffd166; }
+.shelf-dot.fmt-digital { background: #4fd1c5; }
+.shelf-console { position: absolute; z-index: 2; left: 13px; bottom: 19px; max-width: calc(100% - 26px); font-size: .66rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+  background: rgba(22, 22, 26, .78); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .coll-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+  .shelf-cell { padding: 0 6px 12px; }
+  .shelf-cell::after { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .shelf-cover { transition: none; } }
