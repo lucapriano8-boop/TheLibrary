@@ -80,6 +80,22 @@ Il token resta salvato **solo nel browser di quel dispositivo**: su telefono e P
 
 > ⚠️ Non condividere mai il token con nessuno. Se pensi che sia stato esposto, eliminalo da GitHub e creane uno nuovo.
 
+### 4. (Facoltativo) Uscite dei videogiochi da IGDB
+La pagina **Uscite** mostra i giochi in arrivo nei prossimi 12 mesi, presi da [IGDB.com](https://www.igdb.com).
+Ogni notte l'azione `.github/workflows/igdb-releases.yml` (script `tools/igdb_releases.py`) li scarica e li salva nel branch
+`igdb-data` (un solo commit, sovrascritto ogni volta); il sito legge `igdb-data/releases.json`. Per attivarla:
+
+1. Con un account Twitch con la verifica in due passaggi attiva, registra un'applicazione su [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps):
+   come OAuth Redirect URL scrivi `http://localhost`, Category a scelta, Client Type **Confidential**. Poi premi **New Secret**.
+2. Nella repository su GitHub: **Settings → Secrets and variables → Actions → New repository secret**, crea
+   `TWITCH_CLIENT_ID` e `TWITCH_CLIENT_SECRET` con i valori dell'applicazione.
+3. In **Actions → Uscite da IGDB → Run workflow** fai partire il primo aggiornamento (poi va da solo ogni notte).
+
+Regole da rispettare (API di IGDB gratuita per uso **non commerciale**, Twitch Developer Services Agreement): la chiave resta solo nei
+segreti di GitHub, mai nel sito; la fonte IGDB.com resta indicata nella pagina e ogni gioco rimanda alla sua pagina su IGDB; i dati vengono
+sostituiti ogni notte; niente pubblicità o usi commerciali senza un accordo con IGDB (partner@igdb.com). Per creare l'account
+sviluppatore Twitch bisogna essere maggiorenni.
+
 ## Backup
 Da **⚙ Impostazioni → Esporta backup** scarichi un file JSON con i videogiochi e le uscite del profilo. Con **Importa backup** lo ripristini. Il **backup totale** (solo per Lukeson76) contiene tutti i profili, comprese le sezioni manga, libri, film e serie.
 

@@ -5,28 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, manga, libri, film e serie TV.">
-  <meta name="app-version" content="20261204-135634">
+  <meta name="app-version" content="20261204-144611">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261204-135634">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261204-135634">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204-135634">
-  <link rel="manifest" href="manifest.webmanifest?v=20261204-135634">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261204-144611">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261204-144611">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204-144611">
+  <link rel="manifest" href="manifest.webmanifest?v=20261204-144611">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261204-135634">
+  <link rel="stylesheet" href="css/style.css?v=20261204-144611">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261204-135634" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261204-144611" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-view="home">Home</a>
       <a href="#classifica" data-view="classifica">Classifica</a>
       <a href="#collezione" data-view="collezione">Collezione</a>
+      <a href="#calendario" data-view="calendario">Uscite</a>
       <a href="#uscite" data-view="uscite">Da giocare</a>
       <a href="#statistiche" data-view="statistiche">Statistiche</a>
       <a href="#impostazioni" data-view="impostazioni" title="Impostazioni" aria-label="Impostazioni">⚙</a>
@@ -52,7 +53,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261204-135634" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261204-144611" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -235,6 +236,18 @@
       </div>
       <ol id="backlog-list" class="upcoming-list"></ol>
       <p id="backlog-empty" class="empty" hidden>Il backlog è vuoto. Aggiungi i giochi che vuoi giocare!</p>
+    </section>
+
+    <!-- USCITE DA IGDB (aggiornate ogni notte da .github/workflows/igdb-releases.yml) -->
+    <section id="view-calendario" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h1>In uscita</h1>
+          <p class="muted" id="rel-sub">I giochi in arrivo nei prossimi mesi.</p>
+        </div>
+      </div>
+      <div id="rel-body"></div>
+      <p class="rel-src muted small">Dati sulle uscite da <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>. Tocca un gioco per aprire la sua pagina su IGDB.</p>
     </section>
 
     <!-- COLLEZIONE -->
@@ -452,6 +465,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.5 1-3.5 14-3.5-1z"/></svg>
       <span>Collezione</span>
     </a>
+    <a href="#calendario" data-view="calendario">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+      <span>Uscite</span>
+    </a>
     <a href="#uscite" data-view="uscite">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
       <span>Da giocare</span>
@@ -519,6 +536,12 @@
         <button type="submit" class="btn primary" id="game-submit">Salva</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- MODALE: un gioco in uscita (IGDB) -->
+  <dialog id="release-dialog" class="dialog release-dialog" aria-labelledby="rel-title">
+    <div class="dialog-head"><h2 id="rel-title"></h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
+    <div id="rel-detail"></div>
   </dialog>
 
   <!-- MODALE: dettaglio gioco -->
@@ -846,7 +869,7 @@
         <details class="legal-item">
           <summary>Nessuna affiliazione e marchi</summary>
           <div class="legal-body">
-            <p>Il sito non è affiliato, sponsorizzato o approvato da Sony, Nintendo, Microsoft, Valve, editori o sviluppatori di videogiochi, case editrici, case di produzione o piattaforme di streaming, né da Wikipedia/Wikimedia, Wikidata o HowLongToBeat.</p>
+            <p>Il sito non è affiliato, sponsorizzato o approvato da Sony, Nintendo, Microsoft, Valve, editori o sviluppatori di videogiochi, case editrici, case di produzione o piattaforme di streaming, né da Wikipedia/Wikimedia, Wikidata, IGDB, Twitch o HowLongToBeat.</p>
             <p>I nomi di giochi, console e aziende sono marchi dei rispettivi proprietari e sono usati solo per identificare i prodotti.</p>
           </div>
         </details>
@@ -861,6 +884,7 @@
           <summary>Fonti dei dati</summary>
           <div class="legal-body">
             <p>Le informazioni sui giochi (sviluppatore, serie, genere, data di uscita) possono provenire da <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (dati liberi, CC0) e da <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).</p>
+            <p>La pagina “Uscite” usa i dati di <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a> (servizio di Twitch), per uso personale e non commerciale secondo i termini dell'API di IGDB e il Twitch Developer Services Agreement. I dati vengono aggiornati ogni notte e sostituiti, ogni gioco rimanda alla sua pagina su IGDB e le copertine sono mostrate tramite collegamento da IGDB, senza essere copiate.</p>
             <p>I tempi di gioco sono inseriti a mano dagli utenti; il sito offre solo un collegamento a HowLongToBeat.</p>
             <p>I <strong>valori in euro</strong> sono stime personali inserite a mano, puramente indicative: non sono quotazioni né offerte.</p>
           </div>
@@ -930,9 +954,9 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261204-135634"></script>
-  <script src="js/lookup.js?v=20261204-135634"></script>
-  <script src="js/media.js?v=20261204-135634"></script>
-  <script src="js/app.js?v=20261204-135634"></script>
+  <script src="js/storage.js?v=20261204-144611"></script>
+  <script src="js/lookup.js?v=20261204-144611"></script>
+  <script src="js/media.js?v=20261204-144611"></script>
+  <script src="js/app.js?v=20261204-144611"></script>
 </body>
 </html>
