@@ -33,7 +33,7 @@
     movies: { label: 'Film', short: 'Film', hash: 'film', desc: 'Classifica, film da vedere e film fisici' },
     series: { label: 'Serie TV', short: 'Serie', hash: 'serie', desc: 'Episodi, classifica e serie da vedere' },
   };
-  const GAME_VIEWS = ['home', 'classifica', 'collezione', 'uscite', 'statistiche'];
+  const GAME_VIEWS = ['home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche'];
   function enabledSections(p = state.profile) {
     const s = Array.isArray(p?.sections) ? p.sections.filter((x) => ALL_SECTIONS.includes(x)) : [];
     return s.length ? ALL_SECTIONS.filter((x) => s.includes(x)) : ['games'];
@@ -182,7 +182,7 @@
   }
 
   // ---------- routing ----------
-  const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'uscite', 'statistiche', 'impostazioni'];
+  const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche', 'impostazioni'];
   function route() {
     const [v, arg] = (location.hash || '#home').slice(1).split('/');
     const mediaHash = Media.FROM_HASH[v] ? v : null;
@@ -221,6 +221,7 @@
     if (view === 'impostazioni') fillSettings();
     if (view === 'statistiche' && state.profile) renderStatsView();
     if (view === 'collezione' && state.profile) renderCollection();
+    if (view === 'calendario' && state.profile) { renderReleases(); loadReleases(); }
     if (view === 'home') renderChart(); // il grafico si adatta alla larghezza visibile
     if (view === 'uscite' && state.scrollTo) { const el = $(`#${state.scrollTo}`); state.scrollTo = null; requestAnimationFrame(() => el.scrollIntoView()); }
     else window.scrollTo(0, 0);
@@ -292,6 +293,7 @@
     renderHomeLists();
     renderRanking();
     renderUpcoming();
+    renderReleases();
     renderBacklog();
     renderCollection();
     renderDatalists();
@@ -3067,6 +3069,13 @@
       if (impFmt) { state.importSel.set(impFmt.dataset.importId, impFmt.dataset.importFmt); renderImport(); return; }
       const impCons = e.target.closest('[data-import-console]');
       if (impCons) { state.importConsole = impCons.dataset.importConsole; renderImport(); return; }
+      const relAdd = e.target.closest('[data-rel-add]');
+      if (relAdd) { addRelease(Number(relAdd.dataset.relAdd)); return; }
+      const relFilter = e.target.closest('[data-rel-filter]');
+      if (relFilter) { state.rel.filter = relFilter.dataset.relFilter; renderReleases(); return; }
+      if (e.target.closest('[data-rel-retry]')) { state.rel.error = null; loadReleases(true); renderReleases(); return; }
+      const relOpen = e.target.closest('[data-rel]');
+      if (relOpen) { openRelease(Number(relOpen.dataset.rel)); return; }
       const rankSort = e.target.closest('[data-rank-sort]');
       if (rankSort) { setSort(rankSort.dataset.rankSort, true); return; }
       const rankStatus = e.target.closest('[data-rank-status]');
@@ -3312,6 +3321,149 @@
     });
   }
 
+
+  // ---------- USCITE DA IGDB ----------
+  // Il file igdb-data/releases.json è scritto ogni notte da .github/workflows/igdb-releases.yml (tools/igdb_releases.py).
+  // Si legge da raw.githubusercontent.com: nessuna chiave nel sito. Fonte sempre indicata, ogni gioco rimanda a IGDB.
+  const REL_PLATFORMS = ['PS5', 'PC', 'Xbox Series', 'Switch 2', 'Switch', 'PS4', 'Xbox One'];
+  state.rel = { data: null, error: null, loading: false, filter: null, at: 0 };
+  const relCover = (id, size) => (id ? `https://images.igdb.com/igdb/image/upload/t_${size}/${encodeURIComponent(id)}.jpg` : '');
+  const relDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmtMonth = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' });
+  const fmtWeekday = new Intl.DateTimeFormat('it-IT', { weekday: 'short' });
+  const fmtShort = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short' });
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const fmtK = (n) => (n >= 1000 ? `${fmt1.format(n / 1000)}k` : String(n));
+
+  // console del profilo (dai giochi e dalla collezione) con i nomi di IGDB
+  function platformOf(name) {
+    const n = (name || '').toLowerCase();
+    if (/ps5|playstation ?5/.test(n)) return 'PS5';
+    if (/ps4|playstation ?4/.test(n)) return 'PS4';
+    if (/xbox series|series [xs]/.test(n)) return 'Xbox Series';
+    if (/xbox one/.test(n)) return 'Xbox One';
+    if (/switch ?2/.test(n)) return 'Switch 2';
+    if (/switch/.test(n)) return 'Switch';
+    if (/\bpc\b|steam|windows|epic/.test(n)) return 'PC';
+    return null;
+  }
+  function myPlatforms() {
+    const set = new Set([...state.games, ...state.collection].map((x) => platformOf(x.console)).filter(Boolean));
+    return REL_PLATFORMS.filter((p) => set.has(p));
+  }
+  const relInMine = (g) => state.upcoming.some((u) => sameGameKey(u.title) === sameGameKey(g.t));
+
+  async function loadReleases(force = false) {
+    if (state.rel.loading || (!force && state.rel.data && Date.now() - state.rel.at < 30 * 60000)) return;
+    const cfg = Storage.getConfig();
+    if (!cfg.owner || !cfg.repo) { state.rel.error = 'config'; renderReleases(); return; }
+    state.rel.loading = true;
+    try {
+      const url = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/igdb-data/releases.json`;
+      const res = await fetch(`${url}?t=${Math.floor(Date.now() / 600000)}`);
+      if (res.status === 404) throw Object.assign(new Error('missing'), { code: 'missing' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data.games)) throw new Error('formato');
+      state.rel.data = data; state.rel.error = null; state.rel.at = Date.now();
+    } catch (err) {
+      state.rel.error = err.code === 'missing' ? 'missing' : 'network';
+    } finally {
+      state.rel.loading = false;
+      renderReleases();
+    }
+  }
+
+  function relRow(g, mine) {
+    const d = g.d ? relDate(g.d) : null;
+    const days = d ? Math.round((d - new Date(new Date().toDateString())) / 86400000) : null;
+    const added = relInMine(g);
+    return `<div class="rel-row clickable-rel" data-rel="${g.id}" role="button" tabindex="0" aria-label="${esc(g.t)}">
+      <span class="rel-day">${d ? `<b>${d.getDate()}</b><small>${esc(fmtWeekday.format(d))}</small>` : '<b>?</b><small>data</small>'}</span>
+      ${g.cover ? `<img class="cover sm" src="${esc(relCover(g.cover, 'cover_small'))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${esc(initials(g.t))}">` : coverHTML('', g.t, 'sm')}
+      <span class="rel-main"><span class="rel-t">${esc(g.t)}</span>
+        <span class="rel-s">${esc([g.dev[0], g.genres[0], days != null ? (days === 0 ? 'oggi' : days === 1 ? 'domani' : `tra ${days} giorni`) : ''].filter(Boolean).join(' · '))}</span>
+        <span class="rel-plat">${g.p.map((p) => `<i class="${mine.includes(p) ? 'my' : ''}">${esc(p)}</i>`).join('')}</span></span>
+      <button type="button" class="btn small rel-add${added ? ' done' : ''}" data-rel-add="${g.id}" ${added ? 'disabled' : ''}>${added ? '✓ Nelle tue uscite' : '+ Le mie uscite'}</button>
+    </div>`;
+  }
+
+  function renderReleases() {
+    const body = $('#rel-body');
+    if (!body || $('#view-calendario').hidden) return;
+    const r = state.rel;
+    if (!r.data) {
+      $('#rel-sub').textContent = 'I giochi in arrivo nei prossimi mesi.';
+      body.innerHTML = r.loading || (!r.error) ? '<p class="empty">Caricamento delle uscite…</p>'
+        : r.error === 'missing' ? `<div class="card empty-state"><p><strong>Le uscite non sono ancora pronte.</strong></p>
+            <p class="muted">Arrivano dopo il primo aggiornamento notturno da IGDB. Se non compaiono, controlla che nella repository siano impostati i segreti TWITCH_CLIENT_ID e TWITCH_CLIENT_SECRET (vedi README).</p></div>`
+          : r.error === 'config' ? '<p class="empty">Imposta la repository in ⚙ Impostazioni per vedere le uscite.</p>'
+            : '<div class="card empty-state"><p>Non riesco a caricare le uscite.</p><button type="button" class="btn" data-rel-retry>Riprova</button></div>';
+      if (!r.loading && !r.error) loadReleases();
+      return;
+    }
+    const mine = myPlatforms();
+    if (r.filter == null) r.filter = mine.length ? 'mine' : 'all';
+    const games = r.data.games;
+    const upd = new Date(r.data.updatedAt);
+    $('#rel-sub').textContent = `${games.length} giochi in arrivo · aggiornato ${Number.isNaN(upd) ? '' : `il ${fmtDate.format(upd)}`}`;
+    const hype = games.slice().sort((a, b) => b.hypes - a.hypes).slice(0, 10);
+    const ok = (g) => r.filter === 'all' || (r.filter === 'mine' ? g.p.some((p) => mine.includes(p)) : r.filter === 'added' ? relInMine(g) : g.p.includes(r.filter));
+    const list = games.filter(ok).sort((a, b) => (a.d || '9999').localeCompare(b.d || '9999') || b.hypes - a.hypes);
+    const groups = new Map();
+    list.forEach((g) => { const k = g.d ? cap(fmtMonth.format(relDate(g.d))) : g.y ? `Nel ${g.y}, senza data` : 'Data da annunciare'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
+    const present = REL_PLATFORMS.filter((p) => games.some((g) => g.p.includes(p)));
+    const chip = (v, label, cls = '') => `<button type="button" class="chip-btn ${cls}" data-rel-filter="${esc(v)}" aria-pressed="${r.filter === v}">${label}</button>`;
+    const addedCount = games.filter(relInMine).length;
+    body.innerHTML = `
+      <h2 class="rel-h">Più attesi</h2>
+      <div class="rel-hype">${hype.map((g) => `<button type="button" class="rel-hc" data-rel="${g.id}">
+        <span class="rel-hc-cov">${g.cover ? `<img src="${esc(relCover(g.cover, 'cover_big'))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="rel-ph">${esc(g.t)}</span>`}<span class="rel-badge">♥ ${fmtK(g.hypes)}</span></span>
+        <span class="rel-hc-when">${esc(g.d ? fmtShort.format(relDate(g.d)) : g.y ? `${g.y}, senza data` : 'Data da annunciare')}</span>
+        <span class="rel-hc-t">${esc(g.t)}</span></button>`).join('')}</div>
+      <h2 class="rel-h">Calendario</h2>
+      <div class="chip-row rel-chips">${mine.length ? chip('mine', `Le mie console (${esc(mine.join(', '))})`, 'fav-chip') : ''}${chip('all', 'Tutte')}${present.map((p) => chip(p, esc(p))).join('')}${chip('added', `Nelle mie uscite <span>${addedCount}</span>`)}</div>
+      ${list.length ? [...groups].map(([m, items]) => `<div class="rel-month"><h3>${esc(m)}</h3><span class="muted small">${items.length} ${items.length === 1 ? 'gioco' : 'giochi'}</span></div>${items.map((g) => relRow(g, mine)).join('')}`).join('')
+        : `<p class="empty">${r.filter === 'added' ? 'Non hai ancora aggiunto nessuna uscita: tocca “+ Le mie uscite” su un gioco.' : 'Nessuna uscita per questa console nei prossimi mesi.'}</p>`}`;
+  }
+
+  function openRelease(id) {
+    const g = state.rel.data?.games.find((x) => x.id === id);
+    if (!g) return;
+    const added = relInMine(g);
+    $('#rel-title').textContent = g.t;
+    $('#rel-detail').innerHTML = `
+      <div class="rel-top">${g.cover ? `<img class="cover lg" src="${esc(relCover(g.cover, 'cover_big'))}" alt="" referrerpolicy="no-referrer" data-ph="${esc(initials(g.t))}">` : coverHTML('', g.t, 'lg')}
+        <div><div class="muted">${esc([g.dev.join(', '), g.genres.join(', ')].filter(Boolean).join(' · '))}</div>
+        ${g.hypes ? `<div class="muted small">♥ ${fmtK(g.hypes)} persone lo aspettano su IGDB</div>` : ''}</div></div>
+      ${g.sum ? `<p class="review">${esc(g.sum)}</p><p class="muted small">Descrizione da IGDB, in inglese.</p>` : ''}
+      <div class="kv-grid">${(g.dates.length ? g.dates : g.p.map((p) => ({ p, d: g.d, h: '' }))).map((x) => `<div class="kv"><span>${esc(x.p)}</span><strong>${esc(x.d ? fmtDate.format(relDate(x.d)) : x.h || 'Data da annunciare')}</strong></div>`).join('')}</div>
+      <div class="form-actions">
+        <a class="btn" href="${esc(g.url || 'https://www.igdb.com')}" target="_blank" rel="noopener">Apri su IGDB</a>
+        <button type="button" class="btn primary" data-rel-add="${g.id}" ${added ? 'disabled' : ''}>${added ? '✓ Nelle tue uscite' : '+ Le mie uscite'}</button>
+      </div>`;
+    if (!$('#release-dialog').open) $('#release-dialog').showModal();
+  }
+
+  // "+ Le mie uscite": apre il modulo delle uscite già compilato (si sceglie la console e si salva come sempre)
+  function addRelease(id) {
+    const g = state.rel.data?.games.find((x) => x.id === id);
+    if (!g) return;
+    const mine = myPlatforms();
+    const plat = g.p.find((p) => mine.includes(p)) || g.p[0] || '';
+    const date = (g.dates.find((x) => x.p === plat) || {}).d || g.d || '';
+    if ($('#release-dialog').open) $('#release-dialog').close();
+    openUpcomingForm();
+    const f = $('#upcoming-form').elements;
+    f.title.value = g.t;
+    f.cover.value = relCover(g.cover, 'cover_big');
+    f.console.value = plat;
+    if (date) { f.releaseDate.value = date; setReleaseMode('date'); }
+    else if (g.y) { f.releaseYear.value = g.y; setReleaseMode('year'); }
+    else setReleaseMode('tba');
+    updateCoverPreview('upcoming');
+  }
+
   // ---------- lente in alto: porta alla ricerca della sezione ----------
   const SEARCH_TAB = { manga: 'libreria', books: 'libreria', movies: 'classifica', series: 'classifica' };
   function openSearch() {
@@ -3418,6 +3570,11 @@
     setupChristmas();
     setupScrollToTop();
     setupFabScroll();
+    // uscite: Invio o spazio su una riga aprono il gioco
+    document.addEventListener('keydown', (e) => {
+      const row = e.target.closest?.('.rel-row[data-rel]');
+      if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openRelease(Number(row.dataset.rel)); }
+    });
     $('#search-btn').addEventListener('click', openSearch);
     try {
       const cv = localStorage.getItem('tgl-coll-view');
