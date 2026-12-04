@@ -237,9 +237,9 @@
     if (!state.profile) return;
     lastLoad = Date.now();
     const profileId = state.profile.id;
-    const [g, u, b, c, hw] = await Promise.all([
+    const [g, u, b, c, hw, gl] = await Promise.all([
       Storage.load(fileFor('games')), Storage.load(fileFor('upcoming')), Storage.load(fileFor('backlog')),
-      Storage.load(fileFor('collection')), Storage.load(fileFor('consoles')),
+      Storage.load(fileFor('collection')), Storage.load(fileFor('consoles')), Storage.load(fileFor('goals')),
     ]);
     if (!state.profile || state.profile.id !== profileId) return; // nel frattempo è cambiato profilo
     state.games = g.data;
@@ -247,6 +247,7 @@
     state.backlog = b.data;
     state.collection = c.data;
     state.hardware = hw.data;
+    state.goals = Array.isArray(gl.data) ? gl.data : [];
     updateBanner(g.warning || u.warning, g.source);
     renderAll();
   }
@@ -311,6 +312,61 @@
     const done = g.filter((x) => x.status === 'Completato').length;
     const fav = g.filter((x) => x.favorite).length;
     $('#stat-count-sub').textContent = g.length ? `${done} completati · ${plat} platinati${fav ? ` · ${fav} ★` : ''}` : 'in libreria';
+    const year = new Date().getFullYear();
+    $('#goal-games').innerHTML = goalCardHTML('games', g.filter((x) => x.playedYear === year).length);
+  }
+
+  // ---------- OBIETTIVI DELL'ANNO (goals.json nella cartella del profilo: [{ year, games, manga, books, movies, series }]) ----------
+  const GOAL_INFO = {
+    games: { unit: 'giochi finiti', ask: 'Quanti giochi vuoi finire' },
+    manga: { unit: 'volumi letti', ask: 'Quanti volumi vuoi leggere' },
+    books: { unit: 'libri letti', ask: 'Quanti libri vuoi leggere' },
+    movies: { unit: 'film visti', ask: 'Quanti film vuoi vedere' },
+    series: { unit: 'serie finite', ask: 'Quante serie vuoi finire' },
+  };
+  const goalFor = (section, year) => (state.goals || []).find((x) => x.year === year)?.[section] ?? null;
+  function goalCardHTML(section, done) {
+    const info = GOAL_INFO[section];
+    const year = new Date().getFullYear();
+    const goal = goalFor(section, year);
+    if (state.editingGoal === section) {
+      return `<form class="goal-card goal-${section} goal-form" data-goal-form="${section}">
+        <label><span class="goal-k">Obiettivo ${year}</span><span class="goal-ask">${info.ask} entro il 31 dicembre?</span>
+          <span class="goal-input"><input type="number" name="goal" min="1" max="9999" inputmode="numeric" value="${goal ?? ''}" required aria-label="${info.ask}"> ${info.unit}</span></label>
+        <div class="goal-actions">${goal ? '<button type="button" class="btn ghost small" data-goal-remove>Togli</button>' : ''}<span class="spacer"></span>
+          <button type="button" class="btn ghost small" data-goal-cancel>Annulla</button><button type="submit" class="btn primary small">Salva</button></div></form>`;
+    }
+    if (!goal) {
+      return `<div class="goal-card goal-${section} goal-empty"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span>
+        <span class="goal-ask">${info.ask} quest'anno? Finora: ${done}.</span></div><button type="button" class="btn small" data-goal-edit="${section}">Imposta</button></div>`;
+    }
+    const start = new Date(year, 0, 1); const end = new Date(year + 1, 0, 1);
+    const elapsed = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
+    const expected = goal * elapsed;
+    const status = done >= goal ? 'Obiettivo raggiunto! 🎉' : done >= Math.floor(expected) ? 'In linea con il ritmo' : `Indietro di ${Math.ceil(expected - done)} rispetto al ritmo`;
+    return `<div class="goal-card goal-${section}">
+      <div class="goal-top"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span><strong class="goal-v">${fmtInt.format(done)} <span>di ${fmtInt.format(goal)} ${info.unit}</span></strong></div>
+        <button type="button" class="icon-btn goal-edit" data-goal-edit="${section}" aria-label="Modifica l'obiettivo">✎</button></div>
+      <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(done, goal)}" aria-label="${info.unit}"><i style="width:${Math.min(100, (done / goal) * 100)}%"></i><b style="left:${elapsed * 100}%" title="Dove dovresti essere oggi"></b></div>
+      <div class="goal-foot"><span>${status}</span><span>${done >= goal ? `+${done - goal} oltre` : `${goal - done} mancanti`}</span></div></div>`;
+  }
+  function refreshGoals() { renderStats(); Media.render(); }
+  async function saveGoal(section, value) {
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
+    const year = new Date().getFullYear();
+    const label = { games: 'giochi', manga: 'manga', books: 'libri', movies: 'film', series: 'serie' }[section];
+    try {
+      state.goals = await save('goals', (list) => {
+        const out = Array.isArray(list) ? list : [];
+        let r = out.find((x) => x.year === year);
+        if (!r) { r = { year }; out.push(r); }
+        if (value == null) delete r[section]; else r[section] = value;
+        return out;
+      }, `Obiettivo ${year} (${label}): ${value ?? 'tolto'}`);
+      state.editingGoal = null;
+      refreshGoals();
+      toast(value == null ? 'Obiettivo tolto' : `Obiettivo ${year}: ${value} ${GOAL_INFO[section].unit} ✔`);
+    } catch (err) { toast(err.message, 'error'); }
   }
 
   function yearCounts() {
@@ -2347,6 +2403,8 @@
       state.backlog = [];
       state.collection = [];
       state.hardware = [];
+      state.goals = [];
+      state.editingGoal = null;
       state.importSel = new Map();
       state.search = '';
       state.statusFilter = '';
@@ -2488,7 +2546,7 @@
       for (const u of users) {
         if (u.deleted) { profiles.push({ ...u, data: null }); continue; }
         const data = {};
-        for (const k of ['games', 'upcoming', 'backlog', 'collection', 'consoles', 'manga', 'books', 'books-wishlist',
+        for (const k of ['games', 'upcoming', 'backlog', 'collection', 'consoles', 'goals', 'manga', 'books', 'books-wishlist',
           'movies', 'movies-watchlist', 'movies-owned', 'series', 'series-watchlist']) {
           status.textContent = `Leggo ${u.name}: ${k}…`;
           const r = await Storage.load(`${u.dir}/${k}.json`);
@@ -2666,6 +2724,10 @@
     $('#filter-status').insertAdjacentHTML('beforeend', STATUSES.map((s) => `<option value="${s}">${s}</option>`).join(''));
 
     document.addEventListener('click', (e) => {
+      const goalEdit = e.target.closest('[data-goal-edit]');
+      if (goalEdit) { state.editingGoal = goalEdit.dataset.goalEdit; refreshGoals(); setTimeout(() => $(`[data-goal-form="${state.editingGoal}"] input`)?.focus(), 30); return; }
+      if (e.target.closest('[data-goal-cancel]')) { state.editingGoal = null; refreshGoals(); return; }
+      if (e.target.closest('[data-goal-remove]')) { const f = e.target.closest('[data-goal-form]'); if (f) saveGoal(f.dataset.goalForm, null); return; }
       const secToggle = e.target.closest('[data-section-toggle]');
       if (secToggle) { toggleSection(secToggle.dataset.sectionToggle); return; }
       const act = e.target.closest('[data-action]');
@@ -2785,6 +2847,14 @@
       else selectProfile(tile.dataset.profile);
     });
     $('#splash').addEventListener('click', showSplash);
+    document.addEventListener('submit', (e) => {
+      const f = e.target.closest('[data-goal-form]');
+      if (!f) return;
+      e.preventDefault();
+      const n = parseInt(f.elements.goal.value, 10);
+      if (!Number.isFinite(n) || n < 1) { f.elements.goal.focus(); return; }
+      saveGoal(f.dataset.goalForm, Math.min(9999, n));
+    });
     $('#manage-profiles').addEventListener('click', () => { state.manageProfiles = !state.manageProfiles; renderProfiles(); });
     $('#profile-form').addEventListener('submit', submitProfile);
     $('#profile-form').addEventListener('change', (e) => { if (e.target.name === 'avatar') updateProfilePreview(); });
@@ -2968,6 +3038,7 @@
     uid,
     coverHTML,
     scoreClass,
+    goalCard: goalCardHTML,
     canWrite: () => Storage.canWrite(),
   };
 
