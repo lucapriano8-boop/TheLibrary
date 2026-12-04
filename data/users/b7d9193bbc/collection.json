@@ -711,9 +711,10 @@
     "console": "PC",
     "format": "physical",
     "edition": "",
-    "value": null,
+    "value": 30,
     "notes": "",
-    "addedAt": "2026-11-16T18:30:07.213Z"
+    "addedAt": "2026-11-16T18:30:07.213Z",
+    "valueAt": "2026-12-04"
   },
   {
     "id": "b3a08788-a97f-4fbb-a856-ab96c0be6e9c",
