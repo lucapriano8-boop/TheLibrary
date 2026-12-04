@@ -1788,9 +1788,10 @@
     "console": "PS2",
     "format": "physical",
     "edition": "",
-    "value": 13,
+    "value": 15,
     "notes": "",
-    "addedAt": "2026-11-17T15:19:59.332Z"
+    "addedAt": "2026-11-17T15:19:59.332Z",
+    "valueAt": "2026-12-04"
   },
   {
     "id": "67875e92-2de0-4141-b7bc-e13b86d69279",
