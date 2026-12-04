@@ -1329,3 +1329,30 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 .goal-input { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-weight: 600; }
 .goal-input input { width: 110px; font-size: 1.2rem; font-weight: 800; text-align: center; }
 .goal-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- collezione: valori dei giochi fisici ---------- */
+.coll-links { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; margin: 4px 0 14px; }
+.coll-links .coll-shelf-link { margin: 0; }
+.coll-values-link { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 12px 14px; border-radius: 22px; background: var(--tile-yellow); color: #4a3500; text-decoration: none; min-width: 0; }
+.coll-values-link:hover { text-decoration: none; filter: brightness(.97); }
+.cvl-k { font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.coll-values-link strong { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cvl-sub { font-size: .8rem; font-weight: 600; }
+@media (max-width: 640px) { .coll-links { grid-template-columns: minmax(0, 1fr); } }
+.values-cta { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 20px; background: var(--ink); color: #fff; padding: 14px 16px; margin: 0 0 14px; text-align: left; font: inherit; cursor: pointer; }
+.values-cta > span:first-child { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.values-cta > span:first-child span { color: #b3b2bb; font-size: .86rem; }
+.values-cta > span:last-child { font-size: 1.6rem; color: #b3b2bb; }
+.values-cta.done { cursor: default; background: #d6f5e4; color: #0d3b22; }
+.values-cta.done > span:first-child span { color: #2f6b4a; }
+.value-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.value-side strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.vtag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 7px; white-space: nowrap; }
+.v-none { background: #ffe2e2; color: #a82a2a; }
+.v-old { background: #ffeec2; color: #7a5600; }
+.v-ok { background: #d6f5e4; color: #157a42; }
+.value-dialog { width: min(480px, calc(100vw - 24px)); }
+.value-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.value-head > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.value-head strong { font-size: 1.1rem; }
+.value-dialog input[name=worth] { font-size: 1.4rem; font-weight: 800; }

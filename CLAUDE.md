@@ -19,7 +19,7 @@ Non serve per i commit dei soli dati.
 - `js/lookup.js` ricerca dati e copertine (Wikidata/Wikipedia)
 - `js/app.js` interfaccia
 - `data/users.json` profili; ogni profilo ha `dir` con `games.json`, `upcoming.json`, `backlog.json`, `collection.json`
-  (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `gameId` facoltativo che collega un gioco della classifica)
+  (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `valueAt` data della stima `YYYY-MM-DD`, `gameId` facoltativo che collega un gioco della classifica)
   e `consoles.json` (console possedute: `name`, `model`, `image`, `value`, `notes`); le foto caricate stanno in `<dir>/images/`
 - `js/media.js` sezioni Manga, Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
