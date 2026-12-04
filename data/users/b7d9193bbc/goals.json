@@ -55,6 +55,20 @@
           "title": "Il conte di Montecristo",
           "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-NOq9qMgMJa-3wZTgf-3gJtgsfgx2m_X1c3OwEGMJotPCW6jDuG19F3pp&s=10"
         }
+      ],
+      "series": [
+        {
+          "title": "Frieren - Oltre la fine del viaggio",
+          "cover": "https://a.storyblok.com/f/178900/1280x1809/68550494ec/frieren-beyond-journey-s-end-key-visual.jpg/m/filters:quality(95)format(webp)"
+        },
+        {
+          "title": "Rick and Morty",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKi96KNJYfuwHS6YtWHtrvn2y0EUMRQt8REeii7vwTJa4mXnHqPUv2288&s=10"
+        },
+        {
+          "title": "Young Sheldon",
+          "cover": "https://m.media-amazon.com/images/I/81h3MAb9K8L._AC_UF894,1000_QL80_.jpg"
+        }
       ]
     }
   }
