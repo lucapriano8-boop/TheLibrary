@@ -19,13 +19,16 @@ Non serve per i commit dei soli dati.
 - `js/lookup.js` ricerca dati e copertine (Wikidata/Wikipedia)
 - `js/app.js` interfaccia
 - `data/users.json` profili; ogni profilo ha `dir` con `games.json`, `upcoming.json`, `backlog.json`, `collection.json`
-  (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `gameId` facoltativo che collega un gioco della classifica)
+  (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `valueAt` data della stima `YYYY-MM-DD`, `gameId` facoltativo che collega un gioco della classifica)
   e `consoles.json` (console possedute: `name`, `model`, `image`, `value`, `notes`); le foto caricate stanno in `<dir>/images/`
 - `js/media.js` sezioni Manga, Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
   `"own"`/`"read"`, i volumi assenti sono mancanti), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
   `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
+- `goals.json` (cartella del profilo): obiettivi dell'anno `[{ year, games, manga, books, movies, series }]`. Per contarli:
+  giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
+  film `watchedYear` (o anno di `addedAt`), serie `finishedYear` (o anno di `updatedAt`)
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente
 - `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)

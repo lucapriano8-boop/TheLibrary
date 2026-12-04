@@ -237,9 +237,9 @@
     if (!state.profile) return;
     lastLoad = Date.now();
     const profileId = state.profile.id;
-    const [g, u, b, c, hw] = await Promise.all([
+    const [g, u, b, c, hw, gl] = await Promise.all([
       Storage.load(fileFor('games')), Storage.load(fileFor('upcoming')), Storage.load(fileFor('backlog')),
-      Storage.load(fileFor('collection')), Storage.load(fileFor('consoles')),
+      Storage.load(fileFor('collection')), Storage.load(fileFor('consoles')), Storage.load(fileFor('goals')),
     ]);
     if (!state.profile || state.profile.id !== profileId) return; // nel frattempo è cambiato profilo
     state.games = g.data;
@@ -247,6 +247,7 @@
     state.backlog = b.data;
     state.collection = c.data;
     state.hardware = hw.data;
+    state.goals = Array.isArray(gl.data) ? gl.data : [];
     updateBanner(g.warning || u.warning, g.source);
     renderAll();
   }
@@ -311,6 +312,61 @@
     const done = g.filter((x) => x.status === 'Completato').length;
     const fav = g.filter((x) => x.favorite).length;
     $('#stat-count-sub').textContent = g.length ? `${done} completati · ${plat} platinati${fav ? ` · ${fav} ★` : ''}` : 'in libreria';
+    const year = new Date().getFullYear();
+    $('#goal-games').innerHTML = goalCardHTML('games', g.filter((x) => x.playedYear === year).length);
+  }
+
+  // ---------- OBIETTIVI DELL'ANNO (goals.json nella cartella del profilo: [{ year, games, manga, books, movies, series }]) ----------
+  const GOAL_INFO = {
+    games: { unit: 'giochi finiti', ask: 'Quanti giochi vuoi finire' },
+    manga: { unit: 'volumi letti', ask: 'Quanti volumi vuoi leggere' },
+    books: { unit: 'libri letti', ask: 'Quanti libri vuoi leggere' },
+    movies: { unit: 'film visti', ask: 'Quanti film vuoi vedere' },
+    series: { unit: 'serie finite', ask: 'Quante serie vuoi finire' },
+  };
+  const goalFor = (section, year) => (state.goals || []).find((x) => x.year === year)?.[section] ?? null;
+  function goalCardHTML(section, done) {
+    const info = GOAL_INFO[section];
+    const year = new Date().getFullYear();
+    const goal = goalFor(section, year);
+    if (state.editingGoal === section) {
+      return `<form class="goal-card goal-${section} goal-form" data-goal-form="${section}">
+        <label><span class="goal-k">Obiettivo ${year}</span><span class="goal-ask">${info.ask} entro il 31 dicembre?</span>
+          <span class="goal-input"><input type="number" name="goal" min="1" max="9999" inputmode="numeric" value="${goal ?? ''}" required aria-label="${info.ask}"> ${info.unit}</span></label>
+        <div class="goal-actions">${goal ? '<button type="button" class="btn ghost small" data-goal-remove>Togli</button>' : ''}<span class="spacer"></span>
+          <button type="button" class="btn ghost small" data-goal-cancel>Annulla</button><button type="submit" class="btn primary small">Salva</button></div></form>`;
+    }
+    if (!goal) {
+      return `<div class="goal-card goal-${section} goal-empty"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span>
+        <span class="goal-ask">${info.ask} quest'anno? Finora: ${done}.</span></div><button type="button" class="btn small" data-goal-edit="${section}">Imposta</button></div>`;
+    }
+    const start = new Date(year, 0, 1); const end = new Date(year + 1, 0, 1);
+    const elapsed = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
+    const expected = goal * elapsed;
+    const status = done >= goal ? 'Obiettivo raggiunto! 🎉' : done >= Math.floor(expected) ? 'In linea con il ritmo' : `Indietro di ${Math.ceil(expected - done)} rispetto al ritmo`;
+    return `<div class="goal-card goal-${section}">
+      <div class="goal-top"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span><strong class="goal-v">${fmtInt.format(done)} <span>di ${fmtInt.format(goal)} ${info.unit}</span></strong></div>
+        <button type="button" class="icon-btn goal-edit" data-goal-edit="${section}" aria-label="Modifica l'obiettivo">✎</button></div>
+      <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(done, goal)}" aria-label="${info.unit}"><i style="width:${Math.min(100, (done / goal) * 100)}%"></i><b style="left:${elapsed * 100}%" title="Dove dovresti essere oggi"></b></div>
+      <div class="goal-foot"><span>${status}</span><span>${done >= goal ? `+${done - goal} oltre` : `${goal - done} mancanti`}</span></div></div>`;
+  }
+  function refreshGoals() { renderStats(); Media.render(); }
+  async function saveGoal(section, value) {
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
+    const year = new Date().getFullYear();
+    const label = { games: 'giochi', manga: 'manga', books: 'libri', movies: 'film', series: 'serie' }[section];
+    try {
+      state.goals = await save('goals', (list) => {
+        const out = Array.isArray(list) ? list : [];
+        let r = out.find((x) => x.year === year);
+        if (!r) { r = { year }; out.push(r); }
+        if (value == null) delete r[section]; else r[section] = value;
+        return out;
+      }, `Obiettivo ${year} (${label}): ${value ?? 'tolto'}`);
+      state.editingGoal = null;
+      refreshGoals();
+      toast(value == null ? 'Obiettivo tolto' : `Obiettivo ${year}: ${value} ${GOAL_INFO[section].unit} ✔`);
+    } catch (err) { toast(err.message, 'error'); }
   }
 
   function yearCounts() {
@@ -1081,6 +1137,87 @@
     return out;
   }
   const consoleHash = (name) => `#collezione/${encodeURIComponent(name)}`;
+  // ---------- VALORI dei giochi fisici ("#collezione/valori"): stima a mano con la data (valueAt) ----------
+  const VALUES = 'valori';
+  const isPhysical = (x) => x.format !== 'digital';
+  const STALE_DAYS = 183;
+  function valueStatus(x) {
+    if (!hasValue(x)) return 'none';
+    if (!x.valueAt) return 'nodate';
+    return (Date.now() - new Date(x.valueAt + 'T00:00')) / 864e5 > STALE_DAYS ? 'old' : 'ok';
+  }
+  const valueDateLabel = (x) => (x.valueAt ? new Date(x.valueAt + 'T00:00').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '');
+  function valueTag(x) {
+    const st = valueStatus(x);
+    if (st === 'ok') return `<span class="vtag v-ok">${esc(valueDateLabel(x))}</span>`;
+    return { none: '<span class="vtag v-none">Senza valore</span>', nodate: '<span class="vtag v-old">Data non indicata</span>', old: `<span class="vtag v-old">Stima di ${esc(valueDateLabel(x))}</span>` }[st];
+  }
+  function renderValues() {
+    const phys = state.collection.filter(isPhysical);
+    const withV = phys.filter(hasValue);
+    const todo = phys.filter((x) => valueStatus(x) !== 'ok');
+    const f = state.valuesFilter || 'todo';
+    const shown = (f === 'todo' ? todo : f === 'none' ? phys.filter((x) => !hasValue(x)) : phys).slice()
+      .sort(f === 'all' ? (a, b) => (hasValue(b) ? b.value : -1) - (hasValue(a) ? a.value : -1) || collator.compare(a.title, b.title) : (a, b) => collator.compare(a.title, b.title));
+    $('#coll-values').innerHTML = `
+      <div class="coll-console-head">
+        <a href="#collezione" class="icon-link" aria-label="Torna alla collezione"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <div class="coll-console-title"><h1>Valori</h1><p class="muted">Giochi fisici · stime vostre, da rifare ogni ${Math.round(STALE_DAYS / 30)} mesi</p></div>
+      </div>
+      <div class="stats values-stats">
+        <div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value">${fmtEuro.format(withV.reduce((a, x) => a + x.value, 0))}</div><div class="stat-sub">giochi fisici</div></div>
+        <div class="stat"><div class="stat-label">Con valore</div><div class="stat-value">${withV.length}/${phys.length}</div><div class="stat-sub">${phys.length - withV.length} senza</div></div>
+        <div class="stat"><div class="stat-label">Da aggiornare</div><div class="stat-value">${todo.length}</div><div class="stat-sub">senza data o vecchi</div></div>
+      </div>
+      ${todo.length ? `<button type="button" class="values-cta" data-values-queue><span><strong>Aggiorna in fila</strong><span>${todo.length} giochi uno dopo l'altro: scrivi la stima e passa al prossimo</span></span><span aria-hidden="true">›</span></button>`
+        : '<div class="values-cta done"><span><strong>Tutto aggiornato</strong><span>Ogni gioco ha una stima degli ultimi 6 mesi</span></span></div>'}
+      <div class="m-filters values-filters">${[['todo', `Da aggiornare · ${todo.length}`], ['none', 'Senza valore'], ['all', 'Tutti per valore']].map(([k, l]) => `<button type="button" class="chip m-chip${f === k ? ' on' : ''}" data-values-filter="${k}">${l}</button>`).join('')}</div>
+      <ul class="m-list">${shown.map((x) => `<li class="m-item m-click" data-value-id="${esc(x.id)}">${coverHTML(x.cover, x.title, 'md')}
+        <div class="m-main"><span class="m-title">${esc(x.title)}</span><span class="m-sub">${esc([consoleOf(x), x.edition].filter(Boolean).join(' · '))}</span></div>
+        <div class="value-side"><strong>${hasValue(x) ? fmtEuro.format(x.value) : '–'}</strong>${valueTag(x)}</div></li>`).join('') || '<li class="empty">Nessun gioco da aggiornare 🎉</li>'}</ul>`;
+  }
+  function openValue(id) {
+    const x = state.collection.find((c) => c.id === id); if (!x) return;
+    state.valueId = id;
+    const q = state.valueQueue; const pos = q ? q.indexOf(id) : -1;
+    const d = $('#value-dialog');
+    d.innerHTML = `<form id="value-form" class="form" method="dialog">
+      <div class="dialog-head"><h2>${q ? `In fila · ${pos + 1} di ${q.length}` : 'Valore'}</h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
+      <div class="value-head">${coverHTML(x.cover, x.title, 'md')}<div><strong>${esc(x.title)}</strong><span class="muted small">${esc([consoleOf(x), x.edition].filter(Boolean).join(' · '))}</span>
+        <span>${hasValue(x) ? `<b>${fmtEuro.format(x.value)}</b> · ` : ''}${valueTag(x)}</span></div></div>
+      <label>La tua stima in euro
+        <input name="worth" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 25" value="${hasValue(x) ? String(x.value).replace('.', ',') : ''}"></label>
+      <p class="muted small">Il valore resta una stima personale. Accanto viene salvata la data di oggi, così fra ${Math.round(STALE_DAYS / 30)} mesi il gioco torna tra quelli da aggiornare.</p>
+      <div class="form-actions">${q ? '<button type="button" class="btn ghost" data-value-skip>Salta</button>' : '<button type="button" class="btn ghost" data-close>Annulla</button>'}
+        <span class="spacer"></span><button type="submit" class="btn primary">${q ? 'Salva e avanti' : 'Salva'}</button></div></form>`;
+    if (!d.open) d.showModal();
+    setTimeout(() => d.querySelector('input[name=worth]')?.focus(), 50);
+  }
+  function nextValue() {
+    const q = state.valueQueue; if (!q) { $('#value-dialog').close(); return; }
+    const rest = q.slice(q.indexOf(state.valueId) + 1);
+    if (rest.length) openValue(rest[0]);
+    else { state.valueQueue = null; $('#value-dialog').close(); toast('Fila finita ✔'); }
+  }
+  async function submitValue(e) {
+    e.preventDefault();
+    const x = state.collection.find((c) => c.id === state.valueId); if (!x) return;
+    const text = e.target.elements.worth.value.trim();
+    const value = parseEuro(text);
+    if (text && value == null) { toast('Scrivi un valore in euro, per esempio 25 o 19,90.', 'error'); return; }
+    if (value == null) { nextValue(); return; }
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
+    const valueAt = todayISO();
+    const apply = (list) => list.map((c) => (c.id === x.id ? { ...c, value, valueAt } : c));
+    state.collection = apply(state.collection);
+    renderCollection();
+    nextValue();
+    try {
+      state.collection = await save('collection', apply, `Valore aggiornato: ${x.title} (${fmtEuro.format(value)})`);
+      renderCollection();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
   // "#collezione/scaffale": tutti i giochi di tutte le console, come su uno scaffale
   const SHELF = 'scaffale';
   const SHELF_PAL = [['#ff7eb3', '#3b2a6b'], ['#5aa0e0', '#1d2f5a'], ['#e0b85a', '#5a4320'], ['#c94a3a', '#3a1410'], ['#6b7f5a', '#2b2f22'],
@@ -1175,9 +1312,12 @@
     if (!$('#view-collezione')) return;
     const all = state.collection;
     const byFormat = state.collFormat ? all.filter((x) => x.format === state.collFormat) : all;
-    const inConsole = state.collConsole != null;
-    $('#coll-overview').hidden = inConsole;
+    const inValues = state.collConsole === VALUES;
+    const inConsole = state.collConsole != null && !inValues;
+    $('#coll-overview').hidden = inConsole || inValues;
     $('#coll-console').hidden = !inConsole;
+    $('#coll-values').hidden = !inValues;
+    if (inValues) { renderValues(); return; }
 
     if (!inConsole) {
       const hwMode = state.collSection === 'hardware';
@@ -1192,6 +1332,11 @@
       $('#coll-empty').hidden = all.length > 0;
       $('#coll-overview .coll-format').hidden = all.length === 0;
       const groups = groupByConsole(byFormat);
+      const phys = all.filter(isPhysical);
+      const toDo = phys.filter((x) => valueStatus(x) !== 'ok').length;
+      $('#coll-values-link').hidden = phys.length === 0;
+      $('#coll-values-link').innerHTML = `<span class="cvl-k">Valori dei fisici</span><strong>${fmtEuro.format(phys.reduce((a, x) => a + (hasValue(x) ? x.value : 0), 0))}</strong>
+        <span class="cvl-sub">${toDo ? `${toDo} da aggiornare` : 'Tutti aggiornati'}</span>`;
       const withCover = all.filter((x) => x.cover).slice(-5).reverse();
       $('#coll-shelf-link').hidden = all.length === 0;
       $('#coll-shelf-link').innerHTML = `<span class="csl-covers" aria-hidden="true">${withCover.map((x) => `<img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>
@@ -1276,7 +1421,7 @@
       </div>
       <div class="kv-grid">
         ${it.edition ? `<div class="kv"><span>Edizione</span><strong>${esc(it.edition)}</strong></div>` : ''}
-        ${hasValue(it) ? `<div class="kv"><span>Valore attuale</span><strong>${fmtEuro.format(it.value)}</strong></div>` : ''}
+        ${hasValue(it) ? `<div class="kv"><span>Valore attuale</span><strong>${fmtEuro.format(it.value)}${it.valueAt ? ` <span class="muted small">· ${esc(valueDateLabel(it))}</span>` : ''}</strong></div>` : ''}
         ${added ? `<div class="kv"><span>In collezione dal</span><strong>${esc(added)}</strong></div>` : ''}
       </div>
       ${g ? `<button type="button" class="link-card" id="coll-open-game">
@@ -1442,9 +1587,10 @@
         if (editingId) {
           const i = list.findIndex((x) => x.id === editingId);
           if (i === -1) throw new Error('Questo gioco non è più in collezione.');
-          list[i] = { ...list[i], ...data };
+          const valueAt = data.value == null ? undefined : (data.value === list[i].value ? list[i].valueAt : todayISO());
+          list[i] = { ...list[i], ...data, valueAt };
         } else {
-          list.push({ id: uid(), ...data, gameId: game?.id || undefined, addedAt: new Date().toISOString() });
+          list.push({ id: uid(), ...data, valueAt: data.value == null ? undefined : todayISO(), gameId: game?.id || undefined, addedAt: new Date().toISOString() });
         }
         return list;
       }, `${editingId ? 'Modificato in collezione' : 'Aggiunto alla collezione'}: ${data.title}`);
@@ -2347,6 +2493,8 @@
       state.backlog = [];
       state.collection = [];
       state.hardware = [];
+      state.goals = [];
+      state.editingGoal = null;
       state.importSel = new Map();
       state.search = '';
       state.statusFilter = '';
@@ -2488,7 +2636,7 @@
       for (const u of users) {
         if (u.deleted) { profiles.push({ ...u, data: null }); continue; }
         const data = {};
-        for (const k of ['games', 'upcoming', 'backlog', 'collection', 'consoles', 'manga', 'books', 'books-wishlist',
+        for (const k of ['games', 'upcoming', 'backlog', 'collection', 'consoles', 'goals', 'manga', 'books', 'books-wishlist',
           'movies', 'movies-watchlist', 'movies-owned', 'series', 'series-watchlist']) {
           status.textContent = `Leggo ${u.name}: ${k}…`;
           const r = await Storage.load(`${u.dir}/${k}.json`);
@@ -2666,6 +2814,10 @@
     $('#filter-status').insertAdjacentHTML('beforeend', STATUSES.map((s) => `<option value="${s}">${s}</option>`).join(''));
 
     document.addEventListener('click', (e) => {
+      const goalEdit = e.target.closest('[data-goal-edit]');
+      if (goalEdit) { state.editingGoal = goalEdit.dataset.goalEdit; refreshGoals(); setTimeout(() => $(`[data-goal-form="${state.editingGoal}"] input`)?.focus(), 30); return; }
+      if (e.target.closest('[data-goal-cancel]')) { state.editingGoal = null; refreshGoals(); return; }
+      if (e.target.closest('[data-goal-remove]')) { const f = e.target.closest('[data-goal-form]'); if (f) saveGoal(f.dataset.goalForm, null); return; }
       const secToggle = e.target.closest('[data-section-toggle]');
       if (secToggle) { toggleSection(secToggle.dataset.sectionToggle); return; }
       const act = e.target.closest('[data-action]');
@@ -2718,6 +2870,18 @@
       }
       const collItem = e.target.closest('[data-coll-id]');
       if (collItem) { openCollDetail(collItem.dataset.collId); return; }
+      const valItem = e.target.closest('[data-value-id]');
+      if (valItem) { state.valueQueue = null; openValue(valItem.dataset.valueId); return; }
+      const valFilter = e.target.closest('[data-values-filter]');
+      if (valFilter) { state.valuesFilter = valFilter.dataset.valuesFilter; renderValues(); return; }
+      if (e.target.closest('[data-values-queue]')) {
+        const todo = state.collection.filter((x) => isPhysical(x) && valueStatus(x) !== 'ok')
+          .sort((a, b) => (hasValue(a) - hasValue(b)) || collator.compare(a.title, b.title));
+        state.valueQueue = todo.map((x) => x.id);
+        if (todo.length) openValue(todo[0].id);
+        return;
+      }
+      if (e.target.closest('[data-value-skip]')) { nextValue(); return; }
       const fmtTab = e.target.closest('[data-coll-format]');
       if (fmtTab) { state.collFormat = fmtTab.dataset.collFormat; renderCollection(); return; }
       const collTab = e.target.closest('[data-coll-tab]');
@@ -2785,6 +2949,16 @@
       else selectProfile(tile.dataset.profile);
     });
     $('#splash').addEventListener('click', showSplash);
+    $('#value-dialog').addEventListener('submit', submitValue);
+    $('#value-dialog').addEventListener('close', () => { state.valueQueue = null; });
+    document.addEventListener('submit', (e) => {
+      const f = e.target.closest('[data-goal-form]');
+      if (!f) return;
+      e.preventDefault();
+      const n = parseInt(f.elements.goal.value, 10);
+      if (!Number.isFinite(n) || n < 1) { f.elements.goal.focus(); return; }
+      saveGoal(f.dataset.goalForm, Math.min(9999, n));
+    });
     $('#manage-profiles').addEventListener('click', () => { state.manageProfiles = !state.manageProfiles; renderProfiles(); });
     $('#profile-form').addEventListener('submit', submitProfile);
     $('#profile-form').addEventListener('change', (e) => { if (e.target.name === 'avatar') updateProfilePreview(); });
@@ -2968,6 +3142,7 @@
     uid,
     coverHTML,
     scoreClass,
+    goalCard: goalCardHTML,
     canWrite: () => Storage.canWrite(),
   };
 

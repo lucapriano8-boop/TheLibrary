@@ -158,6 +158,18 @@ const Media = (() => {
     }).join('')}</div>`;
   }
 
+  // ---------- obiettivi dell'anno: quanto fatto quest'anno ----------
+  const yearOf = (iso) => (iso ? Number(String(iso).slice(0, 4)) : null);
+  const thisYear = () => new Date().getFullYear();
+  function goalDone(section) {
+    const Y = thisYear();
+    if (section === 'manga') return list('manga').reduce((a, m) => a + Object.entries(m.readYears || {}).filter(([v, y]) => y === Y && m.vols?.[v] === 'read').length, 0);
+    if (section === 'books') return list('books').filter((b) => b.read && b.readYear === Y).length;
+    if (section === 'movies') return list('movies').filter((m) => m.score != null && (m.watchedYear ?? yearOf(m.addedAt)) === Y).length;
+    if (section === 'series') return list('series').filter((x) => x.status === 'Completata' && (x.finishedYear ?? yearOf(x.updatedAt || x.addedAt)) === Y).length;
+    return 0;
+  }
+
   // ---------- elementi comuni ----------
   const tag = (t, cls = '') => `<span class="m-tag ${cls}">${t}</span>`;
   const star = (kind, id, on) => `<button type="button" class="star${on ? ' on' : ''}" data-m="fav" data-kind="${kind}" data-mid="${esc(id)}" aria-pressed="${!!on}" title="${on ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}" aria-label="${on ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">${on ? '★' : '☆'}</button>`;
@@ -251,6 +263,7 @@ const Media = (() => {
       const close = stats.filter(({ s }) => s.missing > 0).sort((a, b) => a.s.missing - b.s.missing);
       return `${head('Manga', `${all.length} ${all.length === 1 ? 'saga' : 'saghe'} in libreria`, 'Aggiungi saga')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
+        ${A().goalCard('manga', goalDone('manga'))}
         <div class="grid-2">
           <div class="card">${cardHead('Prossimo da leggere', 'libreria')}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: `${m.title} · Vol. ${nextToRead(m)}`, sub: `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
           <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: `Vol. ${volRanges(missingVols(m))}`, right: `${s.missing} mancanti`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
@@ -292,6 +305,7 @@ const Media = (() => {
     if (cur.tab === 'home') {
       return `${head('Libri', `${books.length} ${books.length === 1 ? 'libro' : 'libri'} in libreria`, 'Aggiungi libro')}
         <div class="stats">${stat('Libri', books.length, 'posseduti')}${stat('Letti', read, `${books.filter((b) => b.read && b.readYear === new Date().getFullYear()).length} quest'anno`)}${stat('Da comprare', wish.length, 'nella lista')}</div>
+        ${A().goalCard('books', goalDone('books'))}
         <div class="grid-2">
           <div class="card">${cardHead('Da leggere', 'libreria')}<ol class="mini-list">${books.filter((b) => !b.read).sort(byAdded).slice(0, 5).map((b) => mini({ kind: 'books', id: b.id, cov: b.cover, title: b.title, sub: [b.author, b.format].filter(Boolean).join(' · ') })).join('') || '<li class="empty">Hai letto tutti i tuoi libri.</li>'}</ol></div>
           <div class="card">${cardHead('Da comprare', 'comprare')}<ol class="mini-list">${wish.slice().sort(byAdded).slice(0, 5).map((w) => mini({ kind: 'books-wishlist', id: w.id, cov: w.cover, title: w.title, sub: w.author || '' })).join('') || '<li class="empty">La lista è vuota.</li>'}</ol></div>
@@ -326,6 +340,7 @@ const Media = (() => {
     if (cur.tab === 'home') {
       return `${head('Film', `${seen.length} film visti`, 'Aggiungi film visto')}
         <div class="stats">${stat('Film visti', seen.length, 'in classifica')}${stat('Voto medio', avg(seen), 'su 100')}${stat('In possesso', owned.length, 'fisici')}</div>
+        ${A().goalCard('movies', goalDone('movies'))}
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(seen).slice(0, 5).map(({ x, rank }) => mini({ kind: 'movies', id: x.id, cov: x.cover, title: x.title, sub: [x.year, x.director].filter(Boolean).join(' · '), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessun film in classifica.</li>'}</ol></div>
           <div class="card">${cardHead('Da vedere', 'vedere')}<ol class="mini-list">${todo.slice().sort(byAdded).slice(0, 5).map((w) => mini({ kind: 'movies-watchlist', id: w.id, cov: w.cover, title: w.title, sub: [w.year, w.director].filter(Boolean).join(' · ') })).join('') || '<li class="empty">Niente da vedere.</li>'}</ol></div>
@@ -375,6 +390,7 @@ const Media = (() => {
       const eps = all.reduce((a, s) => a + seenEps(s), 0);
       return `${head('Serie TV', `${ranked.length} serie viste · ${watching.length} in corso`, 'Aggiungi serie')}
         <div class="stats">${stat('Serie viste', ranked.length, 'in classifica')}${stat('Episodi', fmtInt.format(eps), 'visti')}${stat('Voto medio', avg(ranked), 'su 100')}</div>
+        ${A().goalCard('series', goalDone('series'))}
         <div class="card">${cardHead('Stai guardando', 'incorso')}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(ranked).slice(0, 5).map(({ x, rank }) => mini({ kind: 'series', id: x.id, cov: x.cover, title: x.title, sub: seasonsLabel(x), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessuna serie in classifica.</li>'}</ol></div>
@@ -418,7 +434,11 @@ const Media = (() => {
       const s0 = mStats(m); const s1 = mStats({ ...m, vols: w.vols });
       const bought = s1.own - s0.own;
       const msg = bought > 0 && s1.read === s0.read ? `Comprati ${bought} volumi: ${m.title}` : `Volumi aggiornati: ${m.title}`;
-      update('manga', w.id, { vols: w.vols }, msg);
+      // anno in cui ogni volume è stato segnato come letto (per gli obiettivi dell'anno)
+      const readYears = { ...(m.readYears || {}) };
+      Object.keys(readYears).forEach((v) => { if (w.vols[v] !== 'read') delete readYears[v]; });
+      Object.entries(w.vols).forEach(([v, st]) => { if (st === 'read' && m.vols?.[v] !== 'read') readYears[v] = thisYear(); });
+      update('manga', w.id, { vols: w.vols, readYears }, msg);
     }
     if (w.type === 'progress') {
       const s = find('series', w.id); if (!s) return;
@@ -622,7 +642,7 @@ const Media = (() => {
     if (kind === 'movies') {
       const score = readScore(f);
       if (score == null) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
-      data = { ...base, year: numv('year'), director: val('director'), score, review: val('review') };
+      data = { ...base, year: numv('year'), director: val('director'), score, review: val('review'), watchedYear: id ? (find('movies', id)?.watchedYear ?? yearOf(find('movies', id)?.addedAt)) : thisYear() };
     }
     if (kind === 'movies-watchlist') data = { ...base, year: numv('year'), director: val('director'), notes: val('notes') };
     if (kind === 'movies-owned') data = { ...base, format: val('format'), edition: val('edition'), notes: val('notes') };
@@ -642,6 +662,8 @@ const Media = (() => {
           if (score == null) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
           data.score = score;
           data.at = status === 'Completata' ? { s: seasons.length, e: seasons[seasons.length - 1] } : { s: numv('at_s') || 1, e: numv('at_e') || 1 };
+          const prev = id ? find('series', id) : null;
+          if (status === 'Completata') data.finishedYear = prev?.status === 'Completata' ? (prev.finishedYear ?? yearOf(prev.updatedAt || prev.addedAt)) : thisYear();
         }
       }
     }
@@ -692,19 +714,19 @@ const Media = (() => {
     work = null; dlg().close();
     if (ctx.type === 'movie') {
       const w = find('movies-watchlist', ctx.id);
-      const ok = await add('movies', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, director: w.director || '', score, review: '', addedAt: now() }, `Visto (voto ${score}): ${w.title}`);
+      const ok = await add('movies', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, director: w.director || '', score, review: '', watchedYear: thisYear(), addedAt: now() }, `Visto (voto ${score}): ${w.title}`);
       if (ok) { await remove('movies-watchlist', w.id, `Tolto dai film da vedere: ${w.title}`); A().toast(`“${w.title}” in classifica con ${score}`); location.hash = hashOf('movies', 'classifica'); }
     }
     if (ctx.type === 'series') {
       const w = find('series-watchlist', ctx.id); const status = f.status.value; const seasons = w.seasons?.length ? w.seasons : [1];
       const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons, status, score, review: '',
-        at: status === 'Completata' ? { s: seasons.length, e: seasons[seasons.length - 1] } : null, addedAt: now() }, `Vista (voto ${score}): ${w.title}`);
+        at: status === 'Completata' ? { s: seasons.length, e: seasons[seasons.length - 1] } : null, finishedYear: status === 'Completata' ? thisYear() : null, addedAt: now() }, `Vista (voto ${score}): ${w.title}`);
       if (ok) { await remove('series-watchlist', w.id, `Tolta dalle serie da vedere: ${w.title}`); A().toast(`“${w.title}” in classifica con ${score}`); location.hash = hashOf('series', 'classifica'); }
     }
     if (ctx.type === 'finish') {
       const s = find('series', ctx.id);
       const patch = { status: ctx.status, score };
-      if (ctx.status === 'Completata') patch.at = { s: s.seasons.length, e: s.seasons[s.seasons.length - 1] };
+      if (ctx.status === 'Completata') { patch.at = { s: s.seasons.length, e: s.seasons[s.seasons.length - 1] }; patch.finishedYear = thisYear(); }
       if (await update('series', s.id, patch, `${ctx.status === 'Completata' ? 'Finita' : 'Abbandonata'} (voto ${score}): ${s.title}`)) {
         A().toast(`“${s.title}” in classifica con ${score}`);
         location.hash = hashOf('series', 'classifica');
