@@ -806,9 +806,10 @@
     "console": "PS4",
     "format": "physical",
     "edition": "",
-    "value": null,
+    "value": 25,
     "notes": "",
-    "addedAt": "2026-11-16T18:34:12.556Z"
+    "addedAt": "2026-11-16T18:34:12.556Z",
+    "valueAt": "2026-12-04"
   },
   {
     "id": "6cfd4ca2-d418-4359-870d-0bb83ee2740b",
