@@ -1008,9 +1008,10 @@
     "console": "PS3",
     "format": "physical",
     "edition": "",
-    "value": null,
+    "value": 25,
     "notes": "",
-    "addedAt": "2026-11-16T18:41:18.481Z"
+    "addedAt": "2026-11-16T18:41:18.481Z",
+    "valueAt": "2026-12-04"
   },
   {
     "id": "8d96fbed-85cf-4b5e-8b05-e7397e541a42",
