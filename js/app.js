@@ -344,9 +344,11 @@
     const fin = state.games.filter((g) => !isPlaying(g));
     return {
       count: (y) => fin.filter((g) => g.playedYear === y).length,
-      candidates: [...state.backlog.map((b) => ({ title: b.title, cover: b.cover || '', sub: b.console || 'Backlog' })),
+      // i giochi aggiunti di recente al backlog per primi
+      candidates: [...state.backlog.slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || '')).map((b) => ({ title: b.title, cover: b.cover || '', sub: b.console || 'Backlog' })),
         ...state.games.filter(isPlaying).map((g) => ({ title: g.title, cover: g.cover || '', sub: 'In corso' }))],
-      isDone: (t) => fin.some((g) => goalNorm(g.title) === goalNorm(t)),
+      // conta come fatto solo se finito nell'anno della lista o dopo (o senza anno indicato)
+      isDone: (t, year) => fin.some((g) => goalNorm(g.title) === goalNorm(t) && (!year || !g.playedYear || g.playedYear >= year)),
     };
   }
   function goalCardHTML(section, ctx) {
@@ -378,12 +380,12 @@
     }
     let listHTML = '';
     if (items.length) {
-      const isDone = (it) => Boolean(it.done) || ctx.isDone(it.title);
+      const isDone = (it) => Boolean(it.done) || ctx.isDone(it.title, year);
       const doneN = items.filter(isDone).length;
       const shown = state.goalOpen?.[section] ? items : items.slice(0, 6);
       listHTML = `<div class="goal-list-head"><span>La lista · ${doneN} di ${items.length}</span>${doneN === items.length ? '<span>Completata! 🎉</span>' : ''}</div>
         <div class="goal-bar thin"><i style="width:${(doneN / items.length) * 100}%"></i></div>
-        <ul class="goal-items">${shown.map((it) => { const d = isDone(it); const auto = !it.done && ctx.isDone(it.title);
+        <ul class="goal-items">${shown.map((it) => { const d = isDone(it); const auto = !it.done && ctx.isDone(it.title, year);
           return `<li><button type="button" class="goal-item${d ? ' done' : ''}" data-goal-toggle="${section}:${items.indexOf(it)}" ${auto ? 'disabled' : ''} aria-pressed="${d}"
             title="${auto ? `Già ${info.doneWord}` : d ? 'Togli la spunta' : 'Segna come fatto'}">
             <span class="goal-check" aria-hidden="true">${d ? '✓' : ''}</span>${coverHTML(it.cover, it.title, 'xs')}<span class="goal-item-t">${esc(it.title)}</span></button></li>`; }).join('')}</ul>
@@ -429,9 +431,11 @@
       </div>
       <h3>La tua lista per il ${year} <span class="muted">· ${dr.items.length}</span></h3>
       <ul class="goal-edit-list">${dr.items.map((it, i) => `<li>${coverHTML(it.cover, it.title, 'xs')}<span class="goal-item-t">${esc(it.title)}</span>
-        ${ctx.isDone(it.title) || it.done ? `<span class="goal-done-tag">${info.doneWord}</span>` : ''}<button type="button" class="icon-btn" data-goal-del="${i}" aria-label="Togli ${esc(it.title)} dalla lista">✕</button></li>`).join('')
+        ${ctx.isDone(it.title, year) || it.done ? `<span class="goal-done-tag">${info.doneWord}</span>` : ''}<button type="button" class="icon-btn" data-goal-del="${i}" aria-label="Togli ${esc(it.title)} dalla lista">✕</button></li>`).join('')
         || `<li class="muted small">Nessun titolo: aggiungine qualcuno qui sotto${section === 'games' ? ', per esempio dal backlog' : ''}.</li>`}</ul>
-      ${cands.length ? `<h3>${info.from}</h3><div class="goal-cands">${cands.slice(0, 40).map((c) => `<button type="button" class="goal-cand" data-goal-add="${esc(c.title)}" data-cover="${esc(c.cover || '')}">
+      ${cands.length ? `<h3>${info.from} <span class="muted">· ${cands.length}</span></h3>
+      ${cands.length > 8 ? '<input type="search" class="goal-cand-search" placeholder="Cerca tra i suggerimenti" aria-label="Cerca tra i suggerimenti" autocomplete="off">' : ''}
+      <div class="goal-cands">${cands.map((c) => `<button type="button" class="goal-cand" data-goal-add="${esc(c.title)}" data-cover="${esc(c.cover || '')}" data-q="${esc(goalNorm(c.title))}">
         ${coverHTML(c.cover, c.title, 'xs')}<span class="goal-item-t">${esc(c.title)}<span class="muted small">${esc(c.sub || '')}</span></span><span class="goal-plus" aria-hidden="true">+</span></button>`).join('')}</div>` : ''}
       <h3>Aggiungi un altro titolo</h3>
       <div class="goal-new"><input name="newTitle" maxlength="200" autocomplete="off" placeholder="Scrivi un titolo e premi Aggiungi" aria-label="Nuovo titolo"><button type="button" class="btn" data-goal-new>Aggiungi</button></div>
@@ -1306,13 +1310,18 @@
     if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
     const valueAt = todayISO();
     const apply = (list) => list.map((c) => (c.id === x.id ? { ...c, value, valueAt } : c));
+    const before = state.collection;
     state.collection = apply(state.collection);
     renderCollection();
     nextValue();
     try {
       state.collection = await save('collection', apply, `Valore aggiornato: ${x.title} (${fmtEuro.format(value)})`);
       renderCollection();
-    } catch (err) { toast(err.message, 'error'); }
+    } catch (err) {
+      state.collection = before.map((c) => state.collection.find((n) => n.id === c.id && n.id !== x.id) || c);
+      renderCollection();
+      toast(`${x.title}: valore non salvato. ${err.message}`, 'error');
+    }
   }
 
   // "#collezione/scaffale": tutti i giochi di tutte le console, come su uno scaffale
@@ -1462,13 +1471,13 @@
     $('#coll-console').classList.toggle('shelf-mode', shelf);
     $('#coll-sort-console').hidden = !shelf;
     if (!shelf && state.collSort === 'console') state.collSort = 'title';
-    if (shelf && !state.shelfSortSet) { state.collSort = 'console'; state.shelfSortSet = true; }
+    const sortKey = shelf ? (state.shelfSort || 'console') : state.collSort;
     $('#coll-console-name').textContent = shelf ? 'Tutta la collezione' : (consoleDisplayNames([...all, ...state.games]).get(key) || state.collConsole);
     $('#coll-console-meta').textContent = formatMeta(countFormats(consoleItems)) + valueMeta(consoleItems);
     $('#coll-console-format').innerHTML = formatTabs(countFormats(consoleItems));
     $('#coll-view-grid').setAttribute('aria-pressed', String(state.collView === 'grid'));
     $('#coll-view-list').setAttribute('aria-pressed', String(state.collView === 'list'));
-    $('#coll-sort').value = state.collSort;
+    $('#coll-sort').value = sortKey;
     const q = state.collSearch.trim().toLowerCase();
     const items = consoleItems
       .filter((x) => !state.collFormat || x.format === state.collFormat)
@@ -1476,10 +1485,10 @@
       .sort({
         recent: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''),
         value: (a, b) => (hasValue(b) ? b.value : -1) - (hasValue(a) ? a.value : -1) || collator.compare(a.title, b.title),
-      }[state.collSort] || ((a, b) => collator.compare(a.title, b.title)));
+      }[sortKey] || ((a, b) => collator.compare(a.title, b.title)));
     if (shelf) {
       $('#coll-items').className = 'coll-shelves';
-      if (state.collSort === 'console') {
+      if (sortKey === 'console') {
         const names = consoleDisplayNames(all);
         const groups = new Map();
         items.slice().sort((a, b) => collator.compare(a.title, b.title)).forEach((x) => { const k = consoleKey(x); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
@@ -3079,7 +3088,17 @@
     $('#goal-dialog').addEventListener('submit', submitGoalDialog);
     $('#goal-dialog').addEventListener('change', (e) => {
       if (e.target.name !== 'year' || !state.goalDraft) return;
-      const sec = state.goalDraft.section; state.goalDraft = null; openGoalDialog(sec, +e.target.value);
+      goalDraftFromForm();
+      const dr = state.goalDraft;
+      const stored = JSON.stringify({ n: goalNumber(dr.section, dr.year), l: goalList(dr.section, dr.year) });
+      if (JSON.stringify({ n: dr.number, l: dr.items }) !== stored
+        && !confirm(`Le modifiche agli obiettivi del ${dr.year} non sono salvate. Cambiare anno e perderle?`)) { e.target.value = String(dr.year); return; }
+      const sec = dr.section; state.goalDraft = null; openGoalDialog(sec, +e.target.value);
+    });
+    $('#goal-dialog').addEventListener('input', (e) => {
+      if (!e.target.classList.contains('goal-cand-search')) return;
+      const q = goalNorm(e.target.value);
+      $$('#goal-dialog .goal-cand').forEach((b) => { b.hidden = Boolean(q) && !b.dataset.q.includes(q); });
     });
     $('#goal-dialog').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.name === 'newTitle') { e.preventDefault(); $('[data-goal-new]')?.click(); } });
     $('#goal-dialog').addEventListener('close', () => { state.goalDraft = null; });
@@ -3123,7 +3142,10 @@
       if (it) openCollectionForm(it);
     });
     $('#coll-search').addEventListener('input', (e) => { state.collSearch = e.target.value; renderCollection(); });
-    $('#coll-sort').addEventListener('change', (e) => { state.collSort = e.target.value; renderCollection(); });
+    $('#coll-sort').addEventListener('change', (e) => {
+      if (state.collConsole === SHELF) state.shelfSort = e.target.value; else state.collSort = e.target.value;
+      renderCollection();
+    });
     $('#coll-view-grid').addEventListener('click', () => { state.collView = 'grid'; saveCollView(); renderCollection(); });
     $('#coll-view-list').addEventListener('click', () => { state.collView = 'list'; saveCollView(); renderCollection(); });
     $('#import-search').addEventListener('input', (e) => { state.importSearch = e.target.value; renderImport(); });
