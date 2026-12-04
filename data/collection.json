@@ -3456,5 +3456,15 @@
     "value": 10,
     "notes": "",
     "addedAt": "2026-12-02T01:57:17.892Z"
+  },
+  {
+    "id": "f1cbe256-535c-46a7-9294-d1daa9033f77",
+    "title": "Resident Evil 4",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/df/Resident_Evil_4_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Ps5",
+    "format": "digital",
+    "edition": "",
+    "notes": "",
+    "addedAt": "2026-12-04T13:00:57.796Z"
   }
 ]
