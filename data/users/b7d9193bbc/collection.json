@@ -852,7 +852,9 @@
     "format": "physical",
     "edition": "",
     "notes": "",
-    "addedAt": "2026-11-16T18:35:08.419Z"
+    "addedAt": "2026-11-16T18:35:08.419Z",
+    "value": 15,
+    "valueAt": "2026-12-04"
   },
   {
     "id": "c38ec702-16bb-4803-bd0c-19ac5d9d5b54",
