@@ -173,22 +173,25 @@ const Media = (() => {
     const same = (a, b) => norm(a) === norm(b);
     const C = (x, sub) => ({ title: x.title, cover: x.cover || '', sub });
     const ctx = { count: (y) => goalDone(section, y), candidates: [], isDone: () => false };
+    // un titolo conta come fatto se è stato finito nell'anno della lista o dopo (o se l'anno non è noto)
+    const fromYear = (y, year) => !year || y == null || y >= year;
     if (section === 'manga') {
       const fullyRead = (m) => m.total > 0 && range(1, m.total).every((v) => m.vols?.[v] === 'read');
+      const lastRead = (m) => { const ys = Object.values(m.readYears || {}); return ys.length ? Math.max(...ys) : null; };
       ctx.candidates = list('manga').filter((m) => !fullyRead(m)).map((m) => { const s = mStats(m); return C(m, `${s.read}/${m.total} letti`); });
-      ctx.isDone = (t) => list('manga').some((m) => same(m.title, t) && fullyRead(m));
+      ctx.isDone = (t, year) => list('manga').some((m) => same(m.title, t) && fullyRead(m) && fromYear(lastRead(m), year));
     }
     if (section === 'books') {
       ctx.candidates = [...list('books').filter((b) => !b.read).map((b) => C(b, b.author || 'Da leggere')), ...list('books-wishlist').map((w) => C(w, 'Da comprare'))];
-      ctx.isDone = (t) => list('books').some((b) => same(b.title, t) && b.read);
+      ctx.isDone = (t, year) => list('books').some((b) => same(b.title, t) && b.read && fromYear(b.readYear, year));
     }
     if (section === 'movies') {
       ctx.candidates = list('movies-watchlist').map((w) => C(w, [w.year, w.director].filter(Boolean).join(' · ') || 'Da vedere'));
-      ctx.isDone = (t) => list('movies').some((m) => same(m.title, t) && m.score != null);
+      ctx.isDone = (t, year) => list('movies').some((m) => same(m.title, t) && m.score != null && fromYear(m.watchedYear ?? yearOf(m.addedAt), year));
     }
     if (section === 'series') {
       ctx.candidates = [...list('series').filter((x) => x.status === 'In corso').map((x) => C(x, `In corso · ${epLabel(x.at)}`)), ...list('series-watchlist').map((w) => C(w, 'Da vedere'))];
-      ctx.isDone = (t) => list('series').some((x) => same(x.title, t) && x.status === 'Completata');
+      ctx.isDone = (t, year) => list('series').some((x) => same(x.title, t) && x.status === 'Completata' && fromYear(x.finishedYear ?? yearOf(x.updatedAt || x.addedAt), year));
     }
     return ctx;
   }

@@ -1386,3 +1386,6 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 .copy-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
 .copy-label { width: 100%; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .copy-text { flex: 1; min-width: 0; font-weight: 650; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+.goal-cand-search { width: 100%; margin-bottom: 8px; }
+.goal-cand[hidden] { display: none; }
