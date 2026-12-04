@@ -3375,6 +3375,12 @@
     const days = Math.ceil((xmasDay - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
     $('#xmas-year').textContent = `Natale ${today.getFullYear()}`;
     $('#xmas-days').textContent = days > 1 ? `Mancano ${days} giorni` : days === 1 ? 'Domani è Natale!' : days === 0 ? 'Buon Natale!' : 'Buone feste!';
+    // calendario dell'avvento: una casella per ogni giorno fino al 25, quelle passate piene, oggi evidenziata
+    const dayNum = today.getDate();
+    $('#xmas-advent').innerHTML = Array.from({ length: 25 }, (_, i) => {
+      const d = i + 1;
+      return `<i class="${d < dayNum ? 'past' : d === dayNum ? 'today' : ''}${d === 25 ? ' gift' : ''}"></i>`;
+    }).join('');
     // lucine appese sotto la barra in alto
     const cols = ['#ff4d5e', '#ffd34d', '#3fd38a', '#5b8cff', '#ff7ac8', '#ff9a3d'];
     const step = 42; const n = 60; let wire = 'M0 5'; let bulbs = '';
@@ -3394,8 +3400,9 @@
     const snow = $('#snow');
     const flakes = innerWidth < 640 ? 22 : 40;
     snow.innerHTML = Array.from({ length: flakes }, () => {
-      const size = 3 + Math.random() * 5;
-      return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
+      const flake = Math.random() < 0.3;
+      const size = flake ? 9 + Math.random() * 6 : 3 + Math.random() * 5;
+      return `<i class="${flake ? 'f' : ''}" style=""left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
         + `animation-duration:${(8 + Math.random() * 10).toFixed(1)}s,${(3 + Math.random() * 3).toFixed(1)}s;`
         + `animation-delay:-${(Math.random() * 18).toFixed(1)}s,-${(Math.random() * 3).toFixed(1)}s;opacity:${(0.35 + Math.random() * 0.5).toFixed(2)}"></i>`;
     }).join('');

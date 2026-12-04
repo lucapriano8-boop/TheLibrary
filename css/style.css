@@ -1537,3 +1537,39 @@ body[data-view="profili"] .search-btn { display: none; }
 @media (max-width: 640px) {
   .coll-format button { white-space: nowrap; font-size: .86rem; padding-left: 6px; padding-right: 6px; }
 }
+
+/* ---------- Natale, ritocchi: regalo con nastro e calendario dell'avvento, neve sui riquadri scuri, fiocchi ---------- */
+.xmas .xmas-countdown {
+  position: relative; overflow: hidden; align-items: center; padding: 12px 64px 12px 14px;
+  background: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, .13) 0 2px, transparent 2.5px) 0 0 / 18px 18px,
+    radial-gradient(circle at 75% 80%, rgba(255, 255, 255, .13) 0 2px, transparent 2.5px) 0 0 / 18px 18px, #d92f3d;
+}
+.xc-main { flex: 1; min-width: 0; }
+.xc-ribbon { position: absolute; top: 0; bottom: 0; right: 26px; width: 14px; background: #ffd166; box-shadow: inset 3px 0 0 rgba(255, 255, 255, .35), inset -3px 0 0 rgba(0, 0, 0, .08); }
+.xmas-countdown .xc-bow { position: absolute; top: 4px; right: 3px; width: 60px; height: 36px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .18)); }
+.xc-advent { flex-basis: 100%; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; margin-top: 8px; max-width: 420px; }
+.xc-advent i { height: 8px; border-radius: 3px; background: rgba(255, 255, 255, .22); }
+.xc-advent i.past { background: rgba(255, 255, 255, .85); }
+.xc-advent i.today { background: #ffd166; box-shadow: 0 0 0 2px rgba(255, 209, 102, .4); }
+.xc-advent i.gift { background: #2fbf71; }
+.xc-advent i.gift.past, .xc-advent i.gift.today { background: #ffd166; }
+
+/* neve posata sopra i riquadri scuri */
+.xmas .playing-card, .xmas .coll-shelf-link, .xmas .goty { position: relative; overflow: visible; }
+.xmas .playing-card::before, .xmas .coll-shelf-link::before, .xmas .goty::before {
+  content: ""; position: absolute; left: 14px; right: 14px; top: -7px; height: 18px; pointer-events: none; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M0 6C10 0 20 0 30 4C40 0 52 0 60 5C70 0 84 0 92 4C100 0 112 0 120 6L120 9C116 9 114 10 114 13C114 16 110 16 110 13C110 10 104 9 96 10C88 11 80 9 74 10C70 10 69 12 69 15C69 18 64 18 64 15C64 11 58 10 50 10C40 10 30 11 24 10C20 10 19 11 19 13C19 15.5 15 15.5 15 13C15 10 8 9 0 9Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 18px;
+  filter: drop-shadow(0 1px 1px rgba(22, 22, 26, .15));
+}
+.xmas .coll-shelf-link::before { left: 10px; right: 10px; }
+
+/* fiocchi di neve a sei punte tra i pallini */
+.snow i.f {
+  border-radius: 0; box-shadow: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4c6ee' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2.5-2M12 5l2.5-2M12 19l-2.5 2M12 19l2.5 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 640px) {
+  .xmas .xmas-countdown { padding-right: 58px; }
+  .xc-ribbon { right: 22px; width: 12px; }
+  .xmas-countdown .xc-bow { right: 0; width: 56px; }
+}
+.xmas .playing-card::before, .xmas .coll-shelf-link::before, .xmas .goty::before { border-radius: 9px 9px 4px 4px; }
