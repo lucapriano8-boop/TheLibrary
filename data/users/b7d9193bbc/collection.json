@@ -636,7 +636,9 @@
     "format": "physical",
     "edition": "",
     "notes": "",
-    "addedAt": "2026-11-16T13:49:15.547Z"
+    "addedAt": "2026-11-16T13:49:15.547Z",
+    "value": 40,
+    "valueAt": "2026-12-04"
   },
   {
     "id": "81a58c24-71df-4abd-8bbb-16737cd7c27f",
