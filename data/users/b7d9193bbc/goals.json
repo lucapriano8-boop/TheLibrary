@@ -31,6 +31,16 @@
           "title": "Lords of the Fallen",
           "cover": "https://cdn.loaded.com/500x706/media/catalog/product/n/e/new_project_-_2023-05-22t155012.513_3.jpg"
         }
+      ],
+      "manga": [
+        {
+          "title": "Berserk",
+          "cover": "https://mangaverse.it/cdn/shop/files/berserk-collection-serie-nera-vol-1-panini-planet-manga-italiano.webp?v=1772201325"
+        },
+        {
+          "title": "Dragon Ball Full Color",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZgLoOn9WutAPrHs9nTgUYWvsk3nDm2b6c8nj80j4yTPh8AhwkwBIZo-DP&s=10"
+        }
       ]
     }
   }
