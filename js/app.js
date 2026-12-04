@@ -153,7 +153,7 @@
     const apply = (v) => {
       state.games = state.games.map((x) => (x.id === id ? { ...x, favorite: v } : x));
       renderAll();
-      if (state.detailId === id && $('#detail-dialog').open) $('#detail-star').innerHTML = starButton({ id, favorite: v });
+      if (state.detailId === id && $('#detail-dialog').open) openDetail(id);
     };
     apply(value); // la stella cambia subito, il salvataggio avviene in background
     try {
@@ -269,21 +269,20 @@
     const list = state.games.filter(isPlaying).sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
     $('#playing-card').hidden = list.length === 0;
     $('#playing-count').textContent = list.length > 1 ? `${list.length} giochi` : '';
-    $('#playing-list').innerHTML = list.map((g) => `
+    // il più recente in primo piano con "Finito"; gli altri come copertine (Ore e Backlog sono nella scheda del gioco)
+    const [first, ...rest] = list;
+    $('#playing-list').innerHTML = first ? `
       <div class="playing-item">
-        <button type="button" class="playing-open clickable" data-id="${esc(g.id)}" aria-label="Apri ${esc(g.title)}">
-          ${coverHTML(g.cover, g.title, 'md')}
+        <button type="button" class="playing-open clickable" data-id="${esc(first.id)}" aria-label="Apri ${esc(first.title)}">
+          ${coverHTML(first.cover, first.title, 'md')}
           <span class="playing-text">
-            <span class="playing-title">${esc(g.title)}</span>
-            <span class="playing-sub">${esc([g.console, g.hours ? `${fmt1.format(g.hours)} h finora` : ''].filter(Boolean).join(' · '))}</span>
+            <span class="playing-title">${esc(first.title)}</span>
+            <span class="playing-sub">${esc([first.console, first.hours ? `${fmt1.format(first.hours)} ore finora` : ''].filter(Boolean).join(' · '))}</span>
           </span>
         </button>
-        <div class="playing-actions">
-          <button type="button" class="btn small" data-action="hours-playing" data-id="${esc(g.id)}">⏱ Ore</button>
-          <button type="button" class="btn small ghost" data-action="back-to-backlog" data-id="${esc(g.id)}" title="Rimetti nel backlog">↩ Backlog</button>
-          <button type="button" class="btn small primary" data-action="finish-playing" data-id="${esc(g.id)}">✔ Finito</button>
-        </div>
-      </div>`).join('');
+        <button type="button" class="btn small primary playing-finish" data-action="finish-playing" data-id="${esc(first.id)}">Finito</button>
+      </div>
+      ${rest.length ? `<div class="playing-next"><span>Poi</span>${rest.map((g) => `<button type="button" class="playing-thumb clickable" data-id="${esc(g.id)}" title="${esc(g.title)}" aria-label="Apri ${esc(g.title)}">${coverHTML(g.cover, g.title, 'xs')}</button>`).join('')}</div>` : ''}` : '';
   }
 
   function renderAll() {
@@ -677,7 +676,9 @@
     $('#ranking-body').innerHTML = list.map((g) => `
       <tr class="clickable" data-id="${esc(g.id)}">
         <td class="c-rank">${ranks.get(g.id)}</td>
-        <td class="c-title"><div class="title-cell">${coverHTML(g.cover, g.title, 'sm')}<div class="title-text"><span class="t">${esc(g.title)}${starButton(g)}</span><span class="sub">${esc([g.developer, g.genre].filter(Boolean).join(' · '))}</span></div></div></td>
+        <td class="c-title"><div class="title-cell">${coverHTML(g.cover, g.title, 'sm')}<div class="title-text"><span class="t">${esc(g.title)}${starButton(g)}</span><span class="sub">${esc([g.developer, g.genre].filter(Boolean).join(' · '))}</span>
+          <span class="sub-m"><i class="st-dot ${STATUS_DOT[g.status] || ''}" aria-hidden="true"></i>${esc([g.status, g.console, g.hours != null ? fmt1.format(g.hours) + ' h' : '', g.playedYear].filter(Boolean).join(' · '))}</span></div></div></td>
+        <td class="c-star">${starButton(g)}</td>
         <td data-label="Console">${esc(g.console || '—')}</td>
         <td data-label="Stato">${statusChip(g.status)}</td>
         <td class="num" data-label="Ore">${g.hours != null ? fmt1.format(g.hours) : '—'}</td>
@@ -701,7 +702,19 @@
     });
     $('#sort-key').value = state.sortKey;
     $('#sort-dir').textContent = state.sortDir === 'asc' ? '↑' : '↓';
+    // filtri a pillole: ordinamento (un secondo tocco inverte), preferiti e stato
+    const arrow = state.sortDir === 'asc' ? '↑' : '↓';
+    const pool = rankedPool();
+    $('#rank-chips').innerHTML = `<div class="chip-row rank-sort" role="group" aria-label="Ordina per">${SORT_CHIPS.map(([k, l]) => `<button type="button" class="chip-btn" data-rank-sort="${k}" aria-pressed="${state.sortKey === k}">${l}${state.sortKey === k ? ` ${arrow}` : ''}</button>`).join('')}</div>
+      <div class="chip-row rank-filter" role="group" aria-label="Filtra">
+        <button type="button" class="chip-btn fav-chip" data-rank-fav aria-pressed="${state.favOnly}">★ Preferiti</button>
+        <button type="button" class="chip-btn" data-rank-status="" aria-pressed="${!state.statusFilter}">Tutti <span>${pool.length}</span></button>
+        ${STATUSES.map((s) => { const n = pool.filter((g) => g.status === s).length; return n ? `<button type="button" class="chip-btn" data-rank-status="${s}" aria-pressed="${state.statusFilter === s}"><i class="st-dot ${STATUS_DOT[s]}" aria-hidden="true"></i>${STATUS_PLURAL[s]} <span>${n}</span></button>` : ''; }).join('')}
+      </div>`;
   }
+  const SORT_CHIPS = [['score', 'Voto'], ['title', 'Titolo'], ['hours', 'Ore'], ['playedYear', 'Anno giocato'], ['releaseYear', 'Uscita'], ['console', 'Console']];
+  const STATUS_DOT = { Platinato: 'd-plat', Completato: 'd-done', Giocato: 'd-played', Abbandonato: 'd-drop', [PLAYING]: 'd-playing', [UNRATED]: 'd-unrated' };
+  const STATUS_PLURAL = { Platinato: 'Platinati', Completato: 'Completati', Giocato: 'Giocati', Abbandonato: 'Abbandonati' };
 
   function defaultDir(key) {
     return ['title', 'console', 'status'].includes(key) ? 'asc' : 'desc';
@@ -899,28 +912,66 @@
     state.detailId = id;
     const rank = rankedGames().find((r) => r.g.id === id)?.rank;
     $('#detail-title').textContent = g.title;
+    const playing = isPlaying(g);
     const row = (label, value) => (value != null && value !== '' ? `<div class="kv"><span>${label}</span><strong>${value}</strong></div>` : '');
+    const since = g.startedAt ? fmtDate.format(new Date(g.startedAt + 'T00:00')).replace(/ \d{4}$/, (y) => (y.trim() === String(new Date().getFullYear()) ? '' : y)) : '';
+    const where = playing ? (since ? `In corso dal ${since}` : 'In corso') : isUnrated(g) ? 'Fuori classifica (senza voto)' : `${g.status} · ${rank}° in classifica`;
+    const coll = state.collection.find((it) => it.gameId === g.id) || state.collection.find((it) => sameGameKey(it.title) === sameGameKey(g.title));
+    const fav = Boolean(g.favorite);
+    const qa = (act, icon, label, on = null) => `<button type="button" class="qa-btn${on ? ' on' : ''}" data-detail-act="${act}"${on != null ? ` aria-pressed="${on}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span></button>`;
+    const I = {
+      hours: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+      done: '<path d="M5 12l5 5 9-10"/>',
+      star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+      back: '<path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>',
+    };
     $('#detail-body').innerHTML = `
-      <div class="detail-top">
-        ${coverHTML(g.cover, g.title, 'lg')}
-        <span class="score big ${scoreClass(g.score)}">${g.score ?? '–'}</span>
-        <div>
-          <div>${statusChip(g.status)}</div>
-          <div class="muted">${isPlaying(g) ? (g.startedAt ? `Iniziato il ${fmtDate.format(new Date(g.startedAt + 'T00:00'))}` : 'Non ancora finito') : isUnrated(g) ? 'Fuori classifica (senza voto)' : `#${rank} in classifica`}</div>
-          <div id="detail-star" class="detail-star">${starButton(g)}</div>
+      <div class="detail-hero">
+        <div class="detail-hero-bg" aria-hidden="true">${g.cover ? `<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer">` : ''}</div>
+        <button type="button" class="icon-btn detail-close" data-close aria-label="Chiudi">✕</button>
+        <div class="detail-hero-main">
+          ${coverHTML(g.cover, g.title, 'lg')}
+          <div class="detail-hero-text">
+            <h2>${esc(g.title)}</h2>
+            <span class="detail-where"><i class="st-dot ${STATUS_DOT[g.status] || ''}" aria-hidden="true"></i>${esc(where)}</span>
+          </div>
         </div>
       </div>
+      <div class="detail-qa">
+        ${qa('hours', I.hours, 'Ore')}
+        ${playing ? qa('finish', I.done, 'Finito') : ''}
+        ${qa('fav', I.star, 'Preferito', fav)}
+        ${playing ? qa('backlog', I.back, 'Backlog') : ''}
+      </div>
       <div class="kv-grid">
+        ${row('Voto', playing ? '<em class="kv-note">Lo dai quando lo finisci</em>' : g.score != null ? `<b class="score ${scoreClass(g.score)}">${g.score}</b>` : '<em class="kv-note">Senza voto</em>')}
+        ${row('Console', esc(g.console))}
+        ${row('Ore giocate', g.hours != null ? fmt1.format(g.hours) : '')}
+        ${row('Anno giocato', playing ? '' : g.playedYear)}
+        ${row('Anno di uscita', g.releaseYear)}
         ${row('Sviluppatore', esc(g.developer))}
         ${row('Genere', esc(g.genre))}
         ${row('Franchise', esc(g.franchise))}
-        ${row('Console', esc(g.console))}
-        ${row('Ore giocate', g.hours != null ? fmt1.format(g.hours) : '')}
-        ${row('Anno di uscita', g.releaseYear)}
-        ${row('Anno giocato', g.playedYear)}
       </div>
+      ${coll ? `<button type="button" class="detail-coll" data-detail-act="coll" data-coll="${esc(coll.id)}"><span><span class="muted small">Nella collezione</span><strong>${esc([coll.console, (FORMATS[coll.format] || FORMATS.physical).label.toLowerCase()].filter(Boolean).join(' · '))}</strong></span><span aria-hidden="true">›</span></button>` : ''}
       ${g.review ? `<h3>Recensione</h3><p class="review">${esc(g.review)}</p>` : ''}`;
-    $('#detail-dialog').showModal();
+    if (!$('#detail-dialog').open) $('#detail-dialog').showModal();
+  }
+
+  // azioni rapide della scheda di un gioco
+  function detailAction(act) {
+    const id = state.detailId;
+    if (act === 'fav') { toggleFavorite(id); return; }
+    if (act === 'coll') {
+      const cid = $('#detail-body [data-coll]')?.dataset.coll;
+      $('#detail-dialog').close();
+      if (cid) openCollDetail(cid);
+      return;
+    }
+    $('#detail-dialog').close();
+    if (act === 'hours') updatePlayingHours(id);
+    if (act === 'finish') finishPlaying(id);
+    if (act === 'backlog') backToBacklog(id);
   }
 
   async function deleteGame() {
@@ -1352,16 +1403,6 @@
   const totalValue = (list) => list.filter(hasValue).reduce((a, x) => a + x.value, 0);
   // "· 320 €" (solo se almeno un gioco ha un valore)
   const valueMeta = (list) => (list.some(hasValue) ? ` · ${fmtEuro.format(totalValue(list))}` : '');
-  function valueSummary(list) {
-    const withV = list.filter(hasValue);
-    if (!withV.length) return '';
-    const phys = totalValue(withV.filter((x) => x.format === 'physical'));
-    const dig = totalValue(withV.filter((x) => x.format === 'digital'));
-    const missing = list.length - withV.length;
-    return `Valore: ${fmtEuro.format(phys + dig)} · fisici ${fmtEuro.format(phys)} · digitali ${fmtEuro.format(dig)}`
-      + (missing ? ` · ${missing} senza valore` : '');
-  }
-
   function groupByConsole(list) {
     const names = consoleDisplayNames([...state.collection, ...state.games]);
     const m = new Map();
@@ -1432,21 +1473,21 @@
       $('#coll-hw-pane').hidden = !hwMode;
       if (hwMode) { renderHardware(); return; }
       $('#coll-summary').textContent = all.length ? formatMeta(countFormats(all)) : '';
-      $('#coll-value').textContent = valueSummary(all);
-      $('#coll-value').hidden = !all.some(hasValue);
-      $$('#coll-overview [data-coll-format]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.collFormat === state.collFormat)));
+      // il valore totale è già nel riquadro "Valori": niente riga ripetuta qui
+      $('#coll-value').hidden = true;
+      $('#coll-overview .coll-format').innerHTML = formatTabs(countFormats(all));
       $('#coll-empty').hidden = all.length > 0;
       $('#coll-overview .coll-format').hidden = all.length === 0;
       const groups = groupByConsole(byFormat);
       const phys = all.filter(isPhysical);
       const toDo = phys.filter((x) => valueStatus(x) !== 'ok').length;
       $('#coll-values-link').hidden = phys.length === 0;
-      $('#coll-values-link').innerHTML = `<span class="cvl-k">Valori dei fisici</span><strong>${fmtEuro.format(phys.reduce((a, x) => a + (hasValue(x) ? x.value : 0), 0))}</strong>
+      $('#coll-values-link').innerHTML = `<span class="cvl-k">Valori</span><strong>${fmtEuro.format(phys.reduce((a, x) => a + (hasValue(x) ? x.value : 0), 0))}</strong>
         <span class="cvl-sub">${toDo ? `${toDo} da aggiornare` : 'Tutti aggiornati'}</span>`;
       const withCover = all.filter((x) => x.cover).slice(-5).reverse();
       $('#coll-shelf-link').hidden = all.length === 0;
       $('#coll-shelf-link').innerHTML = `<span class="csl-covers" aria-hidden="true">${withCover.map((x) => `<img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>
-        <span class="csl-text"><strong>Tutta la collezione</strong><span>${all.length} giochi di tutte le console, sullo scaffale</span></span><span class="csl-go" aria-hidden="true">›</span>`;
+        <span class="csl-text"><strong>Tutta la collezione</strong><span>${all.length} giochi sullo scaffale</span></span><span class="csl-go" aria-hidden="true">›</span>`;
       $('#coll-consoles').innerHTML = all.length ? groups.map((gr) => `<a class="chip-link" href="${consoleHash(gr.name)}">${esc(gr.name)} <span>${gr.items.length}</span></a>`).join('') : '';
       $('#coll-sections').innerHTML = groups.length
         ? groups.map((gr) => {
@@ -3026,6 +3067,13 @@
       if (impFmt) { state.importSel.set(impFmt.dataset.importId, impFmt.dataset.importFmt); renderImport(); return; }
       const impCons = e.target.closest('[data-import-console]');
       if (impCons) { state.importConsole = impCons.dataset.importConsole; renderImport(); return; }
+      const rankSort = e.target.closest('[data-rank-sort]');
+      if (rankSort) { setSort(rankSort.dataset.rankSort, true); return; }
+      const rankStatus = e.target.closest('[data-rank-status]');
+      if (rankStatus) { state.statusFilter = rankStatus.dataset.rankStatus; $('#filter-status').value = state.statusFilter; renderRanking(); return; }
+      if (e.target.closest('[data-rank-fav]')) { state.favOnly = !state.favOnly; renderRanking(); return; }
+      const quick = e.target.closest('[data-detail-act]');
+      if (quick) { detailAction(quick.dataset.detailAct); return; }
       const favBtn = e.target.closest('[data-fav]');
       if (favBtn) { toggleFavorite(favBtn.dataset.fav); return; }
       const row = e.target.closest('.clickable[data-id]');
@@ -3264,6 +3312,30 @@
     });
   }
 
+  // ---------- lente in alto: porta alla ricerca della sezione ----------
+  const SEARCH_TAB = { manga: 'libreria', books: 'libreria', movies: 'classifica', series: 'classifica' };
+  function openSearch() {
+    if (!state.profile) return;
+    const games = state.section === 'games';
+    const target = games ? '#classifica' : `#${SECTION_INFO[state.section].hash}/${SEARCH_TAB[state.section]}`;
+    if (location.hash !== target) { location.hash = target; route(); }
+    // il campo si attiva subito, dentro il tocco: così su iPhone si apre anche la tastiera
+    const input = games ? $('#search') : $('#view-media [data-m-search]');
+    if (input) { input.focus(); input.select?.(); }
+  }
+
+  // ---------- il + si nasconde mentre scorri verso il basso e torna quando risali ----------
+  function setupFabScroll() {
+    let last = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      $('#fab').classList.toggle('fab-away', y > last && y > 120);
+      last = y;
+    }, { passive: true });
+    window.addEventListener('hashchange', () => $('#fab').classList.remove('fab-away'));
+  }
+
   // ---------- tocco in cima: torna all'inizio della pagina ----------
   function setupScrollToTop() {
     const interactive = 'a, button, input, select, textarea, label';
@@ -3303,6 +3375,12 @@
     const days = Math.ceil((xmasDay - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
     $('#xmas-year').textContent = `Natale ${today.getFullYear()}`;
     $('#xmas-days').textContent = days > 1 ? `Mancano ${days} giorni` : days === 1 ? 'Domani è Natale!' : days === 0 ? 'Buon Natale!' : 'Buone feste!';
+    // calendario dell'avvento: una casella per ogni giorno fino al 25, quelle passate piene, oggi evidenziata
+    const dayNum = today.getDate();
+    $('#xmas-advent').innerHTML = Array.from({ length: 25 }, (_, i) => {
+      const d = i + 1;
+      return `<i class="${d < dayNum ? 'past' : d === dayNum ? 'today' : ''}${d === 25 ? ' gift' : ''}"></i>`;
+    }).join('');
     // lucine appese sotto la barra in alto
     const cols = ['#ff4d5e', '#ffd34d', '#3fd38a', '#5b8cff', '#ff7ac8', '#ff9a3d'];
     const step = 42; const n = 60; let wire = 'M0 5'; let bulbs = '';
@@ -3322,8 +3400,9 @@
     const snow = $('#snow');
     const flakes = innerWidth < 640 ? 22 : 40;
     snow.innerHTML = Array.from({ length: flakes }, () => {
-      const size = 3 + Math.random() * 5;
-      return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
+      const flake = Math.random() < 0.3;
+      const size = flake ? 9 + Math.random() * 6 : 3 + Math.random() * 5;
+      return `<i class="${flake ? 'f' : ''}" style=""left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
         + `animation-duration:${(8 + Math.random() * 10).toFixed(1)}s,${(3 + Math.random() * 3).toFixed(1)}s;`
         + `animation-delay:-${(Math.random() * 18).toFixed(1)}s,-${(Math.random() * 3).toFixed(1)}s;opacity:${(0.35 + Math.random() * 0.5).toFixed(2)}"></i>`;
     }).join('');
@@ -3338,6 +3417,8 @@
     setupClearButtons();
     setupChristmas();
     setupScrollToTop();
+    setupFabScroll();
+    $('#search-btn').addEventListener('click', openSearch);
     try {
       const cv = localStorage.getItem('tgl-coll-view');
       if (cv === 'grid' || cv === 'list') state.collView = cv;
