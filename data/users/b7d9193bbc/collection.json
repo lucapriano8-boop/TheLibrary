@@ -517,7 +517,9 @@
     "edition": "",
     "notes": "",
     "gameId": "f922441d-aec8-4abe-ab30-01cefb538011",
-    "addedAt": "2026-11-16T10:47:16.009Z"
+    "addedAt": "2026-11-16T10:47:16.009Z",
+    "value": 10,
+    "valueAt": "2026-12-04"
   },
   {
     "id": "a79916f8-1f13-496c-88d3-5cec36da76e6",
