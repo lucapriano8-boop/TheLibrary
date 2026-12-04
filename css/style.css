@@ -1356,3 +1356,33 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 .value-head > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .value-head strong { font-size: 1.1rem; }
 .value-dialog input[name=worth] { font-size: 1.4rem; font-weight: 800; }
+
+/* obiettivi: anni, lista dei titoli e finestra */
+.goal-years { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.goal-year { border: 0; border-radius: 9px; padding: 3px 9px; background: var(--surface-2); color: var(--text-2); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.goal-year.on { background: var(--goal); color: #fff; }
+.goal-top .goal-edit { flex: none; }
+.goal-list-head { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 700; color: var(--text-2); margin-top: 4px; }
+.goal-bar.thin { height: 7px; }
+.goal-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.goal-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 12px; background: var(--bg-2); padding: 6px 8px; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.goal-item:disabled { cursor: default; }
+.goal-item.done .goal-item-t { text-decoration: line-through; color: var(--muted); }
+.goal-check { width: 22px; height: 22px; flex: none; border-radius: 7px; border: 2px solid var(--border); display: grid; place-items: center; font-size: .8rem; font-weight: 800; color: #fff; }
+.goal-item.done .goal-check { background: var(--goal); border-color: var(--goal); }
+.goal-item-t { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: .9rem; }
+.goal-more { background: none; border: 0; padding: 0; font: inherit; font-size: .85rem; cursor: pointer; align-self: flex-start; }
+.goal-dialog h3 { margin: 18px 0 8px; }
+.goal-edit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.goal-edit-list li { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 12px; padding: 6px 8px; }
+.goal-done-tag { font-size: .72rem; font-weight: 700; color: #157a42; background: #d6f5e4; padding: 2px 7px; border-radius: 7px; }
+.goal-cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; }
+.goal-cand { display: flex; align-items: center; gap: 10px; border: 1px dashed var(--border); border-radius: 12px; background: transparent; padding: 6px 8px; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.goal-cand:hover { background: var(--surface); border-style: solid; }
+.goal-plus { font-size: 1.3rem; font-weight: 600; color: var(--accent); flex: none; }
+.goal-new { display: flex; gap: 8px; }
+.goal-new input { flex: 1; min-width: 0; }
+/* valori: riquadro per copiare il nome del gioco */
+.copy-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+.copy-label { width: 100%; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.copy-text { flex: 1; min-width: 0; font-weight: 650; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }

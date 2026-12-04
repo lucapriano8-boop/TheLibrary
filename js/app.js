@@ -313,60 +313,155 @@
     const fav = g.filter((x) => x.favorite).length;
     $('#stat-count-sub').textContent = g.length ? `${done} completati · ${plat} platinati${fav ? ` · ${fav} ★` : ''}` : 'in libreria';
     const year = new Date().getFullYear();
-    $('#goal-games').innerHTML = goalCardHTML('games', g.filter((x) => x.playedYear === year).length);
+    void year;
+    $('#goal-games').innerHTML = goalCardHTML('games', gamesGoalCtx());
   }
 
-  // ---------- OBIETTIVI DELL'ANNO (goals.json nella cartella del profilo: [{ year, games, manga, books, movies, series }]) ----------
+  // ---------- OBIETTIVI DELL'ANNO ----------
+  // goals.json nella cartella del profilo: [{ year, games?: numero, ..., lists: { games: [{ title, cover, done? }], manga: [...] } }]
+  // Ogni sezione passa un "contesto": count(anno) = quanti fatti in quell'anno, candidates = titoli da cui pescare,
+  // isDone(titolo) = se quel titolo risulta già finito. "done" su un elemento è la spunta a mano.
   const GOAL_INFO = {
-    games: { unit: 'giochi finiti', ask: 'Quanti giochi vuoi finire' },
-    manga: { unit: 'volumi letti', ask: 'Quanti volumi vuoi leggere' },
-    books: { unit: 'libri letti', ask: 'Quanti libri vuoi leggere' },
-    movies: { unit: 'film visti', ask: 'Quanti film vuoi vedere' },
-    series: { unit: 'serie finite', ask: 'Quante serie vuoi finire' },
+    games: { unit: 'giochi finiti', ask: 'Quanti giochi vuoi finire', what: 'giochi', from: 'Dal backlog e dai giochi in corso', doneWord: 'finito' },
+    manga: { unit: 'volumi letti', ask: 'Quanti volumi vuoi leggere', what: 'saghe', from: 'Saghe ancora da finire', doneWord: 'finita' },
+    books: { unit: 'libri letti', ask: 'Quanti libri vuoi leggere', what: 'libri', from: 'Libri da leggere e da comprare', doneWord: 'letto' },
+    movies: { unit: 'film visti', ask: 'Quanti film vuoi vedere', what: 'film', from: 'Film da vedere', doneWord: 'visto' },
+    series: { unit: 'serie finite', ask: 'Quante serie vuoi finire', what: 'serie', from: 'Serie in corso e da vedere', doneWord: 'finita' },
   };
-  const goalFor = (section, year) => (state.goals || []).find((x) => x.year === year)?.[section] ?? null;
-  function goalCardHTML(section, done) {
+  const goalNorm = (t) => (t || '').toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
+  state.goalCtx = {};
+  state.goalYear = {};
+  const goalRecord = (year) => (state.goals || []).find((x) => x.year === year) || null;
+  const goalNumber = (section, year) => goalRecord(year)?.[section] ?? null;
+  const goalList = (section, year) => goalRecord(year)?.lists?.[section] || [];
+  function goalYears(section) {
+    const now = new Date().getFullYear();
+    const set = new Set([now, now + 1]);
+    (state.goals || []).forEach((r) => { if (r[section] != null || r.lists?.[section]?.length) set.add(r.year); });
+    return [...set].sort((a, b) => a - b);
+  }
+  function gamesGoalCtx() {
+    const fin = state.games.filter((g) => !isPlaying(g));
+    return {
+      count: (y) => fin.filter((g) => g.playedYear === y).length,
+      candidates: [...state.backlog.map((b) => ({ title: b.title, cover: b.cover || '', sub: b.console || 'Backlog' })),
+        ...state.games.filter(isPlaying).map((g) => ({ title: g.title, cover: g.cover || '', sub: 'In corso' }))],
+      isDone: (t) => fin.some((g) => goalNorm(g.title) === goalNorm(t)),
+    };
+  }
+  function goalCardHTML(section, ctx) {
+    if (typeof ctx === 'number') { const n = ctx; ctx = { count: () => n, candidates: [], isDone: () => false }; }
+    state.goalCtx[section] = ctx;
     const info = GOAL_INFO[section];
-    const year = new Date().getFullYear();
-    const goal = goalFor(section, year);
-    if (state.editingGoal === section) {
-      return `<form class="goal-card goal-${section} goal-form" data-goal-form="${section}">
-        <label><span class="goal-k">Obiettivo ${year}</span><span class="goal-ask">${info.ask} entro il 31 dicembre?</span>
-          <span class="goal-input"><input type="number" name="goal" min="1" max="9999" inputmode="numeric" value="${goal ?? ''}" required aria-label="${info.ask}"> ${info.unit}</span></label>
-        <div class="goal-actions">${goal ? '<button type="button" class="btn ghost small" data-goal-remove>Togli</button>' : ''}<span class="spacer"></span>
-          <button type="button" class="btn ghost small" data-goal-cancel>Annulla</button><button type="submit" class="btn primary small">Salva</button></div></form>`;
+    const now = new Date().getFullYear();
+    const year = state.goalYear[section] || now;
+    const goal = goalNumber(section, year);
+    const items = goalList(section, year);
+    const years = goalYears(section);
+    const yearChips = `<div class="goal-years">${years.map((y) => `<button type="button" class="goal-year${y === year ? ' on' : ''}" data-goal-year="${section}:${y}">${y}</button>`).join('')}</div>`;
+    const head = `<div class="goal-top"><div class="goal-text"><span class="goal-k">Obiettivi</span>${yearChips}</div>
+      <button type="button" class="btn small goal-edit" data-goal-edit="${section}">${goal || items.length ? '✎ Modifica' : 'Imposta'}</button></div>`;
+    if (!goal && !items.length) {
+      return `<div class="goal-card goal-${section}">${head}<p class="goal-ask">${year === now ? `${info.ask} quest'anno? Finora: ${ctx.count(year)}.` : `${info.ask} nel ${year}?`} Puoi anche scegliere proprio quali ${info.what}.</p></div>`;
     }
-    if (!goal) {
-      return `<div class="goal-card goal-${section} goal-empty"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span>
-        <span class="goal-ask">${info.ask} quest'anno? Finora: ${done}.</span></div><button type="button" class="btn small" data-goal-edit="${section}">Imposta</button></div>`;
+    let numberHTML = '';
+    if (goal) {
+      const done = ctx.count(year);
+      const start = new Date(year, 0, 1); const end = new Date(year + 1, 0, 1);
+      const elapsed = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
+      const expected = goal * elapsed;
+      const status = done >= goal ? 'Obiettivo raggiunto! 🎉' : year > now ? `Si parte il 1° gennaio ${year}` : year < now ? 'Anno concluso'
+        : done >= Math.floor(expected) ? 'In linea con il ritmo' : `Indietro di ${Math.ceil(expected - done)} rispetto al ritmo`;
+      numberHTML = `<strong class="goal-v">${fmtInt.format(done)} <span>di ${fmtInt.format(goal)} ${info.unit}</span></strong>
+        <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(done, goal)}" aria-label="${info.unit}"><i style="width:${Math.min(100, (done / goal) * 100)}%"></i>${year === now ? `<b style="left:${elapsed * 100}%" title="Dove dovresti essere oggi"></b>` : ''}</div>
+        <div class="goal-foot"><span>${status}</span><span>${done >= goal ? `+${done - goal} oltre` : `${goal - done} mancanti`}</span></div>`;
     }
-    const start = new Date(year, 0, 1); const end = new Date(year + 1, 0, 1);
-    const elapsed = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
-    const expected = goal * elapsed;
-    const status = done >= goal ? 'Obiettivo raggiunto! 🎉' : done >= Math.floor(expected) ? 'In linea con il ritmo' : `Indietro di ${Math.ceil(expected - done)} rispetto al ritmo`;
-    return `<div class="goal-card goal-${section}">
-      <div class="goal-top"><div class="goal-text"><span class="goal-k">Obiettivo ${year}</span><strong class="goal-v">${fmtInt.format(done)} <span>di ${fmtInt.format(goal)} ${info.unit}</span></strong></div>
-        <button type="button" class="icon-btn goal-edit" data-goal-edit="${section}" aria-label="Modifica l'obiettivo">✎</button></div>
-      <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(done, goal)}" aria-label="${info.unit}"><i style="width:${Math.min(100, (done / goal) * 100)}%"></i><b style="left:${elapsed * 100}%" title="Dove dovresti essere oggi"></b></div>
-      <div class="goal-foot"><span>${status}</span><span>${done >= goal ? `+${done - goal} oltre` : `${goal - done} mancanti`}</span></div></div>`;
+    let listHTML = '';
+    if (items.length) {
+      const isDone = (it) => Boolean(it.done) || ctx.isDone(it.title);
+      const doneN = items.filter(isDone).length;
+      const shown = state.goalOpen?.[section] ? items : items.slice(0, 6);
+      listHTML = `<div class="goal-list-head"><span>La lista · ${doneN} di ${items.length}</span>${doneN === items.length ? '<span>Completata! 🎉</span>' : ''}</div>
+        <div class="goal-bar thin"><i style="width:${(doneN / items.length) * 100}%"></i></div>
+        <ul class="goal-items">${shown.map((it) => { const d = isDone(it); const auto = !it.done && ctx.isDone(it.title);
+          return `<li><button type="button" class="goal-item${d ? ' done' : ''}" data-goal-toggle="${section}:${items.indexOf(it)}" ${auto ? 'disabled' : ''} aria-pressed="${d}"
+            title="${auto ? `Già ${info.doneWord}` : d ? 'Togli la spunta' : 'Segna come fatto'}">
+            <span class="goal-check" aria-hidden="true">${d ? '✓' : ''}</span>${coverHTML(it.cover, it.title, 'xs')}<span class="goal-item-t">${esc(it.title)}</span></button></li>`; }).join('')}</ul>
+        ${items.length > 6 ? `<button type="button" class="link goal-more" data-goal-more="${section}">${state.goalOpen?.[section] ? 'Mostra meno' : `Mostra tutti (${items.length})`}</button>` : ''}`;
+    }
+    return `<div class="goal-card goal-${section}">${head}${numberHTML}${listHTML}</div>`;
   }
   function refreshGoals() { renderStats(); Media.render(); }
-  async function saveGoal(section, value) {
-    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
-    const year = new Date().getFullYear();
-    const label = { games: 'giochi', manga: 'manga', books: 'libri', movies: 'film', series: 'serie' }[section];
+
+  async function saveGoals(mutate, message) {
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return false; }
+    const before = state.goals;
+    state.goals = mutate(JSON.parse(JSON.stringify(state.goals || [])));
+    refreshGoals();
     try {
-      state.goals = await save('goals', (list) => {
-        const out = Array.isArray(list) ? list : [];
-        let r = out.find((x) => x.year === year);
-        if (!r) { r = { year }; out.push(r); }
-        if (value == null) delete r[section]; else r[section] = value;
-        return out;
-      }, `Obiettivo ${year} (${label}): ${value ?? 'tolto'}`);
-      state.editingGoal = null;
+      state.goals = await save('goals', (list) => mutate(Array.isArray(list) ? list : []), message);
       refreshGoals();
-      toast(value == null ? 'Obiettivo tolto' : `Obiettivo ${year}: ${value} ${GOAL_INFO[section].unit} ✔`);
-    } catch (err) { toast(err.message, 'error'); }
+      return true;
+    } catch (err) { state.goals = before; refreshGoals(); toast(err.message, 'error'); return false; }
+  }
+  const upsertYear = (list, year) => { let r = list.find((x) => x.year === year); if (!r) { r = { year }; list.push(r); } return r; };
+  const GOAL_LABEL = { games: 'giochi', manga: 'manga', books: 'libri', movies: 'film', series: 'serie' };
+
+  // --- finestra per modificare gli obiettivi di una sezione e di un anno
+  function openGoalDialog(section, year) {
+    const info = GOAL_INFO[section];
+    year = year || state.goalYear[section] || new Date().getFullYear();
+    if (!state.goalDraft || state.goalDraft.section !== section || state.goalDraft.year !== year) {
+      state.goalDraft = { section, year, number: goalNumber(section, year), items: goalList(section, year).map((x) => ({ ...x })) };
+    }
+    const dr = state.goalDraft;
+    const ctx = state.goalCtx[section] || { candidates: [], isDone: () => false, count: () => 0 };
+    const inList = new Set(dr.items.map((x) => goalNorm(x.title)));
+    const cands = ctx.candidates.filter((c, i, arr) => !inList.has(goalNorm(c.title)) && arr.findIndex((o) => goalNorm(o.title) === goalNorm(c.title)) === i);
+    const now = new Date().getFullYear();
+    const years = [...new Set([...goalYears(section), year])].sort((a, b) => a - b);
+    const d = $('#goal-dialog');
+    d.innerHTML = `<form id="goal-form" class="form" method="dialog">
+      <div class="dialog-head"><h2>Obiettivi · ${esc({ games: 'Giochi', manga: 'Manga', books: 'Libri', movies: 'Film', series: 'Serie TV' }[section])}</h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
+      <div class="form-grid">
+        <label>Anno<select name="year">${years.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}</option>`).join('')}<option value="${Math.max(...years) + 1}">${Math.max(...years) + 1}</option></select></label>
+        <label>Quanti in tutto <span class="muted">(facoltativo)</span><input name="number" type="number" min="1" max="9999" inputmode="numeric" value="${dr.number ?? ''}" placeholder="${info.unit}"></label>
+      </div>
+      <h3>La tua lista per il ${year} <span class="muted">· ${dr.items.length}</span></h3>
+      <ul class="goal-edit-list">${dr.items.map((it, i) => `<li>${coverHTML(it.cover, it.title, 'xs')}<span class="goal-item-t">${esc(it.title)}</span>
+        ${ctx.isDone(it.title) || it.done ? `<span class="goal-done-tag">${info.doneWord}</span>` : ''}<button type="button" class="icon-btn" data-goal-del="${i}" aria-label="Togli ${esc(it.title)} dalla lista">✕</button></li>`).join('')
+        || `<li class="muted small">Nessun titolo: aggiungine qualcuno qui sotto${section === 'games' ? ', per esempio dal backlog' : ''}.</li>`}</ul>
+      ${cands.length ? `<h3>${info.from}</h3><div class="goal-cands">${cands.slice(0, 40).map((c) => `<button type="button" class="goal-cand" data-goal-add="${esc(c.title)}" data-cover="${esc(c.cover || '')}">
+        ${coverHTML(c.cover, c.title, 'xs')}<span class="goal-item-t">${esc(c.title)}<span class="muted small">${esc(c.sub || '')}</span></span><span class="goal-plus" aria-hidden="true">+</span></button>`).join('')}</div>` : ''}
+      <h3>Aggiungi un altro titolo</h3>
+      <div class="goal-new"><input name="newTitle" maxlength="200" autocomplete="off" placeholder="Scrivi un titolo e premi Aggiungi" aria-label="Nuovo titolo"><button type="button" class="btn" data-goal-new>Aggiungi</button></div>
+      <div class="form-actions">${dr.number || dr.items.length ? '<button type="button" class="btn danger" data-goal-clear>Svuota</button>' : ''}<span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Annulla</button><button type="submit" class="btn primary">Salva</button></div></form>`;
+    if (!d.open) d.showModal();
+  }
+  function goalDraftFromForm() {
+    const f = $('#goal-form')?.elements; if (!f || !state.goalDraft) return;
+    const n = parseInt(f.number.value, 10);
+    state.goalDraft.number = Number.isFinite(n) && n > 0 ? Math.min(9999, n) : null;
+  }
+  async function submitGoalDialog(e) {
+    e.preventDefault();
+    goalDraftFromForm();
+    const dr = state.goalDraft; if (!dr) return;
+    const ok = await saveGoals((list) => {
+      const r = upsertYear(list, dr.year);
+      if (dr.number) r[dr.section] = dr.number; else delete r[dr.section];
+      r.lists = r.lists || {};
+      if (dr.items.length) r.lists[dr.section] = dr.items; else delete r.lists[dr.section];
+      return list;
+    }, `Obiettivi ${dr.year} (${GOAL_LABEL[dr.section]}): ${[dr.number ? `${dr.number}` : '', dr.items.length ? `lista di ${dr.items.length}` : ''].filter(Boolean).join(', ') || 'tolti'}`);
+    if (ok) { state.goalYear[dr.section] = dr.year; state.goalDraft = null; $('#goal-dialog').close(); refreshGoals(); toast(`Obiettivi ${dr.year} salvati ✔`); }
+  }
+  function goalToggle(section, idx) {
+    const year = state.goalYear[section] || new Date().getFullYear();
+    const it = goalList(section, year)[idx]; if (!it) return;
+    saveGoals((list) => { const r = upsertYear(list, year); const arr = r.lists?.[section]; if (arr?.[idx]) { if (arr[idx].done) delete arr[idx].done; else arr[idx].done = true; } return list; },
+      `Obiettivi ${year} (${GOAL_LABEL[section]}): ${it.done ? 'tolta la spunta a' : 'fatto'} ${it.title}`);
   }
 
   function yearCounts() {
@@ -1185,6 +1280,8 @@
       <div class="dialog-head"><h2>${q ? `In fila · ${pos + 1} di ${q.length}` : 'Valore'}</h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
       <div class="value-head">${coverHTML(x.cover, x.title, 'md')}<div><strong>${esc(x.title)}</strong><span class="muted small">${esc([consoleOf(x), x.edition].filter(Boolean).join(' · '))}</span>
         <span>${hasValue(x) ? `<b>${fmtEuro.format(x.value)}</b> · ` : ''}${valueTag(x)}</span></div></div>
+      <div class="copy-box"><span class="copy-label">Per cercarlo su eBay</span><span class="copy-text" id="copy-text">${esc([x.title, consoleOf(x) === NO_CONSOLE ? '' : consoleOf(x)].filter(Boolean).join(' '))}</span>
+        <button type="button" class="btn small" data-copy-title>Copia</button></div>
       <label>La tua stima in euro
         <input name="worth" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 25" value="${hasValue(x) ? String(x.value).replace('.', ',') : ''}"></label>
       <p class="muted small">Il valore resta una stima personale. Accanto viene salvata la data di oggi, così fra ${Math.round(STALE_DAYS / 30)} mesi il gioco torna tra quelli da aggiornare.</p>
@@ -2494,7 +2591,8 @@
       state.collection = [];
       state.hardware = [];
       state.goals = [];
-      state.editingGoal = null;
+      state.goalYear = {};
+      state.goalDraft = null;
       state.importSel = new Map();
       state.search = '';
       state.statusFilter = '';
@@ -2815,9 +2913,28 @@
 
     document.addEventListener('click', (e) => {
       const goalEdit = e.target.closest('[data-goal-edit]');
-      if (goalEdit) { state.editingGoal = goalEdit.dataset.goalEdit; refreshGoals(); setTimeout(() => $(`[data-goal-form="${state.editingGoal}"] input`)?.focus(), 30); return; }
-      if (e.target.closest('[data-goal-cancel]')) { state.editingGoal = null; refreshGoals(); return; }
-      if (e.target.closest('[data-goal-remove]')) { const f = e.target.closest('[data-goal-form]'); if (f) saveGoal(f.dataset.goalForm, null); return; }
+      if (goalEdit) { state.goalDraft = null; openGoalDialog(goalEdit.dataset.goalEdit); return; }
+      const goalYearBtn = e.target.closest('[data-goal-year]');
+      if (goalYearBtn) { const [sec, y] = goalYearBtn.dataset.goalYear.split(':'); state.goalYear[sec] = +y; refreshGoals(); return; }
+      const goalTog = e.target.closest('[data-goal-toggle]');
+      if (goalTog) { const [sec, i] = goalTog.dataset.goalToggle.split(':'); goalToggle(sec, +i); return; }
+      const goalMore = e.target.closest('[data-goal-more]');
+      if (goalMore) { state.goalOpen = { ...(state.goalOpen || {}), [goalMore.dataset.goalMore]: !state.goalOpen?.[goalMore.dataset.goalMore] }; refreshGoals(); return; }
+      if (state.goalDraft && e.target.closest('#goal-dialog')) {
+        const dr = state.goalDraft;
+        const add = e.target.closest('[data-goal-add]');
+        if (add) { goalDraftFromForm(); dr.items.push({ title: add.dataset.goalAdd, cover: add.dataset.cover || '' }); openGoalDialog(dr.section, dr.year); return; }
+        const del = e.target.closest('[data-goal-del]');
+        if (del) { goalDraftFromForm(); dr.items.splice(+del.dataset.goalDel, 1); openGoalDialog(dr.section, dr.year); return; }
+        if (e.target.closest('[data-goal-new]')) {
+          const inp = $('#goal-form').elements.newTitle; const t = inp.value.trim();
+          if (!t) { inp.focus(); return; }
+          goalDraftFromForm();
+          if (!dr.items.some((x) => goalNorm(x.title) === goalNorm(t))) dr.items.push({ title: t, cover: '' });
+          openGoalDialog(dr.section, dr.year); setTimeout(() => $('#goal-form').elements.newTitle.focus(), 30); return;
+        }
+        if (e.target.closest('[data-goal-clear]')) { goalDraftFromForm(); dr.number = null; dr.items = []; openGoalDialog(dr.section, dr.year); return; }
+      }
       const secToggle = e.target.closest('[data-section-toggle]');
       if (secToggle) { toggleSection(secToggle.dataset.sectionToggle); return; }
       const act = e.target.closest('[data-action]');
@@ -2882,6 +2999,14 @@
         return;
       }
       if (e.target.closest('[data-value-skip]')) { nextValue(); return; }
+      const copyBtn = e.target.closest('[data-copy-title]');
+      if (copyBtn) {
+        const text = $('#copy-text').textContent;
+        const done = () => { copyBtn.textContent = 'Copiato ✓'; setTimeout(() => { copyBtn.textContent = 'Copia'; }, 1600); };
+        const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#copy-text')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch { toast('Tieni premuto sul nome per copiarlo', 'info'); } };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+        return;
+      }
       const fmtTab = e.target.closest('[data-coll-format]');
       if (fmtTab) { state.collFormat = fmtTab.dataset.collFormat; renderCollection(); return; }
       const collTab = e.target.closest('[data-coll-tab]');
@@ -2951,14 +3076,13 @@
     $('#splash').addEventListener('click', showSplash);
     $('#value-dialog').addEventListener('submit', submitValue);
     $('#value-dialog').addEventListener('close', () => { state.valueQueue = null; });
-    document.addEventListener('submit', (e) => {
-      const f = e.target.closest('[data-goal-form]');
-      if (!f) return;
-      e.preventDefault();
-      const n = parseInt(f.elements.goal.value, 10);
-      if (!Number.isFinite(n) || n < 1) { f.elements.goal.focus(); return; }
-      saveGoal(f.dataset.goalForm, Math.min(9999, n));
+    $('#goal-dialog').addEventListener('submit', submitGoalDialog);
+    $('#goal-dialog').addEventListener('change', (e) => {
+      if (e.target.name !== 'year' || !state.goalDraft) return;
+      const sec = state.goalDraft.section; state.goalDraft = null; openGoalDialog(sec, +e.target.value);
     });
+    $('#goal-dialog').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.name === 'newTitle') { e.preventDefault(); $('[data-goal-new]')?.click(); } });
+    $('#goal-dialog').addEventListener('close', () => { state.goalDraft = null; });
     $('#manage-profiles').addEventListener('click', () => { state.manageProfiles = !state.manageProfiles; renderProfiles(); });
     $('#profile-form').addEventListener('submit', submitProfile);
     $('#profile-form').addEventListener('change', (e) => { if (e.target.name === 'avatar') updateProfilePreview(); });
