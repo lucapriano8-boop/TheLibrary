@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, manga, libri, film e serie TV.">
-  <meta name="app-version" content="20261204-130834">
+  <meta name="app-version" content="20261204-135339">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261204-130834">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261204-130834">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204-130834">
-  <link rel="manifest" href="manifest.webmanifest?v=20261204-130834">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261204-135339">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261204-135339">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204-135339">
+  <link rel="manifest" href="manifest.webmanifest?v=20261204-135339">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261204-130834">
+  <link rel="stylesheet" href="css/style.css?v=20261204-135339">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261204-130834" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261204-135339" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -33,6 +33,9 @@
     </nav>
     <nav class="tabs" id="media-tabs" aria-label="Schede della sezione" hidden></nav>
     <div class="topbar-right">
+      <button type="button" class="search-btn" id="search-btn" title="Cerca" aria-label="Cerca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
       <a href="#impostazioni" class="settings-link" data-view="impostazioni" title="Impostazioni" aria-label="Impostazioni">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </a>
@@ -49,7 +52,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261204-130834" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261204-135339" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -136,7 +139,7 @@
     <!-- CLASSIFICA -->
     <section id="view-classifica" class="view" hidden>
       <div class="view-head">
-        <h1>Classifica generale</h1>
+        <h1>Classifica</h1>
         <button class="btn primary" data-action="add-game">+ Aggiungi gioco</button>
       </div>
       <div class="toolbar">
@@ -162,6 +165,7 @@
         </label>
         <button type="button" class="btn ghost fav-filter" id="fav-filter" aria-pressed="false" title="Mostra solo i preferiti">★ Preferiti</button>
       </div>
+      <div class="rank-chips" id="rank-chips"></div>
       <div class="table-wrap">
         <table class="ranking">
           <thead>
@@ -243,19 +247,15 @@
           <button class="btn primary" data-action="add-collection">+ Aggiungi</button>
         </div>
         <div class="segmented coll-section-tabs" role="tablist" aria-label="Sezione della collezione">
-          <button type="button" role="tab" data-coll-section="games" aria-selected="true">🎮 Videogiochi</button>
-          <button type="button" role="tab" data-coll-section="hardware" aria-selected="false">🕹️ Console</button>
+          <button type="button" role="tab" data-coll-section="games" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4zM8 10.5v3M6.5 12h3M15.5 11.5h.01M17.5 13h.01"/></svg> Videogiochi</button>
+          <button type="button" role="tab" data-coll-section="hardware" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14h4M15 10v4"/></svg> Console</button>
         </div>
         <div id="coll-games-pane">
-        <div class="segmented coll-format" role="tablist" aria-label="Formato">
-          <button type="button" role="tab" data-coll-format="" aria-selected="true">Tutti</button>
-          <button type="button" role="tab" data-coll-format="physical" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg> Fisici</button>
-          <button type="button" role="tab" data-coll-format="digital" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Digitali</button>
-        </div>
         <div class="coll-links">
           <a class="coll-shelf-link" id="coll-shelf-link" href="#collezione/scaffale" hidden></a>
           <a class="coll-values-link" id="coll-values-link" href="#collezione/valori" hidden></a>
         </div>
+        <div class="segmented coll-format" role="tablist" aria-label="Formato"></div>
         <div class="chip-row" id="coll-consoles"></div>
         <div id="coll-sections"></div>
         <div class="card empty-state" id="coll-empty" hidden>
@@ -519,7 +519,7 @@
   </dialog>
 
   <!-- MODALE: dettaglio gioco -->
-  <dialog id="detail-dialog" class="dialog">
+  <dialog id="detail-dialog" class="dialog detail-dialog">
     <div class="dialog-head">
       <h2 id="detail-title"></h2>
       <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
@@ -927,9 +927,9 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261204-130834"></script>
-  <script src="js/lookup.js?v=20261204-130834"></script>
-  <script src="js/media.js?v=20261204-130834"></script>
-  <script src="js/app.js?v=20261204-130834"></script>
+  <script src="js/storage.js?v=20261204-135339"></script>
+  <script src="js/lookup.js?v=20261204-135339"></script>
+  <script src="js/media.js?v=20261204-135339"></script>
+  <script src="js/app.js?v=20261204-135339"></script>
 </body>
 </html>

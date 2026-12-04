@@ -235,7 +235,7 @@ const Media = (() => {
 
   function head(title, sub, addLabel) {
     return `<div class="view-head">
-      <div class="m-head"><img class="m-logo" src="assets/sections/${cur.section}.svg" alt="" width="40" height="40"><div><h1>${title}</h1>${sub ? `<p class="muted small m-head-sub">${sub}</p>` : ''}</div></div>
+      <div class="m-head"><div><h1>${title}</h1>${sub ? `<p class="muted small m-head-sub">${sub}</p>` : ''}</div></div>
       ${addLabel ? `<button type="button" class="btn primary" data-m="add">+ ${addLabel}</button>` : ''}</div>`;
   }
 
