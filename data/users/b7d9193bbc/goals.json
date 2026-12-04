@@ -41,6 +41,20 @@
           "title": "Dragon Ball Full Color",
           "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZgLoOn9WutAPrHs9nTgUYWvsk3nDm2b6c8nj80j4yTPh8AhwkwBIZo-DP&s=10"
         }
+      ],
+      "books": [
+        {
+          "title": "Le due Torri",
+          "cover": "https://www.ibs.it/images/9788830105270_0_0_536_0_75.jpg"
+        },
+        {
+          "title": "Il ritorno del Re",
+          "cover": "https://www.libraccio.it/images/9788830105287_0_500_0_75.jpg"
+        },
+        {
+          "title": "Il conte di Montecristo",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-NOq9qMgMJa-3wZTgf-3gJtgsfgx2m_X1c3OwEGMJotPCW6jDuG19F3pp&s=10"
+        }
       ]
     }
   }
