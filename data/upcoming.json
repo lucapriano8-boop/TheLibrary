@@ -141,5 +141,16 @@
     "notes": "",
     "owned": "no",
     "createdAt": "2026-12-06T02:17:54.216Z"
+  },
+  {
+    "id": "dfef8d00-f590-4057-96e0-659c1fad7a33",
+    "title": "Fable",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg",
+    "console": "PS5",
+    "releaseDate": "2027-02-18",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "createdAt": "2026-12-06T02:18:02.388Z"
   }
 ]
