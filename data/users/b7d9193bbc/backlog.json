@@ -335,5 +335,15 @@
     "franchise": "",
     "releaseYear": null,
     "addedAt": "2026-11-17T21:16:35.748Z"
+  },
+  {
+    "id": "0a7cb07b-2905-4895-a7c9-59e4545af5a7",
+    "title": "LEGO Il Signore degli Anelli",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a0/Lego_Lord_of_the_Rings_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "addedAt": "2026-12-07T21:48:42.581Z"
   }
 ]
