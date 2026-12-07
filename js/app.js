@@ -141,11 +141,19 @@
   }
   const coverOf = (x) => x.cover || igdbCover(x.title);
 
+  // senza copertina: riquadro colorato (colore fisso per titolo) con il titolo intero; nelle copertine piccole le iniziali
+  const PH_TONES = 5;
+  function phTone(title) {
+    let h = 0;
+    for (const ch of title || '') h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    return h % PH_TONES;
+  }
+  const phInner = (title) => `<span class="ph-i">${esc(initials(title))}</span><span class="ph-t">${esc(title || '?')}</span>`;
   function coverHTML(url, title, cls = '', igdb = true) {
-    const ph = `<span class="cover ph ${cls}" aria-hidden="true">${esc(initials(title))}</span>`;
+    const ph = `<span class="cover ph ph-${phTone(title)} ${cls}" aria-hidden="true">${phInner(title)}</span>`;
     if (!url && igdb) url = igdbCover(title);
     if (!url) return ph;
-    return `<img class="cover ${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${esc(initials(title))}">`;
+    return `<img class="cover ${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${esc(initials(title))}" data-t="${esc(title || '')}">`;
   }
 
   function starButton(g) {
@@ -728,7 +736,7 @@
         ${STATUSES.map((s) => { const n = pool.filter((g) => g.status === s).length; return n ? `<button type="button" class="chip-btn" data-rank-status="${s}" aria-pressed="${state.statusFilter === s}"><i class="st-dot ${STATUS_DOT[s]}" aria-hidden="true"></i>${STATUS_PLURAL[s]} <span>${n}</span></button>` : ''; }).join('')}
       </div>`;
   }
-  const SORT_CHIPS = [['score', 'Voto'], ['title', 'Titolo'], ['hours', 'Ore'], ['playedYear', 'Anno giocato'], ['releaseYear', 'Uscita'], ['console', 'Console']];
+  const SORT_CHIPS = [['score', 'Voto'], ['title', 'Titolo'], ['hours', 'Ore'], ['playedYear', 'Anno giocato'], ['releaseYear', 'Uscita'], ['console', 'Console'], ['status', 'Stato']];
   const STATUS_DOT = { Platinato: 'd-plat', Completato: 'd-done', Giocato: 'd-played', Abbandonato: 'd-drop', [PLAYING]: 'd-playing', [UNRATED]: 'd-unrated' };
   const STATUS_PLURAL = { Platinato: 'Platinati', Completato: 'Completati', Giocato: 'Giocati', Abbandonato: 'Abbandonati' };
 
@@ -802,7 +810,7 @@
       lastYear = year;
       const released = isReleased(u);
       return `${header}
-        <li class="upcoming-item ${released ? 'released' : ''}">
+        <li class="upcoming-item row-edit ${released ? 'released' : ''}" data-row-edit="upcoming" data-id="${esc(u.id)}" tabindex="0" title="Tocca per modificare">
           ${u.cover ? coverHTML(u.cover, u.title, 'md') : `<div class="up-date">
             ${u.releaseDate
               ? `<span class="d">${Number(u.releaseDate.slice(8, 10))}</span><span class="m">${new Date(u.releaseDate + 'T00:00').toLocaleDateString('it-IT', { month: 'short' })}</span>`
@@ -818,7 +826,6 @@
             ${countdown(u) ? `<span class="countdown ${released ? 'done' : ''}">${esc(countdown(u))}</span>` : ''}
             <div class="up-actions">
               ${released ? `<button class="btn small" data-action="promote" data-id="${esc(u.id)}" title="Sposta nella libreria">+ Libreria</button>` : ''}
-              <button class="btn ghost small" data-action="edit-upcoming" data-id="${esc(u.id)}">Modifica</button>
             </div>
           </div>
         </li>`;
@@ -1118,7 +1125,7 @@
     $('#backlog-list').innerHTML = list.map((b) => {
       const chips = timeChips(b);
       return `
-        <li class="backlog-item">
+        <li class="backlog-item row-edit" data-row-edit="backlog" data-id="${esc(b.id)}" tabindex="0" title="Tocca per modificare">
           ${coverHTML(b.cover, b.title, 'md')}
           <div class="up-main">
             <div class="up-title">${esc(b.title)}</div>
@@ -1131,7 +1138,6 @@
             <div class="up-actions">
               <button class="btn small primary" data-action="play-backlog" data-id="${esc(b.id)}" title="${b.started ? 'Riprendi a giocarlo' : 'Inizia a giocarlo'}: va tra i giochi in corso">▶ ${b.started ? 'Riprendi' : 'Inizia'}</button>
               <button class="btn small" data-action="start-backlog" data-id="${esc(b.id)}" title="L'hai già finito? Spostalo nella libreria">✔ Giocato</button>
-              <button class="btn ghost small" data-action="edit-backlog" data-id="${esc(b.id)}">Modifica</button>
             </div>
           </div>
         </li>`;
@@ -2638,8 +2644,12 @@
 
   function updateProfileChip() {
     const chip = $('#profile-chip');
-    if (!state.profile) { chip.hidden = true; return; }
+    // con un profilo scelto le impostazioni sono nel menu dell'avatar
+    $$('.settings-link, .tabs [data-view="impostazioni"]').forEach((a) => { a.hidden = Boolean(state.profile); });
+    if (!state.profile) { chip.hidden = true; closeAvatarMenu(); return; }
     chip.hidden = false;
+    $('#am-avatar').src = avatarUrl(state.profile.avatar);
+    $('#am-name').textContent = state.profile.name;
     $('img', chip).src = avatarUrl(state.profile.avatar);
     $('.chip-name', chip).textContent = state.profile.name;
     $('#home-title').textContent = `Libreria di ${state.profile.name}`;
@@ -3148,8 +3158,9 @@
       if (img.tagName === 'IMG' && img.closest('.csl-covers')) { img.remove(); return; }
       if (img.tagName === 'IMG' && img.classList.contains('cover')) {
         const span = document.createElement('span');
-        span.className = img.className + ' ph';
-        span.textContent = img.dataset.ph || '?';
+        const t = img.dataset.t || '';
+        span.className = `${img.className} ph ph-${phTone(t)}`;
+        if (t) span.innerHTML = phInner(t); else span.textContent = img.dataset.ph || '?';
         img.replaceWith(span);
       }
     }, true);
@@ -3640,6 +3651,55 @@
     updateCoverPreview('upcoming');
   }
 
+  // ---------- menu dell'avatar: cambia profilo, impostazioni, note legali ----------
+  function openAvatarMenu() {
+    const m = $('#avatar-menu');
+    m.hidden = false;
+    $('#profile-chip').setAttribute('aria-expanded', 'true');
+    $('[role="menuitem"]', m).focus();
+  }
+  function closeAvatarMenu() {
+    const m = $('#avatar-menu');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    $('#profile-chip').setAttribute('aria-expanded', 'false');
+  }
+  function setupAvatarMenu() {
+    $('#profile-chip').addEventListener('click', (e) => {
+      e.preventDefault();
+      if ($('#avatar-menu').hidden) openAvatarMenu(); else closeAvatarMenu();
+    });
+    $('#avatar-menu').addEventListener('click', (e) => {
+      const it = e.target.closest('[role="menuitem"]');
+      if (!it) return;
+      closeAvatarMenu();
+      if (it.dataset.am === 'legal') openLegal();
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#avatar-menu, #profile-chip')) closeAvatarMenu(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#avatar-menu').hidden) { closeAvatarMenu(); $('#profile-chip').focus(); }
+    });
+    window.addEventListener('hashchange', closeAvatarMenu);
+  }
+
+  // Da giocare: toccando una riga (fuori dai pulsanti) si apre la modifica
+  function setupRowEdit() {
+    const open = (row) => {
+      const id = row.dataset.id;
+      if (row.dataset.rowEdit === 'upcoming') openUpcomingForm(state.upcoming.find((u) => u.id === id));
+      else openBacklogForm(state.backlog.find((b) => b.id === id));
+    };
+    $('#view-uscite').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-row-edit]');
+      if (!row || e.target.closest('button, a, input, select, label')) return;
+      open(row);
+    });
+    $('#view-uscite').addEventListener('keydown', (e) => {
+      const row = e.target.closest?.('[data-row-edit]');
+      if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(row); }
+    });
+  }
+
   // ---------- lente in alto: porta alla ricerca della sezione ----------
   const SEARCH_TAB = { manga: 'libreria', books: 'libreria', movies: 'classifica', series: 'classifica' };
   function openSearch() {
@@ -3747,6 +3807,8 @@
     setupChristmas();
     setupScrollToTop();
     setupFabScroll();
+    setupAvatarMenu();
+    setupRowEdit();
     // uscite: Invio o spazio su una riga aprono il gioco
     document.addEventListener('keydown', (e) => {
       const row = e.target.closest?.('.rel-row[data-rel]');

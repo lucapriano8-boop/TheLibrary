@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, manga, libri, film e serie TV.">
-  <meta name="app-version" content="20261207-133526">
+  <meta name="app-version" content="20261207-134455">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261207-133526">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261207-133526">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261207-133526">
-  <link rel="manifest" href="manifest.webmanifest?v=20261207-133526">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261207-134455">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261207-134455">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261207-134455">
+  <link rel="manifest" href="manifest.webmanifest?v=20261207-134455">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261207-133526">
+  <link rel="stylesheet" href="css/style.css?v=20261207-134455">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261207-133526" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261207-134455" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -40,10 +40,16 @@
       <a href="#impostazioni" class="settings-link" data-view="impostazioni" title="Impostazioni" aria-label="Impostazioni">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </a>
-      <a href="#profili" class="profile-chip" id="profile-chip" title="Cambia profilo" hidden>
+      <a href="#profili" class="profile-chip" id="profile-chip" title="Profilo e impostazioni" aria-haspopup="menu" aria-expanded="false" aria-controls="avatar-menu" hidden>
         <img src="assets/avatars/cavaliere.svg" alt="">
         <span class="chip-name"></span>
       </a>
+      <div class="avatar-menu" id="avatar-menu" role="menu" aria-label="Profilo" hidden>
+        <div class="am-head"><img id="am-avatar" src="assets/avatars/cavaliere.svg" alt=""><span><span class="muted small">Stai usando</span><strong id="am-name"></strong></span></div>
+        <a href="#profili" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>Cambia profilo</a>
+        <a href="#impostazioni" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Impostazioni</a>
+        <button type="button" role="menuitem" data-am="legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Note legali e fonti</button>
+      </div>
     </div>
     <nav class="section-bar" id="section-bar" aria-label="Sezioni della libreria" hidden></nav>
   </header>
@@ -53,7 +59,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261207-133526" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261207-134455" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -966,9 +972,9 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261207-133526"></script>
-  <script src="js/lookup.js?v=20261207-133526"></script>
-  <script src="js/media.js?v=20261207-133526"></script>
-  <script src="js/app.js?v=20261207-133526"></script>
+  <script src="js/storage.js?v=20261207-134455"></script>
+  <script src="js/lookup.js?v=20261207-134455"></script>
+  <script src="js/media.js?v=20261207-134455"></script>
+  <script src="js/app.js?v=20261207-134455"></script>
 </body>
 </html>
