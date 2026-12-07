@@ -60,11 +60,12 @@
     "title": "Final Fantasy VII Revelation",
     "cover": "https://upload.wikimedia.org/wikipedia/en/4/47/Final_Fantasy_VII_Revelation_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "console": "Ps5",
-    "releaseDate": "",
-    "releaseYear": null,
+    "releaseDate": "2027-04-07",
+    "releaseYear": 2027,
     "notes": "",
     "owned": "no",
-    "createdAt": "2026-11-16T12:52:19.755Z"
+    "createdAt": "2026-11-16T12:52:19.755Z",
+    "igdbId": 404721
   },
   {
     "id": "a2025460-4ef5-4ec9-8858-e867319059c5",
