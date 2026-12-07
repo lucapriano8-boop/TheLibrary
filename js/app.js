@@ -360,7 +360,8 @@
     return [...set].sort((a, b) => a - b);
   }
   function gamesGoalCtx() {
-    const fin = state.games.filter((g) => !isPlaying(g));
+    // i giochi "senza voto" (ore messe dalla collezione) non contano nell'anno
+    const fin = rankedPool();
     return {
       count: (y) => fin.filter((g) => g.playedYear === y).length,
       // i giochi aggiunti di recente al backlog per primi
@@ -489,7 +490,7 @@
 
   function yearCounts() {
     const counts = new Map();
-    finishedGames().forEach((x) => {
+    rankedPool().forEach((x) => {
       if (x.playedYear) counts.set(x.playedYear, (counts.get(x.playedYear) || 0) + 1);
     });
     if (!counts.size) return [];
@@ -621,6 +622,7 @@
       : '<li class="empty">Nessun gioco ancora. Premi “+ Aggiungi gioco”.</li>';
 
     renderWeek();
+    renderRecapPromo();
     const up = sortedUpcoming().filter((u) => !isReleased(u)).slice(0, 5);
     $('#home-upcoming').innerHTML = up.length
       ? up.map((u) => `
@@ -2199,7 +2201,8 @@
 
   // ---------- RIEPILOGO DELL'ANNO ----------
   function recapYears() {
-    const ys = new Set(finishedGames().map((g) => g.playedYear).filter(Boolean));
+    // riepilogo dell'anno: solo giochi finiti (i "senza voto" dalla collezione non contano)
+    const ys = new Set(rankedPool().map((g) => g.playedYear).filter(Boolean));
     ys.add(new Date().getFullYear());
     return [...ys].sort((a, b) => b - a);
   }
@@ -2208,15 +2211,15 @@
     const years = recapYears();
     if (!state.recapYear || !years.includes(state.recapYear)) {
       const cur = new Date().getFullYear();
-      state.recapYear = finishedGames().some((g) => g.playedYear === cur) ? cur : (years.find((y) => finishedGames().some((g) => g.playedYear === y)) || cur);
+      state.recapYear = rankedPool().some((g) => g.playedYear === cur) ? cur : (years.find((y) => rankedPool().some((g) => g.playedYear === y)) || cur);
     }
     const Y = state.recapYear;
     $('#recap-year').innerHTML = years.map((y) => `<option value="${y}" ${y === Y ? 'selected' : ''}>${y}</option>`).join('');
     $('#year-prev').disabled = years.indexOf(Y) === years.length - 1;
     $('#year-next').disabled = years.indexOf(Y) === 0;
 
-    const games = finishedGames().filter((g) => g.playedYear === Y);
-    const prev = finishedGames().filter((g) => g.playedYear === Y - 1);
+    const games = rankedPool().filter((g) => g.playedYear === Y);
+    const prev = rankedPool().filter((g) => g.playedYear === Y - 1);
     const el = $('#recap');
     if (!games.length) {
       el.innerHTML = `<div class="card empty-state"><div class="big-emoji">🎮</div><p>Nessun gioco finito nel ${Y}.</p>
@@ -2249,6 +2252,7 @@
       <div class="recap-hero">
         <img src="${avatarUrl(state.profile.avatar)}" alt="" class="recap-avatar">
         <div><div class="muted small">Il ${Y} di ${esc(state.profile.name)}</div><div class="recap-headline">${games.length} ${games.length === 1 ? 'gioco finito' : 'giochi finiti'}</div>${deltaTxt ? `<div class="muted small">${deltaTxt}</div>` : ''}</div>
+        <button type="button" class="btn primary recap-play" data-recap-year="${Y}">▶ Guarda il tuo ${Y}</button>
       </div>
 
       <div class="recap-tiles">
@@ -2589,7 +2593,7 @@
         const gl = Array.isArray(g.data) ? g.data : []; const bl = Array.isArray(b.data) ? b.data : [];
         games += gl.length;
         if (bl.length > 5) facts.push(`${u.name} ha ${bl.length} giochi nel backlog. Coraggio!`);
-        const done = gl.filter((x) => x.playedYear === year && x.status !== PLAYING).length;
+        const done = gl.filter((x) => x.playedYear === year && x.status !== PLAYING && x.status !== UNRATED).length;
         if (done > 1) facts.push(`${u.name}: già ${done} giochi finiti quest'anno`);
         const top = gl.filter((x) => x.score != null).sort((a, b2) => b2.score - a.score)[0];
         if (top) facts.push(`${u.name} ha dato ${top.score} a ${top.title}`);
@@ -3495,6 +3499,21 @@
     return changes;
   }
 
+  // ---------- HOME: "Il tuo anno è pronto" a dicembre (anno in corso) e a gennaio (anno appena finito) ----------
+  function renderRecapPromo() {
+    const card = $('#recap-promo');
+    if (!card) return;
+    const now = new Date();
+    const forced = new URLSearchParams(location.search).has('riepilogo');
+    const Y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+    card.hidden = !state.profile || !(forced || now.getMonth() === 11 || now.getMonth() === 0);
+    if (card.hidden) return;
+    card.dataset.recapYear = Y;
+    $('#recap-promo-title').textContent = `Il tuo ${Y} è pronto`;
+    const n = rankedPool().filter((g) => g.playedYear === Y).length + state.games.filter((g) => isPlaying(g) && g.playedYear === Y).length;
+    $('#recap-promo-sub').textContent = n ? `${n} ${n === 1 ? 'gioco' : 'giochi'} e tutte le tue sezioni, in poche schermate.` : 'Tutte le tue sezioni, in poche schermate.';
+  }
+
   // ---------- HOME: esce questa settimana / appena uscito ----------
   const fmtWeekLong = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' });
   function renderWeek() {
@@ -3751,6 +3770,8 @@
     scoreClass,
     goalCard: goalCardHTML,
     canWrite: () => Storage.canWrite(),
+    games: () => state.games,
+    goals: () => state.goals,
   };
 
   // ---------- NATALE: a dicembre il sito si decora da solo (per provarlo: ?natale nell'indirizzo) ----------
@@ -3809,6 +3830,7 @@
     setupFabScroll();
     setupAvatarMenu();
     setupRowEdit();
+    Recap.bind();
     // uscite: Invio o spazio su una riga aprono il gioco
     document.addEventListener('keydown', (e) => {
       const row = e.target.closest?.('.rel-row[data-rel]');

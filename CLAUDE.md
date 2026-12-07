@@ -21,6 +21,9 @@ Non serve per i commit dei soli dati.
 - `data/users.json` profili; ogni profilo ha `dir` con `games.json`, `upcoming.json`, `backlog.json`, `collection.json`
   (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `valueAt` data della stima `YYYY-MM-DD`, `gameId` facoltativo che collega un gioco della classifica)
   e `consoles.json` (console possedute: `name`, `model`, `image`, `value`, `notes`); le foto caricate stanno in `<dir>/images/`
+- `js/recap.js` riepilogo dell'anno a storie ("Il tuo 2026"): si apre dalla Home a dicembre/gennaio (o con `?riepilogo`) e dalle Statistiche;
+  usa le stesse regole degli obiettivi. I giochi "Giocato senza voto" (ore messe dalla collezione) non contano mai nei numeri dell'anno
+  (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
 - `js/media.js` sezioni Manga, Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
   `"own"`/`"read"`, i volumi assenti sono mancanti), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
