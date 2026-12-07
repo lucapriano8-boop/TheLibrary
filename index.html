@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, manga, libri, film e serie TV.">
-  <meta name="app-version" content="20261207-132422">
+  <meta name="app-version" content="20261207-133526">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261207-132422">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261207-132422">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261207-132422">
-  <link rel="manifest" href="manifest.webmanifest?v=20261207-132422">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261207-133526">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261207-133526">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261207-133526">
+  <link rel="manifest" href="manifest.webmanifest?v=20261207-133526">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261207-132422">
+  <link rel="stylesheet" href="css/style.css?v=20261207-133526">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261207-132422" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261207-133526" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -53,7 +53,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261207-132422" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261207-133526" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -88,6 +88,14 @@
         <div class="playing-list" id="playing-list"></div>
       </div>
 
+      <div class="card week-card" id="week-card" hidden>
+        <div class="card-head">
+          <h2 id="week-title">Esce questa settimana</h2>
+          <a href="#uscite" class="link">Le mie uscite →</a>
+        </div>
+        <div class="week-list" id="week-list"></div>
+      </div>
+
       <div class="stats">
         <div class="stat">
           <div class="stat-label">Voto medio</div>
@@ -119,7 +127,7 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <h2>Prossime uscite</h2>
+            <h2>Prossime uscite <a href="#uscite" class="chg-link" id="home-chg" hidden></a></h2>
             <a href="#uscite" class="link">Vedi tutte →</a>
           </div>
           <ol id="home-upcoming" class="mini-list"></ol>
@@ -204,6 +212,7 @@
         <h1>Giochi in uscita</h1>
         <button class="btn primary" data-action="add-upcoming">+ Aggiungi uscita</button>
       </div>
+      <div id="upcoming-changes"></div>
       <ol id="upcoming-list" class="upcoming-list"></ol>
       <p id="upcoming-empty" class="empty" hidden>Nessun gioco in uscita. Aggiungine uno!</p>
 
@@ -887,7 +896,7 @@
           <summary>Fonti dei dati</summary>
           <div class="legal-body">
             <p>Le informazioni sui giochi (sviluppatore, serie, genere, data di uscita) possono provenire da <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (dati liberi, CC0) e da <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).</p>
-            <p>La pagina “Uscite” usa i dati di <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a> (servizio di Twitch), per uso personale e non commerciale secondo i termini dell'API di IGDB e il Twitch Developer Services Agreement. I dati vengono aggiornati ogni notte e sostituiti, ogni gioco rimanda alla sua pagina su IGDB e le copertine sono mostrate tramite collegamento da IGDB, senza essere copiate.</p>
+            <p>La pagina “Uscite” usa i dati di <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a> (servizio di Twitch), per uso personale e non commerciale secondo i termini dell'API di IGDB e il Twitch Developer Services Agreement. I dati vengono aggiornati ogni notte e sostituiti, ogni gioco rimanda alla sua pagina su IGDB e le copertine sono mostrate tramite collegamento da IGDB, senza essere copiate. Da IGDB arrivano anche le nuove date delle tue uscite e le copertine dei giochi che ne sono senza, mostrate allo stesso modo.</p>
             <p>I tempi di gioco sono inseriti a mano dagli utenti; il sito offre solo un collegamento a HowLongToBeat.</p>
             <p>I <strong>valori in euro</strong> sono stime personali inserite a mano, puramente indicative: non sono quotazioni né offerte.</p>
           </div>
@@ -957,9 +966,9 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261207-132422"></script>
-  <script src="js/lookup.js?v=20261207-132422"></script>
-  <script src="js/media.js?v=20261207-132422"></script>
-  <script src="js/app.js?v=20261207-132422"></script>
+  <script src="js/storage.js?v=20261207-133526"></script>
+  <script src="js/lookup.js?v=20261207-133526"></script>
+  <script src="js/media.js?v=20261207-133526"></script>
+  <script src="js/app.js?v=20261207-133526"></script>
 </body>
 </html>

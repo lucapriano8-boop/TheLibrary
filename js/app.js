@@ -133,8 +133,17 @@
     return (title || '?').replace(/['’]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
   }
   // copertina del gioco, oppure un riquadro con le iniziali
-  function coverHTML(url, title, cls = '') {
+  // copertine mancanti: igdb-data/covers.json (azione notturna, tools/igdb_covers.py) ha l'immagine IGDB per titolo.
+  // Si mostra solo collegandosi a images.igdb.com: i dati del profilo non cambiano.
+  function igdbCover(title) {
+    const id = state.igdbCovers && Object.prototype.hasOwnProperty.call(state.igdbCovers, title) ? state.igdbCovers[title] : '';
+    return id ? `https://images.igdb.com/igdb/image/upload/t_cover_big/${encodeURIComponent(id)}.jpg` : '';
+  }
+  const coverOf = (x) => x.cover || igdbCover(x.title);
+
+  function coverHTML(url, title, cls = '', igdb = true) {
     const ph = `<span class="cover ph ${cls}" aria-hidden="true">${esc(initials(title))}</span>`;
+    if (!url && igdb) url = igdbCover(title);
     if (!url) return ph;
     return `<img class="cover ${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${esc(initials(title))}">`;
   }
@@ -287,6 +296,7 @@
   }
 
   function renderAll() {
+    if (!state.relBoot) { state.relBoot = true; loadReleases(); loadCovers(); }
     renderPlaying();
     renderStats();
     renderChart();
@@ -602,15 +612,19 @@
         </li>`).join('')
       : '<li class="empty">Nessun gioco ancora. Premi “+ Aggiungi gioco”.</li>';
 
+    renderWeek();
     const up = sortedUpcoming().filter((u) => !isReleased(u)).slice(0, 5);
     $('#home-upcoming').innerHTML = up.length
       ? up.map((u) => `
         <li class="mini-item">
           ${coverHTML(u.cover, u.title, 'xs')}
           <span class="mini-main"><span class="mini-title">${esc(u.title)}</span><span class="mini-sub">${esc(u.console || '')}</span></span>
-          <span class="mini-date">${esc(releaseLabel(u, true))}</span>
+          <span class="mini-date">${relChange(u) ? '<i class="chg-dot" title="Data cambiata su IGDB"></i>' : ''}${esc(releaseLabel(u, true))}</span>
         </li>`).join('')
       : '<li class="empty">Nessuna uscita in programma.</li>';
+    const nChg = state.upcoming.filter(relChange).length;
+    $('#home-chg').hidden = !nChg;
+    $('#home-chg').textContent = nChg === 1 ? '1 data cambiata' : `${nChg} date cambiate`;
 
     const bl = sortedBacklog('recent').slice(0, 4);
     $('#home-backlog').innerHTML = bl.length
@@ -780,6 +794,7 @@
 
   function renderUpcoming() {
     const list = sortedUpcoming();
+    const changed = new Set(renderRelChanges().map((c) => c.u.id));
     let lastYear = null;
     $('#upcoming-list').innerHTML = list.map((u) => {
       const year = u.releaseDate ? Number(u.releaseDate.slice(0, 4)) : u.releaseYear;
@@ -796,7 +811,7 @@
           <div class="up-main">
             <div class="up-title">${esc(u.title)}</div>
             <div class="up-sub">${esc([u.console, releaseLabel(u)].filter(Boolean).join(' · '))}</div>
-            <div class="buy-row">${ownedBadge(u, 'upcoming')}</div>
+            <div class="buy-row">${ownedBadge(u, 'upcoming')}${changed.has(u.id) ? '<span class="chg-chip">Data cambiata su IGDB</span>' : ''}</div>
             ${u.notes ? `<div class="up-notes">${esc(u.notes)}</div>` : ''}
           </div>
           <div class="up-side">
@@ -929,7 +944,7 @@
     };
     $('#detail-body').innerHTML = `
       <div class="detail-hero">
-        <div class="detail-hero-bg" aria-hidden="true">${g.cover ? `<img src="${esc(g.cover)}" alt="" referrerpolicy="no-referrer">` : ''}</div>
+        <div class="detail-hero-bg" aria-hidden="true">${coverOf(g) ? `<img src="${esc(coverOf(g))}" alt="" referrerpolicy="no-referrer">` : ''}</div>
         <button type="button" class="icon-btn detail-close" data-close aria-label="Chiudi">✕</button>
         <div class="detail-hero-main">
           ${coverHTML(g.cover, g.title, 'lg')}
@@ -996,6 +1011,7 @@
   // ---------- DIALOG: uscita ----------
   function openUpcomingForm(u = null) {
     state.editingUpcomingId = u ? u.id : null;
+    state.upcomingIgdbId = null;
     const f = $('#upcoming-form');
     f.reset();
     $('#upcoming-form-title').textContent = u ? 'Modifica uscita' : 'Aggiungi uscita';
@@ -1026,6 +1042,7 @@
       owned: f.owned.value || undefined,
     };
     const editingId = state.editingUpcomingId;
+    if (!editingId && state.upcomingIgdbId) data.igdbId = state.upcomingIgdbId;
     const prevOwned = editingId ? state.upcoming.find((x) => x.id === editingId)?.owned : undefined;
     setBusy(true, 'Salvataggio in corso…');
     try {
@@ -1385,8 +1402,8 @@
     const f = FORMATS[it.format] || FORMATS.physical;
     let h = 0; for (const ch of it.title || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const [a, b] = SHELF_PAL[h % SHELF_PAL.length];
-    const cover = it.cover
-      ? `<img class="shelf-cover" src="${esc(it.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-shelf-title="${esc(it.title)}" style="--a:${a};--b:${b}">`
+    const cover = coverOf(it)
+      ? `<img class="shelf-cover" src="${esc(coverOf(it))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-shelf-title="${esc(it.title)}" style="--a:${a};--b:${b}">`
       : `<span class="shelf-cover ph" style="--a:${a};--b:${b}">${esc(it.title)}</span>`;
     return `<button type="button" class="shelf-cell" data-coll-id="${esc(it.id)}" title="${esc(it.title)}" aria-label="${esc(it.title)} (${esc(consoleOf(it))}, ${f.label})">
       ${cover}<span class="shelf-dot ${f.cls}" aria-hidden="true"></span>${showConsole ? `<span class="shelf-console">${esc(consoleOf(it))}</span>` : ''}</button>`;
@@ -1486,9 +1503,9 @@
       $('#coll-values-link').hidden = phys.length === 0;
       $('#coll-values-link').innerHTML = `<span class="cvl-k">Valori</span><strong>${fmtEuro.format(phys.reduce((a, x) => a + (hasValue(x) ? x.value : 0), 0))}</strong>
         <span class="cvl-sub">${toDo ? `${toDo} da aggiornare` : 'Tutti aggiornati'}</span>`;
-      const withCover = all.filter((x) => x.cover).slice(-5).reverse();
+      const withCover = all.filter(coverOf).slice(-5).reverse();
       $('#coll-shelf-link').hidden = all.length === 0;
-      $('#coll-shelf-link').innerHTML = `<span class="csl-covers" aria-hidden="true">${withCover.map((x) => `<img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>
+      $('#coll-shelf-link').innerHTML = `<span class="csl-covers" aria-hidden="true">${withCover.map((x) => `<img src="${esc(coverOf(x))}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</span>
         <span class="csl-text"><strong>Tutta la collezione</strong><span>${all.length} giochi sullo scaffale</span></span><span class="csl-go" aria-hidden="true">›</span>`;
       $('#coll-consoles').innerHTML = all.length ? groups.map((gr) => `<a class="chip-link" href="${consoleHash(gr.name)}">${esc(gr.name)} <span>${gr.items.length}</span></a>`).join('') : '';
       $('#coll-sections').innerHTML = groups.length
@@ -3016,6 +3033,10 @@
           state.pendingUpcomingToRemove = id;
           openGameForm(null, { title: u.title, cover: u.cover, console: u.console, releaseYear: u.releaseYear, playedYear: new Date().getFullYear(), status: 'Completato' });
         }
+        if (action === 'rel-apply') applyRelChange(id);
+        if (action === 'rel-skip') applyRelChange(id, true);
+        if (action === 'week-play') upcomingOut(id, true);
+        if (action === 'week-backlog') upcomingOut(id, false);
         return;
       }
       const sc = e.target.closest('[data-scroll]');
@@ -3352,7 +3373,7 @@
     const set = new Set([...state.games, ...state.collection].map((x) => platformOf(x.console)).filter(Boolean));
     return REL_PLATFORMS.filter((p) => set.has(p));
   }
-  const relInMine = (g) => state.upcoming.some((u) => sameGameKey(u.title) === sameGameKey(g.t));
+  const relInMine = (g) => state.upcoming.some((u) => u.igdbId === g.id || sameGameKey(u.title) === sameGameKey(g.t));
 
   async function loadReleases(force = false) {
     if (state.rel.loading || (!force && state.rel.data && Date.now() - state.rel.at < 30 * 60000)) return;
@@ -3372,6 +3393,150 @@
     } finally {
       state.rel.loading = false;
       renderReleases();
+      // le date di IGDB servono anche alle tue uscite e alla Home
+      renderUpcoming();
+      renderHomeLists();
+    }
+  }
+
+  async function loadCovers() {
+    const cfg = Storage.getConfig();
+    if (!cfg.owner || !cfg.repo) return;
+    try {
+      const url = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/igdb-data/covers.json`;
+      const res = await fetch(`${url}?t=${Math.floor(Date.now() / 600000)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || typeof data.covers !== 'object' || !data.covers) return;
+      state.igdbCovers = data.covers;
+      if (Object.keys(data.covers).length) renderAll();
+    } catch { /* senza covers.json restano le iniziali */ }
+  }
+
+  // ---------- LE MIE USCITE CONFRONTATE CON IGDB ----------
+  // un'uscita salvata si ritrova su IGDB per id (se aggiunta dalla pagina Uscite) o per titolo
+  function relFind(u) {
+    const games = state.rel.data?.games;
+    if (!games) return null;
+    if (u.igdbId) { const g = games.find((x) => x.id === u.igdbId); if (g) return g; }
+    const k = sameGameKey(u.title);
+    return games.find((x) => sameGameKey(x.t) === k) || null;
+  }
+  // data su IGDB per la console dell'uscita (se IGDB non ha quella console, la prima uscita)
+  function relWhen(g, u) {
+    const plat = platformOf(u.console);
+    const pd = plat && g.dates.find((x) => x.p === plat);
+    const d = (pd ? pd.d : g.d) || '';
+    return { date: d, year: d ? Number(d.slice(0, 4)) : (g.y || null) };
+  }
+  const upKey = (x) => x.releaseDate || `${x.releaseYear || 9999}-99-99`;
+  // cambio di data rispetto a IGDB, o null. Con il solo anno su IGDB conta solo un rinvio all'anno dopo.
+  function relChange(u) {
+    if (isReleased(u)) return null;
+    const g = relFind(u);
+    if (!g) return null;
+    const w = relWhen(g, u);
+    let changed = false;
+    if (w.date) changed = w.date !== u.releaseDate;
+    else if (w.year) changed = u.releaseDate ? Number(u.releaseDate.slice(0, 4)) < w.year : u.releaseYear !== w.year;
+    if (!changed) return null;
+    const sig = w.date || String(w.year);
+    if (u.igdbSkip === sig) return null;
+    const next = { releaseDate: w.date, releaseYear: w.year };
+    const kind = !u.releaseDate && (!u.releaseYear || (w.date && w.year === u.releaseYear)) ? 'Data annunciata' : upKey(next) > upKey(u) ? 'Rinviato' : 'Anticipato';
+    return { u, g, ...w, sig, kind, next };
+  }
+
+  async function applyRelChange(id, skip = false) {
+    const u = state.upcoming.find((x) => x.id === id);
+    const c = u && relChange(u);
+    if (!c || state.busy) return;
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
+    setBusy(true, skip ? 'Salvataggio in corso…' : 'Aggiorno la data…');
+    try {
+      const patch = skip ? { igdbId: c.g.id, igdbSkip: c.sig } : { releaseDate: c.date, releaseYear: c.year, igdbId: c.g.id, igdbSkip: undefined };
+      state.upcoming = await save('upcoming', (list) => list.map((x) => (x.id === id ? { ...x, ...patch } : x)),
+        `${skip ? 'Ignorata la nuova data' : 'Data aggiornata da IGDB'}: ${u.title}`);
+      renderAll();
+      toast(skip ? 'Ok, tengo la tua data' : `Nuova data per “${u.title}”: ${releaseLabel(c.next, true)} ✔`);
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function renderRelChanges() {
+    const box = $('#upcoming-changes');
+    if (!box) return [];
+    const changes = sortedUpcoming().map(relChange).filter(Boolean);
+    box.innerHTML = changes.length ? `<div class="card rel-changes">
+      <div class="card-head"><h2>${changes.length === 1 ? 'Una data è cambiata' : `${changes.length} date sono cambiate`}</h2></div>
+      <ul class="rc-list">${changes.map((c) => `<li class="rc-row">
+        ${coverHTML(c.u.cover, c.u.title, 'sm')}
+        <span class="rc-main"><span class="rc-kind">${esc(c.kind)}</span><span class="rc-t">${esc(c.u.title)}</span>
+          <span class="rc-when">${c.u.releaseDate || c.u.releaseYear ? `<s>${esc(releaseLabel(c.u, true))}</s> → ` : ''}<strong>${esc(releaseLabel(c.next, true))}</strong>${platformOf(c.u.console) ? ` <span class="muted">su ${esc(platformOf(c.u.console))}</span>` : ''}</span></span>
+        <span class="rc-act"><button type="button" class="btn small primary" data-action="rel-apply" data-id="${esc(c.u.id)}">Aggiorna</button>
+          <button type="button" class="btn ghost small" data-action="rel-skip" data-id="${esc(c.u.id)}">Ignora</button></span>
+      </li>`).join('')}</ul>
+      <p class="muted small rc-src">Date da <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>, controllate ogni notte.</p>
+    </div>` : '';
+    return changes;
+  }
+
+  // ---------- HOME: esce questa settimana / appena uscito ----------
+  const fmtWeekLong = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' });
+  function renderWeek() {
+    const card = $('#week-card');
+    if (!card) return;
+    const items = sortedUpcoming().filter((u) => u.releaseDate && daysUntil(u.releaseDate) <= 7 && daysUntil(u.releaseDate) >= -14);
+    card.hidden = items.length === 0;
+    if (!items.length) return;
+    const out = items.filter((u) => daysUntil(u.releaseDate) <= 0).length;
+    $('#week-title').textContent = out === 0 ? 'Esce questa settimana' : out === items.length ? (out === 1 ? 'Appena uscito' : 'Appena usciti') : 'Uscite di questi giorni';
+    $('#week-list').innerHTML = items.map((u) => {
+      const n = daysUntil(u.releaseDate);
+      const when = n > 1 ? `${cap(fmtWeekLong.format(relDate(u.releaseDate)))} · tra ${n} giorni` : n === 1 ? 'Domani' : n === 0 ? 'Esce oggi' : n === -1 ? 'Uscito ieri' : `Uscito ${-n} giorni fa`;
+      return `<div class="week-row${n <= 0 ? ' out' : ''}">
+        <button type="button" class="week-cov" data-action="edit-upcoming" data-id="${esc(u.id)}" aria-label="Modifica ${esc(u.title)}">${coverHTML(u.cover, u.title, 'md')}</button>
+        <div class="week-main"><span class="week-when">${esc(when)}</span><span class="week-t">${esc(u.title)}</span>
+          ${u.console ? `<span class="week-s">${esc(u.console)}</span>` : ''}
+          <div class="week-act">${n <= 0
+            ? `<button type="button" class="btn small primary" data-action="week-play" data-id="${esc(u.id)}">▶ Inizia a giocarlo</button><button type="button" class="btn small" data-action="week-backlog" data-id="${esc(u.id)}">Mettilo nel backlog</button>`
+            : ownedBadge(u, 'upcoming')}</div></div>
+      </div>`;
+    }).join('');
+  }
+
+  // un gioco uscito lascia le uscite e va tra i giochi in corso o nel backlog
+  async function upcomingOut(id, play) {
+    const u = state.upcoming.find((x) => x.id === id);
+    if (!u || state.busy) return;
+    if (!Storage.canWrite()) { toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
+    setBusy(true, play ? 'Lo metto tra i giochi in corso…' : 'Lo metto nel backlog…');
+    try {
+      const now = new Date().toISOString();
+      if (play) {
+        const game = {
+          id: uid(), title: u.title, cover: u.cover || '', developer: '', genre: '', franchise: '', console: u.console || '',
+          score: null, hours: null, status: PLAYING, releaseYear: u.releaseYear ?? null, playedYear: new Date().getFullYear(),
+          review: '', startedAt: todayISO(), createdAt: now, updatedAt: now,
+        };
+        state.games = await save('games', (list) => { list.push(game); return list; }, `Iniziato: ${u.title}`);
+      } else {
+        const item = {
+          id: uid(), title: u.title, cover: u.cover || '', console: u.console || '', notes: u.notes || '',
+          owned: !u.owned || u.owned === 'no' ? 'no' : 'yes', time: null, releaseYear: u.releaseYear ?? null, addedAt: now,
+        };
+        state.backlog = await save('backlog', (list) => { list.push(item); return list; }, `Dalle uscite al backlog: ${u.title}`);
+      }
+      state.upcoming = await save('upcoming', (list) => list.filter((x) => x.id !== id), `Uscito: ${u.title}`);
+      renderAll();
+      toast(play ? `“${u.title}” è tra i giochi in corso. Buon divertimento! 🎮` : `“${u.title}” è nel backlog ✔`);
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -3464,6 +3629,7 @@
     const date = (g.dates.find((x) => x.p === plat) || {}).d || g.d || '';
     if ($('#release-dialog').open) $('#release-dialog').close();
     openUpcomingForm();
+    state.upcomingIgdbId = g.id;
     const f = $('#upcoming-form').elements;
     f.title.value = g.t;
     f.cover.value = relCover(g.cover, 'cover_big');
@@ -3521,7 +3687,7 @@
     toast,
     esc,
     uid,
-    coverHTML,
+    coverHTML: (url, title, cls) => coverHTML(url, title, cls, false),
     scoreClass,
     goalCard: goalCardHTML,
     canWrite: () => Storage.canWrite(),

@@ -37,3 +37,6 @@ Non serve per i commit dei soli dati.
 - Pagina "Uscite" (`#calendario`): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
   `releases.json` nel branch `igdb-data` (un commit, sovrascritto); il sito lo legge da raw.githubusercontent.com. Uso non commerciale:
   chiave solo nei segreti `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET`, fonte IGDB.com sempre visibile, link a IGDB per ogni gioco
+- Stessa azione: `tools/igdb_covers.py` scrive `covers.json` (titolo → id immagine IGDB) per i giochi senza copertina; il sito le usa come
+  ripiego in `coverHTML` (solo giochi). Le uscite in `upcoming.json` possono avere `igdbId` e `igdbSkip` (data IGDB ignorata a mano):
+  il sito confronta le date con IGDB e avvisa se cambiano; in Home il riquadro "Esce questa settimana"

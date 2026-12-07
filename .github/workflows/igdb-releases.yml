@@ -1,6 +1,7 @@
 # Ogni notte scarica da IGDB le uscite dei prossimi 12 mesi e le salva nel branch `igdb-data`
 # (un solo commit, sovrascritto ogni volta: nessuna copia vecchia resta in giro).
-# La pagina "Uscite" del sito legge igdb-data/releases.json.
+# La pagina "Uscite" del sito legge igdb-data/releases.json; covers.json ha le copertine IGDB
+# dei giochi che nel sito ne sono senza (tools/igdb_covers.py, i file in data/ non vengono modificati).
 # Servono i segreti della repository TWITCH_CLIENT_ID e TWITCH_CLIENT_SECRET (vedi README).
 name: Uscite da IGDB
 
@@ -30,16 +31,23 @@ jobs:
         if: env.TWITCH_CLIENT_ID != '' && env.TWITCH_CLIENT_SECRET != ''
         run: python3 tools/igdb_releases.py out/releases.json
 
+      - name: Cerca su IGDB le copertine mancanti
+        if: env.TWITCH_CLIENT_ID != '' && env.TWITCH_CLIENT_SECRET != ''
+        run: |
+          git fetch -q --depth=1 origin igdb-data && git show FETCH_HEAD:covers.json > prev-covers.json 2>/dev/null || true
+          python3 tools/igdb_covers.py out/covers.json prev-covers.json || echo "::warning::Copertine da IGDB non aggiornate."
+
       - name: Salva nel branch igdb-data
         if: env.TWITCH_CLIENT_ID != '' && env.TWITCH_CLIENT_SECRET != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd out
-          printf 'Uscite dei videogiochi per la pagina "Uscite" del sito.\nDati da IGDB.com (https://www.igdb.com), aggiornati ogni notte.\n' > README.md
+          printf 'Uscite dei videogiochi (releases.json) e copertine mancanti (covers.json) per il sito.\nDati da IGDB.com (https://www.igdb.com), aggiornati ogni notte.\n' > README.md
           git init -q -b igdb-data
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add releases.json README.md
+          if [ -f covers.json ]; then git add covers.json; fi
           git commit -q -m "Uscite da IGDB $(date -u +%Y-%m-%d)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" igdb-data
