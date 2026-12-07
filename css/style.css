@@ -1620,3 +1620,7 @@ body[data-view="calendario"] .fab { display: none; }
   .bottom-nav#games-nav { grid-template-columns: repeat(6, 1fr); }
   .bottom-nav a { font-size: .6rem; }
 }
+
+/* uscite: ricerca */
+.rel-toolbar { display: block; margin: 0 0 16px; }
+.rel-toolbar input { width: 100%; }
