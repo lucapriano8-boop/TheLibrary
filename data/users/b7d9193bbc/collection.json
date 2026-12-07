@@ -1804,5 +1804,16 @@
     "notes": "",
     "addedAt": "2026-11-17T21:00:13.635Z",
     "gameId": "d191ec40-e1d3-424d-b9f3-b613119b4cfb"
+  },
+  {
+    "id": "9882925f-9ebc-44d5-9ddd-6dee7d975979",
+    "title": "LEGO Il Signore degli Anelli",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a0/Lego_Lord_of_the_Rings_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-07T21:48:39.722Z"
   }
 ]
