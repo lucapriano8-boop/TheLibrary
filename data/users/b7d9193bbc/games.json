@@ -1753,5 +1753,23 @@
     "review": "",
     "createdAt": "2026-11-20T09:17:09.418Z",
     "updatedAt": "2026-11-20T09:17:09.418Z"
+  },
+  {
+    "id": "fc2eef46-354a-4f20-9b0d-97ceda6b1b6b",
+    "title": "LEGO Il Signore degli Anelli",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a0/Lego_Lord_of_the_Rings_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": null,
+    "status": "In corso",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "startedAt": "2026-12-07",
+    "createdAt": "2026-12-07T21:48:52.519Z",
+    "updatedAt": "2026-12-07T21:48:52.519Z"
   }
 ]
