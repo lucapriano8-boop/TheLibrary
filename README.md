@@ -83,10 +83,13 @@ Il token resta salvato **solo nel browser di quel dispositivo**: su telefono e P
 ### 4. (Facoltativo) Uscite dei videogiochi da IGDB
 La pagina **Uscite** mostra i giochi in arrivo nei prossimi 12 mesi, presi da [IGDB.com](https://www.igdb.com).
 Ogni notte l'azione `.github/workflows/igdb-releases.yml` (script `tools/igdb_releases.py`) li scarica e li salva nel branch
-`igdb-data` (un solo commit, sovrascritto ogni volta); il sito legge `igdb-data/releases.json`. Per attivarla:
+`igdb-data` (un solo commit, sovrascritto ogni volta); il sito legge `igdb-data/releases.json`. Con gli stessi dati il sito avvisa
+quando cambia la data di un gioco in "Giochi in uscita" e in Home mostra i giochi che escono nella settimana. La stessa azione
+cerca su IGDB anche le copertine dei giochi che ne sono senza (`tools/igdb_covers.py`, file `igdb-data/covers.json`): il sito le
+mostra collegandosi a IGDB, i file in `data/` non vengono modificati. Per attivarla:
 
 1. Con un account Twitch con la verifica in due passaggi attiva, registra un'applicazione su [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps):
-   come OAuth Redirect URL scrivi `http://localhost`, Category a scelta, Client Type **Confidential**. Poi premi **New Secret**.
+   come OAuth Redirect URL scrivi `https://localhost`, Category a scelta, Client Type **Confidential**. Poi premi **New Secret**.
 2. Nella repository su GitHub: **Settings → Secrets and variables → Actions → New repository secret**, crea
    `TWITCH_CLIENT_ID` e `TWITCH_CLIENT_SECRET` con i valori dell'applicazione.
 3. In **Actions → Uscite da IGDB → Run workflow** fai partire il primo aggiornamento (poi va da solo ogni notte).
