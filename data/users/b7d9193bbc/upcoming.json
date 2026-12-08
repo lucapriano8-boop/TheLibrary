@@ -87,5 +87,17 @@
     "owned": "no",
     "igdbId": 381215,
     "createdAt": "2026-12-08T19:46:20.093Z"
+  },
+  {
+    "id": "08ec9fd0-adc4-4dce-8cc1-21ca0759feb6",
+    "title": "Divinity",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob0f1.jpg",
+    "console": "PC",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 381216,
+    "createdAt": "2026-12-08T21:20:38.464Z"
   }
 ]
