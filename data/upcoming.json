@@ -154,5 +154,17 @@
     "notes": "",
     "owned": "no",
     "createdAt": "2026-12-06T02:18:02.388Z"
+  },
+  {
+    "id": "971c61ee-bf3a-4a78-96c2-c19d78356841",
+    "title": "Ananta",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocrlo.jpg",
+    "console": "PS5",
+    "releaseDate": "2027-01-15",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 262712,
+    "createdAt": "2026-12-08T12:56:35.524Z"
   }
 ]
