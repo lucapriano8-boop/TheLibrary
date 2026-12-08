@@ -1,5 +1,15 @@
 [
   {
+    "id": "52d10480-5e8e-4623-935a-3a8d633e5ffc",
+    "title": "Le due Torri",
+    "cover": "https://www.ibs.it/images/9788830105270_0_0_536_0_75.jpg",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "read": false,
+    "notes": "",
+    "addedAt": "2026-12-08T19:48:05.388Z"
+  },
+  {
     "id": "b1acb6e4-2e29-4015-873e-5273af543d93",
     "title": "Harry Potter e la pietra filosofale",
     "cover": "https://www.salani.it/libri/harry-potter-e-la-pietra-filosofale-9788831003827/image_preview",
