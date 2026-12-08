@@ -3104,15 +3104,15 @@
     "genre": "Action-adventure",
     "franchise": "Grand Theft Auto",
     "console": "PS5",
-    "score": null,
-    "hours": 130,
-    "status": "In corso",
+    "score": 100,
+    "hours": 145,
+    "status": "Completato",
     "releaseYear": 2026,
     "playedYear": 2026,
     "review": "",
     "startedAt": "2026-11-19",
     "createdAt": "2026-11-19T10:25:29.237Z",
-    "updatedAt": "2026-12-07T20:06:30.166Z",
+    "updatedAt": "2026-12-08T22:40:41.520Z",
     "favorite": true
   }
 ]
