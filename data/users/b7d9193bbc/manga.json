@@ -143,10 +143,12 @@
     "notes": "",
     "vols": {
       "1": "read",
-      "2": "own"
+      "2": "own",
+      "3": "own"
     },
     "addedAt": "2026-11-20T09:25:39.368Z",
-    "updatedAt": "2026-11-20T10:31:08.090Z",
-    "pub": "ended"
+    "updatedAt": "2026-12-08T19:48:57.130Z",
+    "pub": "ended",
+    "readYears": {}
   }
 ]
