@@ -42,6 +42,18 @@
         {
           "title": "Grand Theft Auto VI",
           "cover": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Baldur's Gate 3",
+          "cover": "https://i.redd.it/m2lmw222h0ka1.png"
+        },
+        {
+          "title": "Call of Duty: Modern Warfare 3",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/Call_of_Duty_Modern_Warfare_3_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Resident Evil 3",
+          "cover": "https://www.everyeye.it/public/immagini/03122019/resident-evil-3-remake_notizia-4-3-2.png"
         }
       ],
       "manga": [
