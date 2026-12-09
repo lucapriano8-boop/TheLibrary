@@ -1849,9 +1849,22 @@ body[data-view="calendario"] .fab { display: none; }
   .band-tile .cover.ph .ph-t { font-size: .68rem; padding: 0 5px; }
 }
 
-.chart-span { margin: 0; max-width: none; flex: 0 0 auto; padding: 3px; }
+.chart-span { margin: 0 0 0 auto; max-width: none; flex: 0 0 auto; padding: 3px; }
 .chart-span button { padding: 5px 10px; font-size: .8rem; white-space: nowrap; }
-.chart-legend { display: flex; gap: 14px; font-size: .8rem; font-weight: 650; color: var(--text-2); margin: -4px 0 6px; }
+.chart-view { margin: 0; max-width: none; flex: 0 0 auto; padding: 3px; }
+.chart-view button { padding: 6px 11px; font-size: .82rem; white-space: nowrap; }
+.chart-sub { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: -2px 0 8px; }
+.chart-sub[hidden] { display: none; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; font-weight: 650; color: var(--text-2); }
+.sq-legend span::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: var(--sq); }
+.chart-squares { display: flex; flex-direction: column; gap: 7px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+.sq-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 26px; gap: 10px; align-items: start; }
+.sq-year { font-size: .82rem; font-weight: 800; line-height: 14px; font-variant-numeric: tabular-nums; }
+.sq-count { font-size: .82rem; font-weight: 900; text-align: right; line-height: 14px; font-variant-numeric: tabular-nums; }
+.sq-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+.sq-cells i { width: 14px; height: 14px; border-radius: 4px; background: var(--sq); }
+.sq-s { --sq: #2fbf71; } .sq-a { --sq: var(--tile-teal); } .sq-b { --sq: var(--tile-yellow); } .sq-c { --sq: var(--tile-pink); } .sq-n { --sq: var(--surface-2); }
+@media (max-width: 640px) { .sq-cells i { width: 12px; height: 12px; border-radius: 3px; } }
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .chart-legend .lg-bar::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
 .chart-legend .lg-line::before { content: ''; width: 16px; height: 3px; border-radius: 2px; background: var(--tile-pink); }

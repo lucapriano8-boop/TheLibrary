@@ -75,6 +75,8 @@
     editingBacklogId: null,
     backlogSort: 'recent',
     favOnly: false,
+    chartView: 'bars', // grafico della Home: 'bars' (giochi e ore) o 'squares' (un quadrato per gioco)
+    chartTable: false,
     rankView: 'bands', // 'bands' (fasce di voto) o 'list'
     bandsOpen: new Set(),
     backlogOwned: '',
@@ -529,13 +531,24 @@
     const tableEl = $('#chart-table');
     const spanEl = $('#chart-span');
     const recEl = $('#chart-records');
+    const sqEl = $('#chart-squares');
+    const sq = state.chartView === 'squares';
+    $$('[data-chart-view]').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.chartView === 'squares') === sq)));
+    $('#chart-sub-bars').hidden = sq || state.chartTable;
+    $('#chart-sub-squares').hidden = !sq || state.chartTable;
+    el.hidden = sq || state.chartTable;
+    sqEl.hidden = !sq || state.chartTable;
+    tableEl.hidden = !state.chartTable;
+    $('#chart-toggle').textContent = state.chartTable ? 'Mostra grafico' : 'Mostra tabella';
     if (!all.length) {
       el.innerHTML = '<p class="empty">Aggiungi dei giochi per vedere il grafico.</p>';
+      sqEl.innerHTML = el.innerHTML;
       tableEl.innerHTML = '';
       recEl.innerHTML = '';
       spanEl.hidden = true;
       return;
     }
+    renderSquares(all);
     const canCut = all.length > CHART_SPAN;
     if (state.chartSpan == null) state.chartSpan = window.matchMedia('(max-width: 640px)').matches ? 'short' : 'all';
     const short = canCut && state.chartSpan === 'short';
@@ -612,6 +625,21 @@
     }</tbody></table>`;
   }
 
+  // vista "Quadrati": un quadrato per gioco, colorato in base al voto, una riga per anno (dal più recente)
+  const sqTone = (s) => (s == null ? 'sq-n' : s >= 95 ? 'sq-s' : s >= 90 ? 'sq-a' : s >= 75 ? 'sq-b' : 'sq-c');
+  function renderSquares(all) {
+    const byYear = new Map();
+    rankedPool().forEach((g) => { if (g.playedYear) (byYear.get(g.playedYear) || byYear.set(g.playedYear, []).get(g.playedYear)).push(g); });
+    $('#chart-squares').innerHTML = all.slice().reverse().map(({ year }) => {
+      const games = (byYear.get(year) || []).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || collator.compare(a.title, b.title));
+      return `<div class="sq-row">
+        <span class="sq-year">${year}</span>
+        <div class="sq-cells" role="img" aria-label="${year}: ${games.length} ${games.length === 1 ? 'gioco' : 'giochi'}">${games.map((g) => `<i class="${sqTone(g.score)}" title="${esc(`${g.title} · ${g.score ?? '–'}`)}"></i>`).join('')}</div>
+        <span class="sq-count">${games.length || '–'}</span>
+      </div>`;
+    }).join('');
+  }
+
   function setupChartHover() {
     const tip = $('#tooltip');
     const chart = $('#chart');
@@ -645,13 +673,13 @@
       rw = setTimeout(() => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; renderChart(); } }, 150);
     });
     chart.addEventListener('mouseleave', () => { if (fromTouch()) return; tip.hidden = true; $$('.hit.on', chart).forEach((h) => h.classList.remove('on')); });
-    $('#chart-toggle').addEventListener('click', (e) => {
-      const tbl = $('#chart-table');
-      tbl.hidden = !tbl.hidden;
-      chart.hidden = !tbl.hidden;
-      $('.chart-legend').hidden = !tbl.hidden;
-      e.target.textContent = tbl.hidden ? 'Mostra tabella' : 'Mostra grafico';
-    });
+    $('#chart-toggle').addEventListener('click', () => { state.chartTable = !state.chartTable; renderChart(); });
+    $$('[data-chart-view]').forEach((b) => b.addEventListener('click', () => {
+      state.chartView = b.dataset.chartView;
+      state.chartTable = false;
+      try { localStorage.setItem('tgl-chart-view', state.chartView); } catch { /* ignore */ }
+      renderChart();
+    }));
     $('#chart-span').addEventListener('click', (e) => {
       const b = e.target.closest('[data-chart-span]');
       if (!b) return;
@@ -3975,6 +4003,10 @@
     try {
       const bs = localStorage.getItem('tgl-backlog-sort');
       if (bs) { state.backlogSort = bs; $('#backlog-sort').value = bs; }
+    } catch { /* ignore */ }
+    try {
+      const cv = localStorage.getItem('tgl-chart-view');
+      if (cv === 'bars' || cv === 'squares') state.chartView = cv;
     } catch { /* ignore */ }
     try {
       const rv = localStorage.getItem('tgl-rank-view');
