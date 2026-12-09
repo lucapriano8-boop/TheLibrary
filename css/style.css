@@ -1799,3 +1799,11 @@ body[data-view="calendario"] .fab { display: none; }
   .st-frame { width: 100vw; height: 100dvh; aspect-ratio: auto; border-radius: 0; }
   .recap-play { margin-left: 0; width: 100%; }
 }
+
+/* classifica su telefono: il testo si ferma prima della stellina; titolo fino a due righe, dettagli su una con "…" */
+@media (max-width: 640px) {
+  .ranking .title-text { flex: 1 1 auto; min-width: 0; }
+  .ranking td.c-title .t { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; overflow-wrap: anywhere; }
+  .ranking .sub-m { min-width: 0; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

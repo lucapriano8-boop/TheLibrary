@@ -703,7 +703,7 @@
       <tr class="clickable" data-id="${esc(g.id)}">
         <td class="c-rank">${ranks.get(g.id)}</td>
         <td class="c-title"><div class="title-cell">${coverHTML(g.cover, g.title, 'sm')}<div class="title-text"><span class="t">${esc(g.title)}${starButton(g)}</span><span class="sub">${esc([g.developer, g.genre].filter(Boolean).join(' · '))}</span>
-          <span class="sub-m"><i class="st-dot ${STATUS_DOT[g.status] || ''}" aria-hidden="true"></i>${esc([g.status, g.console, g.hours != null ? fmt1.format(g.hours) + ' h' : '', g.playedYear].filter(Boolean).join(' · '))}</span></div></div></td>
+          <span class="sub-m"><i class="st-dot ${STATUS_DOT[g.status] || ''}" title="${esc(g.status || '')}"></i><span class="sr-only">${esc(g.status ? g.status + ", " : "")}</span>${esc([g.console, g.hours != null ? fmt1.format(g.hours) + ' h' : '', g.playedYear].filter(Boolean).join(' · '))}</span></div></div></td>
         <td class="c-star">${starButton(g)}</td>
         <td data-label="Console">${esc(g.console || '—')}</td>
         <td data-label="Stato">${statusChip(g.status)}</td>
