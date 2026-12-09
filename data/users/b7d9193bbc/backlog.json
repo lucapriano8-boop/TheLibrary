@@ -326,7 +326,11 @@
     "console": "PC",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 18,
+      "extra": null,
+      "complete": null
+    },
     "started": true,
     "startedAt": "2026-11-17",
     "hours": 5,
