@@ -1763,13 +1763,13 @@
     "franchise": "",
     "console": "PC",
     "score": null,
-    "hours": null,
+    "hours": 1,
     "status": "In corso",
     "releaseYear": null,
     "playedYear": 2026,
     "review": "",
     "startedAt": "2026-12-07",
     "createdAt": "2026-12-07T21:48:52.519Z",
-    "updatedAt": "2026-12-07T21:48:52.519Z"
+    "updatedAt": "2026-12-09T09:33:00.989Z"
   }
 ]
