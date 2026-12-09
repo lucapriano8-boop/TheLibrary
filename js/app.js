@@ -75,6 +75,10 @@
     editingBacklogId: null,
     backlogSort: 'recent',
     favOnly: false,
+    chartView: 'bars', // grafico della Home: 'bars' (giochi e ore) o 'squares' (un quadrato per gioco)
+    chartTable: false,
+    rankView: 'bands', // 'bands' (fasce di voto) o 'list'
+    bandsOpen: new Set(),
     backlogOwned: '',
     collection: [],
     hardware: [],
@@ -490,15 +494,18 @@
 
   function yearCounts() {
     const counts = new Map();
+    const hours = new Map();
     rankedPool().forEach((x) => {
-      if (x.playedYear) counts.set(x.playedYear, (counts.get(x.playedYear) || 0) + 1);
+      if (!x.playedYear) return;
+      counts.set(x.playedYear, (counts.get(x.playedYear) || 0) + 1);
+      hours.set(x.playedYear, (hours.get(x.playedYear) || 0) + (Number(x.hours) || 0));
     });
     if (!counts.size) return [];
     const years = [...counts.keys()];
     const min = Math.min(...years);
     const max = Math.max(...years);
     const out = [];
-    for (let y = min; y <= max; y++) out.push({ year: y, count: counts.get(y) || 0 });
+    for (let y = min; y <= max; y++) out.push({ year: y, count: counts.get(y) || 0, hours: Math.round(hours.get(y) || 0) });
     return out;
   }
 
@@ -508,65 +515,129 @@
     return Math.ceil(v / step) * step;
   }
 
+  // massimo "tondo" per l'asse delle ore (divisibile in 4 tacche pulite)
+  function niceHours(v) {
+    if (v <= 0) return 1;
+    const mag = 10 ** Math.floor(Math.log10(v));
+    const n = v / mag;
+    return [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find((k) => n <= k) * mag;
+  }
+
+  // grafico della Home: barre = giochi (in corso e finiti) per anno, linea = ore di quei giochi
+  const CHART_SPAN = 6;
   function renderChart() {
     const all = yearCounts();
-    // sul telefono il grafico mostra solo gli ultimi 5 anni (la tabella li ha tutti)
-    const MOBILE_YEARS = 5;
-    const isPhone = window.matchMedia('(max-width: 640px)').matches;
-    const data = isPhone && all.length > MOBILE_YEARS ? all.slice(-MOBILE_YEARS) : all;
-    $('#chart-range').textContent = data.length < all.length ? `ultimi ${MOBILE_YEARS} anni` : '';
     const el = $('#chart');
     const tableEl = $('#chart-table');
-    if (!data.length) {
+    const spanEl = $('#chart-span');
+    const recEl = $('#chart-records');
+    const sqEl = $('#chart-squares');
+    const sq = state.chartView === 'squares';
+    $$('[data-chart-view]').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.chartView === 'squares') === sq)));
+    $('#chart-sub-bars').hidden = sq || state.chartTable;
+    $('#chart-sub-squares').hidden = !sq || state.chartTable;
+    el.hidden = sq || state.chartTable;
+    sqEl.hidden = !sq || state.chartTable;
+    tableEl.hidden = !state.chartTable;
+    $('#chart-toggle').textContent = state.chartTable ? 'Mostra grafico' : 'Mostra tabella';
+    if (!all.length) {
       el.innerHTML = '<p class="empty">Aggiungi dei giochi per vedere il grafico.</p>';
+      sqEl.innerHTML = el.innerHTML;
       tableEl.innerHTML = '';
+      recEl.innerHTML = '';
+      spanEl.hidden = true;
       return;
     }
+    renderSquares(all);
+    const canCut = all.length > CHART_SPAN;
+    if (state.chartSpan == null) state.chartSpan = window.matchMedia('(max-width: 640px)').matches ? 'short' : 'all';
+    const short = canCut && state.chartSpan === 'short';
+    spanEl.hidden = !canCut;
+    $$('[data-chart-span]', spanEl).forEach((b) => b.setAttribute('aria-selected', String((b.dataset.chartSpan === '6') === short)));
+    const data = short ? all.slice(-CHART_SPAN) : all;
+
     const W = Math.max(280, Math.round(el.clientWidth || 600));
-    const H = W < 480 ? 220 : 260, padL = 28, padR = 6, padT = 22, padB = 28;
+    const H = W < 480 ? 230 : 260, padL = 28, padR = 34, padT = 26, padB = 26;
     const iw = W - padL - padR, ih = H - padT - padB;
     const maxC = Math.max(...data.map((d) => d.count));
+    const maxH = Math.max(...data.map((d) => d.hours));
     const yMax = niceMax(maxC);
+    const hMax = niceHours(maxH * 1.08);
     const ticks = yMax <= 5 ? yMax : 4;
     const band = iw / data.length;
-    const bw = Math.max(4, Math.min(48, band * 0.62));
-    const r = Math.min(4, bw / 2);
+    const bw = Math.max(4, Math.min(44, band * 0.5));
+    const r = Math.min(6, bw / 2);
     const labelEvery = Math.ceil(data.length / Math.floor(iw / 36));
+    const few = data.length <= 8;
     const maxIdx = data.findIndex((d) => d.count === maxC);
+    const maxHIdx = data.findIndex((d) => d.hours === maxH);
+    const fmtH = (v) => (v >= 1000 ? `${fmt1.format(v / 1000)}k` : fmtInt.format(v));
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Giochi giocati per anno">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Giochi e ore per anno">`;
     for (let i = 0; i <= ticks; i++) {
       const v = (yMax / ticks) * i;
       const y = padT + ih - (v / yMax) * ih;
       svg += `<line class="grid" x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}"/>`;
       svg += `<text class="axis" x="${padL - 6}" y="${y + 4}" text-anchor="end">${fmtInt.format(v)}</text>`;
+      svg += `<text class="axis axis-h" x="${W - padR + 6}" y="${y + 4}">${fmtH((hMax / ticks) * i)}</text>`;
     }
+    const pts = [];
     data.forEach((d, i) => {
       const cx = padL + band * i + band / 2;
       const h = (d.count / yMax) * ih;
       const x = cx - bw / 2;
       const y = padT + ih - h;
       if (d.count > 0) {
-        // barra con angoli superiori arrotondati, ancorata alla base
         const rr = Math.min(r, h);
         svg += `<path class="bar" d="M${x},${y + h} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + bw - rr} Q${x + bw},${y} ${x + bw},${y + rr} V${y + h} Z"/>`;
       }
-      if (i === maxIdx) {
-        svg += `<text class="bar-label" x="${cx}" y="${y - 6}" text-anchor="middle">${d.count}</text>`;
+      if (d.count > 0 && (few || i === maxIdx)) {
+        // il numero sta alla base della barra se c'è spazio (lontano dalla linea delle ore), altrimenti sopra
+        const inside = h >= 22 && bw >= 18;
+        svg += `<text class="bar-label${inside ? ' in' : ''}" x="${cx}" y="${inside ? padT + ih - 7 : y - 5}" text-anchor="middle">${d.count}</text>`;
       }
-      if (i % labelEvery === 0 || i === data.length - 1) {
-        svg += `<text class="axis" x="${cx}" y="${H - 8}" text-anchor="middle">${d.year}</text>`;
+      if ((data.length - 1 - i) % labelEvery === 0) { // contando dall'ultimo anno, che resta sempre visibile
+        svg += `<text class="axis" x="${cx}" y="${H - 7}" text-anchor="middle">${d.year}</text>`;
       }
-      // area di hover più grande della barra
-      svg += `<rect class="hit" x="${padL + band * i}" y="${padT}" width="${band}" height="${ih}" data-year="${d.year}" data-count="${d.count}"/>`;
+      pts.push([cx, padT + ih - (d.hours / hMax) * ih, d]);
     });
     svg += `<line class="baseline" x1="${padL}" x2="${W - padR}" y1="${padT + ih}" y2="${padT + ih}"/>`;
+    svg += `<path class="hours-line" d="${pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}"/>`;
+    pts.forEach(([x, y, d], i) => {
+      svg += `<circle class="hours-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`;
+      if (d.hours > 0 && (few || i === maxHIdx)) svg += `<text class="hours-label" x="${x.toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="middle">${fmtInt.format(d.hours)} h</text>`;
+    });
+    data.forEach((d, i) => {
+      svg += `<rect class="hit" x="${padL + band * i}" y="${padT}" width="${band}" height="${ih}" data-year="${d.year}" data-count="${d.count}" data-hours="${d.hours}"/>`;
+    });
     svg += '</svg>';
     el.innerHTML = svg;
 
-    tableEl.innerHTML = `<table class="simple"><thead><tr><th>Anno</th><th class="num">Giochi</th></tr></thead><tbody>${
-      all.slice().reverse().map((d) => `<tr><td>${d.year}</td><td class="num">${d.count}</td></tr>`).join('')
+    // record di sempre (su tutti gli anni, non solo quelli mostrati)
+    const topC = all.reduce((a, d) => (d.count > a.count ? d : a), all[0]);
+    const topH = all.reduce((a, d) => (d.hours > a.hours ? d : a), all[0]);
+    recEl.innerHTML = all.length > 1 ? `
+      <div class="rec rec-games"><strong>${topC.year}</strong><span>l'anno con più giochi, ${topC.count}</span></div>
+      ${topH.hours ? `<div class="rec rec-hours"><strong>${topH.year}</strong><span>l'anno con più ore, ${fmtInt.format(topH.hours)}</span></div>` : ''}` : '';
+
+    tableEl.innerHTML = `<table class="simple"><thead><tr><th>Anno</th><th class="num">Giochi</th><th class="num">Ore</th></tr></thead><tbody>${
+      all.slice().reverse().map((d) => `<tr><td>${d.year}</td><td class="num">${d.count}</td><td class="num">${fmtInt.format(d.hours)}</td></tr>`).join('')
     }</tbody></table>`;
+  }
+
+  // vista "Quadrati": un quadrato per gioco, colorato in base al voto, una riga per anno (dal più recente)
+  const sqTone = (s) => (s == null ? 'sq-n' : s >= 95 ? 'sq-s' : s >= 90 ? 'sq-a' : s >= 75 ? 'sq-b' : 'sq-c');
+  function renderSquares(all) {
+    const byYear = new Map();
+    rankedPool().forEach((g) => { if (g.playedYear) (byYear.get(g.playedYear) || byYear.set(g.playedYear, []).get(g.playedYear)).push(g); });
+    $('#chart-squares').innerHTML = all.slice().reverse().map(({ year }) => {
+      const games = (byYear.get(year) || []).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || collator.compare(a.title, b.title));
+      return `<div class="sq-row">
+        <span class="sq-year">${year}</span>
+        <div class="sq-cells" role="img" aria-label="${year}: ${games.length} ${games.length === 1 ? 'gioco' : 'giochi'}">${games.map((g) => `<i class="${sqTone(g.score)}" title="${esc(`${g.title} · ${g.score ?? '–'}`)}"></i>`).join('')}</div>
+        <span class="sq-count">${games.length || '–'}</span>
+      </div>`;
+    }).join('');
   }
 
   function setupChartHover() {
@@ -578,7 +649,8 @@
       if (!t) { tip.hidden = true; return; }
       t.classList.add('on');
       const c = Number(t.dataset.count);
-      tip.innerHTML = `<strong>${t.dataset.year}</strong><br>${c} ${c === 1 ? 'gioco' : 'giochi'}`;
+      const hh = Number(t.dataset.hours);
+      tip.innerHTML = `<strong>${t.dataset.year}</strong><br>${c} ${c === 1 ? 'gioco' : 'giochi'}${hh ? ` · ${fmtInt.format(hh)} h` : ''}`;
       tip.hidden = false;
       const pt = e.touches ? e.touches[0] : e;
       const x = Math.min(window.innerWidth - tip.offsetWidth - 8, pt.clientX + 12);
@@ -601,11 +673,18 @@
       rw = setTimeout(() => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; renderChart(); } }, 150);
     });
     chart.addEventListener('mouseleave', () => { if (fromTouch()) return; tip.hidden = true; $$('.hit.on', chart).forEach((h) => h.classList.remove('on')); });
-    $('#chart-toggle').addEventListener('click', (e) => {
-      const tbl = $('#chart-table');
-      tbl.hidden = !tbl.hidden;
-      chart.hidden = !tbl.hidden;
-      e.target.textContent = tbl.hidden ? 'Mostra tabella' : 'Mostra grafico';
+    $('#chart-toggle').addEventListener('click', () => { state.chartTable = !state.chartTable; renderChart(); });
+    $$('[data-chart-view]').forEach((b) => b.addEventListener('click', () => {
+      state.chartView = b.dataset.chartView;
+      state.chartTable = false;
+      try { localStorage.setItem('tgl-chart-view', state.chartView); } catch { /* ignore */ }
+      renderChart();
+    }));
+    $('#chart-span').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-chart-span]');
+      if (!b) return;
+      state.chartSpan = b.dataset.chartSpan === '6' ? 'short' : 'all';
+      renderChart();
     });
   }
 
@@ -685,6 +764,52 @@
       </li>`).join('');
   }
 
+  // fasce di voto della vista "Fasce" (sotto il 75 le fasce sono unite: pochi giochi)
+  const RANK_BANDS = [
+    { min: 100, name: 'Capolavori', range: '100' },
+    { min: 95, name: 'Imperdibili', range: '95–99' },
+    { min: 90, name: 'Ottimi', range: '90–94' },
+    { min: 85, name: 'Molto buoni', range: '85–89' },
+    { min: 80, name: 'Buoni', range: '80–84' },
+    { min: 75, name: 'Discreti', range: '75–79' },
+    { min: 60, name: 'Così così', range: '60–74' },
+    { min: -Infinity, name: 'Bocciati', range: 'sotto 60' },
+  ];
+  const BAND_PREVIEW = 11; // giochi mostrati in una fascia chiusa (+ il riquadro "altri")
+
+  function renderBands(list, filtered) {
+    const groups = RANK_BANDS.map((b) => ({ ...b, games: [] }));
+    const none = { name: 'Senza voto', range: '–', games: [] };
+    list.forEach((g) => {
+      if (g.score == null) { none.games.push(g); return; }
+      groups.find((b) => g.score >= b.min).games.push(g);
+    });
+    const all = [...groups, none].filter((b) => b.games.length);
+    $('#ranking-bands').innerHTML = all.map((b) => {
+      const open = filtered || state.bandsOpen.has(b.name) || b.games.length <= BAND_PREVIEW + 1;
+      const shown = open ? b.games : b.games.slice(0, BAND_PREVIEW);
+      const more = b.games.length - shown.length;
+      const tone = b.min == null ? 'score-none' : scoreClass(Math.max(0, b.min));
+      return `<section class="band">
+        <header class="band-head">
+          <span class="band-range score ${tone}">${b.range}</span>
+          <h2>${b.name}</h2>
+          <span class="band-count">${b.games.length} ${b.games.length === 1 ? 'gioco' : 'giochi'}</span>
+          ${!filtered && state.bandsOpen.has(b.name) && b.games.length > BAND_PREVIEW + 1 ? `<button type="button" class="link band-less" data-band="${esc(b.name)}">Mostra meno</button>` : ''}
+        </header>
+        <div class="band-grid">
+          ${shown.map((g) => `<div class="band-tile clickable" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${esc(`${g.title}, voto ${g.score ?? 'nessuno'}${g.favorite ? ', preferito' : ''}`)}">
+            ${coverHTML(g.cover, g.title, 'fill')}
+            <span class="band-score">${g.score ?? '–'}</span>
+            ${g.favorite ? '<span class="band-fav" aria-hidden="true">★</span>' : ''}
+            <span class="band-title" aria-hidden="true">${esc(g.title)}</span>
+          </div>`).join('')}
+          ${more ? `<button type="button" class="band-more" data-band="${esc(b.name)}" aria-label="Mostra altri ${more} giochi: ${esc(b.name)}">+${more}</button>` : ''}
+        </div>
+      </section>`;
+    }).join('');
+  }
+
   function renderRanking() {
     const ranks = new Map(rankedGames().map(({ g, rank }) => [g.id, rank]));
     const q = state.search.trim().toLowerCase();
@@ -712,6 +837,16 @@
         <td class="num c-score"><span class="score ${scoreClass(g.score)}">${g.score ?? '–'}</span></td>
         <td class="c-meta">${statusChip(g.status)}<span>${esc([g.console, g.hours != null ? fmt1.format(g.hours) + ' h' : '', g.playedYear].filter(Boolean).join(' · '))}</span></td>
       </tr>`).join('');
+
+    const bands = state.rankView === 'bands';
+    $('#view-classifica').classList.toggle('bands-mode', bands);
+    $$('[data-rank-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.rankView === state.rankView)));
+    $('#ranking-bands').hidden = !bands || list.length === 0;
+    if (bands) {
+      // nelle fasce l'ordine è sempre per voto, poi per titolo
+      const byScore = list.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || collator.compare(a.title, b.title));
+      renderBands(byScore, Boolean(q || state.statusFilter || state.favOnly));
+    }
 
     const empty = $('#ranking-empty');
     empty.hidden = list.length > 0;
@@ -3116,6 +3251,20 @@
       const rankStatus = e.target.closest('[data-rank-status]');
       if (rankStatus) { state.statusFilter = rankStatus.dataset.rankStatus; $('#filter-status').value = state.statusFilter; renderRanking(); return; }
       if (e.target.closest('[data-rank-fav]')) { state.favOnly = !state.favOnly; renderRanking(); return; }
+      const rankView = e.target.closest('[data-rank-view]');
+      if (rankView) {
+        state.rankView = rankView.dataset.rankView;
+        try { localStorage.setItem('tgl-rank-view', state.rankView); } catch { /* ignore */ }
+        renderRanking();
+        return;
+      }
+      const bandBtn = e.target.closest('.band-more[data-band], .band-less[data-band]');
+      if (bandBtn) {
+        const n = bandBtn.dataset.band;
+        if (state.bandsOpen.has(n)) state.bandsOpen.delete(n); else state.bandsOpen.add(n);
+        renderRanking();
+        return;
+      }
       const quick = e.target.closest('[data-detail-act]');
       if (quick) { detailAction(quick.dataset.detailAct); return; }
       const favBtn = e.target.closest('[data-fav]');
@@ -3717,6 +3866,11 @@
       const row = e.target.closest?.('[data-row-edit]');
       if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(row); }
     });
+    // classifica a fasce: i riquadri si aprono anche da tastiera
+    $('#view-classifica').addEventListener('keydown', (e) => {
+      const tile = e.target.closest?.('.band-tile[data-id]');
+      if (tile && e.target === tile && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetail(tile.dataset.id); }
+    });
   }
 
   // ---------- lente in alto: porta alla ricerca della sezione ----------
@@ -3849,6 +4003,14 @@
     try {
       const bs = localStorage.getItem('tgl-backlog-sort');
       if (bs) { state.backlogSort = bs; $('#backlog-sort').value = bs; }
+    } catch { /* ignore */ }
+    try {
+      const cv = localStorage.getItem('tgl-chart-view');
+      if (cv === 'bars' || cv === 'squares') state.chartView = cv;
+    } catch { /* ignore */ }
+    try {
+      const rv = localStorage.getItem('tgl-rank-view');
+      if (rv === 'bands' || rv === 'list') state.rankView = rv;
     } catch { /* ignore */ }
     try {
       const s = JSON.parse(localStorage.getItem('tgl-sort') || 'null');

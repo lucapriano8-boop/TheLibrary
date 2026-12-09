@@ -33,6 +33,9 @@ Non serve per i commit dei soli dati.
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
   film `watchedYear` (o anno di `addedAt`), serie `finishedYear` (o anno di `updatedAt`)
+- Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella);
+  in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
+  stesse regole dei numeri dell'anno
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente
 - `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)

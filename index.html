@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, manga, libri, film e serie TV.">
-  <meta name="app-version" content="20261209-115007">
+  <meta name="app-version" content="20261209-155130">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261209-115007">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261209-115007">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261209-115007">
-  <link rel="manifest" href="manifest.webmanifest?v=20261209-115007">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261209-155130">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261209-155130">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261209-155130">
+  <link rel="manifest" href="manifest.webmanifest?v=20261209-155130">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261209-115007">
+  <link rel="stylesheet" href="css/style.css?v=20261209-155130">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261209-115007" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261209-155130" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -59,7 +59,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261209-115007" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261209-155130" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -131,11 +131,27 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-head">
-            <h2>Giochi giocati per anno <span class="chart-range muted" id="chart-range"></span></h2>
-            <button class="btn ghost small" id="chart-toggle">Mostra tabella</button>
+            <h2>Giochi per anno</h2>
+            <div class="segmented chart-view" role="tablist" aria-label="Tipo di grafico">
+              <button type="button" role="tab" data-chart-view="bars" aria-selected="true">Giochi e ore</button>
+              <button type="button" role="tab" data-chart-view="squares" aria-selected="false">Quadrati</button>
+            </div>
+          </div>
+          <div class="chart-sub" id="chart-sub-bars">
+            <div class="chart-legend" aria-hidden="true"><span class="lg-bar">giochi</span><span class="lg-line">ore</span></div>
+            <div class="segmented chart-span" id="chart-span" role="tablist" aria-label="Anni nel grafico" hidden>
+              <button type="button" role="tab" data-chart-span="6" aria-selected="true">6 anni</button>
+              <button type="button" role="tab" data-chart-span="all" aria-selected="false">Tutti</button>
+            </div>
+          </div>
+          <div class="chart-sub" id="chart-sub-squares" hidden>
+            <div class="chart-legend sq-legend" aria-label="Colore = voto"><span class="sq-s">95–100</span><span class="sq-a">90–94</span><span class="sq-b">75–89</span><span class="sq-c">sotto 75</span></div>
           </div>
           <div id="chart" class="chart"></div>
+          <div id="chart-squares" class="chart-squares" hidden></div>
           <div id="chart-table" class="chart-table" hidden></div>
+          <div class="chart-records" id="chart-records"></div>
+          <button class="btn ghost small chart-toggle" id="chart-toggle">Mostra tabella</button>
         </div>
         <div class="card">
           <div class="card-head">
@@ -166,9 +182,13 @@
         <h1>Classifica</h1>
         <button class="btn primary" data-action="add-game">+ Aggiungi gioco</button>
       </div>
+      <div class="segmented rank-view" role="tablist" aria-label="Vista della classifica">
+        <button type="button" role="tab" data-rank-view="bands" aria-selected="true">Fasce</button>
+        <button type="button" role="tab" data-rank-view="list" aria-selected="false">Lista</button>
+      </div>
       <div class="toolbar">
         <input type="search" id="search" placeholder="Cerca titolo, sviluppatore, franchise…" aria-label="Cerca">
-        <label class="select-wrap">
+        <label class="select-wrap sort-wrap">
           <span>Ordina per</span>
           <select id="sort-key">
             <option value="score">Voto</option>
@@ -206,6 +226,7 @@
           <tbody id="ranking-body"></tbody>
         </table>
       </div>
+      <div id="ranking-bands" class="rank-bands" hidden></div>
       <p id="ranking-empty" class="empty" hidden></p>
 
       <div class="card unrated-card" id="unrated-card" hidden>
@@ -236,7 +257,7 @@
         <button class="btn primary" data-action="add-backlog">+ Aggiungi al backlog</button>
       </div>
       <div class="toolbar" id="backlog-toolbar" hidden>
-        <label class="select-wrap">
+        <label class="select-wrap sort-wrap">
           <span>Ordina per</span>
           <select id="backlog-sort">
             <option value="recent">Aggiunti di recente</option>
@@ -990,10 +1011,10 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261209-115007"></script>
-  <script src="js/lookup.js?v=20261209-115007"></script>
-  <script src="js/media.js?v=20261209-115007"></script>
-  <script src="js/recap.js?v=20261209-115007"></script>
-  <script src="js/app.js?v=20261209-115007"></script>
+  <script src="js/storage.js?v=20261209-155130"></script>
+  <script src="js/lookup.js?v=20261209-155130"></script>
+  <script src="js/media.js?v=20261209-155130"></script>
+  <script src="js/recap.js?v=20261209-155130"></script>
+  <script src="js/app.js?v=20261209-155130"></script>
 </body>
 </html>
