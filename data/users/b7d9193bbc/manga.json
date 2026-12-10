@@ -153,5 +153,16 @@
     "updatedAt": "2026-12-08T19:48:57.130Z",
     "pub": "ended",
     "readYears": {}
+  },
+  {
+    "id": "fc91ddbf-5187-4f0f-bbe9-954f2d702c96",
+    "title": "Homunculus",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/Homunculus_Manga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Hideo Yamamoto",
+    "pub": "ended",
+    "total": 15,
+    "notes": "",
+    "vols": {},
+    "addedAt": "2026-12-10T11:23:55.140Z"
   }
 ]
