@@ -554,7 +554,11 @@
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png",
     "console": "PS5",
     "notes": "",
-    "time": null,
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
     "addedAt": "2026-12-02T01:59:35.526Z"
   },
   {
