@@ -1156,5 +1156,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:51:48.708Z"
+  },
+  {
+    "id": "38e44a41-5bcb-469d-956a-6679cad10171",
+    "title": "Made in Abyss",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1272346.jpg",
+    "year": 2017,
+    "seasons": [
+      13,
+      12
+    ],
+    "tvmazeId": 28675,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 91,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:52:12.506Z"
   }
 ]
