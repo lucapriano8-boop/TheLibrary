@@ -1217,5 +1217,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:53:00.910Z"
+  },
+  {
+    "id": "d6b12204-1fbb-4941-93c1-ae8d7d99b630",
+    "title": "Witch Hat Atelier",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/625/1563985.jpg",
+    "year": 2026,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 80316,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 88,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:19.801Z"
   }
 ]
