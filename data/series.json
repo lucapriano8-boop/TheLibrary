@@ -992,5 +992,24 @@
       "e": 6
     },
     "addedAt": "2026-11-27T15:55:38.414Z"
+  },
+  {
+    "id": "dfb50e78-13c7-41c7-9aa9-49994d22d291",
+    "title": "One Piece",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262497.jpg",
+    "year": 1999,
+    "seasons": [
+      999
+    ],
+    "tvmazeId": 1505,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 918
+    },
+    "addedAt": "2026-12-11T18:45:56.210Z"
   }
 ]
