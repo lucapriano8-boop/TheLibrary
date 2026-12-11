@@ -325,5 +325,19 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:10.678Z"
+  },
+  {
+    "id": "d963416e-dc53-43a5-9790-563955223071",
+    "title": "Deca-Dence",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/503/1259793.jpg",
+    "year": 2020,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 48548,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:23.334Z"
   }
 ]
