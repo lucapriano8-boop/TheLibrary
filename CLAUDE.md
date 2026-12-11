@@ -29,6 +29,9 @@ Non serve per i commit dei soli dati.
   `"own"`/`"read"`, i volumi assenti sono mancanti), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
   `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
+- `js/tvmaze.js` serie TV da TVmaze (API pubblica senza chiave, dati CC BY-SA, fonte sempre visibile): le serie possono avere `tvmazeId`
+  (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
+  browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone i nuovi episodi con Aggiorna/Ignora: le stagioni crescono soltanto
 - `goals.json` (cartella del profilo): obiettivi per anno `[{ year, games?, manga?, ... (numero facoltativo), lists: { games: [{ title, cover, done? }], ... } }]`;
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
@@ -40,7 +43,7 @@ Non serve per i commit dei soli dati.
 - `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)
 - `assets/avatars/` avatar generati da `tools/make_avatars.py`
-- Pagina "Uscite" (`#calendario`): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
+- "Tutte le uscite" (`#calendario`, scheda di "Da giocare" accanto a "La mia lista" `#uscite`; non è più nella barra): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
   `releases.json` nel branch `igdb-data` (un commit, sovrascritto); il sito lo legge da raw.githubusercontent.com. Uso non commerciale:
   chiave solo nei segreti `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET`, fonte IGDB.com sempre visibile, link a IGDB per ogni gioco
 - Stessa azione: `tools/igdb_covers.py` scrive `covers.json` (titolo → id immagine IGDB) per i giochi senza copertina; il sito le usa come

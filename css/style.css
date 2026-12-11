@@ -1616,7 +1616,7 @@ body[data-view="calendario"] .fab { display: none; }
   .rel-row .rel-add { grid-column: 3; justify-self: start; }
   .rel-day b { font-size: 1.25rem; }
   .rel-hype { grid-auto-columns: 132px; margin-right: -14px; padding-right: 14px; }
-  .bottom-nav#games-nav { grid-template-columns: repeat(6, 1fr); }
+  .bottom-nav#games-nav { grid-template-columns: repeat(5, 1fr); }
   .bottom-nav a { font-size: .6rem; }
 }
 
@@ -1882,3 +1882,30 @@ body[data-view="calendario"] .fab { display: none; }
 .chart-records .rec-games { background: #eef0fd; }
 .chart-records .rec-hours { background: #ffe6ee; }
 .chart-toggle { margin-top: 10px; }
+
+/* ===== SERIE TV: AGGIORNAMENTI DA TVMAZE ===== */
+button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-2); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tv-card { border: 2px solid var(--tile-teal); }
+.tv-card .mini-item .m-side { flex-direction: row; align-items: center; gap: 6px; }
+.tv-src { margin: 8px 0 0; }
+.tv-src a { color: inherit; }
+.tv-link-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tv-link-card p { margin: 4px 0 0; }
+.tv-link-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tv-link-list li { background: var(--bg-2); border-radius: 12px; padding: 8px 10px; }
+.tv-link-list .m-check { align-items: flex-start; gap: 10px; }
+.tv-link-list input { margin-top: 3px; }
+.tv-link-line .link { font-size: inherit; padding: 0; }
+@media (max-width: 640px) {
+  .tv-card .mini-item { flex-wrap: wrap; row-gap: 8px; }
+  .tv-card .mini-item .mini-main { flex: 1 1 0; min-width: 0; }
+  .tv-card .mini-item .m-side { flex-direction: row; width: 100%; justify-content: flex-start; padding-left: 44px; }
+  .tv-link-card { flex-direction: column; align-items: stretch; }
+}
+
+/* ===== DA GIOCARE: SCHEDE "LA MIA LISTA" / "TUTTE LE USCITE" ===== */
+.play-tabs { max-width: 360px; }
+.play-tabs a { flex: 1; text-align: center; font-weight: 650; color: var(--text-2); text-decoration: none; border-radius: 9px; padding: 10px 12px; }
+.play-tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.play-tabs a:not([aria-current]):hover { color: var(--text); }
+@media (max-width: 640px) { .play-tabs { max-width: none; } }

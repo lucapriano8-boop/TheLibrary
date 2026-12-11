@@ -226,7 +226,8 @@
     if (view === 'profili') { state.manageProfiles = false; renderProfiles(); }
     VIEWS.forEach((name) => { $(`#view-${name}`).hidden = name !== view; });
     $('#view-media').hidden = view !== 'media';
-    $$('a[data-view]').forEach((a) => a.classList.toggle('active', a.dataset.view === view));
+    // "Tutte le uscite" (#calendario) è una scheda di "Da giocare": nella barra resta acceso Da giocare
+    $$('a[data-view]').forEach((a) => a.classList.toggle('active', a.dataset.view === view || (view === 'calendario' && a.dataset.view === 'uscite')));
     document.body.dataset.view = view;
     document.body.dataset.section = state.section;
     const games = state.section === 'games';
