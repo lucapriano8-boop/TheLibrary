@@ -388,5 +388,20 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:48.066Z"
+  },
+  {
+    "id": "62a09ee1-4347-4332-b4b6-ee7f6101da69",
+    "title": "Steel Ball Run: JoJo's Bizarre Adventure",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/617/1544931.jpg",
+    "year": 2026,
+    "seasons": [
+      1,
+      11
+    ],
+    "tvmazeId": 90817,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:54.612Z"
   }
 ]
