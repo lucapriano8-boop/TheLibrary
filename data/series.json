@@ -1821,5 +1821,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:03:15.229Z"
+  },
+  {
+    "id": "f744d771-a057-4d71-be0d-17463edbf7fb",
+    "title": "Blue Lock",
+    "cover": "",
+    "year": 2022,
+    "seasons": [
+      13,
+      13,
+      13
+    ],
+    "tvmazeId": null,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 3,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:44.504Z"
   }
 ]
