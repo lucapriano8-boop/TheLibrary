@@ -355,5 +355,20 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:31.198Z"
+  },
+  {
+    "id": "45f74abc-ddcf-44ea-b961-cb43baded750",
+    "title": "Baki Hanma",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/362/905567.jpg",
+    "year": 2021,
+    "seasons": [
+      12,
+      27
+    ],
+    "tvmazeId": 57991,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:37.010Z"
   }
 ]
