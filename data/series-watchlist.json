@@ -310,5 +310,20 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:10:53.357Z"
+  },
+  {
+    "id": "d9820806-b70e-4aa2-aba5-f1115a06bf6f",
+    "title": "Black Clover",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/564/1411801.jpg",
+    "year": 2017,
+    "seasons": [
+      170,
+      10
+    ],
+    "tvmazeId": 31396,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:10.678Z"
   }
 ]
