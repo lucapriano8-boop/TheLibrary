@@ -1989,5 +1989,25 @@
       "e": 4
     },
     "addedAt": "2026-12-11T19:05:58.972Z"
+  },
+  {
+    "id": "83283ef7-1692-4921-88e3-a7fa879b2ba9",
+    "title": "The Promised Neverland",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/177/444843.jpg",
+    "year": 2019,
+    "seasons": [
+      12,
+      11
+    ],
+    "tvmazeId": 40147,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-11T19:14:05.009Z"
   }
 ]
