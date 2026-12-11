@@ -1637,5 +1637,27 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:00:32.768Z"
+  },
+  {
+    "id": "59f98b9f-81d2-4bff-9463-cc9d191b26f3",
+    "title": "One-Punch Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/598/1496471.jpg",
+    "year": 2015,
+    "seasons": [
+      12,
+      12,
+      12
+    ],
+    "tvmazeId": 4201,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 3,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:51.683Z"
   }
 ]
