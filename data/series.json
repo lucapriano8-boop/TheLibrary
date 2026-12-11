@@ -1842,5 +1842,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:03:44.504Z"
+  },
+  {
+    "id": "6cf25448-ea13-4366-a08f-4033ef6ce059",
+    "title": "BNA: Brand New Animal",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/248/620817.jpg",
+    "year": 2020,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 46924,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:59.619Z"
   }
 ]
