@@ -525,5 +525,22 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:15:31.488Z"
+  },
+  {
+    "id": "f8728f3e-9221-43fd-a2af-f5c373d45c95",
+    "title": "Haikyuu!!",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/65/164065.jpg",
+    "year": 2014,
+    "seasons": [
+      25,
+      25,
+      10,
+      25
+    ],
+    "tvmazeId": 5193,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:15:59.886Z"
   }
 ]
