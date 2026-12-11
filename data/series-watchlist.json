@@ -254,5 +254,19 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:09:21.760Z"
+  },
+  {
+    "id": "053f93b2-743f-4512-addb-d8a643abf68f",
+    "title": "Hunter x Hunter",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/223/559165.jpg",
+    "year": 2011,
+    "seasons": [
+      148
+    ],
+    "tvmazeId": 1536,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:09:35.604Z"
   }
 ]
