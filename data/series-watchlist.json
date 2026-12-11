@@ -585,5 +585,25 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:16:39.889Z"
+  },
+  {
+    "id": "34fd6fb3-7043-4a60-814f-af07044e583f",
+    "title": "InuYasha",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/651/1627745.jpg",
+    "year": 2000,
+    "seasons": [
+      27,
+      27,
+      28,
+      28,
+      28,
+      29,
+      26
+    ],
+    "tvmazeId": 4247,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:25.028Z"
   }
 ]
