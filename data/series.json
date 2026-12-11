@@ -1237,5 +1237,32 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:53:19.801Z"
+  },
+  {
+    "id": "de1beb62-24a0-4dc8-8fb5-8af0e53d3d02",
+    "title": "My Hero Academia",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/599/1499141.jpg",
+    "year": 2016,
+    "seasons": [
+      13,
+      25,
+      25,
+      25,
+      25,
+      25,
+      21,
+      11
+    ],
+    "tvmazeId": 13615,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 87,
+    "at": {
+      "s": 8,
+      "e": 11
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:46.630Z"
   }
 ]
