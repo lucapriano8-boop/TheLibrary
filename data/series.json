@@ -1197,5 +1197,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:52:38.922Z"
+  },
+  {
+    "id": "0b0f443e-b1d0-413c-8da3-31297cb1d7ad",
+    "title": "Cowboy Bebop",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/178/446548.jpg",
+    "year": 1998,
+    "seasons": [
+      26
+    ],
+    "tvmazeId": 1121,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 89,
+    "at": {
+      "s": 1,
+      "e": 26
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:00.910Z"
   }
 ]
