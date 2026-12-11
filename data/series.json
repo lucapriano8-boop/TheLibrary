@@ -1548,5 +1548,24 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:58:56.463Z"
+  },
+  {
+    "id": "57a7bb7a-964f-4d0c-9bd3-b2998c3d18aa",
+    "title": "Dragon Ball Z",
+    "cover": "",
+    "year": 1989,
+    "seasons": [
+      291
+    ],
+    "tvmazeId": null,
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 1,
+      "e": 291
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:59:17.283Z"
   }
 ]
