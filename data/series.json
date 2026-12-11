@@ -1762,5 +1762,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:02:28.356Z"
+  },
+  {
+    "id": "8f1f7c02-dcb9-4a2d-bc34-dceb807e6876",
+    "title": "Yakuza Fiancé",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/532/1331591.jpg",
+    "year": 2024,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 79134,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 75,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:02:43.634Z"
   }
 ]
