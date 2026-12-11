@@ -1012,5 +1012,27 @@
     },
     "addedAt": "2026-12-11T18:45:56.210Z",
     "updatedAt": "2026-12-11T18:46:26.285Z"
+  },
+  {
+    "id": "9dd7d832-c281-4960-82de-22f375ffbe6b",
+    "title": "L'attacco dei giganti",
+    "cover": "",
+    "year": 2013,
+    "seasons": [
+      25,
+      12,
+      22,
+      30
+    ],
+    "tvmazeId": null,
+    "status": "Completata",
+    "review": "",
+    "score": 98,
+    "at": {
+      "s": 4,
+      "e": 30
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:48:19.739Z"
   }
 ]
