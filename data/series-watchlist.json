@@ -542,5 +542,21 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:15:59.886Z"
+  },
+  {
+    "id": "41fee14e-4050-4bee-928a-1d8d2c4b6f91",
+    "title": "Hajime no Ippo",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/34/87260.jpg",
+    "year": 2000,
+    "seasons": [
+      76,
+      26,
+      25
+    ],
+    "tvmazeId": 10292,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:16:09.735Z"
   }
 ]
