@@ -1699,5 +1699,26 @@
       "e": 13
     },
     "addedAt": "2026-12-11T19:01:35.577Z"
+  },
+  {
+    "id": "5c2a2724-1f95-41ed-beaf-6f86e0fbac2f",
+    "title": "Solo Leveling",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/497/1244908.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      13
+    ],
+    "tvmazeId": 64632,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 2,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:01:50.559Z"
   }
 ]
