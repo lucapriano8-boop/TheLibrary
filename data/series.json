@@ -1949,5 +1949,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:05:20.888Z"
+  },
+  {
+    "id": "ff38b3b3-dd99-45b9-92b3-1a9651edb288",
+    "title": "Beastars",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/208/521199.jpg",
+    "year": 2019,
+    "seasons": [
+      12,
+      12,
+      24
+    ],
+    "tvmazeId": 43426,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T19:05:36.050Z"
   }
 ]
