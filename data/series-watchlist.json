@@ -239,5 +239,20 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:09:06.318Z"
+  },
+  {
+    "id": "3a5f63d7-5db1-45da-8eb4-2a09ebcd63d3",
+    "title": "Kaiju No. 8",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1271203.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      11
+    ],
+    "tvmazeId": 73362,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:09:21.760Z"
   }
 ]
