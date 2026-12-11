@@ -481,5 +481,22 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:14:40.180Z"
+  },
+  {
+    "id": "f4e0c861-7c5d-40e5-9528-ff06fb63ec8f",
+    "title": "Dr. Stone",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/620/1550756.jpg",
+    "year": 2019,
+    "seasons": [
+      24,
+      11,
+      22,
+      37
+    ],
+    "tvmazeId": 42372,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:14:54.150Z"
   }
 ]
