@@ -1285,5 +1285,25 @@
       "e": 23
     },
     "addedAt": "2026-12-11T18:54:15.966Z"
+  },
+  {
+    "id": "4edcb7f8-5a4d-418f-92dc-c702bb7c943e",
+    "title": "Daemons of the Shadow Realm",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/620/1551213.jpg",
+    "year": 2026,
+    "seasons": [
+      24
+    ],
+    "tvmazeId": 90197,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 86,
+    "at": {
+      "s": 1,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:54:31.633Z"
   }
 ]
