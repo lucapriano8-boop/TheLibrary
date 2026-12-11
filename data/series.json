@@ -1325,5 +1325,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:54:47.871Z"
+  },
+  {
+    "id": "d4709461-bd1c-48da-9150-515a57c5984c",
+    "title": "Vampire Knight",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/573/1432851.jpg",
+    "year": 2008,
+    "seasons": [
+      13,
+      13
+    ],
+    "tvmazeId": 5646,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 84,
+    "at": {
+      "s": 2,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:55:03.858Z"
   }
 ]
