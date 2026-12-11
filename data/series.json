@@ -1367,5 +1367,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:55:20.379Z"
+  },
+  {
+    "id": "ea4e889e-3eb1-4d36-9ca8-7fdbba7cd6eb",
+    "title": "Cyberpunk: Edgerunners",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/498/1246519.jpg",
+    "year": 2022,
+    "seasons": [
+      10,
+      10
+    ],
+    "tvmazeId": 48945,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "addedAt": "2026-12-11T18:55:51.930Z"
   }
 ]
