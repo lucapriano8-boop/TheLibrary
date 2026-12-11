@@ -620,5 +620,26 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:17:36.980Z"
+  },
+  {
+    "id": "8eb3e7be-22f6-431d-abf3-8aa604daa538",
+    "title": "Fairy Tail",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/62/156497.jpg",
+    "year": 2009,
+    "seasons": [
+      48,
+      48,
+      54,
+      25,
+      51,
+      39,
+      12,
+      51
+    ],
+    "tvmazeId": 2069,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:52.433Z"
   }
 ]
