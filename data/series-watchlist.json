@@ -605,5 +605,20 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:17:25.028Z"
+  },
+  {
+    "id": "168d6b27-c446-494f-a199-a93c5f041ef8",
+    "title": "Hell's Paradise",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/608/1520006.jpg",
+    "year": 2023,
+    "seasons": [
+      13,
+      12
+    ],
+    "tvmazeId": 65876,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:36.980Z"
   }
 ]
