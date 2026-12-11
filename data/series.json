@@ -1135,5 +1135,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:51:27.682Z"
+  },
+  {
+    "id": "f894d938-436f-4472-8036-0a46e4a364a1",
+    "title": "Frieren: Beyond Journey's End",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/479/1198409.jpg",
+    "year": 2023,
+    "seasons": [
+      28,
+      10
+    ],
+    "tvmazeId": 69956,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 92,
+    "at": {
+      "s": 2,
+      "e": 10
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:51:48.708Z"
   }
 ]
