@@ -1679,5 +1679,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:01:13.834Z"
+  },
+  {
+    "id": "a2a701b8-66a2-402c-a408-4265ff7772ac",
+    "title": "My Hero Academia: Vigilantes",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/562/1407257.jpg",
+    "year": 2025,
+    "seasons": [
+      13,
+      13
+    ],
+    "tvmazeId": 81686,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "addedAt": "2026-12-11T19:01:35.577Z"
   }
 ]
