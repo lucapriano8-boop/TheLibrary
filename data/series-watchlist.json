@@ -655,5 +655,19 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:18:00.898Z"
+  },
+  {
+    "id": "8e251291-f76b-4050-8436-8a2bf962fcd4",
+    "title": "Shaman King",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/404/1011777.jpg",
+    "year": 2001,
+    "seasons": [
+      64
+    ],
+    "tvmazeId": 4097,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:18:17.849Z"
   }
 ]
