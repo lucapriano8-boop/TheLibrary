@@ -2028,5 +2028,24 @@
       "e": 12
     },
     "addedAt": "2026-12-11T19:17:08.308Z"
+  },
+  {
+    "id": "bc220d15-76a7-472a-bea7-0a8c0e3b704b",
+    "title": "The Ghost in the Shell",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/615/1539490.jpg",
+    "year": 2026,
+    "seasons": [
+      10
+    ],
+    "tvmazeId": 90589,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-11T19:18:48.376Z"
   }
 ]
