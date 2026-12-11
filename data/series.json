@@ -1970,5 +1970,24 @@
       "e": 12
     },
     "addedAt": "2026-12-11T19:05:36.050Z"
+  },
+  {
+    "id": "5f04fa0c-1106-4f47-b79b-60a326826f92",
+    "title": "Fool Night",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/653/1633552.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92747,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 4
+    },
+    "addedAt": "2026-12-11T19:05:58.972Z"
   }
 ]
