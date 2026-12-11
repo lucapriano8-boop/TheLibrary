@@ -1886,5 +1886,24 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:04:32.138Z"
+  },
+  {
+    "id": "f77236e1-38c1-4ac0-b9b3-855e55911dc0",
+    "title": "Dragon Ball Super: Beerus",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/639/1599787.jpg",
+    "year": 2026,
+    "seasons": [
+      9
+    ],
+    "tvmazeId": 93969,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 1
+    },
+    "addedAt": "2026-12-11T19:04:48.248Z"
   }
 ]
