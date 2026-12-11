@@ -1659,5 +1659,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:00:51.683Z"
+  },
+  {
+    "id": "55760704-699f-427d-afa5-854e959bae84",
+    "title": "Why Raeliana Ended Up at the Duke's Mansion",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/612/1532113.jpg",
+    "year": 2023,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 66845,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 71,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:01:13.834Z"
   }
 ]
