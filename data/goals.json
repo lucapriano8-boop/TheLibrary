@@ -37,6 +37,14 @@
         {
           "title": "Onimusha: Way of the Sword",
           "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Mortal Shell II",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Mortal_Shell_II_key_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Hades",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
     }
