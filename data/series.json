@@ -1591,5 +1591,28 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:59:54.612Z"
+  },
+  {
+    "id": "6eada5f8-5743-403b-ad29-8dfb76c6c873",
+    "title": "Demon Slayer",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/456/1140750.jpg",
+    "year": 2019,
+    "seasons": [
+      26,
+      18,
+      11,
+      8
+    ],
+    "tvmazeId": 41469,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 75,
+    "at": {
+      "s": 4,
+      "e": 8
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:10.588Z"
   }
 ]
