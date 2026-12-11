@@ -417,5 +417,22 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:13:17.356Z"
+  },
+  {
+    "id": "fe566206-62ea-449e-8a04-ca0f5094a579",
+    "title": "Bleach: Thousand-Year Blood War",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/630/1575962.jpg",
+    "year": 2022,
+    "seasons": [
+      13,
+      13,
+      14,
+      10
+    ],
+    "tvmazeId": 80375,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:29.479Z"
   }
 ]
