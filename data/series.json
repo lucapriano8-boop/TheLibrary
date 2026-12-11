@@ -1075,5 +1075,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:49:46.506Z"
+  },
+  {
+    "id": "289f7e39-e8f8-463e-9a01-1d8d1e506837",
+    "title": "Vinland Saga",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1270295.jpg",
+    "year": 2019,
+    "seasons": [
+      24,
+      24
+    ],
+    "tvmazeId": 42155,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 95,
+    "at": {
+      "s": 2,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:50:21.912Z"
   }
 ]
