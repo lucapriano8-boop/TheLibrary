@@ -370,5 +370,23 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:37.010Z"
+  },
+  {
+    "id": "e631feee-6a71-4fee-9964-bf1698df8fee",
+    "title": "JoJo's Bizarre Adventure",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/420/1052327.jpg",
+    "year": 2012,
+    "seasons": [
+      26,
+      48,
+      39,
+      39,
+      38
+    ],
+    "tvmazeId": 8287,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:48.066Z"
   }
 ]
