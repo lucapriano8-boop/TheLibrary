@@ -2009,5 +2009,24 @@
       "e": 3
     },
     "addedAt": "2026-12-11T19:14:05.009Z"
+  },
+  {
+    "id": "a59fac3f-d0af-45af-85a2-a84619bf8a97",
+    "title": "Violet Evergarden",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/504/1261954.jpg",
+    "year": 2018,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 34013,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T19:17:08.308Z"
   }
 ]
