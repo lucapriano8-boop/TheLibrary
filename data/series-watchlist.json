@@ -558,5 +558,18 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:16:09.735Z"
+  },
+  {
+    "id": "7438d4c1-92c5-4772-9b43-ce132c011533",
+    "title": "Yuri!!! on Ice",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/82/Yuri_on_Ice_Key_Visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2016,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:16:21.970Z"
   }
 ]
