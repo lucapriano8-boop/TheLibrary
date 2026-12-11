@@ -1115,5 +1115,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:50:59.708Z"
+  },
+  {
+    "id": "0f5c6dd8-5362-4532-a4e6-7bc5ac747668",
+    "title": "Neon Genesis Evangelion",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/11/27792.jpg",
+    "year": 1995,
+    "seasons": [
+      26
+    ],
+    "tvmazeId": 1925,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 93,
+    "at": {
+      "s": 1,
+      "e": 26
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:51:27.682Z"
   }
 ]
