@@ -1346,5 +1346,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:55:03.858Z"
+  },
+  {
+    "id": "8fbc5e30-921f-4b92-8aa5-aa548e33f466",
+    "title": "Dandadan",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/537/1344868.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 73023,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 83,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:55:20.379Z"
   }
 ]
