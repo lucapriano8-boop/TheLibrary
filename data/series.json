@@ -1905,5 +1905,28 @@
       "e": 1
     },
     "addedAt": "2026-12-11T19:04:48.248Z"
+  },
+  {
+    "id": "805e7dab-3887-44f8-8fb5-a38c691e2bdc",
+    "title": "Dragon Ball GT",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/412/1030119.jpg",
+    "year": 1996,
+    "seasons": [
+      16,
+      24,
+      7,
+      17
+    ],
+    "tvmazeId": 2104,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 68,
+    "at": {
+      "s": 4,
+      "e": 17
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:05:05.483Z"
   }
 ]
