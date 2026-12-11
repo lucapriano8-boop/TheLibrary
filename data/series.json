@@ -1507,5 +1507,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:58:11.848Z"
+  },
+  {
+    "id": "1fe28425-b4cf-429e-9db1-f06f884598b0",
+    "title": "Arcane: League of Legends",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+    "year": 2021,
+    "seasons": [
+      9,
+      9
+    ],
+    "tvmazeId": 55138,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 78,
+    "at": {
+      "s": 2,
+      "e": 9
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:29.675Z"
   }
 ]
