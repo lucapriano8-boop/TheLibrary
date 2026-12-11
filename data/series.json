@@ -1426,5 +1426,25 @@
       "e": 6
     },
     "addedAt": "2026-12-11T18:56:51.431Z"
+  },
+  {
+    "id": "7a4502dd-df81-4844-8d1c-c0d97921ce2f",
+    "title": "Chainsaw Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/422/1056726.jpg",
+    "year": 2022,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 63451,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 81,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:11.147Z"
   }
 ]
