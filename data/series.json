@@ -1177,5 +1177,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:52:12.506Z"
+  },
+  {
+    "id": "a623081f-3214-48e3-b756-18efc52d759b",
+    "title": "Death Note",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/499/1249019.jpg",
+    "year": 2006,
+    "seasons": [
+      37
+    ],
+    "tvmazeId": 40,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 90,
+    "at": {
+      "s": 1,
+      "e": 37
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:52:38.922Z"
   }
 ]
