@@ -1720,5 +1720,27 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:01:50.559Z"
+  },
+  {
+    "id": "6adce768-1f44-4bf1-beb5-888c1b99b0dd",
+    "title": "Record of Ragnarok",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510966.jpg",
+    "year": 2021,
+    "seasons": [
+      12,
+      15,
+      15
+    ],
+    "tvmazeId": 54353,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 69,
+    "at": {
+      "s": 3,
+      "e": 15
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:02:11.455Z"
   }
 ]
