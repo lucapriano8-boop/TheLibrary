@@ -1567,5 +1567,29 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:59:17.283Z"
+  },
+  {
+    "id": "e75cae88-6574-4173-a03a-fb283934ad13",
+    "title": "Dragon Ball",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/436/1091415.jpg",
+    "year": 1986,
+    "seasons": [
+      28,
+      29,
+      44,
+      21,
+      31
+    ],
+    "tvmazeId": 2102,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 5,
+      "e": 31
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:59:54.612Z"
   }
 ]
