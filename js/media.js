@@ -159,6 +159,139 @@ const Media = (() => {
   }
 
   // ---------- obiettivi dell'anno: quanto fatto quest'anno ----------
+  // ---------- TVmaze: nuovi episodi e stagioni ----------
+  const tv = { pid: null, started: false, timer: null };
+  const linked = (x) => Number(x?.tvmazeId) > 0;
+  const tvKinds = ['series', 'series-watchlist'];
+  const tvItems = () => tvKinds.flatMap((kind) => list(kind).filter((x) => linked(x) && (kind !== 'series' || x.status !== 'Abbandonata')).map((x) => ({ kind, x })));
+  // le stagioni possono solo crescere: si prende il massimo tra quelle salvate e gli episodi già usciti
+  function tvGrowth(x) {
+    const c = TVmaze.cached(x.tvmazeId);
+    if (!c || c.byYear || !c.seasons.length) return null;
+    const local = x.seasons || [];
+    const merged = range(1, Math.max(local.length, c.seasons.length)).map((i) => Math.max(local[i - 1] || 0, c.seasons[i - 1] || 0) || 1);
+    if (merged.length === local.length && merged.every((n, i) => n === local[i])) return null;
+    const key = merged.join(',');
+    if (x.tvmazeSkip === key) return null;
+    const newSeasons = merged.length - local.length;
+    const label = newSeasons > 0
+      ? `${newSeasons === 1 ? `Nuova stagione ${merged.length}` : `${newSeasons} nuove stagioni`} · ${(() => { const n = merged.slice(local.length).reduce((a, b) => a + b, 0); return n === 1 ? '1 episodio uscito' : `${n} episodi usciti`; })()}`
+      : (() => { const d = merged.reduce((a, b) => a + b, 0) - local.reduce((a, b) => a + b, 0); return d === 1 ? '+1 episodio uscito' : `+${d} episodi usciti`; })();
+    return { merged, key, label };
+  }
+  const tvUpdates = () => tvItems().map(({ kind, x }) => ({ kind, x, g: tvGrowth(x) })).filter((u) => u.g);
+  const tvDate = (iso) => {
+    const d = new Date(iso.length > 10 ? iso : `${iso}T12:00`);
+    const days = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 864e5);
+    if (days === 0) return 'oggi';
+    if (days === 1) return 'domani';
+    return d.toLocaleDateString('it-IT', days < 7 ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: days > 300 ? 'numeric' : undefined });
+  };
+  const tvNext = (x) => (linked(x) ? TVmaze.cached(x.tvmazeId)?.next : null);
+  const tvNextLabel = (x) => { const n = tvNext(x); return n ? `S${n.s} · E${n.e} ${tvDate(n.date)}` : ''; };
+  const TV_SRC = '<p class="muted small tv-src">Dati da <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze.com</a> (CC BY-SA)</p>';
+
+  // controlla le serie collegate (una per volta, dalla memoria se recenti) e ridisegna se qualcosa cambia
+  async function tvRefresh(force = false) {
+    if (tv.started && tv.pid === cache.pid && !force) return;
+    tv.started = true; tv.pid = cache.pid;
+    const pid = cache.pid;
+    for (const { x } of tvItems()) {
+      if (cache.pid !== pid) return;
+      const before = JSON.stringify(TVmaze.cached(x.tvmazeId));
+      try { await TVmaze.show(x.tvmazeId); } catch { return; } // offline o TVmaze non raggiungibile: si riprova alla prossima apertura
+      if (JSON.stringify(TVmaze.cached(x.tvmazeId)) !== before) { clearTimeout(tv.timer); tv.timer = setTimeout(() => { if (cur.section === 'series') render(); }, 300); }
+    }
+  }
+
+  function tvCard() {
+    const ups = tvUpdates();
+    if (!ups.length) return '';
+    return `<div class="card tv-card">
+      <div class="card-head"><h2>Nuovi episodi</h2>${ups.length > 1 ? '<button type="button" class="btn small primary" data-m="tv-apply-all">Aggiorna tutte</button>' : ''}</div>
+      <ol class="mini-list">${ups.map(({ kind, x, g }) => `<li class="mini-item">${cover(x.cover, x.title, 'xs')}
+        <span class="mini-main"><span class="mini-title">${esc(x.title)}</span><span class="mini-sub">${esc(g.label)}${kind === 'series' && x.status === 'Completata' ? ' · l\'avevi finita' : ''}</span></span>
+        <span class="m-side"><button type="button" class="btn small primary" data-m="tv-apply" data-kind="${kind}" data-mid="${esc(x.id)}">Aggiorna</button><button type="button" class="btn small ghost" data-m="tv-skip" data-kind="${kind}" data-mid="${esc(x.id)}">Ignora</button></span></li>`).join('')}</ol>
+      ${TV_SRC}</div>`;
+  }
+  function tvNextCard(items) {
+    const soon = items.filter((x) => { const n = tvNext(x); return n && Date.parse(n.date.length > 10 ? n.date : `${n.date}T12:00`) - Date.now() < 14 * 864e5; })
+      .sort((a, b) => tvNext(a).date.localeCompare(tvNext(b).date));
+    if (!soon.length) return '';
+    return `<div class="card">${cardHead('Prossimi episodi')}<ol class="mini-list">${soon.map((x) => { const n = tvNext(x);
+      return `<li class="mini-item">${cover(x.cover, x.title, 'xs')}<span class="mini-main"><span class="mini-title">${esc(x.title)}</span><span class="mini-sub">S${n.s} · E${n.e}${n.name ? ` · ${esc(n.name)}` : ''}</span></span><span class="mini-date">${esc(tvDate(n.date))}</span></li>`; }).join('')}</ol>${TV_SRC}</div>`;
+  }
+  function tvLinkPrompt() {
+    const n = tvKinds.reduce((a, k) => a + list(k).filter((x) => !linked(x) && !x.tvmazeNo && (k !== 'series' || x.status !== 'Abbandonata')).length, 0);
+    if (!n || !A().canWrite()) return '';
+    return `<div class="card tv-link-card"><div><strong>Aggiornamenti automatici</strong>
+      <p class="muted small">${n === 1 ? '1 serie non è collegata' : `${n} serie non sono collegate`} a TVmaze: collegale per sapere quando escono nuovi episodi e stagioni.</p></div>
+      <button type="button" class="btn primary" data-m="tv-link-all">Collega</button></div>`;
+  }
+
+  async function tvApply(kind, id) {
+    const x = find(kind, id); const g = x && tvGrowth(x);
+    if (!g || !canWrite()) return;
+    if (await update(kind, id, { seasons: g.merged, tvmazeSkip: null }, `Nuovi episodi (TVmaze): ${x.title}`)) A().toast(`“${x.title}” aggiornata ✔`);
+  }
+  async function tvApplyAll() {
+    if (!canWrite()) return;
+    for (const kind of tvKinds) {
+      const ups = new Map(tvUpdates().filter((u) => u.kind === kind).map((u) => [u.x.id, u.g.merged]));
+      if (ups.size) await commit(kind, (l) => l.map((x) => (ups.has(x.id) ? { ...x, seasons: ups.get(x.id), tvmazeSkip: null, updatedAt: now() } : x)), `Nuovi episodi (TVmaze): ${ups.size} serie`);
+    }
+    A().toast('Serie aggiornate ✔');
+  }
+  function tvSkip(kind, id) {
+    const x = find(kind, id); const g = x && tvGrowth(x);
+    if (g && canWrite()) update(kind, id, { tvmazeSkip: g.key }, `Ignorato aggiornamento TVmaze: ${x.title}`);
+  }
+
+  // collega in blocco le serie senza tvmazeId: propone l'abbinamento per titolo e anno, decidi tu
+  async function openTvLink() {
+    const items = tvKinds.flatMap((kind) => list(kind).filter((x) => !linked(x) && !x.tvmazeNo && (kind !== 'series' || x.status !== 'Abbandonata')).map((x) => ({ kind, x, m: null })));
+    if (!items.length) return;
+    flushWork();
+    const w = { type: 'tvlink', items, done: 0, choice: {} };
+    work = w;
+    const draw = () => {
+      if (work !== w) return;
+      const on = (i, m) => w.choice[i] ?? !!(m?.best && m.sure);
+      const body = `<p class="muted small">Cerco ogni serie su TVmaze per titolo e anno. Quelle abbinate con sicurezza sono già spuntate: controlla le altre.
+        ${w.done < items.length ? `<br><strong>Cerco… ${w.done}/${items.length}</strong>` : ''}</p>
+        <ul class="tv-link-list">${items.map((it, i) => ({ ...it, i }))
+          .sort((a, b) => (w.done < items.length ? 0 : (a.m?.sure ? 1 : 0) - (b.m?.sure ? 1 : 0)) || a.i - b.i)
+          .map(({ x, m, i }) => `<li>
+          <label class="m-check"><input type="checkbox" data-tv-i="${i}" ${on(i, m) ? 'checked' : ''} ${m?.best ? '' : 'disabled'}>
+          <span><strong>${esc(x.title)}</strong>${x.year ? ` <span class="muted">(${x.year})</span>` : ''}<br>
+          <span class="muted small">${!m ? 'in attesa…' : m.error ? 'ricerca non riuscita' : m.best ? `→ <a href="${esc(m.best.url)}" target="_blank" rel="noopener">${esc(m.best.title)}</a> ${esc([m.best.year, m.best.network].filter(Boolean).join(' · '))}${m.sure ? '' : ' · da controllare'}` : 'non trovata su TVmaze'}</span></span></label></li>`).join('')}</ul>
+        ${TV_SRC}`;
+      const top = dlg().open ? dlg().scrollTop : 0;
+      openDialog('Collega le serie a TVmaze', body, `<span class="spacer"></span><button type="button" class="btn ghost" data-close>Annulla</button>
+        <button type="button" class="btn primary" data-m="tv-link-save" ${w.done < items.length ? 'disabled' : ''}>Collega le spuntate</button>`);
+      dlg().scrollTop = top;
+    };
+    draw();
+    for (const it of items) {
+      if (work !== w) return;
+      try { it.m = await TVmaze.match(it.x.title, it.x.year); } catch { it.m = { error: true }; }
+      w.done++;
+      draw();
+    }
+  }
+  async function saveTvLink() {
+    const w = work; if (!w || w.type !== 'tvlink' || !canWrite()) return;
+    const picks = $$('#media-dialog [data-tv-i]:checked').map((c) => w.items[+c.dataset.tvI]).filter((it) => it.m?.best);
+    work = null; dlg().close();
+    if (!picks.length) return;
+    for (const kind of tvKinds) {
+      const ids = new Map(picks.filter((p) => p.kind === kind).map((p) => [p.x.id, p.m.best.tvmazeId]));
+      if (ids.size) await commit(kind, (l) => l.map((x) => (ids.has(x.id) ? { ...x, tvmazeId: ids.get(x.id) } : x)), `Collegate a TVmaze: ${ids.size} serie`);
+    }
+    A().toast(`${picks.length} ${picks.length === 1 ? 'serie collegata' : 'serie collegate'} a TVmaze ✔`);
+    tvRefresh(true);
+  }
+
   const yearOf = (iso) => (iso ? Number(String(iso).slice(0, 4)) : null);
   const thisYear = () => new Date().getFullYear();
   function goalDone(section, Y = thisYear()) {
@@ -403,29 +536,35 @@ const Media = (() => {
     const side = `<span class="m-ep">${epLabel(s.at)}</span>${nx ? `<button type="button" class="btn small primary" data-m="plus-ep" data-mid="${esc(s.id)}" title="Segna visto S${nx.s} · E${nx.e}">+1 ep.</button>` : ''}`;
     if (compact) {
       return `<li class="mini-item m-click" data-m="progress" data-kind="series" data-mid="${esc(s.id)}">${cover(s.cover, s.title, 'xs')}
-        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seenEps(s)}/${totalEps(s)} episodi</span>${seasonBars(s)}</span>
+        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seenEps(s)}/${totalEps(s)} episodi${tvNext(s) ? ` · prossimo ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
         <span class="m-side">${side}</span></li>`;
     }
-    return row({ kind: 'series', id: s.id, cov: s.cover, title: s.title, sub: `${seenEps(s)}/${totalEps(s)} episodi · ${s.seasons.length} stag.`, side, act: 'progress', extra: seasonBars(s) });
+    return row({ kind: 'series', id: s.id, cov: s.cover, title: s.title, sub: `${seenEps(s)}/${totalEps(s)} episodi · ${s.seasons.length} stag.`, side, act: 'progress', extra: seasonBars(s),
+      tags: tvNext(s) ? [tag(`📅 Prossimo: ${esc(tvNextLabel(s))}`, 'blue')] : [] });
   }
   function renderSeries() {
     const all = list('series'); const todo = list('series-watchlist');
     const ranked = all.filter((s) => s.score != null && s.status !== 'In corso').sort((a, b) => b.score - a.score || byTitle(a, b));
     const watching = all.filter((s) => s.status === 'In corso').sort((a, b) => (b.updatedAt || b.addedAt || '').localeCompare(a.updatedAt || a.addedAt || ''));
+    tvRefresh();
     if (cur.tab === 'home') {
       const eps = all.reduce((a, s) => a + seenEps(s), 0);
       return `${head('Serie TV', `${ranked.length} serie viste · ${watching.length} in corso`, 'Aggiungi serie')}
         <div class="stats">${stat('Serie viste', ranked.length, 'in classifica')}${stat('Episodi', fmtInt.format(eps), 'visti')}${stat('Voto medio', avg(ranked), 'su 100')}</div>
+        ${tvCard()}
         ${A().goalCard('series', goalCtx('series'))}
         <div class="card">${cardHead('Stai guardando', 'incorso')}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(ranked).slice(0, 5).map(({ x, rank }) => mini({ kind: 'series', id: x.id, cov: x.cover, title: x.title, sub: seasonsLabel(x), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessuna serie in classifica.</li>'}</ol></div>
           <div class="card">${cardHead('Da vedere', 'vedere')}<ol class="mini-list">${todo.slice().sort(byAdded).slice(0, 5).map((w) => mini({ kind: 'series-watchlist', id: w.id, cov: w.cover, title: w.title, sub: [w.year, seasonsLabel(w)].filter(Boolean).join(' · ') })).join('') || '<li class="empty">Niente da vedere.</li>'}</ol></div>
         </div>
-        <div class="card">${cardHead('★ Preferiti')}${favShelf('series', all.filter((s) => s.favorite).sort(byTitle))}</div>`;
+        ${tvNextCard([...all.filter((s) => s.status !== 'Abbandonata'), ...todo])}
+        <div class="card">${cardHead('★ Preferiti')}${favShelf('series', all.filter((s) => s.favorite).sort(byTitle))}</div>
+        ${tvLinkPrompt()}`;
     }
     if (cur.tab === 'incorso') {
       return `${head('In corso', 'Tocca una serie per scegliere stagione ed episodio; +1 ep. segna il successivo', 'Aggiungi serie')}
+        ${tvCard()}
         <ul class="m-list">${watching.map((s) => watchingRow(s)).join('') || '<li class="empty">Nessuna serie in corso. Inizia una serie da “Da vedere” o aggiungila con “+”.</li>'}</ul>
         <p class="muted small">Le serie in corso non hanno voto: lo dai quando le finisci o le abbandoni.</p>`;
     }
@@ -563,7 +702,13 @@ const Media = (() => {
       <button type="button" class="btn" data-m="lookup">🔍 Cerca dati</button></div>
     <div class="span-2 lookup" id="m-lookup" hidden data-lookup-kind="${lookupKind}"></div>
     <div class="span-2 cover-row"><div class="cover-preview" id="m-cover-preview">${cover(item.cover, item.title, 'md')}</div>
-      <label>Copertina <span class="muted">(facoltativa)</span><input name="cover" type="url" placeholder="https://…" autocomplete="off" value="${esc(item.cover || '')}"></label></div>`;
+      <label>Copertina <span class="muted">(facoltativa)</span><input name="cover" type="url" placeholder="https://…" autocomplete="off" value="${esc(item.cover || '')}"></label></div>
+    ${lookupKind === 'series' ? `<input type="hidden" name="tvmazeId" value="${linked(item) ? Number(item.tvmazeId) : ''}"><p class="span-2 muted small tv-link-line" id="m-tv-line">${tvLine(item.tvmazeId)}</p>` : ''}`;
+  function tvLine(id) {
+    return Number(id) > 0
+      ? `📡 Collegata a <a href="${TVmaze.url(id)}" target="_blank" rel="noopener">TVmaze</a>: i nuovi episodi ti verranno segnalati. <button type="button" class="link" data-m="tv-unlink">Scollega</button>`
+      : '📡 Non collegata a TVmaze: usa “🔍 Cerca dati” e scegli un risultato di TVmaze per ricevere i nuovi episodi.';
+  }
   const epsFields = (seasons) => `<div class="m-eps">${seasons.map((n, i) => `<label>Stag. ${i + 1}<input type="number" min="1" max="999" inputmode="numeric" data-eps="${i}" value="${n}" aria-label="Episodi della stagione ${i + 1}"></label>`).join('')}</div>`;
   const seasonsBlock = (seasons) => `
     ${input('nseasons', 'Stagioni *', seasons.length, { type: 'number', min: 1, max: 99, required: true })}
@@ -674,7 +819,9 @@ const Media = (() => {
     if (kind === 'movies-owned') data = { ...base, format: val('format'), edition: val('edition'), notes: val('notes') };
     if (kind === 'series' || kind === 'series-watchlist') {
       const seasons = readSeasons();
-      data = { ...base, year: numv('year'), seasons };
+      data = { ...base, year: numv('year'), seasons, tvmazeId: numv('tvmazeId') || null };
+      if (!data.tvmazeId && id && linked(find(kind, id))) data.tvmazeNo = true; // scollegata a mano: non riproporla
+      if (data.tvmazeId) data.tvmazeNo = null;
       if (kind === 'series-watchlist') Object.assign(data, { where: val('where'), notes: val('notes') });
       else {
         const status = val('status');
@@ -745,7 +892,7 @@ const Media = (() => {
     }
     if (ctx.type === 'series') {
       const w = find('series-watchlist', ctx.id); const status = f.status.value; const seasons = w.seasons?.length ? w.seasons : [1];
-      const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons, status, score, review: '',
+      const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons, tvmazeId: w.tvmazeId || null, status, score, review: '',
         at: status === 'Completata' ? { s: seasons.length, e: seasons[seasons.length - 1] } : null, finishedYear: status === 'Completata' ? thisYear() : null, addedAt: now() }, `Vista (voto ${score}): ${w.title}`);
       if (ok) { await remove('series-watchlist', w.id, `Tolta dalle serie da vedere: ${w.title}`); A().toast(`“${w.title}” in classifica con ${score}`); location.hash = hashOf('series', 'classifica'); }
     }
@@ -762,7 +909,7 @@ const Media = (() => {
 
   async function startSeries(id) {
     const w = find('series-watchlist', id); if (!w || !canWrite()) return;
-    const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons: w.seasons?.length ? w.seasons : [10], status: 'In corso', score: null, at: null, review: '', addedAt: now() }, `Iniziata: ${w.title}`);
+    const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons: w.seasons?.length ? w.seasons : [10], tvmazeId: w.tvmazeId || null, status: 'In corso', score: null, at: null, review: '', addedAt: now() }, `Iniziata: ${w.title}`);
     if (ok) { await remove('series-watchlist', w.id, `Tolta dalle serie da vedere: ${w.title}`); A().toast(`“${w.title}” è tra le serie in corso`); location.hash = hashOf('series', 'incorso'); }
   }
   async function boughtBook(id) {
@@ -791,30 +938,47 @@ const Media = (() => {
     box.hidden = false;
     box.innerHTML = `<div class="lookup-msg">Cerco “${esc(q)}”…</div>`;
     try {
-      const results = await Lookup.searchMedia(kind, q);
+      let results = [];
+      if (kind === 'series') { try { results = await TVmaze.search(q); } catch { results = []; } }
+      if (!results.length) results = await Lookup.searchMedia(kind, q);
       if (seq !== look.seq || !$('#m-lookup')) return;
       look.results = results;
       box.innerHTML = results.length
         ? `<div class="lookup-msg">Scegli quello giusto per compilare i dati:</div>${results.map((r, i) => `
           <button type="button" class="lookup-item" data-m="pick" data-v="${i}">${cover(r.cover, r.title, 'sm')}
             <span class="lookup-main"><span class="lookup-title">${esc(r.title)}</span>
-            <span class="lookup-sub">${esc([r.year, r.director || r.author, r.nSeasons ? `${r.nSeasons} stagioni` : '', r.nEpisodes ? `${r.nEpisodes} episodi` : '', r.volumes ? `${r.volumes} volumi` : ''].filter(Boolean).join(' · '))}</span></span>
+            <span class="lookup-sub">${esc([r.year, r.director || r.author, r.network, r.status ? TV_STATUS[r.status] || '' : '', r.nSeasons ? `${r.nSeasons} stagioni` : '', r.nEpisodes ? `${r.nEpisodes} episodi` : '', r.volumes ? `${r.volumes} volumi` : ''].filter(Boolean).join(' · '))}</span></span>
           </button>`).join('')}<button type="button" class="btn ghost small" data-m="lookup-close">Nessuno di questi</button>`
         : `<div class="lookup-msg">Nessun risultato per “${esc(q)}”. Prova col titolo originale o inglese, oppure compila a mano.</div>`;
+      if (results.some((r) => r.tvmazeId)) box.insertAdjacentHTML('beforeend', '<div class="lookup-msg muted small">Risultati da TVmaze.com</div>');
     } catch (err) {
       if (seq !== look.seq) return;
       box.innerHTML = `<div class="lookup-msg">⚠️ Ricerca non disponibile: ${esc(err.message)}. Puoi compilare a mano.</div>`;
     }
   }
-  function pick(i) {
+  const TV_STATUS = { Running: 'in onda', Ended: 'conclusa', 'To Be Determined': 'in attesa', 'In Development': 'in sviluppo' };
+  async function pick(i) {
     const r = look.results[i]; const form = $('#m-form'); if (!r || !form) return;
     const f = form.elements;
+    if (r.tvmazeId && f.nseasons) {
+      // da TVmaze: episodi per stagione esatti (quelli già usciti; se non è ancora uscito niente, quelli annunciati)
+      look.seq++;
+      $('#m-lookup').innerHTML = '<div class="lookup-msg">Recupero stagioni ed episodi da TVmaze…</div>';
+      let info = null;
+      try { info = await TVmaze.show(r.tvmazeId, { force: true }); } catch { info = null; }
+      if ($('#m-form') !== form) return;
+      const seasons = info && !info.byYear ? (info.seasons.length ? info.seasons : info.announced).map((n) => n || 1) : null;
+      Object.assign(r, { seasons: seasons?.length ? seasons : null });
+      f.tvmazeId.value = r.tvmazeId;
+      $('#m-tv-line').innerHTML = tvLine(r.tvmazeId);
+      if (!r.seasons) A().toast('Su TVmaze non ci sono ancora episodi: compila le stagioni a mano.', 'info');
+    }
     const fill = (n, v) => { if (f[n] && v != null && v !== '' && !String(f[n].value).trim()) f[n].value = v; };
     f.title.value = r.title;
-    if (r.cover) f.cover.value = r.cover;
+    if (r.cover && !(work?.id && f.cover.value.trim())) f.cover.value = r.cover;
     fill('year', r.year); fill('director', r.director); fill('author', r.author);
     if (r.volumes) fill('total', r.volumes);
-    if (f.nseasons && (r.seasons || r.nSeasons)) {
+    if (f.nseasons && (r.seasons || r.nSeasons) && !(r.tvmazeId && work?.id)) {
       const seasons = r.seasons || (() => { const n = r.nSeasons; const per = r.nEpisodes ? Math.max(1, Math.round(r.nEpisodes / n)) : 10; return range(1, n).map(() => per); })();
       f.nseasons.value = seasons.length;
       $('#m-eps-wrap').innerHTML = epsFields(seasons);
@@ -866,6 +1030,12 @@ const Media = (() => {
     if (m === 'lookup') { clearTimeout(look.timer); runLookup(); }
     if (m === 'lookup-close') { look.seq++; $('#m-lookup').hidden = true; }
     if (m === 'pick') pick(+v);
+    if (m === 'tv-apply') tvApply(kind, id);
+    if (m === 'tv-apply-all') tvApplyAll();
+    if (m === 'tv-skip') tvSkip(kind, id);
+    if (m === 'tv-link-all') openTvLink();
+    if (m === 'tv-link-save') saveTvLink();
+    if (m === 'tv-unlink') { const f = $('#m-form')?.elements; if (f?.tvmazeId) { f.tvmazeId.value = ''; $('#m-tv-line').innerHTML = tvLine(null); } }
   }
 
   function bind() {
@@ -894,6 +1064,7 @@ const Media = (() => {
       const t = e.target;
       if (t.name === 'status') statusExtra(find('series', work?.id) || {});
       if (t.name === 'at_s') refreshEpSelect();
+      if (t.dataset.tvI != null && work?.type === 'tvlink') work.choice[t.dataset.tvI] = t.checked;
       if (t.name === 'score') { const n = parseInt(t.value, 10); t.value = Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : ''; }
     });
     d.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.name === 'title') { e.preventDefault(); clearTimeout(look.timer); runLookup(); } });

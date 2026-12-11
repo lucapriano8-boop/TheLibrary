@@ -29,6 +29,9 @@ Non serve per i commit dei soli dati.
   `"own"`/`"read"`, i volumi assenti sono mancanti), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
   `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
+- `js/tvmaze.js` serie TV da TVmaze (API pubblica senza chiave, dati CC BY-SA, fonte sempre visibile): le serie possono avere `tvmazeId`
+  (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
+  browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone i nuovi episodi con Aggiorna/Ignora: le stagioni crescono soltanto
 - `goals.json` (cartella del profilo): obiettivi per anno `[{ year, games?, manga?, ... (numero facoltativo), lists: { games: [{ title, cover, done? }], ... } }]`;
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
