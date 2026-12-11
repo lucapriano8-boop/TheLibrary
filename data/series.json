@@ -1034,5 +1034,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:48:19.739Z"
+  },
+  {
+    "id": "97c92f7b-0629-4094-8e86-42d8bfe31b3b",
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214095.jpg",
+    "year": 2009,
+    "seasons": [
+      64
+    ],
+    "tvmazeId": 2071,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 96,
+    "at": {
+      "s": 1,
+      "e": 64
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:49:19.086Z"
   }
 ]
