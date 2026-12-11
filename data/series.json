@@ -1862,5 +1862,29 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:03:59.619Z"
+  },
+  {
+    "id": "88e2abe6-a24b-45f6-920b-0399c68129b4",
+    "title": "Dragon Ball Super",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/498/1247253.jpg",
+    "year": 2015,
+    "seasons": [
+      14,
+      13,
+      19,
+      30,
+      55
+    ],
+    "tvmazeId": 2368,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 5,
+      "e": 55
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:04:32.138Z"
   }
 ]
