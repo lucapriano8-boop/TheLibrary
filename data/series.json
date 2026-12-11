@@ -1264,5 +1264,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:53:46.630Z"
+  },
+  {
+    "id": "49074bb4-5e57-4047-9e7d-1c0c5fdc5ae4",
+    "title": "Jujutsu Kaisen",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/608/1521905.jpg",
+    "year": 2020,
+    "seasons": [
+      24,
+      23,
+      12
+    ],
+    "tvmazeId": 48450,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 23
+    },
+    "addedAt": "2026-12-11T18:54:15.966Z"
   }
 ]
