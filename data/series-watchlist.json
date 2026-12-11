@@ -403,5 +403,19 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:54.612Z"
+  },
+  {
+    "id": "7610a194-aea3-4d4e-8029-ecb4fe621da0",
+    "title": "Bleach",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/459/1148800.jpg",
+    "year": 2004,
+    "seasons": [
+      366
+    ],
+    "tvmazeId": 1905,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:17.356Z"
   }
 ]
