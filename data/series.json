@@ -1387,5 +1387,25 @@
       "e": 10
     },
     "addedAt": "2026-12-11T18:55:51.930Z"
+  },
+  {
+    "id": "52078f19-200f-4d1e-8a65-07b1e6029a6f",
+    "title": "Love Unseen Beneath the Clear Night Sky",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580614.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92623,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 82,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:56:25.647Z"
   }
 ]
