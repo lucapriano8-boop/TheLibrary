@@ -1528,5 +1528,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:58:29.675Z"
+  },
+  {
+    "id": "2d218a44-674e-4b67-a393-12b0d3a4f0a0",
+    "title": "Gachiakuta",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/593/1483989.jpg",
+    "year": 2025,
+    "seasons": [
+      24
+    ],
+    "tvmazeId": 81834,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 77,
+    "at": {
+      "s": 1,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:56.463Z"
   }
 ]
