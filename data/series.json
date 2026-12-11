@@ -1802,5 +1802,24 @@
       "e": 8
     },
     "addedAt": "2026-12-11T19:02:59.147Z"
+  },
+  {
+    "id": "511050b0-ff00-4b30-8be3-581892eecbcf",
+    "title": "Dragon Ball Daima",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Dragon_Ball_Daima_Logo.png/500px-Dragon_Ball_Daima_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2024,
+    "seasons": [
+      20
+    ],
+    "tvmazeId": null,
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 1,
+      "e": 20
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:15.229Z"
   }
 ]
