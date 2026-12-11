@@ -1928,5 +1928,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:05:05.483Z"
+  },
+  {
+    "id": "49688982-1605-4c93-af91-457d4cfba22d",
+    "title": "Kakegurui",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/456/1140397.jpg",
+    "year": 2017,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 29096,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:05:20.888Z"
   }
 ]
