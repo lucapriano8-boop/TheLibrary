@@ -339,5 +339,21 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:11:23.334Z"
+  },
+  {
+    "id": "cbcf6875-51b7-4d33-bb45-391ed6f9135c",
+    "title": "Baki",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/160/401566.jpg",
+    "year": 2018,
+    "seasons": [
+      13,
+      13,
+      13
+    ],
+    "tvmazeId": 37673,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:31.198Z"
   }
 ]
