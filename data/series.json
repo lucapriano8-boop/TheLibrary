@@ -1305,5 +1305,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:54:31.633Z"
+  },
+  {
+    "id": "2427d8b6-7343-4c9c-8bec-98a373765183",
+    "title": "Devilman Crybaby",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/122/307389.jpg",
+    "year": 2018,
+    "seasons": [
+      10
+    ],
+    "tvmazeId": 30915,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:54:47.871Z"
   }
 ]
