@@ -434,5 +434,22 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:13:29.479Z"
+  },
+  {
+    "id": "496cf6dd-2822-4ebc-bf17-4acbc613273c",
+    "title": "Invincible",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
+    "year": 2021,
+    "seasons": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "tvmazeId": 37196,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:43.970Z"
   }
 ]
