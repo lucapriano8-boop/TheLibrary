@@ -1487,5 +1487,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:57:48.358Z"
+  },
+  {
+    "id": "1431ad67-130a-4229-90a8-059d0f025fcb",
+    "title": "My Love Story with Yamada-kun at Lv999",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/613/1532566.jpg",
+    "year": 2023,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 67351,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 79,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:11.848Z"
   }
 ]
