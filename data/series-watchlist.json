@@ -669,5 +669,22 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:18:17.849Z"
+  },
+  {
+    "id": "8903b8f0-b742-49ba-badb-9d27cc8aacc4",
+    "title": "The Seven Deadly Sins",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/282/707000.jpg",
+    "year": 2014,
+    "seasons": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "tvmazeId": 8524,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:18:30.734Z"
   }
 ]
