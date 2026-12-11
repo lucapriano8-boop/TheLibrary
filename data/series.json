@@ -1467,5 +1467,25 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:57:29.928Z"
+  },
+  {
+    "id": "9c36922d-41a7-4f17-8c30-ddf0b84d64de",
+    "title": "Zenshuu",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/550/1376500.jpg",
+    "year": 2025,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 81297,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:48.358Z"
   }
 ]
