@@ -1096,5 +1096,24 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:50:21.912Z"
+  },
+  {
+    "id": "b61c9709-db4e-4da1-b3b2-5d1242f42b66",
+    "title": "Sfondamento dei cieli Gurren Lagann",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/20/Gurren_Lagann_key_visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2007,
+    "seasons": [
+      27
+    ],
+    "tvmazeId": null,
+    "status": "Completata",
+    "review": "",
+    "score": 94,
+    "at": {
+      "s": 1,
+      "e": 27
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:50:59.708Z"
   }
 ]
