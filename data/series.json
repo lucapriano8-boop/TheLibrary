@@ -1054,5 +1054,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:49:19.086Z"
+  },
+  {
+    "id": "b63ce703-cd11-46ab-8f67-6c5de9ac23ea",
+    "title": "Code Geass: Hangyaku no Lelouch",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/580/1451498.jpg",
+    "year": 2006,
+    "seasons": [
+      25,
+      25
+    ],
+    "tvmazeId": 5276,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 95,
+    "at": {
+      "s": 2,
+      "e": 25
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:49:46.506Z"
   }
 ]
