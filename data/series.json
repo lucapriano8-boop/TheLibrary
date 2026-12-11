@@ -1614,5 +1614,28 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:00:10.588Z"
+  },
+  {
+    "id": "c9df0c56-b3f1-4bd4-bb7a-53e6f014f25e",
+    "title": "Tokyo Ghoul",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510953.jpg",
+    "year": 2014,
+    "seasons": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "tvmazeId": 1440,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 74,
+    "at": {
+      "s": 4,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:32.768Z"
   }
 ]
