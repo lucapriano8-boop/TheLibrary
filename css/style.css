@@ -1616,7 +1616,7 @@ body[data-view="calendario"] .fab { display: none; }
   .rel-row .rel-add { grid-column: 3; justify-self: start; }
   .rel-day b { font-size: 1.25rem; }
   .rel-hype { grid-auto-columns: 132px; margin-right: -14px; padding-right: 14px; }
-  .bottom-nav#games-nav { grid-template-columns: repeat(6, 1fr); }
+  .bottom-nav#games-nav { grid-template-columns: repeat(5, 1fr); }
   .bottom-nav a { font-size: .6rem; }
 }
 
@@ -1902,3 +1902,10 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
   .tv-card .mini-item .m-side { flex-direction: row; width: 100%; justify-content: flex-start; padding-left: 44px; }
   .tv-link-card { flex-direction: column; align-items: stretch; }
 }
+
+/* ===== DA GIOCARE: SCHEDE "LA MIA LISTA" / "TUTTE LE USCITE" ===== */
+.play-tabs { max-width: 360px; }
+.play-tabs a { flex: 1; text-align: center; font-weight: 650; color: var(--text-2); text-decoration: none; border-radius: 9px; padding: 10px 12px; }
+.play-tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.play-tabs a:not([aria-current]):hover { color: var(--text); }
+@media (max-width: 640px) { .play-tabs { max-width: none; } }

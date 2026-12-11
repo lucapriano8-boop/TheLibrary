@@ -43,7 +43,7 @@ Non serve per i commit dei soli dati.
 - `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)
 - `assets/avatars/` avatar generati da `tools/make_avatars.py`
-- Pagina "Uscite" (`#calendario`): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
+- "Tutte le uscite" (`#calendario`, scheda di "Da giocare" accanto a "La mia lista" `#uscite`; non è più nella barra): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
   `releases.json` nel branch `igdb-data` (un commit, sovrascritto); il sito lo legge da raw.githubusercontent.com. Uso non commerciale:
   chiave solo nei segreti `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET`, fonte IGDB.com sempre visibile, link a IGDB per ogni gioco
 - Stessa azione: `tools/igdb_covers.py` scrive `covers.json` (titolo → id immagine IGDB) per i giochi senza copertina; il sito le usa come
