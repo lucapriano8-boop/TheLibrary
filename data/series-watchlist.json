@@ -268,5 +268,19 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-12-11T19:09:35.604Z"
+  },
+  {
+    "id": "15cc5e04-f47f-47c8-a166-a0dc33a1c98d",
+    "title": "Naruto",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/3/9744.jpg",
+    "year": 2002,
+    "seasons": [
+      220
+    ],
+    "tvmazeId": 495,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:10:09.361Z"
   }
 ]
