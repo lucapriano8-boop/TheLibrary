@@ -1446,5 +1446,26 @@
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:57:11.147Z"
+  },
+  {
+    "id": "f5eb7caa-7a16-49bd-b97c-bfe8af7e28fa",
+    "title": "My Dress-Up Darling",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1271784.jpg",
+    "year": 2022,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 59412,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:29.928Z"
   }
 ]
