@@ -112,5 +112,17 @@
     "owned": "no",
     "igdbId": 168665,
     "createdAt": "2026-12-12T12:46:03.014Z"
+  },
+  {
+    "id": "972dd22c-7a40-43b6-acac-f4b15a1b8d90",
+    "title": "The Witcher Remake",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5p2t.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 220277,
+    "createdAt": "2026-12-12T12:46:42.369Z"
   }
 ]
