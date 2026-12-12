@@ -1838,5 +1838,16 @@
     "notes": "",
     "addedAt": "2026-12-12T20:42:11.784Z",
     "gameId": "29e46f67-7bcf-4881-8814-03ce2f8c13f5"
+  },
+  {
+    "id": "3a6d152a-8fe2-404e-a91d-4a6a1c51fc20",
+    "title": "The Long Dark",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vga.webp",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-12T20:43:00.185Z"
   }
 ]
