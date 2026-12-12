@@ -100,5 +100,17 @@
     "owned": "no",
     "igdbId": 381216,
     "createdAt": "2026-12-08T21:20:38.464Z"
+  },
+  {
+    "id": "08becc80-93a1-48f1-b939-628a887c8f45",
+    "title": "Star Wars: Knights of the Old Republic - Remake",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/codxd0.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 168665,
+    "createdAt": "2026-12-12T12:46:03.014Z"
   }
 ]
