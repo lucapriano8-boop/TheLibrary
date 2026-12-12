@@ -1839,5 +1839,22 @@
     "review": "",
     "createdAt": "2026-12-12T20:44:54.049Z",
     "updatedAt": "2026-12-12T20:44:54.049Z"
+  },
+  {
+    "id": "5f46a727-b340-49ee-be0f-938f3df29174",
+    "title": "My Summer Car",
+    "cover": "https://m.media-amazon.com/images/M/MV5BNTQ4MjEyZjQtOTM1MC00N2FmLWJhYzUtYWVjZGU3ZjNlZGI3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": 6,
+    "status": "Giocato senza voto",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "createdAt": "2026-12-12T20:45:28.444Z",
+    "updatedAt": "2026-12-12T20:45:28.444Z"
   }
 ]
