@@ -1822,5 +1822,22 @@
     "review": "",
     "createdAt": "2026-12-12T20:44:16.959Z",
     "updatedAt": "2026-12-12T20:44:16.959Z"
+  },
+  {
+    "id": "b1cc206b-4ea2-419f-ab63-6a726e99d46e",
+    "title": "My Winter Car",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coawz3.webp",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": 6,
+    "status": "Giocato senza voto",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "createdAt": "2026-12-12T20:44:54.049Z",
+    "updatedAt": "2026-12-12T20:44:54.049Z"
   }
 ]
