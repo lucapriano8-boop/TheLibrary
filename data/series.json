@@ -35,7 +35,7 @@
       19,
       28,
       26,
-      26,
+      27,
       24,
       25
     ],
@@ -47,9 +47,10 @@
       "e": 22
     },
     "addedAt": "2026-11-18T12:11:13.085Z",
-    "updatedAt": "2026-11-27T15:59:26.739Z",
+    "updatedAt": "2026-12-12T16:09:07.913Z",
     "favorite": true,
-    "tvmazeId": 526
+    "tvmazeId": 526,
+    "tvmazeSkip": null
   },
   {
     "id": "06ea689e-f915-4b7f-a767-d24ad61ac668",
@@ -99,12 +100,12 @@
     "cover": "https://m.media-amazon.com/images/M/MV5BYzFlOWFjNzQtODViNC00NzgzLThhZmItZTc1N2VlZDgwODUwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     "year": 2009,
     "seasons": [
-      23,
-      23,
-      23,
-      23,
-      23,
-      23,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
       23,
       23,
       23,
@@ -119,8 +120,9 @@
       "e": 9
     },
     "addedAt": "2026-11-18T12:12:55.791Z",
-    "updatedAt": "2026-11-27T15:45:27.261Z",
-    "tvmazeId": 80
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "tvmazeId": 80,
+    "tvmazeSkip": null
   },
   {
     "id": "b85f9b6b-86c0-4a39-9d12-04bfc69196e5",
@@ -188,11 +190,11 @@
     "cover": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/03/the-flash-season-9-poster.jpg",
     "year": 2015,
     "seasons": [
-      20,
-      20,
-      20,
-      20,
-      20,
+      23,
+      23,
+      23,
+      23,
+      22,
       20,
       20,
       20,
@@ -207,8 +209,9 @@
     },
     "addedAt": "2026-11-27T14:50:47.064Z",
     "favorite": true,
-    "updatedAt": "2026-11-27T15:59:21.178Z",
-    "tvmazeId": 13
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "tvmazeId": 13,
+    "tvmazeSkip": null
   },
   {
     "id": "2a066af7-60ab-4d7a-887a-4acc031b3a4d",
@@ -278,8 +281,8 @@
     "year": 2020,
     "seasons": [
       11,
-      11,
-      11,
+      12,
+      12,
       11
     ],
     "status": "In corso",
@@ -290,8 +293,9 @@
       "e": 1
     },
     "addedAt": "2026-11-27T14:53:15.428Z",
-    "updatedAt": "2026-11-27T15:44:51.406Z",
-    "tvmazeId": 44458
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "tvmazeId": 44458,
+    "tvmazeSkip": null
   },
   {
     "id": "ebd4e884-32f0-4e3b-b50f-f61336cadc3a",
@@ -299,7 +303,7 @@
     "cover": "https://upload.wikimedia.org/wikipedia/en/0/0f/Boyfriend_on_Demand_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "year": 2026,
     "seasons": [
-      5,
+      10,
       5
     ],
     "status": "In corso",
@@ -310,7 +314,9 @@
       "e": 1
     },
     "addedAt": "2026-11-27T14:53:36.312Z",
-    "tvmazeId": 89678
+    "tvmazeId": 89678,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "2272d1bf-f2ec-417e-b1ab-bc2c3d8b5b22",
@@ -340,7 +346,7 @@
     "seasons": [
       9,
       9,
-      9
+      11
     ],
     "status": "In corso",
     "review": "",
@@ -350,8 +356,9 @@
       "e": 9
     },
     "addedAt": "2026-11-27T14:54:12.723Z",
-    "updatedAt": "2026-11-27T15:44:27.808Z",
-    "tvmazeId": 53443
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "tvmazeId": 53443,
+    "tvmazeSkip": null
   },
   {
     "id": "76833a50-0ce9-4e2c-b6e1-96c380e0dca4",
@@ -359,7 +366,7 @@
     "cover": "https://tse1.mm.bing.net/th/id/OIP.6QPWUhxJE1cyqAYtmoKqfgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2023,
     "seasons": [
-      8,
+      9,
       8
     ],
     "status": "In corso",
@@ -370,8 +377,9 @@
       "e": 8
     },
     "addedAt": "2026-11-27T14:54:29.538Z",
-    "updatedAt": "2026-11-27T15:43:17.194Z",
-    "tvmazeId": 46562
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "tvmazeId": 46562,
+    "tvmazeSkip": null
   },
   {
     "id": "943ce26d-ec08-47fa-83b9-f58c4da51099",
@@ -553,6 +561,8 @@
     "seasons": [
       15,
       26,
+      10,
+      8,
       10
     ],
     "status": "Completata",
@@ -563,7 +573,9 @@
       "e": 10
     },
     "addedAt": "2026-11-27T15:07:31.264Z",
-    "tvmazeId": 27436
+    "tvmazeId": 27436,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "2e3be746-29be-4a3b-9409-d7f0edf87944",
@@ -576,7 +588,7 @@
       11,
       11,
       11,
-      11
+      15
     ],
     "status": "In corso",
     "review": "",
@@ -586,7 +598,9 @@
       "e": 11
     },
     "addedAt": "2026-11-27T15:07:46.197Z",
-    "tvmazeId": 30960
+    "tvmazeId": 30960,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "a358baaf-f82b-47a8-a248-520606ad33b4",
@@ -843,7 +857,8 @@
     "year": 2024,
     "seasons": [
       6,
-      6
+      6,
+      2
     ],
     "status": "Completata",
     "review": "",
@@ -853,7 +868,9 @@
       "e": 6
     },
     "addedAt": "2026-11-27T15:13:48.318Z",
-    "tvmazeId": 63973
+    "tvmazeId": 63973,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "2d8b4f57-54cc-43e5-8a39-fecd415b2d3f",
@@ -1598,7 +1615,15 @@
     "cover": "",
     "year": 1989,
     "seasons": [
-      291
+      291,
+      35,
+      33,
+      32,
+      26,
+      29,
+      25,
+      34,
+      38
     ],
     "tvmazeId": 2103,
     "status": "Completata",
@@ -1609,7 +1634,9 @@
       "e": 291
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T18:59:17.283Z"
+    "addedAt": "2026-12-11T18:59:17.283Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "e75cae88-6574-4173-a03a-fb283934ad13",
@@ -1871,8 +1898,8 @@
     "cover": "",
     "year": 2022,
     "seasons": [
-      13,
-      13,
+      24,
+      14,
       13
     ],
     "tvmazeId": 60383,
@@ -1884,7 +1911,9 @@
       "e": 13
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T19:03:44.504Z"
+    "addedAt": "2026-12-11T19:03:44.504Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
   },
   {
     "id": "6cf25448-ea13-4366-a08f-4033ef6ce059",
