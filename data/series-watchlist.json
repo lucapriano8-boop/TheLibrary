@@ -318,13 +318,15 @@
     "year": 2017,
     "seasons": [
       170,
-      10
+      11
     ],
     "tvmazeId": 31396,
     "tvmazeNo": null,
     "where": "",
     "notes": "",
-    "addedAt": "2026-12-11T19:11:10.678Z"
+    "addedAt": "2026-12-11T19:11:10.678Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:03:44.109Z"
   },
   {
     "id": "d963416e-dc53-43a5-9790-563955223071",
