@@ -102,12 +102,12 @@
     "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/7/7c/Scrubs_titoli_di_testa.png/500px-Scrubs_titoli_di_testa.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "year": 2001,
     "seasons": [
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
+      24,
+      22,
+      22,
+      25,
+      24,
+      22,
       19,
       19,
       19,
@@ -116,7 +116,9 @@
     "where": "",
     "notes": "",
     "addedAt": "2026-11-27T15:53:53.650Z",
-    "tvmazeId": 532
+    "tvmazeId": 532,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:09.134Z"
   },
   {
     "id": "cd97d5e8-67da-4281-a073-23c97b79efed",
