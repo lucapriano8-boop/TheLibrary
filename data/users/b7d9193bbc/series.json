@@ -413,5 +413,25 @@
       "e": 8
     },
     "addedAt": "2026-12-12T12:54:42.672Z"
+  },
+  {
+    "id": "7ea0c03b-b798-4d63-b8a3-f23565a6fdd1",
+    "title": "Fallout",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/599/1499142.jpg",
+    "year": 2024,
+    "seasons": [
+      8,
+      8
+    ],
+    "tvmazeId": 49041,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 2
+    },
+    "addedAt": "2026-12-12T12:55:07.886Z"
   }
 ]
