@@ -1805,5 +1805,22 @@
     "review": "",
     "createdAt": "2026-12-12T20:43:49.983Z",
     "updatedAt": "2026-12-12T20:43:49.983Z"
+  },
+  {
+    "id": "05fd1c93-4c32-40a7-8fa8-ee3aa76172b4",
+    "title": "Oxygen Not Included",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Oxygen_Not_Included_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": 17,
+    "status": "Giocato senza voto",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "createdAt": "2026-12-12T20:44:16.959Z",
+    "updatedAt": "2026-12-12T20:44:16.959Z"
   }
 ]
