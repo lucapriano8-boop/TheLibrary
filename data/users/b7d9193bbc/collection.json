@@ -1873,5 +1873,16 @@
     "notes": "",
     "addedAt": "2026-12-12T20:44:08.755Z",
     "gameId": "05fd1c93-4c32-40a7-8fa8-ee3aa76172b4"
+  },
+  {
+    "id": "5a3a6614-8d01-49fd-8a58-4c35ac0a2db9",
+    "title": "My Winter Car",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coawz3.webp",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-12T20:44:47.643Z"
   }
 ]
