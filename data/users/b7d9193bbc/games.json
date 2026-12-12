@@ -1856,5 +1856,22 @@
     "review": "",
     "createdAt": "2026-12-12T20:45:28.444Z",
     "updatedAt": "2026-12-12T20:45:37.206Z"
+  },
+  {
+    "id": "b5153cad-e8b8-409f-9711-16bf22d0f365",
+    "title": "Jalopy",
+    "cover": "https://cdn.loaded.com/media/catalog/product/j/a/jalopy-pc-steam-cdkeys.jpg",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": 15,
+    "status": "Giocato senza voto",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "createdAt": "2026-12-12T20:46:12.030Z",
+    "updatedAt": "2026-12-12T20:46:12.030Z"
   }
 ]
