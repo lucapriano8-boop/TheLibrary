@@ -320,7 +320,7 @@
       card: (g) => {
         const cov = coverHTML(g.cover, g.title, 'pick-cover');
         if (isPlaying(g)) {
-          return { coverHTML: cov, title: g.title, where: esc([g.console, g.startedAt ? `in corso dal ${pickDay(g.startedAt)}` : 'in corso'].filter(Boolean).join(' · ')),
+          return { coverHTML: cov, title: g.title, where: esc([g.console, g.startedAt ? `in corso ${/^(1|8|11)\b/.test(pickDay(g.startedAt)) ? 'dall\'' : 'dal '}${pickDay(g.startedAt)}` : 'in corso'].filter(Boolean).join(' · ')),
             label: 'Finora', big: g.hours ? `${fmt1.format(g.hours)} ${g.hours === 1 ? 'ora' : 'ore'}` : 'Ore non ancora segnate',
             sub: g.hours ? 'di gioco' : 'Le aggiungi dalla scheda del gioco' };
         }

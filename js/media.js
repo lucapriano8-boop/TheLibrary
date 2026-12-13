@@ -176,7 +176,7 @@ const Media = (() => {
   }
   const pickManga = () => list('manga').filter((m) => pickMangaNext(m));
   const pickCard = (text, sub) => (window.Pick ? Pick.cardHTML(text, sub, 'data-m="pick"') : '');
-  const pickMini = () => '<button type="button" class="btn small pick-mini" data-m="pick">🎲 Scegli tu</button>';
+  const pickMini = () => '<button type="button" class="btn small pick-mini pick-icon" data-m="pick" title="Scegli tu a caso" aria-label="Scegli tu a caso">🎲</button>';
   function openPick() {
     if (cur.section === 'series') {
       Pick.open({ kicker: 'Stasera guarda…', noun: ['serie in corso', 'serie in corso'], ok: () => '▶ Ok, guardo questa',
@@ -196,7 +196,7 @@ const Media = (() => {
           const nx = pickMangaNext(m); const st = mStats(m);
           return { cover: m.cover, title: m.title, where: nx > 1 ? `Hai letto fino al <b>vol. ${nx - 1}</b>` : 'Non l\'hai ancora iniziata',
             label: 'Prossimo volume', big: `Vol. ${nx}`, sub: st.toRead > 1 ? `Ce l'hai: in casa ne hai ${st.toRead} non letti` : 'Ce l\'hai: è l\'ultimo non letto che hai in casa',
-            bar: { n: m.total, done: nx - 1 }, note: `${st.read} letti su ${m.total}${m.pub === 'ongoing' ? ' · saga in corso' : ''}` };
+            bar: { n: m.total, done: nx - 1 }, note: `${st.read} ${st.read === 1 ? 'letto' : 'letti'} su ${m.total}${m.pub === 'ongoing' ? ' · saga in corso' : ''}` };
         } });
     }
   }

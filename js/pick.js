@@ -21,8 +21,8 @@
       document.body.appendChild(d);
       d.addEventListener('click', (e) => {
         if (e.target === d) { d.close(); return; } // tocco fuori dalla scheda
-        const b = e.target.closest('[data-pick]'); if (!b) return;
-        const a = b.dataset.pick;
+        const b = e.target.closest('[data-pk]'); if (!b) return;
+        const a = b.dataset.pk;
         if (a === 'close') d.close();
         if (a === 'again') { roll(); draw(true); }
         if (a === 'pool') {
@@ -61,8 +61,8 @@
       <div class="pick-grab" aria-hidden="true"></div>
       <div class="pick-top"><span class="pick-kicker" id="pick-title">🎲 ${esc(c.kicker)}</span>
         <span class="pick-count">tra ${all.length} ${esc(all.length === 1 ? c.noun[0] : c.noun[1])}</span>
-        <button type="button" class="icon-btn pick-x" data-pick="close" aria-label="Chiudi">✕</button></div>
-      ${c.pools.length > 1 ? `<div class="pick-pools">${c.pools.map((p) => `<button type="button" class="pick-pool" data-pick="pool" data-key="${esc(p.key)}" aria-pressed="${p.on}"${!p.items.length ? ' disabled' : ''}>${esc(p.label)} · ${p.items.length}</button>`).join('')}</div>` : ''}
+        <button type="button" class="icon-btn pick-x" data-pk="close" aria-label="Chiudi">✕</button></div>
+      ${c.pools.length > 1 ? `<div class="pick-pools">${c.pools.map((p) => `<button type="button" class="pick-pool" data-pk="pool" data-key="${esc(p.key)}" aria-pressed="${p.on}"${!p.items.length ? ' disabled' : ''}>${esc(p.label)} · ${p.items.length}</button>`).join('')}</div>` : ''}
       ${k ? `<div class="pick-card${again ? ' pop' : ''}">
         <div class="pick-hero">${k.coverHTML || window.App.coverHTML(k.cover, k.title, 'pick-cover')}
           <div class="pick-hero-t"><div class="pick-title">${esc(k.title)}</div><div class="pick-where">${k.where}</div></div></div>
@@ -71,8 +71,8 @@
           ${k.bar ? bar(k.bar.n, k.bar.done) : ''}
           ${k.note ? `<div class="pick-note">${esc(k.note)}</div>` : ''}</div>
       </div>
-      <div class="pick-actions"><button type="button" class="btn primary" data-pick="close">${esc(c.ok(x))}</button>
-        <button type="button" class="btn" data-pick="again"${all.length < 2 ? ' disabled' : ''}>🎲 Un'altra</button></div>`
+      <div class="pick-actions"><button type="button" class="btn primary" data-pk="close">${esc(c.ok(x))}</button>
+        <button type="button" class="btn" data-pk="again"${all.length < 2 ? ' disabled' : ''}>🎲 Un'altra</button></div>`
       : `<p class="empty">${esc(c.empty || 'Niente da proporre.')}</p>`}
     </div>`;
     if (!d.open) d.showModal();
