@@ -1909,3 +1909,56 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .play-tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
 .play-tabs a:not([aria-current]):hover { color: var(--text); }
 @media (max-width: 640px) { .play-tabs { max-width: none; } }
+
+/* ---------- COSA GUARDO / GIOCO / LEGGO STASERA? (js/pick.js) ---------- */
+.card-head-r { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+.btn.pick-mini { background: #fff3cf; border-color: transparent; color: var(--ink); font-weight: 800; white-space: nowrap; }
+.btn.pick-mini:hover { background: var(--tile-yellow); }
+.pick-promo { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: #fff; background: var(--ink); border: 0; margin-bottom: 16px; }
+.pick-promo:hover { filter: brightness(1.15); }
+.pick-promo:focus-visible { outline: 3px solid var(--tile-yellow); outline-offset: 2px; }
+.pick-die { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--tile-yellow); display: grid; place-items: center; font-size: 28px; }
+.pick-promo-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pick-promo-t strong { font-size: 18px; font-weight: 900; letter-spacing: -.01em; }
+.pick-promo-t span { font-size: 13px; opacity: .75; }
+.pick-chev { font-size: 24px; opacity: .8; }
+
+.pick-sheet { border: 0; padding: 0; background: var(--surface); color: var(--text); width: min(460px, 100%); max-width: 100%; border-radius: 28px; box-shadow: var(--shadow); }
+.pick-sheet::backdrop { background: rgba(22, 22, 26, .5); }
+.pick-in { padding: 10px 20px 22px; }
+.pick-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 12px; }
+.pick-top { display: flex; align-items: center; gap: 8px; }
+.pick-kicker { font-size: 14px; font-weight: 800; color: var(--accent); }
+.pick-count { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted); }
+.pick-x { width: 32px; height: 32px; font-size: 14px; }
+.pick-pools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pick-pool { font: inherit; font-size: 13px; font-weight: 800; border: 0; border-radius: 999px; padding: 7px 12px; background: var(--bg); color: var(--text); cursor: pointer; }
+.pick-pool[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.pick-pool:disabled { opacity: .45; cursor: default; }
+.pick-hero { display: flex; gap: 16px; align-items: flex-end; margin-top: 14px; }
+.pick-hero .pick-cover { flex: none; width: 112px; height: auto; aspect-ratio: 3 / 4; border-radius: 16px; object-fit: cover; }
+.pick-hero .cover.ph.pick-cover .ph-i { font-size: 28px; }
+.pick-hero-t { min-width: 0; }
+.pick-title { font-size: 26px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; overflow-wrap: anywhere; }
+.pick-where { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.pick-box { margin-top: 16px; background: #eef0fd; border-radius: 18px; padding: 14px 16px; }
+.pick-label { font-size: 13px; font-weight: 800; color: #3f4fc4; }
+.pick-big { font-size: 22px; font-weight: 900; margin-top: 2px; }
+.pick-sub, .pick-note { font-size: 14px; color: var(--text-2); }
+.pick-note { font-size: 12px; margin-top: 6px; }
+.pick-bars { display: flex; gap: 3px; margin-top: 12px; }
+.pick-bars i { flex: 1; height: 8px; border-radius: 4px; background: #d9dcf7; }
+.pick-bars i.on { background: var(--accent); }
+.pick-bars i.next { background: var(--tile-yellow); }
+.pick-line { height: 8px; border-radius: 4px; background: #d9dcf7; margin-top: 12px; overflow: hidden; }
+.pick-line i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.pick-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 16px; }
+.pick-actions .btn { padding: 14px 12px; font-size: 15px; font-weight: 800; justify-content: center; border-radius: 14px; }
+.pick-actions .btn:not(.primary) { background: var(--bg); border-color: transparent; }
+.pick-card.pop { animation: pick-pop .28s ease-out; }
+@keyframes pick-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pick-card.pop { animation: none; } }
+@media (max-width: 640px) {
+  .pick-sheet { margin: auto 0 0; width: 100%; border-radius: 28px 28px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+.btn.pick-mini.pick-icon { padding: 4px 10px; font-size: 16px; }

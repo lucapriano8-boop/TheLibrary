@@ -158,6 +158,49 @@ const Media = (() => {
     }).join('')}</div>`;
   }
 
+  // ---------- "Cosa guardo / leggo stasera?" (js/pick.js) ----------
+  // serie in corso con un episodio successivo già uscito (se TVmaze dice che non è ancora uscito, salta)
+  function pickSeries() {
+    return list('series').filter((s) => {
+      if (s.status !== 'In corso' || !s.seasons?.length) return false;
+      const nx = nextEp(s); if (!nx) return false;
+      const n = tvNext(s);
+      return !(n && (nx.s > n.s || (nx.s === n.s && nx.e >= n.e)));
+    });
+  }
+  // saghe col volume dopo l'ultimo letto già in casa
+  function pickMangaNext(m) {
+    const read = range(1, m.total).filter((v) => m.vols?.[v] === 'read');
+    const nx = (read.length ? Math.max(...read) : 0) + 1;
+    return nx <= m.total && m.vols?.[nx] === 'own' ? nx : null;
+  }
+  const pickManga = () => list('manga').filter((m) => pickMangaNext(m));
+  const pickCard = (text, sub) => (window.Pick ? Pick.cardHTML(text, sub, 'data-m="pick"') : '');
+  const pickMini = () => '<button type="button" class="btn small pick-mini pick-icon" data-m="pick" title="Scegli tu a caso" aria-label="Scegli tu a caso">🎲</button>';
+  function openPick() {
+    if (cur.section === 'series') {
+      Pick.open({ kicker: 'Stasera guarda…', noun: ['serie in corso', 'serie in corso'], ok: () => '▶ Ok, guardo questa',
+        pools: [{ key: 'on', label: 'In corso', items: pickSeries(), on: true }],
+        card: (s) => {
+          const nx = nextEp(s); const left = s.seasons[nx.s - 1] - nx.e;
+          return { cover: s.cover, title: s.title, where: s.at?.e ? `Sei arrivato a <b>${epLabel(s.at)}</b>` : 'Non l\'hai ancora iniziata',
+            label: nx.e === 1 && nx.s > 1 ? 'Si comincia la nuova stagione' : 'Prossimo episodio', big: `S${nx.s} · E${nx.e}`,
+            sub: left ? `Stagione ${nx.s}: dopo questo ne mancano ${left}` : nx.s === s.seasons.length ? 'È l\'ultimo episodio della serie' : `È l'ultimo della stagione ${nx.s}`,
+            bar: { n: s.seasons[nx.s - 1], done: nx.e - 1 } };
+        } });
+    }
+    if (cur.section === 'manga') {
+      Pick.open({ kicker: 'Stasera leggi…', noun: ['saga pronta', 'saghe pronte'], ok: () => '▶ Ok, leggo questo',
+        pools: [{ key: 'on', label: 'Pronte', items: pickManga(), on: true }],
+        card: (m) => {
+          const nx = pickMangaNext(m); const st = mStats(m);
+          return { cover: m.cover, title: m.title, where: nx > 1 ? `Hai letto fino al <b>vol. ${nx - 1}</b>` : 'Non l\'hai ancora iniziata',
+            label: 'Prossimo volume', big: `Vol. ${nx}`, sub: st.toRead > 1 ? `Ce l'hai: in casa ne hai ${st.toRead} non letti` : 'Ce l\'hai: è l\'ultimo non letto che hai in casa',
+            bar: { n: m.total, done: nx - 1 }, note: `${st.read} ${st.read === 1 ? 'letto' : 'letti'} su ${m.total}${m.pub === 'ongoing' ? ' · saga in corso' : ''}` };
+        } });
+    }
+  }
+
   // ---------- obiettivi dell'anno: quanto fatto quest'anno ----------
   // ---------- TVmaze: nuovi episodi e stagioni ----------
   const tv = { pid: null, started: false, timer: null };
@@ -359,7 +402,7 @@ const Media = (() => {
   const scoreBadge = (s) => `<span class="score ${A().scoreClass(s)}">${s ?? '–'}</span>`;
   const hashOf = (section, tab) => `#${SECTIONS[section].hash}${tab && tab !== 'home' ? `/${tab}` : ''}`;
   const stat = (label, value, sub = '') => `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`;
-  const cardHead = (title, tab) => `<div class="card-head"><h2>${title}</h2>${tab ? `<a href="${hashOf(cur.section, tab)}" class="link">Vedi tutti →</a>` : ''}</div>`;
+  const cardHead = (title, tab, pick = false) => `<div class="card-head"><h2>${title}</h2>${pick || tab ? `<span class="card-head-r">${pick ? pickMini() : ''}${tab ? `<a href="${hashOf(cur.section, tab)}" class="link">Vedi tutti →</a>` : ''}</span>` : ''}</div>`;
 
   function row({ kind, id, cov, title, sub = '', tags = [], side = '', rank = null, act = 'edit', extra = '' }) {
     return `<li class="m-item m-click" data-m="${act}" data-kind="${kind}" data-mid="${esc(id)}">
@@ -446,9 +489,10 @@ const Media = (() => {
       const close = stats.filter(({ s }) => s.missing > 0).sort((a, b) => a.s.missing - b.s.missing);
       return `${head('Manga', `${all.length} ${all.length === 1 ? 'saga' : 'saghe'} in libreria`, 'Aggiungi saga')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
+        ${pickManga().length ? pickCard('Cosa leggo stasera?', `Ne scelgo una tra le ${pickManga().length} col prossimo volume in casa`) : ''}
         ${A().goalCard('manga', goalCtx('manga'))}
         <div class="grid-2">
-          <div class="card">${cardHead('Prossimo da leggere', 'libreria')}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: `${m.title} · Vol. ${nextToRead(m)}`, sub: `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
+          <div class="card">${cardHead('Prossimo da leggere', 'libreria', pickManga().length > 1)}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: `${m.title} · Vol. ${nextToRead(m)}`, sub: `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
           <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: `Vol. ${volRanges(missingVols(m))}`, right: `${s.missing} mancanti`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
         </div>
         <div class="card">${cardHead('★ Preferiti')}${favShelf('manga', all.filter((m) => m.favorite).sort(byTitle), 'volumes')}</div>`;
@@ -575,9 +619,10 @@ const Media = (() => {
       const eps = all.reduce((a, s) => a + seenEps(s), 0);
       return `${head('Serie TV', `${ranked.length} serie viste · ${watching.length} in corso`, 'Aggiungi serie')}
         <div class="stats">${stat('Serie viste', ranked.length, 'in classifica')}${stat('Episodi', fmtInt.format(eps), 'visti')}${stat('Voto medio', avg(ranked), 'su 100')}</div>
+        ${pickSeries().length ? pickCard('Cosa guardo stasera?', `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
         ${tvCard()}
         ${A().goalCard('series', goalCtx('series'))}
-        <div class="card">${cardHead('Stai guardando', 'incorso')}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
+        <div class="card">${cardHead('Stai guardando', 'incorso', pickSeries().length > 1)}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(ranked).slice(0, 5).map(({ x, rank }) => mini({ kind: 'series', id: x.id, cov: x.cover, title: x.title, sub: seasonsLabel(x), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessuna serie in classifica.</li>'}</ol></div>
           <div class="card">${cardHead('Da vedere', 'vedere')}<ol class="mini-list">${todo.slice().sort(byAdded).slice(0, 5).map((w) => mini({ kind: 'series-watchlist', id: w.id, cov: w.cover, title: w.title, sub: [w.year, seasonsLabel(w)].filter(Boolean).join(' · ') })).join('') || '<li class="empty">Niente da vedere.</li>'}</ol></div>
@@ -588,6 +633,7 @@ const Media = (() => {
     }
     if (cur.tab === 'incorso') {
       return `${head('In corso', 'Tocca una serie per scegliere stagione ed episodio; +1 ep. segna il successivo', 'Aggiungi serie')}
+        ${pickSeries().length > 1 ? pickCard('Cosa guardo stasera?', `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
         ${tvCard()}
         <ul class="m-list">${watching.map((s) => watchingRow(s)).join('') || '<li class="empty">Nessuna serie in corso. Inizia una serie da “Da vedere” o aggiungila con “+”.</li>'}</ul>
         <p class="muted small">Le serie in corso non hanno voto: lo dai quando le finisci o le abbandoni.</p>`;
@@ -1042,6 +1088,7 @@ const Media = (() => {
     if (m === 'seen-series') openRate({ type: 'series', id });
     if (m === 'start-series') startSeries(id);
     if (m === 'plus-ep') plusEp(id);
+    if (m === 'pick') openPick();
     // dentro la finestra
     if (m === 'vol') cycleVol(+v);
     if (m === 'all-read') { Object.keys(work.vols).forEach((k) => { work.vols[k] = 'read'; }); work.dirty = true; openVolumes(work.id, true); }

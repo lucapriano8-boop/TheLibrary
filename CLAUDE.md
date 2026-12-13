@@ -33,6 +33,9 @@ Non serve per i commit dei soli dati.
   (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
   browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone con Aggiorna/Ignora gli episodi per stagione di TVmaze
   (stagione in corso: resta il tuo numero se è tra usciti e annunciati); se TVmaze divide le stagioni in modo diverso (es. anime in una sola stagione) non propone niente
+- `js/pick.js` "Cosa guardo / gioco / leggo stasera?": finestra dal basso che consiglia a caso (solo consiglio, non salva niente).
+  Serie in corso con il prossimo episodio già uscito; giochi in corso più, a scelta, Da giocare (accesa da sola se in corso ce n'è meno di 2);
+  manga con il volume dopo l'ultimo letto già in casa. Scheda col dado in cima alla Home della sezione (giochi: "Da giocare") e 🎲 nell'intestazione delle liste in corso
 - `goals.json` (cartella del profilo): obiettivi per anno `[{ year, games?, manga?, ... (numero facoltativo), lists: { games: [{ title, cover, done? }], ... } }]`;
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
