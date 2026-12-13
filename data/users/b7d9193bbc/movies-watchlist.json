@@ -76,5 +76,45 @@
     "wikidataId": "Q192934",
     "addedAt": "2026-12-13T20:51:06.592Z",
     "notes": ""
+  },
+  {
+    "id": "6a24985d-6a0f-4b74-9abb-ab2658b6803c",
+    "title": "8½",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/9/98/Marcello_Mastroianni_in_8%C2%BD.jpeg/500px-Marcello_Mastroianni_in_8%C2%BD.jpeg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1963,
+    "director": "Federico Fellini",
+    "wikidataId": "Q12018",
+    "addedAt": "2026-12-13T20:51:09.970Z",
+    "notes": ""
+  },
+  {
+    "id": "923580aa-36e6-4151-b515-d19eced17bd3",
+    "title": "Il dottor Živago",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Trailer-Doctor_Zhivago-Yuri_Zhivago_and_Lara.JPG/500px-Trailer-Doctor_Zhivago-Yuri_Zhivago_and_Lara.JPG?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1965,
+    "director": "David Lean",
+    "wikidataId": "Q323827",
+    "addedAt": "2026-12-13T20:51:11.993Z",
+    "notes": ""
+  },
+  {
+    "id": "328125c8-1ed3-49da-b222-5f77b23bb4d4",
+    "title": "Nuovo cinema Paradiso",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/3c/Nuovo_Cinema_Paradiso.jpg/500px-Nuovo_Cinema_Paradiso.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1988,
+    "director": "Giuseppe Tornatore",
+    "wikidataId": "Q464032",
+    "addedAt": "2026-12-13T20:51:20.886Z",
+    "notes": ""
+  },
+  {
+    "id": "93364c67-eb2a-4ea0-a7bd-533bf41e199f",
+    "title": "Hannibal",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/c/c5/Hannibal_Hopkins.jpg/500px-Hannibal_Hopkins.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2001,
+    "director": "Ridley Scott",
+    "wikidataId": "Q722682",
+    "addedAt": "2026-12-13T20:51:25.782Z",
+    "notes": ""
   }
 ]
