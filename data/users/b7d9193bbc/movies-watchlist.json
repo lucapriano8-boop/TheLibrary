@@ -16,5 +16,35 @@
     "director": "John Swanbeck",
     "notes": "",
     "addedAt": "2026-12-13T16:43:23.460Z"
+  },
+  {
+    "id": "04ef35ba-dce7-44fd-b09c-7db76eb84ed9",
+    "title": "Space Jam",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/b/b2/Space_Jam.png/500px-Space_Jam.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1996,
+    "director": "Tony Cervone, Joe Pytka",
+    "wikidataId": "Q207659",
+    "addedAt": "2026-12-13T20:48:53.977Z",
+    "notes": ""
+  },
+  {
+    "id": "90dad3d5-2a60-48e2-a1f4-6b1bb4b6f48d",
+    "title": "Space Jam: New Legends",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/37/Space_Jam_-_New_Legends.jpg/500px-Space_Jam_-_New_Legends.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2021,
+    "director": "Spike Brandt, Malcolm D. Lee",
+    "wikidataId": "Q56850065",
+    "addedAt": "2026-12-13T20:49:05.542Z",
+    "notes": ""
+  },
+  {
+    "id": "08c7d2c0-37da-4e99-b7db-0eefaeecd329",
+    "title": "Il gobbo di Notre Dame II",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/4/44/Il_gobbo_di_Notre_Dame_II.png/500px-Il_gobbo_di_Notre_Dame_II.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2002,
+    "director": "Bradley Raymond",
+    "wikidataId": "Q1193937",
+    "addedAt": "2026-12-13T20:49:32.631Z",
+    "notes": ""
   }
 ]
