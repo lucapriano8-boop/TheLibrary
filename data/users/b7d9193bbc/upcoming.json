@@ -124,5 +124,17 @@
     "owned": "no",
     "igdbId": 220277,
     "createdAt": "2026-12-12T12:46:42.369Z"
+  },
+  {
+    "id": "f26ab61f-a3f7-4f70-874c-f150ed225706",
+    "title": "The Simpsons: Hit & Run",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/codxd6.jpg",
+    "console": "PS5",
+    "releaseDate": "2027-09-30",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 434477,
+    "createdAt": "2026-12-13T19:14:35.348Z"
   }
 ]
