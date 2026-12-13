@@ -1099,12 +1099,13 @@
     "console": "PC",
     "score": null,
     "hours": 10,
-    "status": "Giocato senza voto",
+    "status": "In corso",
     "releaseYear": null,
     "playedYear": 2026,
     "review": "",
     "createdAt": "2026-11-17T20:36:49.193Z",
-    "updatedAt": "2026-11-17T20:36:49.193Z"
+    "updatedAt": "2026-12-13T19:15:34.686Z",
+    "startedAt": "2026-12-13"
   },
   {
     "id": "663b8ef7-2f68-4f65-8a22-3408f0fb41d7",
