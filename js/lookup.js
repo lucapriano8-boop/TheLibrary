@@ -38,14 +38,14 @@ const Lookup = (() => {
     const out = {};
     for (let i = 0; i < ids.length; i += 50) {
       const r = await getJSON(WIKIDATA, {
-        action: 'wbgetentities', ids: ids.slice(i, i + 50).join('|'), props, languages: 'it|en', ...extra,
+        action: 'wbgetentities', ids: ids.slice(i, i + 50).join('|'), props, languages: 'it|en|mul', ...extra,
       });
       Object.assign(out, r.entities || {});
     }
     return out;
   }
 
-  const label = (ent) => ent?.labels?.it?.value || ent?.labels?.en?.value || '';
+  const label = (ent) => ent?.labels?.it?.value || ent?.labels?.en?.value || ent?.labels?.mul?.value || '';
   const claimIds = (ent, prop) => (ent.claims?.[prop] || [])
     .filter((c) => c.rank !== 'deprecated' && c.mainsnak?.datavalue?.value?.id)
     .map((c) => c.mainsnak.datavalue.value.id);
@@ -366,10 +366,10 @@ const Lookup = (() => {
       ?f wdt:P31 wd:Q11424; wikibase:sitelinks ?sl .
       OPTIONAL { ?f wdt:P577 ?d }
       OPTIONAL { ?f rdfs:label ?it FILTER(LANG(?it) = "it") }
-      OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) IN ("en", "mul")) }
       OPTIONAL { ?ip schema:about ?f; schema:isPartOf <https://it.wikipedia.org/>; schema:name ?itw }
       OPTIONAL { ?ep schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?enw }
-      OPTIONAL { ?f wdt:P57 ?di . ?di rdfs:label ?dl FILTER(LANG(?dl) = "en") }
+      OPTIONAL { ?f wdt:P57 ?di . ?di rdfs:label ?dl FILTER(LANG(?dl) IN ("en", "mul")) }
     } GROUP BY ?f ?sl ORDER BY DESC(?sl) LIMIT 120`;
     const url = new URL('https://query.wikidata.org/sparql');
     url.searchParams.set('query', q); url.searchParams.set('format', 'json');

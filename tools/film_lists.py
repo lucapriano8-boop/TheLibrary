@@ -67,14 +67,14 @@ def details(ids):
     for i in range(0, len(ids), 150):
         chunk = ids[i:i + 150]
         q = f'''SELECT ?f (SAMPLE(?it) AS ?l) (SAMPLE(?en) AS ?le) (SAMPLE(?itw) AS ?iw) (SAMPLE(?enw) AS ?ew) (MIN(YEAR(?d)) AS ?y)
-               (GROUP_CONCAT(DISTINCT ?dl; separator="|") AS ?dir) WHERE {{
+               (GROUP_CONCAT(DISTINCT STR(?dl); separator="|") AS ?dir) WHERE {{
           VALUES ?f {{ {' '.join('wd:' + x for x in chunk)} }}
           OPTIONAL {{ ?f wdt:P577 ?d }}
           OPTIONAL {{ ?f rdfs:label ?it FILTER(LANG(?it) = "it") }}
-          OPTIONAL {{ ?f rdfs:label ?en FILTER(LANG(?en) = "en") }}
+          OPTIONAL {{ ?f rdfs:label ?en FILTER(LANG(?en) IN ("en", "mul")) }}
           OPTIONAL {{ ?itp schema:about ?f; schema:isPartOf <https://it.wikipedia.org/>; schema:name ?itw }}
           OPTIONAL {{ ?enp schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?enw }}
-          OPTIONAL {{ ?f wdt:P57 ?di . ?di rdfs:label ?dl FILTER(LANG(?dl) = "en") }}
+          OPTIONAL {{ ?f wdt:P57 ?di . ?di rdfs:label ?dl FILTER(LANG(?dl) IN ("en", "mul")) }}
         }} GROUP BY ?f'''
         for r in sparql(q):
             qid = r['f']['value'].rsplit('/', 1)[1]
@@ -83,7 +83,7 @@ def details(ids):
             # titolo italiano: etichetta it, se no la voce di it.wikipedia senza "(film)", se no l'inglese
             title = g('l') or (itw.split(' (')[0] if itw else '') or g('le')
             year = int(g('y')) if g('y') else None
-            dirs = ', '.join([x for x in g('dir').split('|') if x][:2])
+            dirs = ', '.join(list(dict.fromkeys(x for x in g('dir').split('|') if x))[:2])  # etichette en e mul uguali: una volta sola
             out[qid] = [title, year, dirs, itw, g('ew')]
         time.sleep(1)
     return out
