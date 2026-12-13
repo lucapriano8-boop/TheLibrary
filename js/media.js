@@ -164,21 +164,45 @@ const Media = (() => {
   const linked = (x) => Number(x?.tvmazeId) > 0;
   const tvKinds = ['series', 'series-watchlist'];
   const tvItems = () => tvKinds.flatMap((kind) => list(kind).filter((x) => linked(x) && (kind !== 'series' || x.status !== 'Abbandonata')).map((x) => ({ kind, x })));
-  // le stagioni possono solo crescere: si prende il massimo tra quelle salvate e gli episodi già usciti
+  // confronta le stagioni con TVmaze. Se TVmaze divide le stagioni in modo diverso (anime raccolti in una sola stagione,
+  // film contati come stagione…) non propone niente. Altrimenti propone gli episodi usciti per ogni stagione; per la stagione
+  // in corso tiene il tuo numero se è tra gli episodi usciti e quelli annunciati.
   function tvGrowth(x) {
     const c = TVmaze.cached(x.tvmazeId);
     if (!c || c.byYear || !c.seasons.length) return null;
-    const local = x.seasons || [];
-    const merged = range(1, Math.max(local.length, c.seasons.length)).map((i) => Math.max(local[i - 1] || 0, c.seasons[i - 1] || 0) || 1);
-    if (merged.length === local.length && merged.every((n, i) => n === local[i])) return null;
+    const L = x.seasons || [];
+    const T = c.seasons;
+    const N = c.announced?.length >= T.length ? c.announced : T;
+    if (N.length < L.length) return null; // tu hai più stagioni di TVmaze: numerazione diversa
+    const off = (l, t) => Math.abs(l - t) > 3 && (t > 2 * l || t * 2 < l);
+    if (L.slice(0, -1).some((l, i) => i < T.length && off(l, T[i]))) return null; // stagioni già finite molto diverse
+    const len = Math.max(T.length, L.length);
+    const merged = range(0, len - 1).map((i) => {
+      const aired = T[i] || 0; const ann = Math.max(N[i] || 0, aired);
+      const v = aired >= ann ? aired : Math.min(Math.max(L[i] ?? aired, aired), ann);
+      return Math.max(1, v);
+    });
+    if (merged.length === L.length && merged.every((n, i) => n === L[i])) return null;
     const key = merged.join(',');
     if (x.tvmazeSkip === key) return null;
-    const newSeasons = merged.length - local.length;
+    const sum = (arr) => arr.reduce((t, n) => t + n, 0);
+    const eps = (n) => (n === 1 ? '1 episodio uscito' : `${n} episodi usciti`);
+    const newSeasons = merged.length - L.length;
+    const d = sum(merged) - sum(L);
+    const changedOld = L.some((n, i) => merged[i] !== n && i < L.length - 1);
     const label = newSeasons > 0
-      ? `${newSeasons === 1 ? `Nuova stagione ${merged.length}` : `${newSeasons} nuove stagioni`} · ${(() => { const n = merged.slice(local.length).reduce((a, b) => a + b, 0); return n === 1 ? '1 episodio uscito' : `${n} episodi usciti`; })()}`
-      : (() => { const d = merged.reduce((a, b) => a + b, 0) - local.reduce((a, b) => a + b, 0); return d === 1 ? '+1 episodio uscito' : `+${d} episodi usciti`; })();
+      ? `${newSeasons === 1 ? `Nuova stagione ${merged.length}` : `${newSeasons} nuove stagioni`} · ${eps(sum(merged.slice(L.length)))}`
+      : d > 0 && !changedOld ? `+${eps(d)}`
+        : `Episodi per stagione da correggere (totale ${sum(L)} → ${sum(merged)})`;
     return { merged, key, label };
   }
+  // dopo un aggiornamento l'ultimo episodio visto deve restare dentro le stagioni
+  function clampAt(at, seasons) {
+    if (!at) return at;
+    if (at.s > seasons.length) return { s: seasons.length, e: seasons[seasons.length - 1] };
+    return at.e > seasons[at.s - 1] ? { s: at.s, e: seasons[at.s - 1] } : at;
+  }
+  const tvPatch = (x, merged) => ({ seasons: merged, tvmazeSkip: null, ...(x.at ? { at: clampAt(x.at, merged) } : {}) });
   const tvUpdates = () => tvItems().map(({ kind, x }) => ({ kind, x, g: tvGrowth(x) })).filter((u) => u.g);
   const tvDate = (iso) => {
     const d = new Date(iso.length > 10 ? iso : `${iso}T12:00`);
@@ -208,7 +232,7 @@ const Media = (() => {
     const ups = tvUpdates();
     if (!ups.length) return '';
     return `<div class="card tv-card">
-      <div class="card-head"><h2>Nuovi episodi</h2>${ups.length > 1 ? '<button type="button" class="btn small primary" data-m="tv-apply-all">Aggiorna tutte</button>' : ''}</div>
+      <div class="card-head"><h2>Episodi da TVmaze</h2>${ups.length > 1 ? '<button type="button" class="btn small primary" data-m="tv-apply-all">Aggiorna tutte</button>' : ''}</div>
       <ol class="mini-list">${ups.map(({ kind, x, g }) => `<li class="mini-item">${cover(x.cover, x.title, 'xs')}
         <span class="mini-main"><span class="mini-title">${esc(x.title)}</span><span class="mini-sub">${esc(g.label)}${kind === 'series' && x.status === 'Completata' ? ' · l\'avevi finita' : ''}</span></span>
         <span class="m-side"><button type="button" class="btn small primary" data-m="tv-apply" data-kind="${kind}" data-mid="${esc(x.id)}">Aggiorna</button><button type="button" class="btn small ghost" data-m="tv-skip" data-kind="${kind}" data-mid="${esc(x.id)}">Ignora</button></span></li>`).join('')}</ol>
@@ -232,13 +256,13 @@ const Media = (() => {
   async function tvApply(kind, id) {
     const x = find(kind, id); const g = x && tvGrowth(x);
     if (!g || !canWrite()) return;
-    if (await update(kind, id, { seasons: g.merged, tvmazeSkip: null }, `Nuovi episodi (TVmaze): ${x.title}`)) A().toast(`“${x.title}” aggiornata ✔`);
+    if (await update(kind, id, tvPatch(x, g.merged), `Episodi aggiornati (TVmaze): ${x.title}`)) A().toast(`“${x.title}” aggiornata ✔`);
   }
   async function tvApplyAll() {
     if (!canWrite()) return;
     for (const kind of tvKinds) {
       const ups = new Map(tvUpdates().filter((u) => u.kind === kind).map((u) => [u.x.id, u.g.merged]));
-      if (ups.size) await commit(kind, (l) => l.map((x) => (ups.has(x.id) ? { ...x, seasons: ups.get(x.id), tvmazeSkip: null, updatedAt: now() } : x)), `Nuovi episodi (TVmaze): ${ups.size} serie`);
+      if (ups.size) await commit(kind, (l) => l.map((x) => (ups.has(x.id) ? { ...x, ...tvPatch(x, ups.get(x.id)), updatedAt: now() } : x)), `Episodi aggiornati (TVmaze): ${ups.size} serie`);
     }
     A().toast('Serie aggiornate ✔');
   }

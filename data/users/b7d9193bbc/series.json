@@ -30,7 +30,7 @@
     "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hunter_x_hunter.png/500px-Hunter_x_hunter.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "year": 2011,
     "seasons": [
-      148,
+      26,
       12,
       20,
       17,
@@ -45,7 +45,7 @@
       "e": 18
     },
     "addedAt": "2026-11-24T14:04:59.033Z",
-    "updatedAt": "2026-12-13T12:09:55.016Z",
+    "updatedAt": "2026-12-13T12:18:13.000Z",
     "tvmazeId": 1536,
     "tvmazeSkip": null
   },
@@ -83,7 +83,7 @@
     "cover": "https://media.posterstore.com/site_images/68631d2392c536b9cc92b068_1743910009_WB0081-8.jpg",
     "year": 2007,
     "seasons": [
-      23,
+      17,
       23,
       23,
       24,
@@ -101,12 +101,12 @@
     "score": 78,
     "at": {
       "s": 12,
-      "e": 23
+      "e": 24
     },
     "addedAt": "2026-11-24T14:08:31.902Z",
     "tvmazeId": 66,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-13T12:09:55.016Z"
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "fa1aa3b0-ef20-472f-9e4d-d5f9be5edf41",
@@ -119,21 +119,21 @@
       23,
       22,
       22,
-      19,
-      19,
-      19
+      18,
+      13,
+      10
     ],
     "status": "Completata",
     "review": "",
     "score": 82,
     "at": {
       "s": 8,
-      "e": 19
+      "e": 10
     },
     "addedAt": "2026-11-24T14:09:01.883Z",
     "tvmazeId": 49,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-13T12:09:55.016Z"
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "432a1f08-86ce-4cd7-8e02-8c4d90c9b4fe",
@@ -141,19 +141,22 @@
     "cover": "https://m.media-amazon.com/images/I/71NdNnKe8AL.jpg",
     "year": 2013,
     "seasons": [
+      25,
+      12,
       22,
-      22,
-      22,
-      22
+      30
     ],
     "status": "Completata",
     "review": "",
     "score": 92,
     "at": {
       "s": 4,
-      "e": 22
+      "e": 30
     },
-    "addedAt": "2026-11-24T14:09:52.752Z"
+    "addedAt": "2026-11-24T14:09:52.752Z",
+    "tvmazeId": 919,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "9eb596b6-5436-461f-b216-215916af8b6a",
@@ -212,7 +215,6 @@
     "seasons": [
       24,
       23,
-      23,
       12
     ],
     "status": "In corso",
@@ -225,7 +227,7 @@
     "addedAt": "2026-11-25T13:16:19.973Z",
     "tvmazeId": 48450,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-13T12:09:55.016Z"
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "e4c53da9-7b2f-4317-ba53-4c01f079a1c1",
@@ -267,23 +269,23 @@
       24,
       24,
       24,
-      23,
-      23,
-      23,
-      23,
-      23
+      22,
+      22,
+      22,
+      22,
+      18
     ],
     "status": "Completata",
     "review": "",
     "score": 92,
     "at": {
       "s": 11,
-      "e": 23
+      "e": 18
     },
     "addedAt": "2026-11-25T13:57:11.440Z",
     "tvmazeId": 80,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-13T12:09:55.016Z"
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "0cdf3638-23b1-46fe-bf03-a5058540e9f2",
@@ -315,30 +317,30 @@
     "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStTGuBHqEJ-O1n27oxW9U-7JU89k46C0WOg48CwAY3S6WU7QEijcEpMo0a&s=10",
     "year": 1999,
     "seasons": [
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19,
-      19
+      7,
+      21,
+      22,
+      30,
+      18,
+      12,
+      16,
+      21,
+      18,
+      23,
+      22,
+      21,
+      18,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      15,
+      18,
+      15
     ],
     "status": "In corso",
     "review": "",
@@ -347,7 +349,10 @@
       "s": 13,
       "e": 1
     },
-    "addedAt": "2026-11-25T13:59:57.510Z"
+    "addedAt": "2026-11-25T13:59:57.510Z",
+    "tvmazeId": 84,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "43982be0-f811-4b33-942b-ef749afd08e0",
@@ -359,7 +364,7 @@
       18,
       18,
       18,
-      18,
+      16,
       18
     ],
     "status": "In corso",
@@ -370,7 +375,9 @@
       "e": 9
     },
     "addedAt": "2026-11-25T14:01:56.947Z",
-    "tvmazeId": 17128
+    "tvmazeId": 17128,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "b9ab1507-1750-4869-bc4f-a8e0b80678c3",
@@ -378,17 +385,14 @@
     "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8LmzuSQcs2OBZJG8VGwcMVjeS-udSW6xllx1Tn7CmzUSlqqUTg0ElbI_r&s=10",
     "year": 1999,
     "seasons": [
-      14,
+      9,
       20,
       15,
-      14,
+      12,
       16,
       26,
       26,
-      14,
-      14,
-      14,
-      14,
+      10,
       10,
       10,
       10
@@ -403,7 +407,7 @@
     "addedAt": "2026-11-25T14:03:03.134Z",
     "tvmazeId": 538,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-13T12:09:55.016Z"
+    "updatedAt": "2026-12-13T12:18:13.000Z"
   },
   {
     "id": "464bb58b-a6a9-4fe3-aecb-d0e6eb8b81e3",
