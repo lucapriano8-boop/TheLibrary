@@ -308,9 +308,40 @@
       ${rest.length ? `<div class="playing-next"><span>Poi</span>${rest.map((g) => `<button type="button" class="playing-thumb clickable" data-id="${esc(g.id)}" title="${esc(g.title)}" aria-label="Apri ${esc(g.title)}">${coverHTML(g.cover, g.title, 'xs')}</button>`).join('')}</div>` : ''}` : '';
   }
 
+  // "Cosa gioco stasera?" (js/pick.js): giochi in corso e, a scelta, quelli in Da giocare (già accesi se in corso ce n'è meno di 2)
+  const pickDay = (d) => new Date(d + 'T00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+  function openPickGames() {
+    const playing = state.games.filter(isPlaying);
+    const backlog = state.backlog.slice();
+    Pick.open({
+      kicker: 'Stasera gioca…', noun: ['gioco', 'giochi'], empty: 'Niente in corso e niente in Da giocare.',
+      pools: [{ key: 'on', label: 'In corso', items: playing, on: true }, { key: 'todo', label: '+ Da giocare', items: backlog, on: playing.length < 2 }],
+      ok: (g) => (isPlaying(g) ? '▶ Ok, gioco a questo' : '▶ Ok, inizio questo'),
+      card: (g) => {
+        const cov = coverHTML(g.cover, g.title, 'pick-cover');
+        if (isPlaying(g)) {
+          return { coverHTML: cov, title: g.title, where: esc([g.console, g.startedAt ? `in corso dal ${pickDay(g.startedAt)}` : 'in corso'].filter(Boolean).join(' · ')),
+            label: 'Finora', big: g.hours ? `${fmt1.format(g.hours)} ${g.hours === 1 ? 'ora' : 'ore'}` : 'Ore non ancora segnate',
+            sub: g.hours ? 'di gioco' : 'Le aggiungi dalla scheda del gioco' };
+        }
+        const t = g.time?.main;
+        return { coverHTML: cov, title: g.title, where: esc([g.console, 'nella lista Da giocare'].filter(Boolean).join(' · ')),
+          label: g.started ? 'Da riprendere' : 'Da iniziare', big: t != null ? `~${fmt1.format(t)} ore` : 'Durata non indicata',
+          sub: t != null ? 'Durata della storia principale' : '', note: g.owned === 'no' ? 'Prima va comprato' : '' };
+      },
+    });
+  }
+  function renderPickGames() {
+    const nPlay = state.games.filter(isPlaying).length; const nTodo = state.backlog.length;
+    const sub = nPlay >= 2 ? `Ne scelgo uno tra i ${nPlay} in corso` : nPlay ? 'Ne scelgo uno tra quello in corso e Da giocare' : 'Ne scelgo uno da Da giocare';
+    $('#pick-games').innerHTML = nPlay + nTodo ? Pick.cardHTML('Cosa gioco stasera?', sub, 'data-action="pick-game"') : '';
+    $('#playing-pick').hidden = nPlay + nTodo < 2;
+  }
+
   function renderAll() {
     if (!state.relBoot) { state.relBoot = true; loadReleases(); loadCovers(); }
     renderPlaying();
+    renderPickGames();
     renderStats();
     renderChart();
     renderHomeLists();
@@ -3167,6 +3198,7 @@
         if (action === 'edit-backlog') openBacklogForm(state.backlog.find((b) => b.id === id));
         if (action === 'play-backlog') startPlayingFromBacklog(id);
         if (action === 'finish-playing') finishPlaying(id);
+        if (action === 'pick-game') openPickGames();
         if (action === 'back-to-backlog') backToBacklog(id);
         if (action === 'hours-playing') updatePlayingHours(id);
         if (action === 'compare-to-backlog') addToBacklogFromCompare(id);
