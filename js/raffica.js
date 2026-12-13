@@ -68,7 +68,7 @@
       d.addEventListener('click', onClick);
       d.addEventListener('input', onInput);
       d.addEventListener('close', () => { flush(); st.api?.done?.(); });
-      d.addEventListener('keydown', onKey);
+      document.addEventListener('keydown', onKey);
     }
     return d;
   }
@@ -157,6 +157,7 @@
       <div class="rf-under"><button type="button" class="link" data-rf="undo"${st.history.length ? '' : ' disabled'}>↶ Annulla l'ultimo</button>
         <span class="muted small">Scorri la carta: → visto, ← non visto, ↑ da vedere</span></div>`;
     swipe($('#rf-card'));
+    if (!d.contains(document.activeElement) || document.activeElement === d) $('#rf-card')?.focus({ preventScroll: true });
     prefetch();
   }
 
@@ -218,7 +219,8 @@
     card.addEventListener('pointercancel', end);
   }
   function onKey(e) {
-    if (!st.list || e.target.matches('input')) return;
+    const d = document.getElementById('raffica-dialog');
+    if (!d?.open || !st.list || e.target.matches?.('input, textarea')) return;
     const what = { ArrowRight: 'seen', ArrowLeft: 'no', ArrowUp: 'todo' }[e.key];
     if (what) { e.preventDefault(); answer(what); }
     if ((e.key === 'z' || e.key === 'Backspace') && st.history.length) { e.preventDefault(); undo(); }
@@ -258,7 +260,7 @@
     const b = e.target.closest('[data-rf]'); if (!b || b.disabled) return;
     const a = b.dataset.rf;
     if (a === 'close') d.close();
-    if (a === 'lists') { flush(); drawLists(); }
+    if (a === 'lists') { const saving = flush(); drawLists(); saving?.then(() => { if (!st.list && dlg().open) drawLists(); }); }
     if (a === 'list') { const l = st.data.lists.find((x) => x.key === b.dataset.key); if (l) startList(l.label, l.ids, st.data.films); }
     if (a === 'person') { const p = st.people[+b.dataset.i]; if (p) person(p); }
     if (a === 'seen' || a === 'no' || a === 'todo') answer(a);
