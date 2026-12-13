@@ -1,5 +1,6 @@
 /* Raffica dei film: per ricordarsi in fretta i film già visti.
- * Mostra un film alla volta (liste in assets/films/lists.json, fatte da tools/film_lists.py, oppure i film di un regista
+ * Mostra un film alla volta (liste nel branch film-data, lists.json scritto ogni settimana da .github/workflows/film-lists.yml
+ * con tools/film_lists.py; in ripiego assets/films/lists.json se c'è; oppure i film di un regista
  * o attore cercato al momento su Wikidata) e tu tocchi Visto / Non visto / Da vedere (o scorri la carta).
  * "Visto" lo mette tra i film visti senza voto (fuori classifica e fuori dai numeri dell'anno), "Da vedere" nella lista.
  * I "Non visto" restano solo in questo browser (localStorage) per non riproporli.
@@ -17,9 +18,17 @@
   let loading = null;
   function loadLists() {
     if (!loading) {
-      loading = fetch(`assets/films/lists.json?v=${document.querySelector('meta[name="app-version"]')?.content || ''}`)
-        .then((r) => { if (!r.ok) throw new Error('Liste dei film non disponibili'); return r.json(); })
-        .catch((e) => { loading = null; throw e; });
+      const cfg = (typeof Storage.getConfig === 'function' && Storage.getConfig()) || {};
+      const urls = [
+        cfg.owner && cfg.repo ? `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/film-data/lists.json?t=${Math.floor(Date.now() / 3600000)}` : null,
+        `assets/films/lists.json?v=${document.querySelector('meta[name="app-version"]')?.content || ''}`,
+      ].filter(Boolean);
+      loading = (async () => {
+        for (const u of urls) {
+          try { const r = await fetch(u); if (r.ok) { const j = await r.json(); if (Array.isArray(j.lists)) return j; } } catch { /* prova il prossimo */ }
+        }
+        throw new Error('Le liste dei film non sono ancora pronte');
+      })().catch((e) => { loading = null; throw e; });
     }
     return loading;
   }

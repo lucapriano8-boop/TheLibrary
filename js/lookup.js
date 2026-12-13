@@ -349,11 +349,14 @@ const Lookup = (() => {
   async function searchPeople(query) {
     const q = (query || '').trim();
     if (q.length < 2) return [];
-    const s = await getJSON(WIKIDATA, { action: 'query', list: 'search', srnamespace: '0', srlimit: '8', srsearch: `${q} haswbstatement:P31=Q5 haswbstatement:P106=Q2526255|P106=Q33999|P106=Q10800557` });
+    const s = await getJSON(WIKIDATA, { action: 'query', list: 'search', srnamespace: '0', srlimit: '20', srsearch: `${q} haswbstatement:P31=Q5 haswbstatement:P106=Q2526255|P106=Q33999|P106=Q10800557` });
     const ids = (s.query?.search || []).map((x) => x.title).filter((t) => /^Q\d+$/.test(t));
     if (!ids.length) return [];
-    const ents = await getEntities(ids, 'labels|descriptions');
-    return ids.map((id) => ents[id]).filter(Boolean).map((e) => ({ id: e.id, name: label(e), desc: e.descriptions?.it?.value || e.descriptions?.en?.value || '' })).filter((p) => p.name);
+    const ents = await getEntities(ids, 'labels|descriptions|sitelinks');
+    // i più conosciuti (più voci Wikipedia) per primi
+    return ids.map((id) => ents[id]).filter(Boolean)
+      .map((e) => ({ id: e.id, name: label(e), desc: e.descriptions?.it?.value || e.descriptions?.en?.value || '', n: Object.keys(e.sitelinks || {}).length }))
+      .filter((p) => p.name).sort((a, b) => b.n - a.n).slice(0, 8);
   }
   // film di un regista o attore, i più conosciuti prima → { ids, films } come in assets/films/lists.json
   async function personFilms(qid) {

@@ -1,21 +1,23 @@
 """Liste di film per la "raffica" (sezione Film): i film più conosciuti, per decennio e per tema.
 
-Da eseguire a mano ogni tanto (non serve nessuna chiave):
-    python3 tools/film_lists.py
+Lo esegue ogni settimana .github/workflows/film-lists.yml e lo salva nel branch film-data (il sito lo legge da lì).
+A mano (non serve nessuna chiave):
+    python3 tools/film_lists.py [percorso di uscita, predefinito assets/films/lists.json]
 
 Fonte: Wikidata (query.wikidata.org, CC0). "Conosciuto" = numero di voci Wikipedia in altre lingue (sitelinks).
-Scrive assets/films/lists.json: { updated, lists: [{ key, label, sub, ids: [qid...] }], films: { qid: [titolo, anno, regista, itwiki, enwiki] } }
+Scrive lists.json: { updated, lists: [{ key, label, sub, ids: [qid...] }], films: { qid: [titolo, anno, regista, itwiki, enwiki] } }
 Le locandine le prende il sito da Wikipedia (itwiki/enwiki) solo per le carte che mostra.
 """
 import datetime
 import json
 import os
+import sys
 import time
 import urllib.parse
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT = os.path.join(ROOT, 'assets', 'films', 'lists.json')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'assets', 'films', 'lists.json')
 UA = 'TheLibrary-film-lists/1.0 (https://github.com/lucapriano8-boop/TheLibrary)'
 
 FILM = 'wd:Q11424'

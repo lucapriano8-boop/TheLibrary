@@ -36,6 +36,11 @@ Non serve per i commit dei soli dati.
 - `js/pick.js` "Cosa guardo / gioco / leggo stasera?": finestra dal basso che consiglia a caso (solo consiglio, non salva niente).
   Serie in corso con il prossimo episodio già uscito; giochi in corso più, a scelta, Da giocare (accesa da sola se in corso ce n'è meno di 2);
   manga con il volume dopo l'ultimo letto già in casa. Scheda col dado in cima alla Home della sezione (giochi: "Da giocare") e 🎲 nell'intestazione delle liste in corso
+- Film: `score: null` = visto senza voto (fuori classifica e fuori dai numeri dell'anno; filtro "Senza voto" in Classifica).
+  `js/raffica.js` "Raffica di film": un film alla volta (Visto / Non visto / Da vedere, anche scorrendo la carta) per segnare in fretta
+  i film già visti; i visti entrano con `score: null`, `watchedYear: null`, `via: "raffica"`, `wikidataId`. Liste in `film-data/lists.json`
+  (branch scritto ogni settimana da `.github/workflows/film-lists.yml` con `tools/film_lists.py`, dati Wikidata; ripiego `assets/films/lists.json`),
+  oppure i film di un regista o attore cercati al momento su Wikidata. I "Non visto" restano solo nel browser (`localStorage`)
 - `goals.json` (cartella del profilo): obiettivi per anno `[{ year, games?, manga?, ... (numero facoltativo), lists: { games: [{ title, cover, done? }], ... } }]`;
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
