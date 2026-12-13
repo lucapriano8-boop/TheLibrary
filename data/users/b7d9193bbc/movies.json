@@ -102,5 +102,18 @@
     "review": "",
     "watchedYear": null,
     "via": "raffica"
+  },
+  {
+    "id": "9c14109d-5af9-426c-a3ff-c02dfeceb2b1",
+    "title": "Dune - Parte due",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/2/2b/DunePart2.png/500px-DunePart2.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2024,
+    "director": "Denis Villeneuve",
+    "wikidataId": "Q109228991",
+    "addedAt": "2026-12-13T20:51:16.183Z",
+    "score": null,
+    "review": "",
+    "watchedYear": null,
+    "via": "raffica"
   }
 ]
