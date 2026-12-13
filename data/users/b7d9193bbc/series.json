@@ -30,7 +30,7 @@
     "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hunter_x_hunter.png/500px-Hunter_x_hunter.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "year": 2011,
     "seasons": [
-      26,
+      148,
       12,
       20,
       17,
@@ -45,8 +45,9 @@
       "e": 18
     },
     "addedAt": "2026-11-24T14:04:59.033Z",
-    "updatedAt": "2026-12-08T20:32:12.288Z",
-    "tvmazeId": 1536
+    "updatedAt": "2026-12-13T12:09:55.016Z",
+    "tvmazeId": 1536,
+    "tvmazeSkip": null
   },
   {
     "id": "df515705-b40d-4512-9141-fa6942821e33",
@@ -85,15 +86,15 @@
       23,
       23,
       23,
-      23,
-      23,
-      23,
-      23,
-      23,
-      23,
-      23,
-      23,
-      23
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
     ],
     "status": "Completata",
     "review": "",
@@ -103,7 +104,9 @@
       "e": 23
     },
     "addedAt": "2026-11-24T14:08:31.902Z",
-    "tvmazeId": 66
+    "tvmazeId": 66,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "fa1aa3b0-ef20-472f-9e4d-d5f9be5edf41",
@@ -111,11 +114,11 @@
     "cover": "https://m.media-amazon.com/images/M/MV5BNzBiODQxZTUtNjc0MC00Yzc1LThmYTMtN2YwYTU3NjgxMmI4XkEyXkFqcGc@._V1_.jpg",
     "year": 2013,
     "seasons": [
-      19,
-      19,
-      19,
-      19,
-      19,
+      22,
+      23,
+      23,
+      22,
+      22,
       19,
       19,
       19
@@ -128,7 +131,9 @@
       "e": 19
     },
     "addedAt": "2026-11-24T14:09:01.883Z",
-    "tvmazeId": 49
+    "tvmazeId": 49,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "432a1f08-86ce-4cd7-8e02-8c4d90c9b4fe",
@@ -162,7 +167,7 @@
       19,
       28,
       26,
-      26,
+      27,
       24,
       25
     ],
@@ -175,8 +180,9 @@
     },
     "addedAt": "2026-11-25T10:30:33.867Z",
     "favorite": true,
-    "updatedAt": "2026-11-25T13:12:24.492Z",
-    "tvmazeId": 526
+    "updatedAt": "2026-12-13T12:09:55.016Z",
+    "tvmazeId": 526,
+    "tvmazeSkip": null
   },
   {
     "id": "52ceaa5c-f2f3-476e-8b0d-5df240453c67",
@@ -205,7 +211,7 @@
     "year": 2020,
     "seasons": [
       24,
-      1,
+      23,
       23,
       12
     ],
@@ -217,7 +223,9 @@
       "e": 11
     },
     "addedAt": "2026-11-25T13:16:19.973Z",
-    "tvmazeId": 48450
+    "tvmazeId": 48450,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "e4c53da9-7b2f-4317-ba53-4c01f079a1c1",
@@ -226,6 +234,7 @@
     "year": 2013,
     "seasons": [
       11,
+      10,
       10,
       10,
       10,
@@ -242,7 +251,9 @@
       "e": 9
     },
     "addedAt": "2026-11-25T13:55:51.148Z",
-    "tvmazeId": 216
+    "tvmazeId": 216,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "f686bf2b-3642-494c-a033-ea92c76fb5cc",
@@ -250,12 +261,12 @@
     "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Modern_Family.png/500px-Modern_Family.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "year": 2009,
     "seasons": [
-      23,
-      23,
-      23,
-      23,
-      23,
-      23,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
       23,
       23,
       23,
@@ -270,7 +281,9 @@
       "e": 23
     },
     "addedAt": "2026-11-25T13:57:11.440Z",
-    "tvmazeId": 80
+    "tvmazeId": 80,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "0cdf3638-23b1-46fe-bf03-a5058540e9f2",
@@ -366,16 +379,19 @@
     "year": 1999,
     "seasons": [
       14,
+      20,
+      15,
+      14,
+      16,
+      26,
+      26,
       14,
       14,
       14,
       14,
-      14,
-      14,
-      14,
-      14,
-      14,
-      14
+      10,
+      10,
+      10
     ],
     "status": "In corso",
     "review": "",
@@ -385,7 +401,9 @@
       "e": 6
     },
     "addedAt": "2026-11-25T14:03:03.134Z",
-    "tvmazeId": 538
+    "tvmazeId": 538,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
   },
   {
     "id": "464bb58b-a6a9-4fe3-aecb-d0e6eb8b81e3",
