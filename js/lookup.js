@@ -336,5 +336,55 @@ const Lookup = (() => {
     return out.filter((r) => r.title);
   }
 
-  return { search, norm, baseTitle, searchImages, searchMedia };
+  // ---------- raffica dei film (js/raffica.js) ----------
+  // locandine da Wikipedia per una manciata di film [{ q, it, en }] → { q: url }
+  async function filmCovers(films) {
+    const titles = { it: films.filter((f) => f.it).map((f) => f.it), en: films.filter((f) => f.en).map((f) => f.en) };
+    const c = await wikipediaCovers(titles);
+    const out = {};
+    films.forEach((f) => { const u = (f.it && c[`it:${f.it}`]) || (f.en && c[`en:${f.en}`]); if (u) out[f.q] = u; });
+    return out;
+  }
+  // registi e attori per nome
+  async function searchPeople(query) {
+    const q = (query || '').trim();
+    if (q.length < 2) return [];
+    const s = await getJSON(WIKIDATA, { action: 'query', list: 'search', srnamespace: '0', srlimit: '8', srsearch: `${q} haswbstatement:P31=Q5 haswbstatement:P106=Q2526255|P106=Q33999|P106=Q10800557` });
+    const ids = (s.query?.search || []).map((x) => x.title).filter((t) => /^Q\d+$/.test(t));
+    if (!ids.length) return [];
+    const ents = await getEntities(ids, 'labels|descriptions');
+    return ids.map((id) => ents[id]).filter(Boolean).map((e) => ({ id: e.id, name: label(e), desc: e.descriptions?.it?.value || e.descriptions?.en?.value || '' })).filter((p) => p.name);
+  }
+  // film di un regista o attore, i più conosciuti prima → { ids, films } come in assets/films/lists.json
+  async function personFilms(qid) {
+    if (!/^Q\d+$/.test(qid)) return { ids: [], films: {} };
+    const q = `SELECT ?f ?sl (MIN(YEAR(?d)) AS ?y) (SAMPLE(?it) AS ?l) (SAMPLE(?en) AS ?le) (SAMPLE(?itw) AS ?iw) (SAMPLE(?enw) AS ?ew) (SAMPLE(?dl) AS ?dir) WHERE {
+      { ?f wdt:P57 wd:${qid} } UNION { ?f wdt:P161 wd:${qid} }
+      ?f wdt:P31 wd:Q11424; wikibase:sitelinks ?sl .
+      OPTIONAL { ?f wdt:P577 ?d }
+      OPTIONAL { ?f rdfs:label ?it FILTER(LANG(?it) = "it") }
+      OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?ip schema:about ?f; schema:isPartOf <https://it.wikipedia.org/>; schema:name ?itw }
+      OPTIONAL { ?ep schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?enw }
+      OPTIONAL { ?f wdt:P57 ?di . ?di rdfs:label ?dl FILTER(LANG(?dl) = "en") }
+    } GROUP BY ?f ?sl ORDER BY DESC(?sl) LIMIT 120`;
+    const url = new URL('https://query.wikidata.org/sparql');
+    url.searchParams.set('query', q); url.searchParams.set('format', 'json');
+    const res = await fetch(url, { headers: { Accept: 'application/sparql-results+json' } });
+    if (!res.ok) throw new Error(`Ricerca non riuscita (${res.status})`);
+    const rows = (await res.json()).results?.bindings || [];
+    const v = (r, k) => r[k]?.value || '';
+    const films = {}; const ids = [];
+    rows.forEach((r) => {
+      const id = v(r, 'f').split('/').pop(); if (films[id]) return;
+      const iw = v(r, 'iw');
+      const title = v(r, 'l') || (iw ? iw.split(' (')[0] : '') || v(r, 'le');
+      if (!title) return;
+      films[id] = [title, v(r, 'y') ? Number(v(r, 'y')) : null, v(r, 'dir'), iw, v(r, 'ew')];
+      ids.push(id);
+    });
+    return { ids, films };
+  }
+
+  return { search, norm, baseTitle, searchImages, searchMedia, filmCovers, searchPeople, personFilms };
 })();

@@ -7,7 +7,8 @@
  *                         (i volumi che non compaiono in "vols" sono mancanti, cioè da comprare)
  *   books.json            libri posseduti: { title, author, cover, format, read, favorite, notes }
  *   books-wishlist.json   libri da comprare
- *   movies.json           film visti (classifica): { title, year, director, cover, score, favorite, review }
+ *   movies.json           film visti: { title, year, director, cover, score, favorite, review, wikidataId? }
+ *                         score null = visto senza voto (fuori classifica e fuori dai numeri dell'anno; la raffica li aggiunge così)
  *   movies-watchlist.json film da vedere
  *   movies-owned.json     film fisici posseduti: { title, cover, format, edition, notes, favorite }
  *   series.json           serie: { title, year, cover, seasons: [episodi per stagione], status, score, at: { s, e }, favorite, review }
@@ -156,6 +157,23 @@ const Media = (() => {
       const seen = s.status === 'Completata' ? n : !at ? 0 : i + 1 < at.s ? n : i + 1 === at.s ? at.e : 0;
       return `<i><b style="width:${Math.round((seen / n) * 100)}%"></b></i>`;
     }).join('')}</div>`;
+  }
+
+  // ---------- raffica dei film (js/raffica.js) ----------
+  function openRaffica() {
+    if (!window.Raffica || !isLoaded('movies')) return;
+    const merge = (l, items) => [...l, ...items.filter((x) => !l.some((y) => y.id === x.id))];
+    Raffica.open({
+      pid: cache.pid,
+      movies: () => list('movies'), watchlist: () => list('movies-watchlist'),
+      canWrite,
+      save: async ({ seen, todo }) => {
+        if (seen.length) await commit('movies', (l) => merge(l, seen), `Raffica: ${seen.length} ${seen.length === 1 ? 'film visto' : 'film visti'}`);
+        if (todo.length) await commit('movies-watchlist', (l) => merge(l, todo), `Raffica: ${todo.length} da vedere`);
+      },
+      remove: (kind, id) => remove(kind, id, 'Raffica: annullato'),
+      done: () => render(),
+    });
   }
 
   // ---------- "Cosa guardo / leggo stasera?" (js/pick.js) ----------
@@ -562,11 +580,15 @@ const Media = (() => {
   }
   function renderMovies() {
     const seen = list('movies').filter((m) => m.score != null).sort((a, b) => b.score - a.score || byTitle(a, b));
+    const unrated = list('movies').filter((m) => m.score == null).sort(byTitle);
     const todo = list('movies-watchlist'); const owned = list('movies-owned');
     const scoreOf = new Map(list('movies').map((m) => [norm(m.title), m.score]));
     if (cur.tab === 'home') {
-      return `${head('Film', `${seen.length} film visti`, 'Aggiungi film visto')}
-        <div class="stats">${stat('Film visti', seen.length, 'in classifica')}${stat('Voto medio', avg(seen), 'su 100')}${stat('In possesso', owned.length, 'fisici')}</div>
+      const all = seen.length + unrated.length;
+      return `${head('Film', `${all} film visti${unrated.length ? ` · ${seen.length} in classifica` : ''}`, 'Aggiungi film visto')}
+        <div class="stats">${stat('Film visti', all, unrated.length ? `${unrated.length} senza voto` : 'in classifica')}${stat('Voto medio', avg(seen), 'su 100')}${stat('In possesso', owned.length, 'fisici')}</div>
+        <button type="button" class="card pick-promo rf-promo" data-m="raffica"><span class="pick-die" aria-hidden="true">⚡</span>
+          <span class="pick-promo-t"><strong>Raffica di film</strong><span>${all < 30 ? 'Segna in pochi minuti i film che hai già visto' : 'Ricordati altri film che hai visto: per decennio, genere o regista'}</span></span><span class="pick-chev" aria-hidden="true">›</span></button>
         ${A().goalCard('movies', goalCtx('movies'))}
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(seen).slice(0, 5).map(({ x, rank }) => mini({ kind: 'movies', id: x.id, cov: x.cover, title: x.title, sub: [x.year, x.director].filter(Boolean).join(' · '), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessun film in classifica.</li>'}</ol></div>
@@ -576,10 +598,21 @@ const Media = (() => {
     }
     if (cur.tab === 'classifica') {
       const f = filterOf('movies');
+      const chips = [['all', 'Tutti'], ['fav', '★ Preferiti']];
+      if (unrated.length) chips.push(['norate', `Senza voto · ${unrated.length}`]);
+      if (f === 'norate') {
+        const items = unrated.filter((m) => matches('movies', m.title, m.director, m.year));
+        return `${head('Film visti senza voto', 'Fuori classifica: tocca “Dai il voto” per farli entrare', 'Aggiungi film visto')}
+          ${searchBox('movies', 'Cerca un film o un regista…')}
+          ${filters('movies', chips)}
+          <ul class="m-list">${items.map((m) => row({ kind: 'movies', id: m.id, cov: m.cover, title: m.title, sub: [m.year, m.director].filter(Boolean).join(' · '),
+            tags: [tag('Senza voto')], side: `${star('movies', m.id, m.favorite)}<button type="button" class="btn small primary" data-m="edit" data-kind="movies" data-mid="${esc(m.id)}">Dai il voto</button>` })).join('')
+            || '<li class="empty">Nessun film con questa ricerca.</li>'}</ul>`;
+      }
       const items = seen.filter((m) => (f === 'all' || m.favorite) && matches('movies', m.title, m.director, m.year));
       return `${head('Classifica film', `${seen.length} film · voto medio ${avg(seen)}`, 'Aggiungi film visto')}
         ${searchBox('movies', 'Cerca un film o un regista…')}
-        ${filters('movies', [['all', 'Tutti'], ['fav', '★ Preferiti']])}
+        ${filters('movies', chips)}
         <ul class="m-list">${rankRows('movies', items) || `<li class="empty">${seen.length ? 'Nessun film con questo filtro.' : 'Nessun film: aggiungi il primo con “+”.'}</li>`}</ul>`;
     }
     if (cur.tab === 'vedere') {
@@ -593,8 +626,8 @@ const Media = (() => {
     return `${head('Film in possesso', `${owned.length} film fisici`, 'Aggiungi film')}
       <div class="stats">${stat('4K UHD', count('4K UHD'))}${stat('Blu-ray', count('Blu-ray'))}${stat('DVD', count('DVD'), count('Altro') ? `+ ${count('Altro')} altri` : '')}</div>
       ${searchBox('movies-owned', 'Cerca un film…')}
-      <ul class="m-list">${items.map((x) => { const s = scoreOf.get(norm(x.title));
-        return row({ kind: 'movies-owned', id: x.id, cov: x.cover, title: x.title, tags: [tag(esc(x.format || 'Altro'), 'blue'), x.edition ? tag(esc(x.edition)) : '', s == null ? tag('Non ancora visto', 'warn') : ''].filter(Boolean),
+      <ul class="m-list">${items.map((x) => { const s = scoreOf.get(norm(x.title)); const isSeen = scoreOf.has(norm(x.title));
+        return row({ kind: 'movies-owned', id: x.id, cov: x.cover, title: x.title, tags: [tag(esc(x.format || 'Altro'), 'blue'), x.edition ? tag(esc(x.edition)) : '', !isSeen ? tag('Non ancora visto', 'warn') : s == null ? tag('Visto, senza voto') : ''].filter(Boolean),
           side: `${s != null ? scoreBadge(s) : ''}${star('movies-owned', x.id, x.favorite)}` }); }).join('') || '<li class="empty">Nessun film fisico: aggiungi il primo con “+”.</li>'}</ul>`;
   }
 
@@ -811,7 +844,8 @@ const Media = (() => {
       + textarea('notes', 'Note', item.notes);
     if (kind === 'books-wishlist') fields += input('author', 'Autore', item.author, { span: true }) + textarea('notes', 'Note', item.notes);
     if (kind === 'movies') fields += input('year', 'Anno', item.year || '', { type: 'number', min: 1880, max: 2100 }) + input('director', 'Regista', item.director)
-      + scoreField(item.score) + textarea('review', 'Commento', item.review);
+      + scoreField(item.score) + `<label class="m-check span-2"><input type="checkbox" name="noscore" ${item.id && item.score == null ? 'checked' : ''}> Visto senza voto <span class="muted">(resta fuori classifica)</span></label>`
+      + textarea('review', 'Commento', item.review);
     if (kind === 'movies-watchlist') fields += input('year', 'Anno', item.year || '', { type: 'number', min: 1880, max: 2100 }) + input('director', 'Regista', item.director)
       + input('notes', 'Nota', item.notes, { span: true, ph: 'Es. su Netflix' });
     if (kind === 'movies-owned') fields += select('format', 'Formato', MOVIE_FORMATS, item.format || 'Blu-ray') + input('edition', 'Edizione', item.edition, { ph: 'Es. Steelbook' })
@@ -881,9 +915,13 @@ const Media = (() => {
     if (kind === 'books') data = { ...base, author: val('author'), format: val('format'), saga: val('saga'), pub: val('pub'), read: f.read.checked || !!numv('readYear'), readYear: (f.read.checked || numv('readYear')) ? (numv('readYear') || new Date().getFullYear()) : null, notes: val('notes') };
     if (kind === 'books-wishlist') data = { ...base, author: val('author'), notes: val('notes') };
     if (kind === 'movies') {
-      const score = readScore(f);
-      if (score == null) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
-      data = { ...base, year: numv('year'), director: val('director'), score, review: val('review'), watchedYear: id ? (find('movies', id)?.watchedYear ?? yearOf(find('movies', id)?.addedAt)) : thisYear() };
+      const noScore = f.noscore?.checked;
+      const score = noScore ? null : readScore(f);
+      if (score == null && !noScore) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
+      const prev = id ? find('movies', id) : null;
+      // dalla raffica (visto in passato, anno sconosciuto): il voto dato adesso non lo fa contare nell'anno
+      const watchedYear = prev ? (prev.via === 'raffica' ? (prev.watchedYear ?? null) : (prev.watchedYear ?? yearOf(prev.addedAt))) : thisYear();
+      data = { ...base, year: numv('year'), director: val('director'), score, review: val('review'), watchedYear };
     }
     if (kind === 'movies-watchlist') data = { ...base, year: numv('year'), director: val('director'), notes: val('notes') };
     if (kind === 'movies-owned') data = { ...base, format: val('format'), edition: val('edition'), notes: val('notes') };
@@ -1085,6 +1123,7 @@ const Media = (() => {
     if (m === 'toggle-read') { const b = find('books', id); if (b && canWrite()) update('books', id, { read: !b.read, readYear: b.readYear || (b.read ? null : new Date().getFullYear()) }, `${b.read ? 'Da leggere' : 'Letto'}: ${b.title}`); }
     if (m === 'bought-book') boughtBook(id);
     if (m === 'seen-movie') openRate({ type: 'movie', id });
+    if (m === 'raffica') openRaffica();
     if (m === 'seen-series') openRate({ type: 'series', id });
     if (m === 'start-series') startSeries(id);
     if (m === 'plus-ep') plusEp(id);
