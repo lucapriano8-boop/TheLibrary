@@ -46,5 +46,35 @@
     "wikidataId": "Q1193937",
     "addedAt": "2026-12-13T20:49:32.631Z",
     "notes": ""
+  },
+  {
+    "id": "df1b8faa-c485-467a-a282-19a28e7ce851",
+    "title": "Casino Royale",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/3d/Casino_Royale.jpg/500px-Casino_Royale.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2006,
+    "director": "Martin Campbell",
+    "wikidataId": "Q151904",
+    "addedAt": "2026-12-13T20:50:45.589Z",
+    "notes": ""
+  },
+  {
+    "id": "94ba566a-174f-44e6-9cae-7b7ba6cd9964",
+    "title": "L'ultimo imperatore",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/6/68/L%27ultimo_imperatore.jpg/500px-L%27ultimo_imperatore.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1987,
+    "director": "Bernardo Bertolucci",
+    "wikidataId": "Q212775",
+    "addedAt": "2026-12-13T20:50:49.855Z",
+    "notes": ""
+  },
+  {
+    "id": "c30588a9-7cb1-455c-aad8-0ad94df063e9",
+    "title": "Angeli e demoni",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/0/0e/Angeli_e_demoni%2C_2009.jpg/500px-Angeli_e_demoni%2C_2009.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "director": "Ron Howard",
+    "wikidataId": "Q192934",
+    "addedAt": "2026-12-13T20:51:06.592Z",
+    "notes": ""
   }
 ]
