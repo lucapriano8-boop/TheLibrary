@@ -1965,7 +1965,7 @@
     "cover": "https://static.tvmaze.com/uploads/images/original_untouched/639/1599787.jpg",
     "year": 2026,
     "seasons": [
-      9
+      10
     ],
     "tvmazeId": 93969,
     "tvmazeNo": null,
@@ -1976,7 +1976,9 @@
       "s": 1,
       "e": 1
     },
-    "addedAt": "2026-12-11T19:04:48.248Z"
+    "addedAt": "2026-12-11T19:04:48.248Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:12.054Z"
   },
   {
     "id": "805e7dab-3887-44f8-8fb5-a38c691e2bdc",
