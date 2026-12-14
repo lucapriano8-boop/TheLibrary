@@ -126,12 +126,14 @@
     "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chernobyl_2019_Miniseries.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "year": 2019,
     "seasons": [
-      10
+      5
     ],
     "where": "",
     "notes": "",
     "addedAt": "2026-11-27T15:54:34.157Z",
-    "tvmazeId": 30770
+    "tvmazeId": 30770,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:33.008Z"
   },
   {
     "id": "77dd39e1-229e-4813-a403-2ce022ca8ff9",
@@ -177,13 +179,15 @@
       22,
       22,
       13,
-      24,
+      22,
       9
     ],
     "where": "",
     "notes": "",
     "addedAt": "2026-11-27T15:56:59.044Z",
-    "tvmazeId": 541
+    "tvmazeId": 541,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:33.008Z"
   },
   {
     "id": "00c227ef-93cd-407c-a35a-9de2b232898b",
