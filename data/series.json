@@ -106,11 +106,11 @@
       24,
       24,
       24,
-      23,
-      23,
-      23,
-      23,
-      23
+      22,
+      22,
+      22,
+      22,
+      18
     ],
     "status": "In corso",
     "review": "",
@@ -120,7 +120,7 @@
       "e": 9
     },
     "addedAt": "2026-11-18T12:12:55.791Z",
-    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
     "tvmazeId": 80,
     "tvmazeSkip": null
   },
@@ -195,10 +195,10 @@
       23,
       23,
       22,
+      19,
+      18,
       20,
-      20,
-      20,
-      20
+      13
     ],
     "status": "In corso",
     "review": "",
@@ -209,7 +209,7 @@
     },
     "addedAt": "2026-11-27T14:50:47.064Z",
     "favorite": true,
-    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
     "tvmazeId": 13,
     "tvmazeSkip": null
   },
@@ -262,7 +262,7 @@
     "year": 2023,
     "seasons": [
       8,
-      8
+      7
     ],
     "status": "In corso",
     "review": "",
@@ -272,7 +272,9 @@
       "e": 1
     },
     "addedAt": "2026-11-27T14:52:57.732Z",
-    "tvmazeId": 63870
+    "tvmazeId": 63870,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:31.988Z"
   },
   {
     "id": "19ea34d5-4dcb-493e-8433-3cc0fa6ae4df",
@@ -280,10 +282,10 @@
     "cover": "https://tse3.mm.bing.net/th/id/OIP.56lD9XRxZbxMtOLyRj1loQHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2020,
     "seasons": [
-      11,
+      10,
       12,
       12,
-      11
+      10
     ],
     "status": "In corso",
     "review": "",
@@ -293,7 +295,7 @@
       "e": 1
     },
     "addedAt": "2026-11-27T14:53:15.428Z",
-    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
     "tvmazeId": 44458,
     "tvmazeSkip": null
   },
@@ -344,8 +346,8 @@
     "cover": "https://tse1.explicit.bing.net/th/id/OIP.9MnnDrnmGMKwSy8z4iJrJwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2022,
     "seasons": [
-      9,
-      9,
+      7,
+      8,
       11
     ],
     "status": "In corso",
@@ -353,10 +355,10 @@
     "score": null,
     "at": {
       "s": 2,
-      "e": 9
+      "e": 8
     },
     "addedAt": "2026-11-27T14:54:12.723Z",
-    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
     "tvmazeId": 53443,
     "tvmazeSkip": null
   },
@@ -367,7 +369,7 @@
     "year": 2023,
     "seasons": [
       9,
-      8
+      7
     ],
     "status": "In corso",
     "review": "",
@@ -377,7 +379,7 @@
       "e": 8
     },
     "addedAt": "2026-11-27T14:54:29.538Z",
-    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
     "tvmazeId": 46562,
     "tvmazeSkip": null
   },
@@ -583,11 +585,11 @@
     "cover": "https://upload.wikimedia.org/wikipedia/en/d/d6/CobraKaiTitleScreen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "year": 2018,
     "seasons": [
-      11,
-      11,
-      11,
-      11,
-      11,
+      10,
+      10,
+      10,
+      10,
+      10,
       15
     ],
     "status": "In corso",
@@ -595,12 +597,12 @@
     "score": null,
     "at": {
       "s": 5,
-      "e": 11
+      "e": 10
     },
     "addedAt": "2026-11-27T15:07:46.197Z",
     "tvmazeId": 30960,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-12T16:09:07.913Z"
+    "updatedAt": "2026-12-14T11:22:31.988Z"
   },
   {
     "id": "a358baaf-f82b-47a8-a248-520606ad33b4",
@@ -754,17 +756,19 @@
     "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Crew_girl_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "year": 2026,
     "seasons": [
-      10
+      8
     ],
     "status": "Completata",
     "review": "",
     "score": 74,
     "at": {
       "s": 1,
-      "e": 10
+      "e": 8
     },
     "addedAt": "2026-11-27T15:11:08.564Z",
-    "tvmazeId": 86983
+    "tvmazeId": 86983,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:31.988Z"
   },
   {
     "id": "8432abf2-5db9-4a69-a1b1-f45efa5bf18b",
