@@ -5,7 +5,7 @@
 Scrive:
   - assets/logo.svg            logo generale: piccola griglia di blocchi colorati su quadrato scuro arrotondato
   - assets/icon.svg            lo stesso a tutto quadrato, per le icone (iPhone, Android)
-  - assets/sections/<nome>.svg icona di ogni sezione (games, manga, books, movies, series)
+  - assets/sections/<nome>.svg icona di ogni sezione (games, manga = Fumetti, books, movies, series), stile "Adesivi"
 Le icone PNG (favicon, apple-touch-icon, icon-192/512) si ricavano da assets/icon.svg.
 """
 import os
@@ -26,22 +26,60 @@ def logo(rounded=True):
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' + bg + BLOCKS + '</svg>\n'
 
 
-# icone delle sezioni: quadrato arrotondato colorato con disegno a linee (viewBox 64)
-GLYPH = {
-    'games': ('#5b6ee8', '#ffffff', '<path d="M6 8h12a4 4 0 0 1 3.9 4.8l-.7 3.4a2.5 2.5 0 0 1-4.3 1.1L15 15H9l-1.9 2.3a2.5 2.5 0 0 1-4.3-1.1l-.7-3.4A4 4 0 0 1 6 8z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11.2h.01M17 13h.01"/>'),
-    'manga': ('#ff5fa2', '#ffffff', '<path d="M5 3h11a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M9 6.5h6v4h-3.5L10 12v-1.5H9z"/>'),
-    'books': ('#e0a21a', '#ffffff', '<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>'),
-    'movies': ('#ff6b6b', '#ffffff', '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3.3 9 2.8 5.6 19.6 3l.6 3.4z"/><path d="M8.2 4.8l1.6 3M13.4 4l1.6 3"/>'),
-    'series': ('#4fd1c5', '#0b3d38', '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5 4-3.5"/><path d="M10.5 10v5l4-2.5z"/>'),
-}
+# icone delle sezioni, stile "Adesivi": fondo bianco, contorno scuro spesso e colore pieno (viewBox 64)
+S = 'stroke="#16161a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
+
+
+def stripes(x0, y0, w, h, step, sw, lean):
+    """Righe oblique del ciak (poi ritagliate dentro la fascia)."""
+    d, x = '', x0 - h
+    while x < x0 + w + h:
+        d += f'M{x:.1f} {y0}h{sw}l{-lean} {h}h{-sw}z'
+        x += step
+    return d
+
+
+def shrink(inner, k):
+    return f'<g transform="translate(32 32) scale({k}) translate(-32 -32)">{inner}</g>'
+
+
+GAMES = shrink(
+    f'<path d="M18 18h28a10 10 0 0 1 9.8 8l3 15a6 6 0 0 1-10.5 5L42 40H22l-6.3 6a6 6 0 0 1-10.5-5l3-15A10 10 0 0 1 18 18z" fill="#5b6ee8" {S}/>'
+    f'<path d="M20 25.5v9M15.5 30h9" fill="none" {S}/>'
+    '<circle cx="43" cy="27.5" r="2.7" fill="#16161a"/><circle cx="48.5" cy="33" r="2.7" fill="#16161a"/>', .9)
+
+# nuvola "pensiero" col bordo a onde (9 archi su un'ellisse), bollicine e puntini
+MANGA = (f'<path d="M32.0 13.0A8.1 8.1 0 0 1 45.5 16.3A6.4 6.4 0 0 1 52.7 24.6A5.7 5.7 0 0 1 50.2 34.0A7.3 7.3 0 0 1 39.2 40.2A8.3 8.3 0 0 1 24.8 40.2A7.3 7.3 0 0 1 13.8 34.0A5.7 5.7 0 0 1 11.3 24.6A6.4 6.4 0 0 1 18.5 16.3A8.1 8.1 0 0 1 32.0 13.0z" fill="#ff8fab" {S}/>'
+         f'<circle cx="17" cy="47" r="3.6" fill="#ff8fab" {S}/>'
+         '<circle cx="10.5" cy="54" r="2.2" fill="#ff8fab" stroke="#16161a" stroke-width="2.4"/>'
+         + ''.join(f'<circle cx="{x}" cy="27" r="3" fill="#16161a"/>' for x in (23, 32, 41)))
+
+BOOKS = (f'<path d="M10 18c7-3 15-3 22 2 7-5 15-5 22-2v29c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#ffd166" {S}/>'
+         f'<path d="M32 20v29" {S}/>')
+
+MOVIES = shrink(
+    '<defs><clipPath id="arm"><rect x="10" y="17" width="44" height="9" rx="2"/></clipPath>'
+    '<clipPath id="band"><rect x="10" y="28" width="44" height="8"/></clipPath></defs>'
+    '<rect x="10" y="28" width="44" height="24" rx="4" fill="#ff6b6b"/>'
+    '<rect x="10" y="28" width="44" height="8" fill="#fff"/>'
+    f'<path clip-path="url(#band)" d="{stripes(10, 28, 44, 8, 11, 5.5, -4.5)}" fill="#16161a"/>'
+    f'<path d="M10 36h44" {S}/><rect x="10" y="28" width="44" height="24" rx="4" fill="none" {S}/>'
+    '<circle cx="11.5" cy="27" r="2.2" fill="#16161a"/>'
+    '<g transform="rotate(-14 11.5 27)"><rect x="10" y="17" width="44" height="9" rx="2" fill="#fff"/>'
+    f'<path clip-path="url(#arm)" d="{stripes(10, 17, 44, 9, 11, 5.5, 4.5)}" fill="#16161a"/>'
+    f'<rect x="10" y="17" width="44" height="9" rx="2" fill="none" {S}/></g>', .92)
+
+SERIES = (f'<path d="M23 10l9 8 9-8" fill="none" {S}/>'
+          f'<rect x="9" y="18" width="46" height="34" rx="8" fill="#4fd1c5" {S}/>'
+          f'<path d="M28 28v14l12-7z" fill="#16161a" {S}/>')
+
+GLYPH = {'games': GAMES, 'manga': MANGA, 'books': BOOKS, 'movies': MOVIES, 'series': SERIES}
 
 
 def section(name):
-    bg, ink, paths = GLYPH[name]
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            f'<rect width="64" height="64" rx="18" fill="{bg}"/>'
-            f'<g transform="translate(14 14) scale(1.5)" fill="none" stroke="{ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths}</g>'
-            '</svg>\n')
+            '<rect x="2" y="2" width="60" height="60" rx="17" fill="#fff" stroke="#16161a" stroke-width="3"/>'
+            f'{GLYPH[name]}</svg>\n')
 
 
 def main():
