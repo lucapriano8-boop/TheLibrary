@@ -441,5 +441,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:18:01.624Z"
+  },
+  {
+    "id": "5c425171-633d-4a96-8f15-9075b89d1187",
+    "title": "Pluto",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ef/Pluto_%28manga%29_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Naoki Urasawa, Takashi Nagasaki",
+    "pub": "ended",
+    "total": 8,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:18:30.426Z"
   }
 ]
