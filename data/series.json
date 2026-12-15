@@ -1891,7 +1891,7 @@
   {
     "id": "511050b0-ff00-4b30-8be3-581892eecbcf",
     "title": "Dragon Ball Daima",
-    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Dragon_Ball_Daima_Logo.png/500px-Dragon_Ball_Daima_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.qspO2nTkeR4EMslnKBSbTwHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2024,
     "seasons": [
       20
@@ -1905,7 +1905,9 @@
       "e": 20
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T19:03:15.229Z"
+    "addedAt": "2026-12-11T19:03:15.229Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-15T13:35:09.964Z"
   },
   {
     "id": "f744d771-a057-4d71-be0d-17463edbf7fb",
