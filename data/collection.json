@@ -3468,5 +3468,17 @@
     "edition": "",
     "notes": "",
     "addedAt": "2026-12-04T13:00:57.796Z"
+  },
+  {
+    "id": "1bfb7e78-8d51-46d4-ad1e-ab0dbe961f2a",
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7a/OcarinaofTime2026.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Switch 2",
+    "format": "physical",
+    "edition": "Foil Edition",
+    "value": 65,
+    "notes": "",
+    "valueAt": "2026-12-15",
+    "addedAt": "2026-12-15T12:59:59.727Z"
   }
 ]
