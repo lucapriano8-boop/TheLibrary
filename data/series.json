@@ -1479,18 +1479,19 @@
     "cover": "",
     "year": 2025,
     "seasons": [
-      6,
-      6
+      12
     ],
     "tvmazeId": null,
-    "status": "In corso",
+    "status": "Completata",
     "review": "",
-    "score": null,
+    "score": 85,
     "at": {
       "s": 1,
-      "e": 6
+      "e": 12
     },
-    "addedAt": "2026-12-11T18:56:51.431Z"
+    "addedAt": "2026-12-11T18:56:51.431Z",
+    "finishedYear": 2026,
+    "updatedAt": "2026-12-15T00:09:57.244Z"
   },
   {
     "id": "7a4502dd-df81-4844-8d1c-c0d97921ce2f",
