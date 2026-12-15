@@ -339,5 +339,15 @@
     "franchise": "",
     "releaseYear": null,
     "addedAt": "2026-11-17T21:16:35.748Z"
+  },
+  {
+    "id": "08eee088-4bf5-4496-b6c2-3edf783d400d",
+    "title": "L.A. Noire",
+    "cover": "https://m.media-amazon.com/images/M/MV5BZDFkMDQ3ZTMtM2Q5Yy00NTJlLTkwOWItNzNjZjFhMzQ3ZThlXkEyXkFqcGc@._V1_.jpg",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "addedAt": "2026-12-15T15:56:53.186Z"
   }
 ]
