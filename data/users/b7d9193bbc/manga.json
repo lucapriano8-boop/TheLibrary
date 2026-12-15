@@ -204,5 +204,23 @@
     },
     "readYears": {},
     "addedAt": "2026-12-15T14:07:11.702Z"
+  },
+  {
+    "id": "494070b5-634f-49c2-bf29-87bb7aa7415b",
+    "title": "Batman Il Cavaliere Oscuro Colpisce Ancora",
+    "cover": "https://www.panini.it/media/catalog/product/M/1/M1POCK026ISBN_0.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "readYears": {},
+    "addedAt": "2026-12-15T14:10:33.677Z"
   }
 ]
