@@ -812,7 +812,7 @@ const Media = (() => {
       ? `📡 Collegata a <a href="${TVmaze.url(id)}" target="_blank" rel="noopener">TVmaze</a>: i nuovi episodi ti verranno segnalati. <button type="button" class="link" data-m="tv-unlink">Scollega</button>`
       : '📡 Non collegata a TVmaze: usa “🔍 Cerca dati” e scegli un risultato di TVmaze per ricevere i nuovi episodi.';
   }
-  const epsFields = (seasons) => `<div class="m-eps">${seasons.map((n, i) => `<label>Stag. ${i + 1}<input type="number" min="1" max="999" inputmode="numeric" data-eps="${i}" value="${n}" aria-label="Episodi della stagione ${i + 1}"></label>`).join('')}</div>`;
+  const epsFields = (seasons) => `<div class="m-eps">${seasons.map((n, i) => `<label>Stag. ${i + 1}<input type="number" min="1" max="9999" inputmode="numeric" data-eps="${i}" value="${n}" aria-label="Episodi della stagione ${i + 1}"></label>`).join('')}</div>`;
   const seasonsBlock = (seasons) => `
     ${input('nseasons', 'Stagioni *', seasons.length, { type: 'number', min: 1, max: 99, required: true })}
     <div class="span-2"><span class="m-label">Episodi per stagione</span><div id="m-eps-wrap">${epsFields(seasons)}</div></div>`;
@@ -864,7 +864,7 @@ const Media = (() => {
     if (!id) setTimeout(() => $('#m-form [name=title]')?.focus(), 50);
   }
 
-  const readSeasons = () => $$('#m-form [data-eps]').map((i) => Math.max(1, Math.min(999, parseInt(i.value, 10) || 1)));
+  const readSeasons = () => $$('#m-form [data-eps]').map((i) => Math.max(1, Math.min(9999, parseInt(i.value, 10) || 1)));
   function statusExtra(item = {}) {
     const box = $('#m-status-extra'); if (!box) return;
     const f = $('#m-form').elements; const st = f.status.value; const seasons = readSeasons();
