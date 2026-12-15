@@ -392,7 +392,7 @@
   {
     "id": "6de66bb6-2e4f-4c47-98d3-1ef86378b007",
     "title": "Death Note",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "cover": "https://www.panini.it/media/catalog/product/m/d/mdnbl001isbnr6_0_tvj7xhdm3klb7zqt.jpg",
     "author": "Tsugumi Ōba",
     "pub": "ended",
     "total": 7,
@@ -400,7 +400,8 @@
     "tags": [],
     "single": null,
     "vols": {},
-    "addedAt": "2026-12-15T15:13:55.287Z"
+    "addedAt": "2026-12-15T15:13:55.287Z",
+    "updatedAt": "2026-12-15T15:16:53.782Z"
   },
   {
     "id": "16539e29-b4d2-4913-87d1-bbd3ec5d9195",
