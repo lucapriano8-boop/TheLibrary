@@ -304,7 +304,7 @@
   {
     "id": "484d4c33-9cf6-4c00-add7-de07e22a9409",
     "title": "Shibatarian",
-    "cover": "",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP._AbfETLd0N7DyIUvR9ieQwHaKa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "author": "Katsuya Iwamuro",
     "pub": "ended",
     "total": 6,
@@ -312,7 +312,8 @@
     "vols": {
       "1": "own"
     },
-    "addedAt": "2026-12-01T13:40:58.087Z"
+    "addedAt": "2026-12-01T13:40:58.087Z",
+    "updatedAt": "2026-12-15T13:30:03.631Z"
   },
   {
     "id": "63d4cedb-2caa-4e81-95a2-e3692b8cbd2c",
