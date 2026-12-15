@@ -211,8 +211,8 @@ const Media = (() => {
     return nx <= m.total && m.vols?.[nx] === 'own' ? nx : null;
   }
   const pickManga = () => list('manga').filter((m) => pickMangaNext(m));
-  const pickCard = (text, sub) => (window.Pick ? Pick.cardHTML(text, sub, 'data-m="pick"') : '');
-  const pickMini = () => '<button type="button" class="btn small pick-mini pick-icon" data-m="pick" title="Scegli tu a caso" aria-label="Scegli tu a caso">🎲</button>';
+  const pickCard = (text, sub) => (window.Pick ? Pick.cardHTML(text, sub, 'data-m="pick-random"') : '');
+  const pickMini = () => '<button type="button" class="btn small pick-mini pick-icon" data-m="pick-random" title="Scegli tu a caso" aria-label="Scegli tu a caso">🎲</button>';
   function openPick() {
     if (cur.section === 'series') {
       Pick.open({ kicker: 'Stasera guarda…', noun: ['serie in corso', 'serie in corso'], ok: () => '▶ Ok, guardo questa',
@@ -1208,7 +1208,7 @@ const Media = (() => {
     if (m === 'seen-series') openRate({ type: 'series', id });
     if (m === 'start-series') startSeries(id);
     if (m === 'plus-ep') plusEp(id);
-    if (m === 'pick') openPick();
+    if (m === 'pick-random') openPick(); // dado: "pick" è la scelta di un risultato della ricerca dati
     // dentro la finestra
     if (m === 'vol') cycleVol(+v);
     if (m === 'mgroup') { const k = `manga:${v}`; if (cur.open.has(k)) cur.open.delete(k); else cur.open.add(k); render(); return; }
