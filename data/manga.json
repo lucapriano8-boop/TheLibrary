@@ -357,5 +357,23 @@
     },
     "readYears": {},
     "addedAt": "2026-12-15T15:05:44.665Z"
+  },
+  {
+    "id": "3187198e-c67d-4b99-aa56-341fea055e15",
+    "title": "Batman: Il ritorno del Cavaliere Oscuro",
+    "cover": "https://www.panini.it/media/catalog/product/M/1/M1POCK013ISBN_0.jpg",
+    "author": "Frank Miller",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "readYears": {},
+    "addedAt": "2026-12-15T15:08:57.051Z"
   }
 ]
