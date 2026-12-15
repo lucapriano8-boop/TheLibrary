@@ -454,5 +454,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:18:30.426Z"
+  },
+  {
+    "id": "3ee8036b-b2dd-40b8-91ca-e77789f6776f",
+    "title": "Vampire Knight",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/Vampire_Knight%2C_Volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Matsuri Hino",
+    "pub": "ended",
+    "total": 19,
+    "notes": "Deluxe Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:19:17.439Z"
   }
 ]
