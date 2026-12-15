@@ -534,7 +534,7 @@
   {
     "id": "945ff31b-22f9-462b-8b15-7fc0e7ca2edb",
     "title": "A silent voice",
-    "cover": "",
+    "cover": "https://www.picclickimg.com/840AAOSwI05mVfy4/Yoshitoki-Oima-A-Silent-Voice-Luxury-Edition.webp",
     "year": 2013,
     "seasons": [
       12
@@ -542,7 +542,8 @@
     "tvmazeId": null,
     "where": "",
     "notes": "",
-    "addedAt": "2026-12-11T19:15:31.488Z"
+    "addedAt": "2026-12-11T19:15:31.488Z",
+    "updatedAt": "2026-12-15T13:38:53.125Z"
   },
   {
     "id": "f8728f3e-9221-43fd-a2af-f5c373d45c95",
