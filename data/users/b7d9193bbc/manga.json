@@ -165,5 +165,22 @@
     "notes": "",
     "vols": {},
     "addedAt": "2026-12-10T11:23:55.140Z"
+  },
+  {
+    "id": "9885faa3-66ea-4770-bbf0-0872f0b48d8a",
+    "title": "Batman Il Ritorno Del Cavaliere Oscuro",
+    "cover": "https://www.panini.it/media/catalog/product/M/1/M1POCK013ISBN_0.jpg",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "vols": {
+      "1": "read"
+    },
+    "readYears": {
+      "1": 2026
+    },
+    "addedAt": "2026-12-15T13:51:15.059Z"
   }
 ]
