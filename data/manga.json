@@ -401,5 +401,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:13:55.287Z"
+  },
+  {
+    "id": "16539e29-b4d2-4913-87d1-bbd3ec5d9195",
+    "title": "Made in Abyss",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9a/Made_in_Abyss_volume_1_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Akihito Tsukushi",
+    "pub": "ongoing",
+    "total": 15,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:15:02.403Z"
   }
 ]
