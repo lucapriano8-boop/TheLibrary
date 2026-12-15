@@ -1087,7 +1087,7 @@
   {
     "id": "9dd7d832-c281-4960-82de-22f375ffbe6b",
     "title": "L'attacco dei giganti",
-    "cover": "",
+    "cover": "https://th.bing.com/th/id/R.211f7ec568039c6cdc3b2910d7e45da1?rik=uaAbsljXi39Dxg&pid=ImgRaw&r=0",
     "year": 2013,
     "seasons": [
       25,
@@ -1104,7 +1104,9 @@
       "e": 30
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T18:48:19.739Z"
+    "addedAt": "2026-12-11T18:48:19.739Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-15T13:33:00.425Z"
   },
   {
     "id": "97c92f7b-0629-4094-8e86-42d8bfe31b3b",
