@@ -388,5 +388,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:12:31.736Z"
+  },
+  {
+    "id": "6de66bb6-2e4f-4c47-98d3-1ef86378b007",
+    "title": "Death Note",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Tsugumi Ōba",
+    "pub": "ended",
+    "total": 7,
+    "notes": "Black Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:13:55.287Z"
   }
 ]
