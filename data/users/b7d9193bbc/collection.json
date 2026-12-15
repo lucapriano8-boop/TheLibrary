@@ -1910,5 +1910,16 @@
     "notes": "",
     "addedAt": "2026-12-12T20:46:05.424Z",
     "gameId": "b5153cad-e8b8-409f-9711-16bf22d0f365"
+  },
+  {
+    "id": "0defec83-a05c-45b0-aeb3-cffc3fd7c80f",
+    "title": "Batman: Arkham City",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-15T21:12:01.092Z"
   }
 ]
