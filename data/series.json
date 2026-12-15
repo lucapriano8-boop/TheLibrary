@@ -1913,7 +1913,7 @@
   {
     "id": "f744d771-a057-4d71-be0d-17463edbf7fb",
     "title": "Blue Lock",
-    "cover": "",
+    "cover": "https://static0.srcdn.com/wordpress/wp-content/uploads/2023/05/blue-lock-tv-series-poster.jpg?q=49&fit=contain&w=480&dpr=2",
     "year": 2022,
     "seasons": [
       24,
@@ -1931,7 +1931,8 @@
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:03:44.504Z",
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-12T16:09:07.913Z"
+    "updatedAt": "2026-12-15T13:36:22.951Z",
+    "tvmazeNo": null
   },
   {
     "id": "6cf25448-ea13-4366-a08f-4033ef6ce059",
