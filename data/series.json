@@ -1087,7 +1087,7 @@
   {
     "id": "9dd7d832-c281-4960-82de-22f375ffbe6b",
     "title": "L'attacco dei giganti",
-    "cover": "",
+    "cover": "https://th.bing.com/th/id/R.211f7ec568039c6cdc3b2910d7e45da1?rik=uaAbsljXi39Dxg&pid=ImgRaw&r=0",
     "year": 2013,
     "seasons": [
       25,
@@ -1104,7 +1104,9 @@
       "e": 30
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T18:48:19.739Z"
+    "addedAt": "2026-12-11T18:48:19.739Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-15T13:33:00.425Z"
   },
   {
     "id": "97c92f7b-0629-4094-8e86-42d8bfe31b3b",
@@ -1482,7 +1484,7 @@
   {
     "id": "32c04839-93a9-4d9d-9396-858351f2c1cd",
     "title": "L'estate in cui Hikaru è morto",
-    "cover": "",
+    "cover": "https://images.justwatch.com/poster/332064106/s718/lestate-in-cui-hikaru-e-morto.jpg",
     "year": 2025,
     "seasons": [
       12
@@ -1497,7 +1499,8 @@
     },
     "addedAt": "2026-12-11T18:56:51.431Z",
     "finishedYear": 2026,
-    "updatedAt": "2026-12-15T00:09:57.244Z"
+    "updatedAt": "2026-12-15T13:33:49.603Z",
+    "tvmazeNo": null
   },
   {
     "id": "7a4502dd-df81-4844-8d1c-c0d97921ce2f",
@@ -1624,7 +1627,7 @@
   {
     "id": "57a7bb7a-964f-4d0c-9bd3-b2998c3d18aa",
     "title": "Dragon Ball Z",
-    "cover": "",
+    "cover": "https://www.fumetto-online.it/ew/ew_albi/images/STAR%20COMICS/dballz5.jpg",
     "year": 1989,
     "seasons": [
       39,
@@ -1648,7 +1651,8 @@
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:59:17.283Z",
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-12T16:09:07.913Z"
+    "updatedAt": "2026-12-15T13:35:37.874Z",
+    "tvmazeNo": null
   },
   {
     "id": "e75cae88-6574-4173-a03a-fb283934ad13",
@@ -1888,7 +1892,7 @@
   {
     "id": "511050b0-ff00-4b30-8be3-581892eecbcf",
     "title": "Dragon Ball Daima",
-    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Dragon_Ball_Daima_Logo.png/500px-Dragon_Ball_Daima_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.qspO2nTkeR4EMslnKBSbTwHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2024,
     "seasons": [
       20
@@ -1902,12 +1906,14 @@
       "e": 20
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T19:03:15.229Z"
+    "addedAt": "2026-12-11T19:03:15.229Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-15T13:35:09.964Z"
   },
   {
     "id": "f744d771-a057-4d71-be0d-17463edbf7fb",
     "title": "Blue Lock",
-    "cover": "",
+    "cover": "https://static0.srcdn.com/wordpress/wp-content/uploads/2023/05/blue-lock-tv-series-poster.jpg?q=49&fit=contain&w=480&dpr=2",
     "year": 2022,
     "seasons": [
       24,
@@ -1925,7 +1931,8 @@
     "finishedYear": 2026,
     "addedAt": "2026-12-11T19:03:44.504Z",
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-12T16:09:07.913Z"
+    "updatedAt": "2026-12-15T13:36:22.951Z",
+    "tvmazeNo": null
   },
   {
     "id": "6cf25448-ea13-4366-a08f-4033ef6ce059",

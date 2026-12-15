@@ -216,14 +216,16 @@
   {
     "id": "b5ccf66a-6ad2-4930-b3de-a5f6e2df9ac5",
     "title": "demVamps",
-    "cover": "",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.c0e0yJI6XcJI48fkQa74zQHaFP?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2027,
     "seasons": [
       12
     ],
     "where": "",
     "notes": "",
-    "addedAt": "2026-12-10T12:02:54.980Z"
+    "addedAt": "2026-12-10T12:02:54.980Z",
+    "tvmazeId": null,
+    "updatedAt": "2026-12-15T13:40:26.996Z"
   },
   {
     "id": "881153cd-3083-4f2e-9cd1-53e942f15b13",
@@ -534,7 +536,7 @@
   {
     "id": "945ff31b-22f9-462b-8b15-7fc0e7ca2edb",
     "title": "A silent voice",
-    "cover": "",
+    "cover": "https://www.picclickimg.com/840AAOSwI05mVfy4/Yoshitoki-Oima-A-Silent-Voice-Luxury-Edition.webp",
     "year": 2013,
     "seasons": [
       12
@@ -542,7 +544,8 @@
     "tvmazeId": null,
     "where": "",
     "notes": "",
-    "addedAt": "2026-12-11T19:15:31.488Z"
+    "addedAt": "2026-12-11T19:15:31.488Z",
+    "updatedAt": "2026-12-15T13:38:53.125Z"
   },
   {
     "id": "f8728f3e-9221-43fd-a2af-f5c373d45c95",
