@@ -305,20 +305,21 @@
     "cover": "https://upload.wikimedia.org/wikipedia/en/0/0f/Boyfriend_on_Demand_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "year": 2026,
     "seasons": [
-      10,
-      5
+      10
     ],
-    "status": "In corso",
+    "status": "Completata",
     "review": "",
-    "score": null,
+    "score": 78,
     "at": {
-      "s": 2,
-      "e": 1
+      "s": 1,
+      "e": 10
     },
     "addedAt": "2026-11-27T14:53:36.312Z",
     "tvmazeId": 89678,
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-12T16:09:07.913Z"
+    "updatedAt": "2026-12-15T00:09:29.061Z",
+    "tvmazeNo": null,
+    "finishedYear": 2026
   },
   {
     "id": "2272d1bf-f2ec-417e-b1ab-bc2c3d8b5b22",
