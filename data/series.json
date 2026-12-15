@@ -147,7 +147,7 @@
   },
   {
     "id": "1deb726b-7f4e-4f8a-ae26-183056468497",
-    "title": "Ashoka",
+    "title": "Ahsoka",
     "cover": "https://tse4.mm.bing.net/th/id/OIP.GI14-UHH66PpsrJ3D2h7igHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "year": 2023,
     "seasons": [
@@ -161,7 +161,8 @@
       "e": 8
     },
     "addedAt": "2026-11-27T14:48:56.477Z",
-    "updatedAt": "2026-11-27T14:49:03.465Z"
+    "updatedAt": "2026-11-27T14:49:03.465Z",
+    "tvmazeId": 52343
   },
   {
     "id": "3c7883fc-03bf-4187-a55b-0ef3b59108d8",
@@ -562,9 +563,9 @@
     "cover": "https://cs.ilgiardinodeilibri.it/cop/c/w640/casa-di-carta-accademia-libro.jpg?_=1640949346",
     "year": 2017,
     "seasons": [
-      15,
-      26,
-      10,
+      13,
+      9,
+      8,
       8,
       10
     ],
@@ -572,7 +573,7 @@
     "review": "",
     "score": 72,
     "at": {
-      "s": 3,
+      "s": 5,
       "e": 10
     },
     "addedAt": "2026-11-27T15:07:31.264Z",
@@ -688,7 +689,8 @@
       "e": 23
     },
     "addedAt": "2026-11-27T15:09:07.919Z",
-    "updatedAt": "2026-11-27T16:02:38.030Z"
+    "updatedAt": "2026-11-27T16:02:38.030Z",
+    "tvmazeId": 1850
   },
   {
     "id": "da63a77f-e2ca-4825-901a-c170e108f7a8",
@@ -790,7 +792,8 @@
       "e": 6
     },
     "addedAt": "2026-11-27T15:12:19.323Z",
-    "updatedAt": "2026-11-27T15:42:32.886Z"
+    "updatedAt": "2026-11-27T15:42:32.886Z",
+    "tvmazeId": 39319
   },
   {
     "id": "5f120333-b2c2-42b9-a478-c5604aebb90a",
@@ -853,7 +856,8 @@
       "e": 8
     },
     "addedAt": "2026-11-27T15:13:33.411Z",
-    "updatedAt": "2026-11-27T16:03:00.578Z"
+    "updatedAt": "2026-11-27T16:03:00.578Z",
+    "tvmazeId": 37854
   },
   {
     "id": "393dd6b1-1eca-4349-b979-1c67723570f1",
@@ -940,9 +944,9 @@
     "cover": "https://images.justwatch.com/poster/317003411/s718/stagione-6.jpg",
     "year": 2018,
     "seasons": [
+      11,
       10,
-      10,
-      10,
+      11,
       10,
       10,
       10
@@ -955,7 +959,8 @@
       "e": 10
     },
     "addedAt": "2026-11-27T15:14:52.271Z",
-    "updatedAt": "2026-11-27T16:04:43.659Z"
+    "updatedAt": "2026-11-27T16:04:43.659Z",
+    "tvmazeId": 35280
   },
   {
     "id": "e05986d5-8193-4a30-8d93-2e101ccf186a",
@@ -963,20 +968,21 @@
     "cover": "https://images.everyeye.it/img-cover/black-lightning-stagione-1-v18-11059.jpg",
     "year": 2018,
     "seasons": [
-      15,
-      15,
-      15,
-      15
+      13,
+      16,
+      16,
+      13
     ],
     "status": "Abbandonata",
     "review": "",
     "score": 60,
     "at": {
       "s": 1,
-      "e": 15
+      "e": 13
     },
     "addedAt": "2026-11-27T15:15:05.162Z",
-    "updatedAt": "2026-11-27T16:02:49.508Z"
+    "updatedAt": "2026-11-27T16:02:49.508Z",
+    "tvmazeId": 20683
   },
   {
     "id": "df2472af-3d19-4724-baf4-be71ad30e927",
@@ -1064,7 +1070,7 @@
     "cover": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262497.jpg",
     "year": 1999,
     "seasons": [
-      999
+      1180
     ],
     "tvmazeId": 1505,
     "tvmazeNo": null,
@@ -1089,7 +1095,7 @@
       22,
       30
     ],
-    "tvmazeId": null,
+    "tvmazeId": 919,
     "status": "Completata",
     "review": "",
     "score": 98,
@@ -1170,7 +1176,7 @@
     "seasons": [
       27
     ],
-    "tvmazeId": null,
+    "tvmazeId": 5421,
     "status": "Completata",
     "review": "",
     "score": 94,
@@ -1481,7 +1487,7 @@
     "seasons": [
       12
     ],
-    "tvmazeId": null,
+    "tvmazeId": 81130,
     "status": "Completata",
     "review": "",
     "score": 85,
@@ -1621,7 +1627,7 @@
     "cover": "",
     "year": 1989,
     "seasons": [
-      291,
+      39,
       35,
       33,
       32,
@@ -1636,8 +1642,8 @@
     "review": "",
     "score": 76,
     "at": {
-      "s": 1,
-      "e": 291
+      "s": 9,
+      "e": 38
     },
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:59:17.283Z",
