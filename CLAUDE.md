@@ -24,7 +24,7 @@ Non serve per i commit dei soli dati.
 - `js/recap.js` riepilogo dell'anno a storie ("Il tuo 2026"): si apre dalla Home a dicembre/gennaio (o con `?riepilogo`) e dalle Statistiche;
   usa le stesse regole degli obiettivi. I giochi "Giocato senza voto" (ore messe dalla collezione) non contano mai nei numeri dell'anno
   (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
-- `js/media.js` sezioni Manga, Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
+- `js/media.js` sezioni Fumetti (prima "Manga": nel codice e nei dati resta la chiave `manga`, indirizzo `#fumetti`, `#manga` ci rimanda), Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
   `"own"`/`"read"`, i volumi assenti sono mancanti), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),

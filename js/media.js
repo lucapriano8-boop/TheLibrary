@@ -1,5 +1,5 @@
 /*
- * Media: le sezioni Manga, Libri, Film e Serie TV.
+ * Media: le sezioni Fumetti (manga e fumetti: chiave e file "manga"), Libri, Film e Serie TV.
  * La parte Videogiochi resta in app.js e non usa niente di questo file.
  *
  * File di ogni profilo (nella sua cartella, come i giochi):
@@ -30,7 +30,7 @@ const Media = (() => {
   const now = () => new Date().toISOString();
 
   const SECTIONS = {
-    manga: { hash: 'manga', label: 'Manga', files: ['manga'], lookup: 'manga',
+    manga: { hash: 'fumetti', label: 'Fumetti', files: ['manga'], lookup: 'manga',
       tabs: [['home', 'Home', 'home'], ['libreria', 'Libreria', 'shelf'], ['comprare', 'Da comprare', 'cart']] },
     books: { hash: 'libri', label: 'Libri', files: ['books', 'books-wishlist'], lookup: 'book',
       tabs: [['home', 'Home', 'home'], ['libreria', 'Libreria', 'book'], ['comprare', 'Da comprare', 'cart']] },
@@ -39,7 +39,7 @@ const Media = (() => {
     series: { hash: 'serie', label: 'Serie TV', files: ['series', 'series-watchlist'], lookup: 'series',
       tabs: [['home', 'Home', 'home'], ['incorso', 'In corso', 'play'], ['classifica', 'Classifica', 'trophy'], ['vedere', 'Da vedere', 'eye']] },
   };
-  const FROM_HASH = { manga: 'manga', libri: 'books', film: 'movies', serie: 'series' };
+  const FROM_HASH = { fumetti: 'manga', manga: 'manga', libri: 'books', film: 'movies', serie: 'series' };
   const ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
@@ -468,7 +468,7 @@ const Media = (() => {
     nav.innerHTML = s.tabs.map(([k, l, ic]) => `<a href="${hashOf(cur.section, k)}" class="${document.body.dataset.view === 'media' && cur.tab === k ? 'active' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg><span>${l}</span></a>`).join('');
   }
 
-  // chiamata da app.js: #manga, #manga/libreria, #film/classifica…
+  // chiamata da app.js: #fumetti, #fumetti/libreria, #film/classifica…
   function show(hashName, tab) {
     const section = FROM_HASH[hashName];
     if (!section) return;
@@ -505,7 +505,7 @@ const Media = (() => {
     if (cur.tab === 'home') {
       const reading = stats.filter(({ s }) => s.toRead > 0).sort((a, b) => a.s.toRead - b.s.toRead);
       const close = stats.filter(({ s }) => s.missing > 0).sort((a, b) => a.s.missing - b.s.missing);
-      return `${head('Manga', `${all.length} ${all.length === 1 ? 'saga' : 'saghe'} in libreria`, 'Aggiungi saga')}
+      return `${head('Fumetti', `${all.length} ${all.length === 1 ? 'saga' : 'saghe'} in libreria`, 'Aggiungi saga')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
         ${pickManga().length ? pickCard('Cosa leggo stasera?', `Ne scelgo una tra le ${pickManga().length} col prossimo volume in casa`) : ''}
         ${A().goalCard('manga', goalCtx('manga'))}
@@ -519,14 +519,14 @@ const Media = (() => {
       const f = filterOf('manga');
       const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author))
         .map(({ m }) => m).sort(byTitle);
-      return `${head('Libreria manga', 'Tocca una saga per segnare i volumi posseduti e letti', 'Aggiungi saga')}
+      return `${head('Libreria fumetti', 'Tocca una saga per segnare i volumi posseduti e letti', 'Aggiungi saga')}
         ${searchBox('manga', 'Cerca una saga o un autore…')}
         ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
         <ul class="m-list">${items.map(mangaRow).join('') || `<li class="empty">${all.length ? 'Nessuna saga con questo filtro.' : 'Nessuna saga: aggiungi la prima con “+”.'}</li>`}</ul>`;
     }
     // da comprare: le saghe con volumi mancanti
     const items = stats.filter(({ m, s }) => s.missing > 0 && matches('manga-buy', m.title, m.author)).sort((a, b) => a.s.missing - b.s.missing || byTitle(a.m, b.m));
-    return `${head('Manga da comprare', `${fmtInt.format(tot.missing)} volumi mancanti in ${stats.filter(({ s }) => s.missing).length} saghe`, 'Aggiungi saga')}
+    return `${head('Fumetti da comprare', `${fmtInt.format(tot.missing)} volumi mancanti in ${stats.filter(({ s }) => s.missing).length} saghe`, 'Aggiungi saga')}
       ${searchBox('manga-buy', 'Cerca una saga…')}
       <ul class="m-list">${items.map(({ m, s }) => row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: `Vol. ${volRanges(missingVols(m))}`,
         tags: [tag(`${s.missing} da comprare`, 'warn'), tag(`${s.own}/${m.total} posseduti`)], side: '<span class="m-chev" aria-hidden="true">›</span>', act: 'buy' })).join('')
@@ -954,7 +954,7 @@ const Media = (() => {
       update(kind, id, data, `Modificato: ${title}`);
     } else {
       const item = { id: A().uid(), ...data, addedAt: now() };
-      const where = { manga: 'manga', books: 'libreria', 'books-wishlist': 'libri da comprare', movies: 'film visti', 'movies-watchlist': 'film da vedere', 'movies-owned': 'film in possesso', series: 'serie', 'series-watchlist': 'serie da vedere' }[kind];
+      const where = { manga: 'fumetti', books: 'libreria', 'books-wishlist': 'libri da comprare', movies: 'film visti', 'movies-watchlist': 'film da vedere', 'movies-owned': 'film in possesso', series: 'serie', 'series-watchlist': 'serie da vedere' }[kind];
       const ok = await add(kind, item, `Aggiunto (${where}): ${title}`);
       if (ok) A().toast(`“${title}” aggiunto ✔`);
       if (ok && kind === 'manga') openVolumes(item.id);
