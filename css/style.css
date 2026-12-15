@@ -2028,3 +2028,8 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .segmented.m-type { margin-bottom: 0; max-width: none; }
 .segmented.m-single-state { margin: 16px 0 8px; max-width: none; flex-wrap: wrap; }
 .segmented.m-single-state button { padding: 10px 8px; }
+/* FUMETTI: tag (es. tutti i Batman) */
+.m-tag.mtag { color: #a3245a; background: #ffe0ec; }
+.m-tag-filters .m-chip { font-size: .82rem; }
+.m-tag-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.m-tag-pick .m-chip { font-size: .8rem; padding: 5px 10px; }
