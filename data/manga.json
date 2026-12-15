@@ -328,5 +328,16 @@
     },
     "addedAt": "2026-12-01T13:42:50.847Z",
     "updatedAt": "2026-12-15T13:29:15.796Z"
+  },
+  {
+    "id": "3ee6100b-d160-43c9-be18-647ea879a5f5",
+    "title": "Vinland Saga",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/51/Vinland_Saga_volume_01_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Makoto Yukimura",
+    "pub": "ended",
+    "total": 29,
+    "notes": "",
+    "vols": {},
+    "addedAt": "2026-12-15T13:42:21.805Z"
   }
 ]
