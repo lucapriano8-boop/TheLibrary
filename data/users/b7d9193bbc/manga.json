@@ -186,5 +186,23 @@
       "Batman"
     ],
     "updatedAt": "2026-12-15T14:06:04.377Z"
+  },
+  {
+    "id": "83d0eaf0-e76b-4a07-a25c-2db4efc20f34",
+    "title": "Marvel Secret Wars",
+    "cover": "https://m.media-amazon.com/images/I/91HDFhbstML._AC_UF1000,1000_QL80_.jpg",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Marvel"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "readYears": {},
+    "addedAt": "2026-12-15T14:07:11.702Z"
   }
 ]
