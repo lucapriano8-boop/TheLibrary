@@ -222,5 +222,21 @@
     },
     "readYears": {},
     "addedAt": "2026-12-15T14:10:33.677Z"
+  },
+  {
+    "id": "23aa1827-7a49-404b-8e8c-0f5f917fa5d1",
+    "title": "Batman Il Cavaliere Oscuro III: La Razza Suprema",
+    "cover": "https://www.panini.it/media/catalog/product/M/1/M1POCK038ISBN_0.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {},
+    "readYears": {},
+    "addedAt": "2026-12-15T14:11:54.900Z"
   }
 ]
