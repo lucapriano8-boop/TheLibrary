@@ -339,5 +339,23 @@
     "notes": "",
     "vols": {},
     "addedAt": "2026-12-15T13:42:21.805Z"
+  },
+  {
+    "id": "3b973b5c-2c10-42f1-8b7c-193ae1a2581c",
+    "title": "Superman: Stagioni",
+    "cover": "https://www.lafeltrinelli.it/images/9791221924121_0_0_536_0_75.jpg",
+    "author": "Jeph Loeb, Tim Sale",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Superman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "readYears": {},
+    "addedAt": "2026-12-15T15:05:44.665Z"
   }
 ]
