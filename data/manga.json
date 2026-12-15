@@ -414,5 +414,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:15:02.403Z"
+  },
+  {
+    "id": "c247b279-eb28-4ef0-9da5-bddf67d5faca",
+    "title": "Monster",
+    "cover": "https://m.media-amazon.com/images/I/815xJbtOVfL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Naoki Urasawa",
+    "pub": "ended",
+    "total": 9,
+    "notes": "Deluxe Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:16:12.491Z"
   }
 ]
