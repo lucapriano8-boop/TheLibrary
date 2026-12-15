@@ -428,5 +428,18 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:16:12.491Z"
+  },
+  {
+    "id": "22cd367b-94b5-4fbf-9527-ce53d25d2ffd",
+    "title": "Neon Genesis Evangelion",
+    "cover": "https://m.media-amazon.com/images/I/61pnXjnQEKL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Yoshiyuki Sadamoto",
+    "pub": "ended",
+    "total": 7,
+    "notes": "Collectors Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:18:01.624Z"
   }
 ]
