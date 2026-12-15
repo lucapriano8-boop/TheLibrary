@@ -61,7 +61,7 @@ const Media = (() => {
 
   // ---------- dati ----------
   const cache = { pid: null, data: {}, loaded: new Set(), loading: {} };
-  const cur = { section: null, tab: 'home', filter: {}, search: {} };
+  const cur = { section: null, tab: 'home', filter: {}, search: {}, open: new Set() };
   let work = null; // modifiche in corso dentro la finestra (volumi, episodi)
 
   const list = (kind) => cache.data[kind] || [];
@@ -523,6 +523,30 @@ const Media = (() => {
     const extra = `<div class="m-progress" aria-hidden="true"><i style="width:${(s.read / m.total) * 100}%"></i><i class="own" style="width:${((s.own - s.read) / m.total) * 100}%"></i></div>`;
     return row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: m.author, tags, side: star('manga', m.id, m.favorite), act: 'volumes', extra });
   }
+  // libreria: un gruppo a tendina per ogni tag (es. Batman) con i totali; chiuso mostra quanti volumi, letti e da leggere.
+  // Un fumetto con più tag sta in ognuno dei suoi gruppi; quelli senza tag restano sotto, uno per riga.
+  function mangaGroups(items) {
+    const groups = new Map();
+    items.forEach((m) => mTags(m).forEach((t) => { const k = norm(t); if (!groups.has(k)) groups.set(k, { t, items: [] }); groups.get(k).items.push(m); }));
+    const searching = !!norm(cur.search.manga);
+    const html = [...groups.entries()].sort((a, b) => b[1].items.length - a[1].items.length || collator.compare(a[1].t, b[1].t)).map(([k, g]) => {
+      const tot = g.items.map(mStats).reduce((a, s, i) => ({ vols: a.vols + g.items[i].total, own: a.own + s.own, read: a.read + s.read, toRead: a.toRead + s.toRead, missing: a.missing + s.missing }), { vols: 0, own: 0, read: 0, toRead: 0, missing: 0 });
+      const open = searching || cur.open.has(`manga:${k}`);
+      const covers = g.items.slice(0, 3).map((m) => cover(m.cover, m.title, 'xs')).join('');
+      const tags = [tag(`${tot.read} letti`, 'ok'), tot.toRead ? tag(`${tot.toRead} da leggere`, 'blue') : '', tot.missing ? tag(`${tot.missing} da comprare`, 'warn') : ''].filter(Boolean).join('');
+      return `<li class="m-group${open ? ' open' : ''}">
+        <button type="button" class="m-group-head" data-m="mgroup" data-v="${esc(k)}" aria-expanded="${open}">
+          <span class="m-group-covers" aria-hidden="true">${covers}</span>
+          <span class="m-main"><span class="m-title"># ${esc(g.t)}</span>
+            <span class="m-sub">${g.items.length} ${g.items.length === 1 ? 'fumetto' : 'fumetti'} · ${tot.vols} ${tot.vols === 1 ? 'volume' : 'volumi'}</span>
+            <span class="m-tags">${tags}</span>
+            <span class="m-progress" aria-hidden="true"><i style="width:${tot.vols ? (tot.read / tot.vols) * 100 : 0}%"></i><i class="own" style="width:${tot.vols ? (tot.toRead / tot.vols) * 100 : 0}%"></i></span></span>
+          <span class="m-group-chev" aria-hidden="true">›</span></button>
+        ${open ? `<ul class="m-list m-group-list">${g.items.map(mangaRow).join('')}</ul>` : ''}</li>`;
+    }).join('');
+    const rest = items.filter((m) => !mTags(m).length).map(mangaRow).join('');
+    return `<ul class="m-list">${html}${rest}</ul>`;
+  }
   function renderManga() {
     const all = list('manga');
     const stats = all.map((m) => ({ m, s: mStats(m) }));
@@ -543,14 +567,13 @@ const Media = (() => {
         <div class="card">${cardHead('★ Preferiti')}${favShelf('manga', all.filter((m) => m.favorite).sort(byTitle), 'volumes')}</div>`;
     }
     if (cur.tab === 'libreria') {
-      const f = filterOf('manga'); const ft = filterOf('manga-tag'); const tagsAll = allMTags();
-      const items = stats.filter(({ m }) => ft === 'all' || mTags(m).some((t) => norm(t) === ft)).filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author, ...mTags(m)))
+      const f = filterOf('manga');
+      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author, ...mTags(m)))
         .map(({ m }) => m).sort(byTitle);
       return `${head('Libreria fumetti', 'Tocca un fumetto per segnare i volumi posseduti e letti', 'Aggiungi')}
         ${searchBox('manga', 'Cerca un fumetto, un autore o un tag…')}
         ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['single', 'Volumi unici'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
-        ${tagsAll.length ? filters('manga-tag', [['all', '# Tutti i tag'], ...tagsAll.map((e) => [norm(e.t), `# ${esc(e.t)} · ${e.n}`])]).replace('m-filters', 'm-filters m-tag-filters') : ''}
-        <ul class="m-list">${items.map(mangaRow).join('') || `<li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li>`}</ul>`;
+        ${items.length ? mangaGroups(items) : `<ul class="m-list"><li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li></ul>`}`;
     }
     // da comprare: le saghe con volumi mancanti
     const items = stats.filter(({ m, s }) => s.missing > 0 && matches('manga-buy', m.title, m.author)).sort((a, b) => a.s.missing - b.s.missing || byTitle(a.m, b.m));
@@ -1188,6 +1211,7 @@ const Media = (() => {
     if (m === 'pick') openPick();
     // dentro la finestra
     if (m === 'vol') cycleVol(+v);
+    if (m === 'mgroup') { const k = `manga:${v}`; if (cur.open.has(k)) cur.open.delete(k); else cur.open.add(k); render(); return; }
     if (m === 'addtag') {
       const inp = $('#m-form [name=tags]'); if (!inp) return;
       const cur0 = parseTags(inp.value);

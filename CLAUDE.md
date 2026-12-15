@@ -26,7 +26,7 @@ Non serve per i commit dei soli dati.
   (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
 - `js/media.js` sezioni Fumetti (prima "Manga": nel codice e nei dati resta la chiave `manga`, indirizzo `#fumetti`, `#manga` ci rimanda), Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
-  `"own"`/`"read"`, i volumi assenti sono mancanti; `single: true` = volume unico autoconclusivo, `total` 1, stato in `vols["1"]`; `tags` = etichette libere tipo `["Batman", "DC"]`, filtrabili in Libreria), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
+  `"own"`/`"read"`, i volumi assenti sono mancanti; `single: true` = volume unico autoconclusivo, `total` 1, stato in `vols["1"]`; `tags` = etichette libere tipo `["Batman", "DC"]`, in Libreria diventano gruppi a tendina con i totali), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
   `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
 - `js/tvmaze.js` serie TV da TVmaze (API pubblica senza chiave, dati CC BY-SA, fonte sempre visibile): le serie possono avere `tvmazeId`
