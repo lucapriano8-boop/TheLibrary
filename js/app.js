@@ -28,7 +28,7 @@
   const ALL_SECTIONS = ['games', 'manga', 'books', 'movies', 'series'];
   const SECTION_INFO = {
     games: { label: 'Videogiochi', short: 'Giochi', hash: 'home', desc: 'Classifica, collezione, backlog e uscite' },
-    manga: { label: 'Manga', short: 'Manga', hash: 'manga', desc: 'Saghe con volumi posseduti, letti e da comprare' },
+    manga: { label: 'Fumetti', short: 'Fumetti', hash: 'fumetti', desc: 'Manga e fumetti: volumi posseduti, letti e da comprare' },
     books: { label: 'Libri', short: 'Libri', hash: 'libri', desc: 'Libri posseduti, letti e da comprare' },
     movies: { label: 'Film', short: 'Film', hash: 'film', desc: 'Classifica, film da vedere e film fisici' },
     series: { label: 'Serie TV', short: 'Serie', hash: 'serie', desc: 'Episodi, classifica e serie da vedere' },
@@ -206,6 +206,8 @@
   const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche', 'impostazioni'];
   function route() {
     const [v, arg] = (location.hash || '#home').slice(1).split('/');
+    // la sezione Manga ora si chiama Fumetti: i vecchi indirizzi #manga portano lì
+    if (v === 'manga') { location.replace(`#fumetti${arg ? `/${arg}` : ''}`); return; }
     const mediaHash = Media.FROM_HASH[v] ? v : null;
     let view = mediaHash ? 'media' : VIEWS.includes(v) ? v : 'home';
     state.collConsole = view === 'collezione' && arg ? decodeURIComponent(arg) : null;
@@ -463,7 +465,7 @@
     } catch (err) { state.goals = before; refreshGoals(); toast(err.message, 'error'); return false; }
   }
   const upsertYear = (list, year) => { let r = list.find((x) => x.year === year); if (!r) { r = { year }; list.push(r); } return r; };
-  const GOAL_LABEL = { games: 'giochi', manga: 'manga', books: 'libri', movies: 'film', series: 'serie' };
+  const GOAL_LABEL = { games: 'giochi', manga: 'fumetti', books: 'libri', movies: 'film', series: 'serie' };
 
   // --- finestra per modificare gli obiettivi di una sezione e di un anno
   function openGoalDialog(section, year) {
@@ -480,7 +482,7 @@
     const years = [...new Set([...goalYears(section), year])].sort((a, b) => a - b);
     const d = $('#goal-dialog');
     d.innerHTML = `<form id="goal-form" class="form" method="dialog">
-      <div class="dialog-head"><h2>Obiettivi · ${esc({ games: 'Giochi', manga: 'Manga', books: 'Libri', movies: 'Film', series: 'Serie TV' }[section])}</h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
+      <div class="dialog-head"><h2>Obiettivi · ${esc({ games: 'Giochi', manga: 'Fumetti', books: 'Libri', movies: 'Film', series: 'Serie TV' }[section])}</h2><button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button></div>
       <div class="form-grid">
         <label>Anno<select name="year">${years.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}</option>`).join('')}<option value="${Math.max(...years) + 1}">${Math.max(...years) + 1}</option></select></label>
         <label>Quanti in tutto <span class="muted">(facoltativo)</span><input name="number" type="number" min="1" max="9999" inputmode="numeric" value="${dr.number ?? ''}" placeholder="${info.unit}"></label>
@@ -2731,7 +2733,7 @@
 
   // ---------- frase della schermata iniziale (stile "splash") ----------
   const SPLASHES = [
-    'Ora anche con i manga!', '100% senza microtransazioni', 'Il backlog non giudica. Quasi.', 'Un altro capitolo e smetto',
+    'Ora anche con i fumetti!', '100% senza microtransazioni', 'Il backlog non giudica. Quasi.', 'Un altro capitolo e smetto',
     'Ancora un episodio, giuro', 'Salvataggio automatico attivo', 'Premi START per continuare', 'Ordinato per voto, non per affetto',
     'Fatto a mano, pixel per pixel', 'Il platino non si fa da solo', 'Hai salvato prima del boss?', 'Ancora una partita!',
     'Il backlog cresce mentre dormi', 'Caricamento… 99%', 'Questa volta lo finisco davvero', 'Volume 1 di 108',

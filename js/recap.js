@@ -156,7 +156,7 @@ const Recap = (() => {
     }
     if (d.manga?.n) {
       const m = d.manga;
-      add('manga', `${kick('Manga')}<div class="st-big">${m.n}</div><div class="st-mid">${m.n === 1 ? 'volume letto' : 'volumi letti'}</div>
+      add('manga', `${kick('Fumetti')}<div class="st-big">${m.n}</div><div class="st-mid">${m.n === 1 ? 'volume letto' : 'volumi letti'}</div>
         <div class="st-txt">In ${plural(m.sagas, 'saga', 'saghe')}. Quelle che hai letto di più:</div>
         <div class="st-rows">${m.top.map(([t, n]) => bar(t, plural(n, 'vol.', 'vol.'), (n / m.top[0][1]) * 100)).join('')}</div>`);
     }
