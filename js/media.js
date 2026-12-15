@@ -3,7 +3,7 @@
  * La parte Videogiochi resta in app.js e non usa niente di questo file.
  *
  * File di ogni profilo (nella sua cartella, come i giochi):
- *   manga.json            saghe e volumi unici: { title, author, cover, total, vols: { "1": "own" | "read" }, single (volume unico, total 1), favorite, notes }
+ *   manga.json            saghe e volumi unici: { title, author, cover, total, vols: { "1": "own" | "read" }, single (volume unico, total 1), tags (es. ["Batman"]), favorite, notes }
  *                         (i volumi che non compaiono in "vols" sono mancanti, cioè da comprare)
  *   books.json            libri posseduti: { title, author, cover, format, read, favorite, notes }
  *   books-wishlist.json   libri da comprare
@@ -61,7 +61,7 @@ const Media = (() => {
 
   // ---------- dati ----------
   const cache = { pid: null, data: {}, loaded: new Set(), loading: {} };
-  const cur = { section: null, tab: 'home', filter: {}, search: {} };
+  const cur = { section: null, tab: 'home', filter: {}, search: {}, open: new Set() };
   let work = null; // modifiche in corso dentro la finestra (volumi, episodi)
 
   const list = (kind) => cache.data[kind] || [];
@@ -120,6 +120,20 @@ const Media = (() => {
     return { own, read, missing: m.total - own, toRead: own - read };
   }
   const isSingle = (m) => !!m.single;
+  // tag dei fumetti (raggruppano es. tutti i Batman): i più usati prima, scritti come la prima volta
+  const mTags = (m) => (Array.isArray(m.tags) ? m.tags : []);
+  function allMTags() {
+    const n = new Map();
+    list('manga').forEach((m) => mTags(m).forEach((t) => { const k = norm(t); const e = n.get(k) || { t, n: 0 }; e.n++; n.set(k, e); }));
+    return [...n.values()].sort((a, b) => b.n - a.n || collator.compare(a.t, b.t));
+  }
+  function parseTags(txt) {
+    const known = new Map(allMTags().map((e) => [norm(e.t), e.t])); const out = new Map();
+    (txt || '').split(/[,;#]+/).map((t) => t.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 20)
+      .forEach((t) => { const k = norm(t); if (!out.has(k)) out.set(k, known.get(k) || t.slice(0, 40)); });
+    return [...out.values()];
+  }
+  const tagChips = (m) => mTags(m).map((t) => tag(`# ${esc(t)}`, 'mtag'));
   // stato di un volume unico: 'read' | 'own' | '' (da comprare)
   const singleState = (m) => m.vols?.[1] || '';
   const SINGLE_STATES = [['', '🛒 Da comprare'], ['own', '📦 Da leggere'], ['read', '✓ Letto']];
@@ -500,13 +514,38 @@ const Media = (() => {
     const s = mStats(m);
     if (isSingle(m)) {
       const st = singleState(m);
-      const tags = [tag('Volume unico'), st === 'read' ? tag('✓ Letto', 'ok') : st === 'own' ? tag('Da leggere', 'blue') : tag('Da comprare', 'warn')];
+      const tags = [tag('Volume unico'), st === 'read' ? tag('✓ Letto', 'ok') : st === 'own' ? tag('Da leggere', 'blue') : tag('Da comprare', 'warn'), ...tagChips(m)];
       return row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: m.author, tags, side: star('manga', m.id, m.favorite), act: 'volumes' });
     }
     const tags = [pubTag(m.pub), tag(`${s.own}/${m.total} vol.`), s.missing ? tag(`${s.missing} mancanti`, 'warn') : tag('Hai tutti i volumi', 'ok')].filter(Boolean);
     if (s.toRead) tags.push(tag(`${s.toRead} da leggere`, 'blue')); else if (s.own) tags.push(tag('✓ Letto tutto', 'ok'));
+    tags.push(...tagChips(m));
     const extra = `<div class="m-progress" aria-hidden="true"><i style="width:${(s.read / m.total) * 100}%"></i><i class="own" style="width:${((s.own - s.read) / m.total) * 100}%"></i></div>`;
     return row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: m.author, tags, side: star('manga', m.id, m.favorite), act: 'volumes', extra });
+  }
+  // libreria: un gruppo a tendina per ogni tag (es. Batman) con i totali; chiuso mostra quanti volumi, letti e da leggere.
+  // Un fumetto con più tag sta in ognuno dei suoi gruppi; quelli senza tag restano sotto, uno per riga.
+  function mangaGroups(items) {
+    const groups = new Map();
+    items.forEach((m) => mTags(m).forEach((t) => { const k = norm(t); if (!groups.has(k)) groups.set(k, { t, items: [] }); groups.get(k).items.push(m); }));
+    const searching = !!norm(cur.search.manga);
+    const html = [...groups.entries()].sort((a, b) => b[1].items.length - a[1].items.length || collator.compare(a[1].t, b[1].t)).map(([k, g]) => {
+      const tot = g.items.map(mStats).reduce((a, s, i) => ({ vols: a.vols + g.items[i].total, own: a.own + s.own, read: a.read + s.read, toRead: a.toRead + s.toRead, missing: a.missing + s.missing }), { vols: 0, own: 0, read: 0, toRead: 0, missing: 0 });
+      const open = searching || cur.open.has(`manga:${k}`);
+      const covers = g.items.slice(0, 3).map((m) => cover(m.cover, m.title, 'xs')).join('');
+      const tags = [tag(`${tot.read} letti`, 'ok'), tot.toRead ? tag(`${tot.toRead} da leggere`, 'blue') : '', tot.missing ? tag(`${tot.missing} da comprare`, 'warn') : ''].filter(Boolean).join('');
+      return `<li class="m-group${open ? ' open' : ''}">
+        <button type="button" class="m-group-head" data-m="mgroup" data-v="${esc(k)}" aria-expanded="${open}">
+          <span class="m-group-covers" aria-hidden="true">${covers}</span>
+          <span class="m-main"><span class="m-title"># ${esc(g.t)}</span>
+            <span class="m-sub">${g.items.length} ${g.items.length === 1 ? 'fumetto' : 'fumetti'} · ${tot.vols} ${tot.vols === 1 ? 'volume' : 'volumi'}</span>
+            <span class="m-tags">${tags}</span>
+            <span class="m-progress" aria-hidden="true"><i style="width:${tot.vols ? (tot.read / tot.vols) * 100 : 0}%"></i><i class="own" style="width:${tot.vols ? (tot.toRead / tot.vols) * 100 : 0}%"></i></span></span>
+          <span class="m-group-chev" aria-hidden="true">›</span></button>
+        ${open ? `<ul class="m-list m-group-list">${g.items.map(mangaRow).join('')}</ul>` : ''}</li>`;
+    }).join('');
+    const rest = items.filter((m) => !mTags(m).length).map(mangaRow).join('');
+    return `<ul class="m-list">${html}${rest}</ul>`;
   }
   function renderManga() {
     const all = list('manga');
@@ -529,12 +568,12 @@ const Media = (() => {
     }
     if (cur.tab === 'libreria') {
       const f = filterOf('manga');
-      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author))
+      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author, ...mTags(m)))
         .map(({ m }) => m).sort(byTitle);
       return `${head('Libreria fumetti', 'Tocca un fumetto per segnare i volumi posseduti e letti', 'Aggiungi')}
-        ${searchBox('manga', 'Cerca un fumetto o un autore…')}
+        ${searchBox('manga', 'Cerca un fumetto, un autore o un tag…')}
         ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['single', 'Volumi unici'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
-        <ul class="m-list">${items.map(mangaRow).join('') || `<li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li>`}</ul>`;
+        ${items.length ? mangaGroups(items) : `<ul class="m-list"><li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li></ul>`}`;
     }
     // da comprare: le saghe con volumi mancanti
     const items = stats.filter(({ m, s }) => s.missing > 0 && matches('manga-buy', m.title, m.author)).sort((a, b) => a.s.missing - b.s.missing || byTitle(a.m, b.m));
@@ -737,7 +776,7 @@ const Media = (() => {
     if (isSingle(m)) {
       const st = work.vols[1] || '';
       openDialog(esc(m.title), `
-      <div class="m-dlg-top">${cover(m.cover, m.title, 'md')}<div class="m-main"><span class="m-sub">${esc(m.author || '')}${m.author ? ' · ' : ''}Volume unico</span></div>${star('manga', m.id, m.favorite)}</div>
+      <div class="m-dlg-top">${cover(m.cover, m.title, 'md')}<div class="m-main"><span class="m-sub">${esc(m.author || '')}${m.author ? ' · ' : ''}Volume unico</span>${mTags(m).length ? `<div class="m-tags">${tagChips(m).join('')}</div>` : ''}</div>${star('manga', m.id, m.favorite)}</div>
       <div class="segmented m-single-state" role="group" aria-label="Stato del volume">${SINGLE_STATES.map(([k, l]) => `<button type="button" data-m="svol" data-v="${k}" aria-selected="${st === k}">${l}</button>`).join('')}</div>
       <p class="muted small">Le modifiche si salvano quando chiudi.</p>
       <div class="form-actions left"><button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica</button></div>`,
@@ -866,6 +905,9 @@ const Media = (() => {
         + only(input('total', 'Volumi della saga *', item.total || '', { type: 'number', min: 1, max: 999, hint: 'Quanti volumi esistono finora (se la saga è in corso aggiornalo quando ne escono di nuovi).' }), 'm-saga-only')
         + (id ? '<p class="span-2 muted small m-saga-only">I volumi posseduti e letti si segnano toccando la saga nella libreria.</p>'
           : only(input('own', 'Volumi che possiedi', '', { ph: 'Es. 1-10, 12, 15', hint: 'Gli altri vengono segnati come mancanti e finiscono in “Da comprare”.' }), 'm-saga-only'))
+        + `<label class="span-2">Tag <span class="muted">(facoltativi, separati da virgola)</span><input name="tags" value="${esc(mTags(item).join(', '))}" placeholder="Es. Batman, DC" autocomplete="off" maxlength="400">
+            <span class="muted small">Raggruppano i fumetti: es. tutti i Batman o tutti i Marvel. In Libreria li filtri.</span></label>`
+        + (allMTags().length ? `<div class="span-2 m-tag-pick">${allMTags().slice(0, 24).map((e) => `<button type="button" class="chip m-chip" data-m="addtag" data-v="${esc(e.t)}"># ${esc(e.t)}</button>`).join('')}</div>` : '')
         + `<label class="m-single-only">Stato<select name="sstate">${SINGLE_STATES.map(([k, l]) => `<option value="${k}" ${k === (single ? singleState(item) : 'own') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
         + textarea('notes', 'Note', item.notes);
     }
@@ -940,14 +982,14 @@ const Media = (() => {
     if (kind === 'manga' && f.single.value) {
       const prev = id ? find('manga', id) : null;
       const st = val('sstate');
-      data = { ...base, author: val('author'), single: true, pub: '', total: 1, notes: val('notes'), vols: st ? { 1: st } : {} };
+      data = { ...base, author: val('author'), single: true, pub: '', total: 1, notes: val('notes'), tags: parseTags(val('tags')), vols: st ? { 1: st } : {} };
       // anno di lettura (per gli obiettivi): resta quello vecchio se era già letto
       const wasRead = prev?.vols?.[1] === 'read';
       data.readYears = st === 'read' ? (wasRead && prev.readYears?.[1] ? { 1: prev.readYears[1] } : { 1: thisYear() }) : {};
     } else if (kind === 'manga') {
       const total = numv('total');
       if (!total || total < 1) { f.total.focus(); A().toast('Scrivi quanti volumi ha la saga.', 'error'); return; }
-      data = { ...base, author: val('author'), pub: val('pub'), total: Math.min(total, 999), notes: val('notes'), single: null };
+      data = { ...base, author: val('author'), pub: val('pub'), total: Math.min(total, 999), notes: val('notes'), tags: parseTags(val('tags')), single: null };
       if (!id) { data.vols = {}; parseVols(val('own'), data.total).forEach((v) => { data.vols[v] = 'own'; }); }
       else { const m = find('manga', id); data.vols = Object.fromEntries(Object.entries(m.vols || {}).filter(([v]) => +v <= data.total)); }
     }
@@ -1169,6 +1211,12 @@ const Media = (() => {
     if (m === 'pick') openPick();
     // dentro la finestra
     if (m === 'vol') cycleVol(+v);
+    if (m === 'mgroup') { const k = `manga:${v}`; if (cur.open.has(k)) cur.open.delete(k); else cur.open.add(k); render(); return; }
+    if (m === 'addtag') {
+      const inp = $('#m-form [name=tags]'); if (!inp) return;
+      const cur0 = parseTags(inp.value);
+      if (!cur0.some((t) => norm(t) === norm(v))) inp.value = [...cur0, v].join(', ');
+    }
     if (m === 'svol') { if (v) work.vols[1] = v; else delete work.vols[1]; work.dirty = true; openVolumes(work.id, true); }
     if (m === 'mtype') {
       const f = $('#m-form'); if (!f) return;
