@@ -2022,3 +2022,9 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
   .rf-under .muted { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rf-card, .rf-card.in { animation: none; transition: none; } }
+
+/* FUMETTI: saga o volume unico */
+.form-grid[data-single="1"] .m-saga-only, .form-grid[data-single="0"] .m-single-only { display: none; }
+.segmented.m-type { margin-bottom: 0; max-width: none; }
+.segmented.m-single-state { margin: 16px 0 8px; max-width: none; flex-wrap: wrap; }
+.segmented.m-single-state button { padding: 10px 8px; }

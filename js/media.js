@@ -3,7 +3,7 @@
  * La parte Videogiochi resta in app.js e non usa niente di questo file.
  *
  * File di ogni profilo (nella sua cartella, come i giochi):
- *   manga.json            saghe: { title, author, cover, total, vols: { "1": "own" | "read" }, favorite, notes }
+ *   manga.json            saghe e volumi unici: { title, author, cover, total, vols: { "1": "own" | "read" }, single (volume unico, total 1), favorite, notes }
  *                         (i volumi che non compaiono in "vols" sono mancanti, cioè da comprare)
  *   books.json            libri posseduti: { title, author, cover, format, read, favorite, notes }
  *   books-wishlist.json   libri da comprare
@@ -119,6 +119,10 @@ const Media = (() => {
     for (let v = 1; v <= m.total; v++) { const s = m.vols?.[v]; if (s === 'own' || s === 'read') own++; if (s === 'read') read++; }
     return { own, read, missing: m.total - own, toRead: own - read };
   }
+  const isSingle = (m) => !!m.single;
+  // stato di un volume unico: 'read' | 'own' | '' (da comprare)
+  const singleState = (m) => m.vols?.[1] || '';
+  const SINGLE_STATES = [['', '🛒 Da comprare'], ['own', '📦 Da leggere'], ['read', '✓ Letto']];
   const missingVols = (m, vols = m.vols || {}) => range(1, m.total).filter((v) => !vols[v]);
   const nextToRead = (m) => range(1, m.total).find((v) => m.vols?.[v] === 'own');
   function volRanges(arr) {
@@ -208,10 +212,11 @@ const Media = (() => {
         } });
     }
     if (cur.section === 'manga') {
-      Pick.open({ kicker: 'Stasera leggi…', noun: ['saga pronta', 'saghe pronte'], ok: () => '▶ Ok, leggo questo',
+      Pick.open({ kicker: 'Stasera leggi…', noun: ['fumetto pronto', 'fumetti pronti'], ok: () => '▶ Ok, leggo questo',
         pools: [{ key: 'on', label: 'Pronte', items: pickManga(), on: true }],
         card: (m) => {
           const nx = pickMangaNext(m); const st = mStats(m);
+          if (isSingle(m)) return { cover: m.cover, title: m.title, where: m.author ? esc(m.author) : 'Volume unico', label: 'Volume unico', big: 'Da leggere', sub: 'Ce l\'hai in casa e non l\'hai ancora letto', bar: null };
           return { cover: m.cover, title: m.title, where: nx > 1 ? `Hai letto fino al <b>vol. ${nx - 1}</b>` : 'Non l\'hai ancora iniziata',
             label: 'Prossimo volume', big: `Vol. ${nx}`, sub: st.toRead > 1 ? `Ce l'hai: in casa ne hai ${st.toRead} non letti` : 'Ce l\'hai: è l\'ultimo non letto che hai in casa',
             bar: { n: m.total, done: nx - 1 }, note: `${st.read} ${st.read === 1 ? 'letto' : 'letti'} su ${m.total}${m.pub === 'ongoing' ? ' · saga in corso' : ''}` };
@@ -396,7 +401,7 @@ const Media = (() => {
     if (section === 'manga') {
       const fullyRead = (m) => m.total > 0 && range(1, m.total).every((v) => m.vols?.[v] === 'read');
       const lastRead = (m) => { const ys = Object.values(m.readYears || {}); return ys.length ? Math.max(...ys) : null; };
-      ctx.candidates = list('manga').filter((m) => !fullyRead(m)).map((m) => { const s = mStats(m); return C(m, `${s.read}/${m.total} letti`); });
+      ctx.candidates = list('manga').filter((m) => !fullyRead(m)).map((m) => { const s = mStats(m); return C(m, isSingle(m) ? 'Volume unico' : `${s.read}/${m.total} letti`); });
       ctx.isDone = (t, year) => list('manga').some((m) => same(m.title, t) && fullyRead(m) && fromYear(lastRead(m), year));
     }
     if (section === 'books') {
@@ -493,6 +498,11 @@ const Media = (() => {
   // ---------- MANGA ----------
   function mangaRow(m) {
     const s = mStats(m);
+    if (isSingle(m)) {
+      const st = singleState(m);
+      const tags = [tag('Volume unico'), st === 'read' ? tag('✓ Letto', 'ok') : st === 'own' ? tag('Da leggere', 'blue') : tag('Da comprare', 'warn')];
+      return row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: m.author, tags, side: star('manga', m.id, m.favorite), act: 'volumes' });
+    }
     const tags = [pubTag(m.pub), tag(`${s.own}/${m.total} vol.`), s.missing ? tag(`${s.missing} mancanti`, 'warn') : tag('Hai tutti i volumi', 'ok')].filter(Boolean);
     if (s.toRead) tags.push(tag(`${s.toRead} da leggere`, 'blue')); else if (s.own) tags.push(tag('✓ Letto tutto', 'ok'));
     const extra = `<div class="m-progress" aria-hidden="true"><i style="width:${(s.read / m.total) * 100}%"></i><i class="own" style="width:${((s.own - s.read) / m.total) * 100}%"></i></div>`;
@@ -505,32 +515,35 @@ const Media = (() => {
     if (cur.tab === 'home') {
       const reading = stats.filter(({ s }) => s.toRead > 0).sort((a, b) => a.s.toRead - b.s.toRead);
       const close = stats.filter(({ s }) => s.missing > 0).sort((a, b) => a.s.missing - b.s.missing);
-      return `${head('Fumetti', `${all.length} ${all.length === 1 ? 'saga' : 'saghe'} in libreria`, 'Aggiungi saga')}
+      const nS = all.filter(isSingle).length; const nG = all.length - nS;
+      const count = [nG ? `${nG} ${nG === 1 ? 'saga' : 'saghe'}` : '', nS ? `${nS} ${nS === 1 ? 'volume unico' : 'volumi unici'}` : ''].filter(Boolean).join(' e ') || 'Nessun fumetto';
+      return `${head('Fumetti', `${count} in libreria`, 'Aggiungi')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
         ${pickManga().length ? pickCard('Cosa leggo stasera?', `Ne scelgo una tra le ${pickManga().length} col prossimo volume in casa`) : ''}
         ${A().goalCard('manga', goalCtx('manga'))}
         <div class="grid-2">
-          <div class="card">${cardHead('Prossimo da leggere', 'libreria', pickManga().length > 1)}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: `${m.title} · Vol. ${nextToRead(m)}`, sub: `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
-          <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: `Vol. ${volRanges(missingVols(m))}`, right: `${s.missing} mancanti`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
+          <div class="card">${cardHead('Prossimo da leggere', 'libreria', pickManga().length > 1)}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: isSingle(m) ? m.title : `${m.title} · Vol. ${nextToRead(m)}`, sub: isSingle(m) ? 'Volume unico da leggere' : `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
+          <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: isSingle(m) ? 'Volume unico' : `Vol. ${volRanges(missingVols(m))}`, right: isSingle(m) ? 'da comprare' : `${s.missing} mancanti`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
         </div>
         <div class="card">${cardHead('★ Preferiti')}${favShelf('manga', all.filter((m) => m.favorite).sort(byTitle), 'volumes')}</div>`;
     }
     if (cur.tab === 'libreria') {
       const f = filterOf('manga');
-      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author))
+      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author))
         .map(({ m }) => m).sort(byTitle);
-      return `${head('Libreria fumetti', 'Tocca una saga per segnare i volumi posseduti e letti', 'Aggiungi saga')}
-        ${searchBox('manga', 'Cerca una saga o un autore…')}
-        ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
-        <ul class="m-list">${items.map(mangaRow).join('') || `<li class="empty">${all.length ? 'Nessuna saga con questo filtro.' : 'Nessuna saga: aggiungi la prima con “+”.'}</li>`}</ul>`;
+      return `${head('Libreria fumetti', 'Tocca un fumetto per segnare i volumi posseduti e letti', 'Aggiungi')}
+        ${searchBox('manga', 'Cerca un fumetto o un autore…')}
+        ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['single', 'Volumi unici'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
+        <ul class="m-list">${items.map(mangaRow).join('') || `<li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li>`}</ul>`;
     }
     // da comprare: le saghe con volumi mancanti
     const items = stats.filter(({ m, s }) => s.missing > 0 && matches('manga-buy', m.title, m.author)).sort((a, b) => a.s.missing - b.s.missing || byTitle(a.m, b.m));
-    return `${head('Fumetti da comprare', `${fmtInt.format(tot.missing)} volumi mancanti in ${stats.filter(({ s }) => s.missing).length} saghe`, 'Aggiungi saga')}
-      ${searchBox('manga-buy', 'Cerca una saga…')}
-      <ul class="m-list">${items.map(({ m, s }) => row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: `Vol. ${volRanges(missingVols(m))}`,
-        tags: [tag(`${s.missing} da comprare`, 'warn'), tag(`${s.own}/${m.total} posseduti`)], side: '<span class="m-chev" aria-hidden="true">›</span>', act: 'buy' })).join('')
-        || '<li class="empty">Nessun volume mancante: tutte le saghe sono complete.</li>'}</ul>`;
+    const nBuy = stats.filter(({ s }) => s.missing).length;
+    return `${head('Fumetti da comprare', `${fmtInt.format(tot.missing)} ${tot.missing === 1 ? 'volume mancante' : 'volumi mancanti'} in ${nBuy} ${nBuy === 1 ? 'fumetto' : 'fumetti'}`, 'Aggiungi')}
+      ${searchBox('manga-buy', 'Cerca un fumetto…')}
+      <ul class="m-list">${items.map(({ m, s }) => row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: isSingle(m) ? [m.author, 'Volume unico'].filter(Boolean).join(' · ') : `Vol. ${volRanges(missingVols(m))}`,
+        tags: isSingle(m) ? [tag('Da comprare', 'warn')] : [tag(`${s.missing} da comprare`, 'warn'), tag(`${s.own}/${m.total} posseduti`)], side: '<span class="m-chev" aria-hidden="true">›</span>', act: 'buy' })).join('')
+        || '<li class="empty">Nessun volume mancante: hai tutti i fumetti.</li>'}</ul>`;
   }
 
   // ---------- LIBRI ----------
@@ -721,13 +734,23 @@ const Media = (() => {
     work.view = 'vols';
     const mm = { ...m, vols: work.vols }; const s = mStats(mm);
     const scroll = dlg().scrollTop;
+    if (isSingle(m)) {
+      const st = work.vols[1] || '';
+      openDialog(esc(m.title), `
+      <div class="m-dlg-top">${cover(m.cover, m.title, 'md')}<div class="m-main"><span class="m-sub">${esc(m.author || '')}${m.author ? ' · ' : ''}Volume unico</span></div>${star('manga', m.id, m.favorite)}</div>
+      <div class="segmented m-single-state" role="group" aria-label="Stato del volume">${SINGLE_STATES.map(([k, l]) => `<button type="button" data-m="svol" data-v="${k}" aria-selected="${st === k}">${l}</button>`).join('')}</div>
+      <p class="muted small">Le modifiche si salvano quando chiudi.</p>
+      <div class="form-actions left"><button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica</button></div>`,
+      '<span class="spacer"></span><button type="button" class="btn primary" data-close>Fatto</button>');
+      return;
+    }
     openDialog(esc(m.title), `
       <div class="m-dlg-top">${cover(m.cover, m.title, 'md')}<div class="m-main"><span class="m-sub">${esc(m.author || '')}${m.author ? ' · ' : ''}${m.total} volumi nella saga</span>
         <div class="m-tags">${tag(`${s.own} posseduti`)}${tag(`${s.read} letti`, 'blue')}${tag(`${s.missing} mancanti`, 'warn')}</div></div>${star('manga', m.id, m.favorite)}</div>
       <div class="m-vol-grid">${range(1, m.total).map((v) => { const st = work.vols[v]; return `<button type="button" class="m-vol${st === 'read' ? ' read' : st === 'own' ? ' own' : ''}" data-m="vol" data-v="${v}" aria-label="Volume ${v}: ${st === 'read' ? 'letto' : st === 'own' ? 'posseduto' : 'mancante'}">${v}</button>`; }).join('')}</div>
       <div class="m-legend"><span><i></i>Mancante (da comprare)</span><span><i class="own"></i>Posseduto</span><span><i class="read"></i>Letto</span></div>
       <p class="muted small">Tocca un volume: mancante → posseduto → letto → mancante. Le modifiche si salvano quando chiudi.</p>
-      <div class="form-actions left"><button type="button" class="btn small" data-m="all-read">✓ Tutti i posseduti letti</button>${s.missing ? `<button type="button" class="btn small" data-m="buy" data-kind="manga" data-mid="${esc(m.id)}">🛒 Volumi mancanti</button>` : ''}<button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica saga</button></div>`,
+      <div class="form-actions left"><button type="button" class="btn small" data-m="all-read">✓ Tutti i posseduti letti</button>${s.missing ? `<button type="button" class="btn small" data-m="buy" data-kind="manga" data-mid="${esc(m.id)}">🛒 Volumi mancanti</button>` : ''}<button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica</button></div>`,
     '<span class="spacer"></span><button type="button" class="btn primary" data-close>Fatto</button>');
     if (keepScroll) dlg().scrollTop = scroll;
   }
@@ -745,11 +768,11 @@ const Media = (() => {
     const miss = missingVols(m);
     const scroll = dlg().scrollTop;
     openDialog(`${esc(m.title)}: da comprare`, miss.length ? `
-      <p class="muted small">${miss.length} volumi mancanti su ${m.total}. Segna quelli che hai comprato: si salvano quando chiudi.</p>
-      <ul class="m-buy-list">${miss.map((v) => { const got = !!work.vols[v]; return `<li class="${got ? 'got' : ''}"><span class="m-vn">Vol. ${v}</span><span class="m-sub">${got ? 'Comprato' : esc(m.title)}</span>
+      <p class="muted small">${isSingle(m) ? 'Volume unico: segnalo quando l\'hai comprato' : `${miss.length} volumi mancanti su ${m.total}. Segna quelli che hai comprato`}: si salvano quando chiudi.</p>
+      <ul class="m-buy-list">${miss.map((v) => { const got = !!work.vols[v]; return `<li class="${got ? 'got' : ''}"><span class="m-vn">${isSingle(m) ? 'Volume' : `Vol. ${v}`}</span><span class="m-sub">${got ? 'Comprato' : esc(m.title)}</span>
         <button type="button" class="btn small ${got ? 'ghost' : 'primary'}" data-m="buy-vol" data-v="${v}">${got ? 'Annulla' : '✔ Comprato'}</button></li>`; }).join('')}</ul>
-      <div class="form-actions left"><button type="button" class="btn small" data-m="buy-all">✔ Comprati tutti</button><button type="button" class="btn small ghost" data-m="volumes" data-kind="manga" data-mid="${esc(m.id)}">Apri la saga</button></div>`
-      : '<p class="empty">Hai tutti i volumi di questa saga 🎉</p>',
+      ${isSingle(m) ? '' : `<div class="form-actions left"><button type="button" class="btn small" data-m="buy-all">✔ Comprati tutti</button><button type="button" class="btn small ghost" data-m="volumes" data-kind="manga" data-mid="${esc(m.id)}">Apri la saga</button></div>`}`
+      : `<p class="empty">${isSingle(m) ? 'Ce l\'hai già 🎉' : 'Hai tutti i volumi di questa saga 🎉'}</p>`,
     '<span class="spacer"></span><button type="button" class="btn primary" data-close>Fatto</button>');
     if (keepScroll) dlg().scrollTop = scroll;
   }
@@ -818,7 +841,7 @@ const Media = (() => {
     <div class="span-2"><span class="m-label">Episodi per stagione</span><div id="m-eps-wrap">${epsFields(seasons)}</div></div>`;
 
   const FORM_TITLES = {
-    manga: ['Aggiungi una saga', 'Modifica saga'], books: ['Aggiungi un libro', 'Modifica libro'], 'books-wishlist': ['Libro da comprare', 'Modifica libro da comprare'],
+    manga: ['Aggiungi un fumetto', 'Modifica fumetto'], books: ['Aggiungi un libro', 'Modifica libro'], 'books-wishlist': ['Libro da comprare', 'Modifica libro da comprare'],
     movies: ['Aggiungi un film visto', 'Modifica film'], 'movies-watchlist': ['Film da vedere', 'Modifica film da vedere'], 'movies-owned': ['Aggiungi un film fisico', 'Modifica film fisico'],
     series: ['Aggiungi una serie', 'Modifica serie'], 'series-watchlist': ['Serie da vedere', 'Modifica serie da vedere'],
   };
@@ -831,10 +854,19 @@ const Media = (() => {
     work = { type: 'form', kind, id };
     let fields = titleBlock(item, LOOKUP_OF[kind]);
     if (kind === 'manga') {
-      fields += input('author', 'Autore', item.author) + pubSelect(item.pub, 'Pubblicazione della saga')
-        + input('total', 'Volumi della saga *', item.total || '', { type: 'number', min: 1, max: 999, required: true, hint: 'Quanti volumi esistono finora (se la saga è in corso aggiornalo quando ne escono di nuovi).' })
-        + (id ? '<p class="span-2 muted small">I volumi posseduti e letti si segnano toccando la saga nella libreria.</p>'
-          : input('own', 'Volumi che possiedi', '', { ph: 'Es. 1-10, 12, 15', hint: 'Gli altri vengono segnati come mancanti e finiscono in “Da comprare”.' }))
+      // saga (più volumi) o volume unico (edizione autoconclusiva): i campi dell'altro tipo restano nascosti
+      const single = isSingle(item);
+      const only = (h, c) => h.replace(/^\s*<label(?: class="([^"]*)")?/, (_, x) => `<label class="${c} ${x || ''}"`);
+      fields = `<div class="span-2 segmented m-type" role="group" aria-label="Tipo">
+          <button type="button" data-m="mtype" data-v="saga" aria-selected="${!single}">📚 Saga</button>
+          <button type="button" data-m="mtype" data-v="single" aria-selected="${single}">📕 Volume unico</button></div>
+        <input type="hidden" name="single" value="${single ? '1' : ''}">` + fields
+        + input('author', 'Autore', item.author)
+        + only(pubSelect(item.pub, 'Pubblicazione della saga'), 'm-saga-only')
+        + only(input('total', 'Volumi della saga *', item.total || '', { type: 'number', min: 1, max: 999, hint: 'Quanti volumi esistono finora (se la saga è in corso aggiornalo quando ne escono di nuovi).' }), 'm-saga-only')
+        + (id ? '<p class="span-2 muted small m-saga-only">I volumi posseduti e letti si segnano toccando la saga nella libreria.</p>'
+          : only(input('own', 'Volumi che possiedi', '', { ph: 'Es. 1-10, 12, 15', hint: 'Gli altri vengono segnati come mancanti e finiscono in “Da comprare”.' }), 'm-saga-only'))
+        + `<label class="m-single-only">Stato<select name="sstate">${SINGLE_STATES.map(([k, l]) => `<option value="${k}" ${k === (single ? singleState(item) : 'own') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
         + textarea('notes', 'Note', item.notes);
     }
     if (kind === 'books') fields += input('author', 'Autore', item.author) + select('format', 'Formato', BOOK_FORMATS, item.format || 'Cartaceo')
@@ -859,7 +891,7 @@ const Media = (() => {
       + seasonsBlock(item.seasons?.length ? item.seasons : [10]) + input('notes', 'Nota', item.notes, { span: true });
     const actions = `${id ? '<button type="button" class="btn danger" data-m="delete">Elimina</button>' : ''}<span class="spacer"></span>
       <button type="button" class="btn ghost" data-close>Annulla</button><button type="submit" class="btn primary" form="m-form">Salva</button>`;
-    openDialog(FORM_TITLES[kind][id ? 1 : 0], `<form id="m-form" class="form" novalidate><div class="form-grid">${fields}</div></form>`, actions);
+    openDialog(FORM_TITLES[kind][id ? 1 : 0], `<form id="m-form" class="form" novalidate><div class="form-grid"${kind === 'manga' ? ` data-single="${isSingle(item) ? 1 : 0}"` : ''}>${fields}</div></form>`, actions);
     if (kind === 'series') statusExtra(item);
     if (!id) setTimeout(() => $('#m-form [name=title]')?.focus(), 50);
   }
@@ -905,10 +937,17 @@ const Media = (() => {
     if (!canWrite()) return;
     const base = { title, cover: val('cover') };
     let data;
-    if (kind === 'manga') {
+    if (kind === 'manga' && f.single.value) {
+      const prev = id ? find('manga', id) : null;
+      const st = val('sstate');
+      data = { ...base, author: val('author'), single: true, pub: '', total: 1, notes: val('notes'), vols: st ? { 1: st } : {} };
+      // anno di lettura (per gli obiettivi): resta quello vecchio se era già letto
+      const wasRead = prev?.vols?.[1] === 'read';
+      data.readYears = st === 'read' ? (wasRead && prev.readYears?.[1] ? { 1: prev.readYears[1] } : { 1: thisYear() }) : {};
+    } else if (kind === 'manga') {
       const total = numv('total');
       if (!total || total < 1) { f.total.focus(); A().toast('Scrivi quanti volumi ha la saga.', 'error'); return; }
-      data = { ...base, author: val('author'), pub: val('pub'), total: Math.min(total, 999), notes: val('notes') };
+      data = { ...base, author: val('author'), pub: val('pub'), total: Math.min(total, 999), notes: val('notes'), single: null };
       if (!id) { data.vols = {}; parseVols(val('own'), data.total).forEach((v) => { data.vols[v] = 'own'; }); }
       else { const m = find('manga', id); data.vols = Object.fromEntries(Object.entries(m.vols || {}).filter(([v]) => +v <= data.total)); }
     }
@@ -1130,6 +1169,13 @@ const Media = (() => {
     if (m === 'pick') openPick();
     // dentro la finestra
     if (m === 'vol') cycleVol(+v);
+    if (m === 'svol') { if (v) work.vols[1] = v; else delete work.vols[1]; work.dirty = true; openVolumes(work.id, true); }
+    if (m === 'mtype') {
+      const f = $('#m-form'); if (!f) return;
+      f.elements.single.value = v === 'single' ? '1' : '';
+      $('.form-grid', f).dataset.single = v === 'single' ? 1 : 0;
+      $$('.m-type button', f).forEach((b) => b.setAttribute('aria-selected', b.dataset.v === v));
+    }
     if (m === 'all-read') { Object.keys(work.vols).forEach((k) => { work.vols[k] = 'read'; }); work.dirty = true; openVolumes(work.id, true); }
     if (m === 'buy-vol') { if (work.vols[v]) delete work.vols[v]; else work.vols[v] = 'own'; work.dirty = true; openBuy(work.id, true); }
     if (m === 'buy-all') { const mm = find('manga', work.id); missingVols(mm).forEach((n) => { work.vols[n] = 'own'; }); work.dirty = true; openBuy(work.id, true); }
