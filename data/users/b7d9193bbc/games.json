@@ -1856,5 +1856,23 @@
     "review": "",
     "createdAt": "2026-12-12T20:46:12.030Z",
     "updatedAt": "2026-12-12T20:46:12.030Z"
+  },
+  {
+    "id": "cf413787-c9a6-49e6-8a6d-8e9795b2caf2",
+    "title": "Batman: Arkham City",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PC",
+    "score": null,
+    "hours": null,
+    "status": "In corso",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "startedAt": "2026-12-17",
+    "createdAt": "2026-12-17T21:43:12.254Z",
+    "updatedAt": "2026-12-17T21:43:12.254Z"
   }
 ]
