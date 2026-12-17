@@ -190,5 +190,17 @@
     "owned": "no",
     "igdbId": 325593,
     "createdAt": "2026-12-17T00:27:09.503Z"
+  },
+  {
+    "id": "9190f6c2-8f5d-4742-b996-8332035a8bc2",
+    "title": "Star Wars: Fate of the Old Republic",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/codymm.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 381215,
+    "createdAt": "2026-12-17T00:27:17.895Z"
   }
 ]
