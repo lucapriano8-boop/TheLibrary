@@ -42,20 +42,6 @@
     "owned": "yes"
   },
   {
-    "id": "3af3607a-e63c-41ca-a79f-6b8e61103c07",
-    "title": "Batman: Arkham City",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "PC",
-    "notes": "",
-    "time": {
-      "main": 13,
-      "extra": null,
-      "complete": null
-    },
-    "addedAt": "2026-11-14T15:12:14.704Z",
-    "owned": "yes"
-  },
-  {
     "id": "bbb76f10-4d46-4c51-9122-646211634b72",
     "title": "Batman: Arkham Knight",
     "cover": "https://upload.wikimedia.org/wikipedia/en/6/6c/Batman_Arkham_Knight_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
