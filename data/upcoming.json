@@ -226,5 +226,17 @@
     "owned": "no",
     "igdbId": 185244,
     "createdAt": "2026-12-17T00:27:40.422Z"
+  },
+  {
+    "id": "b8e8929e-41ef-4e4f-8619-384859f3f3eb",
+    "title": "Assassin's Creed: Codename Hexe",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8bhd.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 216321,
+    "createdAt": "2026-12-17T00:27:52.916Z"
   }
 ]
