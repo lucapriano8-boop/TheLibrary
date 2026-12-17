@@ -1658,8 +1658,9 @@
     "finishedYear": 2026,
     "addedAt": "2026-12-11T18:59:17.283Z",
     "tvmazeSkip": null,
-    "updatedAt": "2026-12-17T00:16:44.804Z",
-    "tvmazeNo": null
+    "updatedAt": "2026-12-17T00:18:21.813Z",
+    "tvmazeNo": null,
+    "favorite": true
   },
   {
     "id": "e75cae88-6574-4173-a03a-fb283934ad13",
