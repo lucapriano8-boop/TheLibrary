@@ -2074,15 +2074,16 @@
     ],
     "tvmazeId": 92747,
     "tvmazeNo": null,
-    "status": "In corso",
+    "status": "Completata",
     "review": "",
-    "score": null,
+    "score": 83,
     "at": {
       "s": 1,
       "e": 12
     },
     "addedAt": "2026-12-11T19:05:58.972Z",
-    "updatedAt": "2026-12-17T00:14:18.297Z"
+    "updatedAt": "2026-12-17T00:14:21.394Z",
+    "finishedYear": 2026
   },
   {
     "id": "83283ef7-1692-4921-88e3-a7fa879b2ba9",
