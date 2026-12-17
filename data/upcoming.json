@@ -178,5 +178,17 @@
     "notes": "",
     "owned": "no",
     "createdAt": "2026-12-10T23:03:53.572Z"
+  },
+  {
+    "id": "00d39f85-debf-45a2-b065-20fed4485e8a",
+    "title": "Gen Atlas",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc6mh.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 325593,
+    "createdAt": "2026-12-17T00:27:09.503Z"
   }
 ]
