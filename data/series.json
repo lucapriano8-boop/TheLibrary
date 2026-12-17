@@ -456,14 +456,16 @@
     ],
     "status": "Completata",
     "review": "",
-    "score": 79,
+    "score": 82,
     "at": {
       "s": 2,
       "e": 6
     },
     "addedAt": "2026-11-27T14:55:44.951Z",
-    "updatedAt": "2026-11-27T16:04:26.109Z",
-    "tvmazeId": 41007
+    "updatedAt": "2026-12-17T00:16:19.499Z",
+    "tvmazeId": 41007,
+    "tvmazeNo": null,
+    "finishedYear": 2026
   },
   {
     "id": "b65a1013-4a64-48df-aeea-cbc673a54fb1",
