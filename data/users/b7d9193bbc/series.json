@@ -418,16 +418,17 @@
       6,
       6
     ],
-    "status": "In corso",
+    "status": "Completata",
     "review": "",
-    "score": null,
+    "score": 85,
     "at": {
       "s": 2,
       "e": 6
     },
     "addedAt": "2026-11-30T11:35:07.228Z",
-    "updatedAt": "2026-12-17T21:26:26.326Z",
-    "tvmazeId": 41007
+    "updatedAt": "2026-12-17T21:26:35.044Z",
+    "tvmazeId": 41007,
+    "finishedYear": 2026
   },
   {
     "id": "081e0a8b-9116-4fd5-b3f5-0cdb397dbf43",
