@@ -69,10 +69,11 @@
       "e": 12
     },
     "addedAt": "2026-11-18T12:11:41.174Z",
-    "updatedAt": "2026-12-17T00:19:03.508Z",
+    "updatedAt": "2026-12-17T00:19:36.379Z",
     "tvmazeId": 52341,
     "tvmazeNo": null,
-    "finishedYear": 2026
+    "finishedYear": 2026,
+    "favorite": true
   },
   {
     "id": "73be37c7-d3a2-425e-b18f-bd08419ff775",
