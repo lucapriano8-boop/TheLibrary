@@ -85,15 +85,17 @@
     ],
     "status": "Completata",
     "review": "",
-    "score": 85,
+    "score": 87,
     "at": {
       "s": 4,
       "e": 8
     },
     "addedAt": "2026-11-18T12:12:24.138Z",
-    "updatedAt": "2026-12-17T00:18:24.931Z",
+    "updatedAt": "2026-12-17T00:18:33.517Z",
     "tvmazeId": 36795,
-    "favorite": true
+    "favorite": true,
+    "tvmazeNo": null,
+    "finishedYear": 2026
   },
   {
     "id": "47f5d565-3370-4edb-9528-0c47c5383870",
