@@ -281,9 +281,12 @@
     "pub": "",
     "total": 1,
     "notes": "",
-    "tags": [],
+    "tags": [
+      "Marvel"
+    ],
     "vols": {},
     "readYears": {},
-    "addedAt": "2026-12-17T12:11:36.470Z"
+    "addedAt": "2026-12-17T12:11:36.470Z",
+    "updatedAt": "2026-12-17T12:11:45.705Z"
   }
 ]
