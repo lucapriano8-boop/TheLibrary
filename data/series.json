@@ -1134,7 +1134,9 @@
       "e": 64
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T18:49:19.086Z"
+    "addedAt": "2026-12-11T18:49:19.086Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:19:31.873Z"
   },
   {
     "id": "b63ce703-cd11-46ab-8f67-6c5de9ac23ea",
