@@ -255,5 +255,21 @@
     "readYears": {},
     "addedAt": "2026-12-17T12:09:46.962Z",
     "updatedAt": "2026-12-17T12:09:52.027Z"
+  },
+  {
+    "id": "c9da8608-e319-496c-a45f-670490b74b85",
+    "title": "Marvel Fantastici Quattro 1234",
+    "cover": "https://www.panini.it/media/catalog/product/m/m/mmust100isbn_0.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Marvel"
+    ],
+    "vols": {},
+    "readYears": {},
+    "addedAt": "2026-12-17T12:10:49.420Z"
   }
 ]
