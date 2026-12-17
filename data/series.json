@@ -1803,13 +1803,14 @@
     "tvmazeNo": null,
     "status": "Completata",
     "review": "",
-    "score": 70,
+    "score": 76,
     "at": {
       "s": 2,
       "e": 13
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T19:01:50.559Z"
+    "addedAt": "2026-12-11T19:01:50.559Z",
+    "updatedAt": "2026-12-17T00:17:14.206Z"
   },
   {
     "id": "6adce768-1f44-4bf1-beb5-888c1b99b0dd",
