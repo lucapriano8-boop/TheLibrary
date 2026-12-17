@@ -1672,13 +1672,14 @@
     "tvmazeNo": null,
     "status": "Completata",
     "review": "",
-    "score": 76,
+    "score": 80,
     "at": {
       "s": 5,
       "e": 31
     },
     "finishedYear": 2026,
-    "addedAt": "2026-12-11T18:59:54.612Z"
+    "addedAt": "2026-12-11T18:59:54.612Z",
+    "updatedAt": "2026-12-17T00:16:38.381Z"
   },
   {
     "id": "6eada5f8-5743-403b-ad29-8dfb76c6c873",
