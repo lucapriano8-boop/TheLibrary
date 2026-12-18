@@ -26,7 +26,7 @@ Non serve per i commit dei soli dati.
   (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
 - `js/media.js` sezioni Fumetti (prima "Manga": nel codice e nei dati resta la chiave `manga`, indirizzo `#fumetti`, `#manga` ci rimanda), Libri, Film e Serie TV (Home, liste, classifiche, moduli). Ogni profilo sceglie le sezioni in
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
-  `"own"`/`"read"`, i volumi assenti sono mancanti; `single: true` = volume unico autoconclusivo, `total` 1, stato in `vols["1"]`; `tags` = etichette libere tipo `["Batman", "DC"]`, in Libreria diventano gruppi a tendina con i totali), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
+  `"own"`/`"read"`, i volumi assenti sono mancanti; `single: true` = volume unico autoconclusivo, `total` 1, stato in `vols["1"]`; `tags` = etichette libere tipo `["Batman", "DC"]`, in Libreria diventano gruppi a tendina con i totali; in Libreria solo i fumetti con almeno un volume in casa, gli altri stanno solo in Da comprare; `variants` = `{ "42": "plus" | "only" }` variant anche/solo, il volume conta una volta e chi ha solo la variant lo ha in `vols`), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
   `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
 - `js/tvmaze.js` serie TV da TVmaze (API pubblica senza chiave, dati CC BY-SA, fonte sempre visibile): le serie possono avere `tvmazeId`
@@ -45,7 +45,9 @@ Non serve per i commit dei soli dati.
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
   film `watchedYear` (o anno di `addedAt`), serie `finishedYear` (o anno di `updatedAt`)
-- Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella);
+- Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella) o "Tier" (`js/tiers.js`: tier list personali in `tiers.json` della cartella del profilo,
+  `[{ id, name, rows: [{ id, label, color }], items: [{ id, gameId?, title, cover, row }] }]`, `row` null = "Da sistemare", ordine nella fila = ordine di `items`;
+  il voto non conta; `gameId` collega un gioco della classifica o dei Da giocare, senza = gioco aggiunto solo nella tier list);
   in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
   stesse regole dei numeri dell'anno
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente
