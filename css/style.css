@@ -2046,3 +2046,10 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .m-group.open .m-group-chev { transform: rotate(90deg); }
 .m-group-list { padding: 0 10px 10px; }
 .m-group-list .m-item { background: var(--bg); }
+/* FUMETTI: variant (✦ = anche la variant, ✦ chiaro tratteggiato = solo la variant) */
+.segmented.m-vmode { margin: 14px 0 0; max-width: none; }
+.m-vol.var::before { content: "✦"; position: absolute; top: 1px; left: 4px; font-size: .66rem; color: #d6337a; }
+.m-vol.read.var::before { color: #fff; }
+.m-vol.var-only { outline: 2px dashed #ff5fa2; outline-offset: -3px; }
+.m-legend .vdot { color: #d6337a; margin-right: 4px; font-weight: 800; }
+.m-legend .vdot.only { outline: 1.5px dashed #ff5fa2; border-radius: 3px; padding: 0 2px; }
