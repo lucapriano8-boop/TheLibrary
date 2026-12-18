@@ -554,9 +554,12 @@ const Media = (() => {
     if (cur.tab === 'home') {
       const reading = stats.filter(({ s }) => s.toRead > 0).sort((a, b) => a.s.toRead - b.s.toRead);
       const close = stats.filter(({ s }) => s.missing > 0).sort((a, b) => a.s.missing - b.s.missing);
-      const nS = all.filter(isSingle).length; const nG = all.length - nS;
-      const count = [nG ? `${nG} ${nG === 1 ? 'saga' : 'saghe'}` : '', nS ? `${nS} ${nS === 1 ? 'volume unico' : 'volumi unici'}` : ''].filter(Boolean).join(' e ') || 'Nessun fumetto';
-      return `${head('Fumetti', `${count} in libreria`, 'Aggiungi')}
+      // in libreria solo quelli di cui hai almeno un volume; gli altri sono solo da comprare
+      const inLib = stats.filter(({ s }) => s.own > 0).map(({ m }) => m); const nBuyOnly = all.length - inLib.length;
+      const nS = inLib.filter(isSingle).length; const nG = inLib.length - nS;
+      const count = [nG ? `${nG} ${nG === 1 ? 'saga' : 'saghe'}` : '', nS ? `${nS} ${nS === 1 ? 'volume unico' : 'volumi unici'}` : ''].filter(Boolean).join(' e ');
+      const sub = [count ? `${count} in libreria` : 'Nessun fumetto in libreria', nBuyOnly ? `${nBuyOnly} da comprare` : ''].filter(Boolean).join(' · ');
+      return `${head('Fumetti', sub, 'Aggiungi')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
         ${pickManga().length ? pickCard('Cosa leggo stasera?', `Ne scelgo una tra le ${pickManga().length} col prossimo volume in casa`) : ''}
         ${A().goalCard('manga', goalCtx('manga'))}
@@ -568,12 +571,13 @@ const Media = (() => {
     }
     if (cur.tab === 'libreria') {
       const f = filterOf('manga');
-      const items = stats.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author, ...mTags(m)))
+      const owned = stats.filter(({ s }) => s.own > 0); // quelli senza nessun volume in casa stanno solo in Da comprare
+      const items = owned.filter(({ m, s }) => (f === 'all' || (f === 'fav' ? m.favorite : f === 'single' ? isSingle(m) : f === 'ongoing' ? m.pub === 'ongoing' : f === 'ended' ? m.pub === 'ended' : f === 'reading' ? s.toRead > 0 : s.missing > 0)) && matches('manga', m.title, m.author, ...mTags(m)))
         .map(({ m }) => m).sort(byTitle);
       return `${head('Libreria fumetti', 'Tocca un fumetto per segnare i volumi posseduti e letti', 'Aggiungi')}
         ${searchBox('manga', 'Cerca un fumetto, un autore o un tag…')}
         ${filters('manga', [['all', 'Tutte'], ['fav', '★ Preferite'], ['reading', 'Da leggere'], ['missing', 'Mi mancano volumi'], ['single', 'Volumi unici'], ['ongoing', '✍ In corso'], ['ended', '📕 Concluse']])}
-        ${items.length ? mangaGroups(items) : `<ul class="m-list"><li class="empty">${all.length ? 'Nessun fumetto con questo filtro.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li></ul>`}`;
+        ${items.length ? mangaGroups(items) : `<ul class="m-list"><li class="empty">${owned.length ? 'Nessun fumetto con questo filtro.' : all.length ? 'Nessun fumetto in casa: quelli da comprare sono in “Da comprare”.' : 'Nessun fumetto: aggiungi il primo con “+”.'}</li></ul>`}`;
     }
     // da comprare: le saghe con volumi mancanti
     const items = stats.filter(({ m, s }) => s.missing > 0 && matches('manga-buy', m.title, m.author)).sort((a, b) => a.s.missing - b.s.missing || byTitle(a.m, b.m));
@@ -810,7 +814,7 @@ const Media = (() => {
       <p class="muted small">${isSingle(m) ? 'Volume unico: segnalo quando l\'hai comprato' : `${miss.length} volumi mancanti su ${m.total}. Segna quelli che hai comprato`}: si salvano quando chiudi.</p>
       <ul class="m-buy-list">${miss.map((v) => { const got = !!work.vols[v]; return `<li class="${got ? 'got' : ''}"><span class="m-vn">${isSingle(m) ? 'Volume' : `Vol. ${v}`}</span><span class="m-sub">${got ? 'Comprato' : esc(m.title)}</span>
         <button type="button" class="btn small ${got ? 'ghost' : 'primary'}" data-m="buy-vol" data-v="${v}">${got ? 'Annulla' : '✔ Comprato'}</button></li>`; }).join('')}</ul>
-      ${isSingle(m) ? '' : `<div class="form-actions left"><button type="button" class="btn small" data-m="buy-all">✔ Comprati tutti</button><button type="button" class="btn small ghost" data-m="volumes" data-kind="manga" data-mid="${esc(m.id)}">Apri la saga</button></div>`}`
+      ${isSingle(m) ? `<div class="form-actions left"><button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica</button></div>` : `<div class="form-actions left"><button type="button" class="btn small" data-m="buy-all">✔ Comprati tutti</button><button type="button" class="btn small ghost" data-m="volumes" data-kind="manga" data-mid="${esc(m.id)}">Apri la saga</button></div>`}`
       : `<p class="empty">${isSingle(m) ? 'Ce l\'hai già 🎉' : 'Hai tutti i volumi di questa saga 🎉'}</p>`,
     '<span class="spacer"></span><button type="button" class="btn primary" data-close>Fatto</button>');
     if (keepScroll) dlg().scrollTop = scroll;
@@ -1037,8 +1041,8 @@ const Media = (() => {
       const item = { id: A().uid(), ...data, addedAt: now() };
       const where = { manga: 'fumetti', books: 'libreria', 'books-wishlist': 'libri da comprare', movies: 'film visti', 'movies-watchlist': 'film da vedere', 'movies-owned': 'film in possesso', series: 'serie', 'series-watchlist': 'serie da vedere' }[kind];
       const ok = await add(kind, item, `Aggiunto (${where}): ${title}`);
-      if (ok) A().toast(`“${title}” aggiunto ✔`);
-      if (ok && kind === 'manga') openVolumes(item.id);
+      const toBuy = kind === 'manga' && !mStats(item).own; // niente volumi in casa: sta solo in Da comprare
+      if (ok) A().toast(toBuy ? `“${title}” aggiunto in Da comprare ✔` : `“${title}” aggiunto ✔`);
       if (ok && kind === 'series') location.hash = hashOf('series', data.status === 'In corso' ? 'incorso' : 'classifica');
     }
   }
