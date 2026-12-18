@@ -45,7 +45,9 @@ Non serve per i commit dei soli dati.
   un titolo della lista conta come fatto se risulta finito nella sezione o se ha `done: true` (spunta a mano). Per contare i numeri:
   giochi `playedYear`, manga `readYears` (anno in cui ogni volume è stato segnato letto), libri `readYear`,
   film `watchedYear` (o anno di `addedAt`), serie `finishedYear` (o anno di `updatedAt`)
-- Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella);
+- Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella) o "Tier" (`js/tiers.js`: tier list personali in `tiers.json` della cartella del profilo,
+  `[{ id, name, rows: [{ id, label, color }], items: [{ id, gameId?, title, cover, row }] }]`, `row` null = "Da sistemare", ordine nella fila = ordine di `items`;
+  il voto non conta; `gameId` collega un gioco della classifica o dei Da giocare, senza = gioco aggiunto solo nella tier list);
   in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
   stesse regole dei numeri dell'anno
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente

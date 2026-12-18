@@ -77,7 +77,7 @@
     favOnly: false,
     chartView: 'bars', // grafico della Home: 'bars' (giochi e ore) o 'squares' (un quadrato per gioco)
     chartTable: false,
-    rankView: 'bands', // 'bands' (fasce di voto) o 'list'
+    rankView: 'bands', // 'bands' (fasce di voto), 'list' o 'tier' (tier list personali, js/tiers.js)
     bandsOpen: new Set(),
     backlogOwned: '',
     collection: [],
@@ -227,6 +227,7 @@
     }
     if (view === 'profili') { state.manageProfiles = false; renderProfiles(); }
     VIEWS.forEach((name) => { $(`#view-${name}`).hidden = name !== view; });
+    if (view !== 'classifica') Tiers.hide();
     $('#view-media').hidden = view !== 'media';
     // "Tutte le uscite" (#calendario) è una scheda di "Da giocare": nella barra resta acceso Da giocare
     $$('a[data-view]').forEach((a) => a.classList.toggle('active', a.dataset.view === view || (view === 'calendario' && a.dataset.view === 'uscite')));
@@ -845,6 +846,14 @@
   }
 
   function renderRanking() {
+    // vista Tier: le tier list personali (js/tiers.js), senza ricerca, filtri e voti
+    const tier = state.rankView === 'tier';
+    $('#view-classifica').classList.toggle('tier-mode', tier);
+    document.body.classList.toggle('tier-on', tier);
+    $('#tier-view').hidden = !tier;
+    $$('[data-rank-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.rankView === state.rankView)));
+    if (tier) { Tiers.render($('#tier-view')); return; }
+    Tiers.hide();
     const ranks = new Map(rankedGames().map(({ g, rank }) => [g.id, rank]));
     const q = state.search.trim().toLowerCase();
     renderUnrated();
@@ -3960,6 +3969,8 @@
     goalCard: goalCardHTML,
     canWrite: () => Storage.canWrite(),
     games: () => state.games,
+    backlog: () => state.backlog,
+    gameCover: (url, title, cls) => coverHTML(url, title, cls), // con il ripiego delle copertine IGDB
     goals: () => state.goals,
   };
 
@@ -4045,7 +4056,7 @@
     } catch { /* ignore */ }
     try {
       const rv = localStorage.getItem('tgl-rank-view');
-      if (rv === 'bands' || rv === 'list') state.rankView = rv;
+      if (rv === 'bands' || rv === 'list' || rv === 'tier') state.rankView = rv;
     } catch { /* ignore */ }
     try {
       const s = JSON.parse(localStorage.getItem('tgl-sort') || 'null');
@@ -4054,6 +4065,7 @@
     checkForUpdate();
     bind();
     Media.bind();
+    Tiers.bind();
     updateProfileChip();
     route();
     loadUsers().then(() => {

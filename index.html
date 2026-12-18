@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, fumetti, libri, film e serie TV.">
-  <meta name="app-version" content="20261218-102639">
+  <meta name="app-version" content="20261218-104752">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261218-102639">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261218-102639">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261218-102639">
-  <link rel="manifest" href="manifest.webmanifest?v=20261218-102639">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261218-104752">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261218-104752">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261218-104752">
+  <link rel="manifest" href="manifest.webmanifest?v=20261218-104752">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261218-102639">
+  <link rel="stylesheet" href="css/style.css?v=20261218-104752">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261218-102639" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261218-104752" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -58,7 +58,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261218-102639" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261218-104752" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -184,7 +184,9 @@
       <div class="segmented rank-view" role="tablist" aria-label="Vista della classifica">
         <button type="button" role="tab" data-rank-view="bands" aria-selected="true">Fasce</button>
         <button type="button" role="tab" data-rank-view="list" aria-selected="false">Lista</button>
+        <button type="button" role="tab" data-rank-view="tier" aria-selected="false">Tier</button>
       </div>
+      <div id="tier-view" class="tier-view" hidden></div>
       <div class="toolbar">
         <input type="search" id="search" placeholder="Cerca titolo, sviluppatore, franchise…" aria-label="Cerca">
         <label class="select-wrap sort-wrap">
@@ -1011,18 +1013,21 @@
 
   <!-- MODALE: manga, libri, film, serie (contenuto creato da js/media.js) -->
   <dialog id="media-dialog" class="dialog"></dialog>
+  <!-- MODALE: tier list dei giochi (js/tiers.js) -->
+  <dialog id="tier-dialog" class="dialog tier-dialog"></dialog>
 
   <div class="snow" id="snow" aria-hidden="true" hidden></div>
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261218-102639"></script>
-  <script src="js/lookup.js?v=20261218-102639"></script>
-  <script src="js/raffica.js?v=20261218-102639"></script>
-  <script src="js/pick.js?v=20261218-102639"></script>
-  <script src="js/tvmaze.js?v=20261218-102639"></script>
-  <script src="js/media.js?v=20261218-102639"></script>
-  <script src="js/recap.js?v=20261218-102639"></script>
-  <script src="js/app.js?v=20261218-102639"></script>
+  <script src="js/storage.js?v=20261218-104752"></script>
+  <script src="js/lookup.js?v=20261218-104752"></script>
+  <script src="js/raffica.js?v=20261218-104752"></script>
+  <script src="js/pick.js?v=20261218-104752"></script>
+  <script src="js/tvmaze.js?v=20261218-104752"></script>
+  <script src="js/media.js?v=20261218-104752"></script>
+  <script src="js/tiers.js?v=20261218-104752"></script>
+  <script src="js/recap.js?v=20261218-104752"></script>
+  <script src="js/app.js?v=20261218-104752"></script>
 </body>
 </html>
