@@ -721,5 +721,19 @@
     "where": "Crunchyroll",
     "notes": "",
     "addedAt": "2026-12-19T22:42:54.290Z"
+  },
+  {
+    "id": "0b58b7b2-913a-4beb-a56c-eb44d3c4861f",
+    "title": "The Ogre's Bride",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/648/1620789.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92627,
+    "tvmazeNo": null,
+    "where": "Crunchyroll",
+    "notes": "",
+    "addedAt": "2026-12-19T22:43:15.495Z"
   }
 ]
