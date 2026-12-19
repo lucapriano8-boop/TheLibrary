@@ -2192,8 +2192,12 @@
     "tvmazeId": 92627,
     "status": "In corso",
     "score": null,
-    "at": null,
+    "at": {
+      "s": 1,
+      "e": 1
+    },
     "review": "",
-    "addedAt": "2026-12-19T22:43:17.462Z"
+    "addedAt": "2026-12-19T22:43:17.462Z",
+    "updatedAt": "2026-12-19T22:43:26.391Z"
   }
 ]
