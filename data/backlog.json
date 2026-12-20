@@ -560,5 +560,19 @@
       "complete": null
     },
     "addedAt": "2026-12-02T01:59:35.526Z"
+  },
+  {
+    "id": "5637bf70-8e30-429b-acee-0ace61fe0865",
+    "title": "Resident Evil 7: Biohazard",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/Resident_Evil_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 9,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-20T23:37:28.393Z"
   }
 ]
