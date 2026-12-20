@@ -470,5 +470,27 @@
       "e": 2
     },
     "addedAt": "2026-12-12T12:55:07.886Z"
+  },
+  {
+    "id": "b1624564-b0db-4a8f-a5cb-f3581d0c6a9c",
+    "title": "Marvel's Ultimate Spider-Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/17/43035.jpg",
+    "year": 2012,
+    "seasons": [
+      26,
+      26,
+      26,
+      26
+    ],
+    "tvmazeId": 3114,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-20T22:41:39.466Z"
   }
 ]
