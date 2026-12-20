@@ -2191,14 +2191,15 @@
     ],
     "tvmazeId": 92627,
     "status": "Completata",
-    "score": 66,
+    "score": 70,
     "at": {
       "s": 1,
       "e": 12
     },
     "review": "",
     "addedAt": "2026-12-19T22:43:17.462Z",
-    "updatedAt": "2026-12-20T00:26:28.402Z",
-    "finishedYear": 2026
+    "updatedAt": "2026-12-20T00:26:45.015Z",
+    "finishedYear": 2026,
+    "tvmazeNo": null
   }
 ]
