@@ -484,13 +484,15 @@
     ],
     "tvmazeId": 3114,
     "tvmazeNo": null,
-    "status": "In corso",
+    "status": "Completata",
     "review": "",
-    "score": null,
+    "score": 85,
     "at": {
-      "s": 1,
-      "e": 3
+      "s": 4,
+      "e": 26
     },
-    "addedAt": "2026-12-20T22:41:39.466Z"
+    "addedAt": "2026-12-20T22:41:39.466Z",
+    "finishedYear": 2026,
+    "updatedAt": "2026-12-20T22:42:07.790Z"
   }
 ]
