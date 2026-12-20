@@ -693,21 +693,35 @@ const Media = (() => {
   }
 
   // ---------- SERIE ----------
-  function watchingRow(s, compact = false) {
+  // ordine delle serie in corso, ricordato nel browser
+  const SORT_KEY = 'tgl-series-sort';
+  function seriesSort() {
+    if (!cur.filter['series-sort']) { try { cur.filter['series-sort'] = localStorage.getItem(SORT_KEY) || 'all'; } catch { cur.filter['series-sort'] = 'all'; } }
+    return cur.filter['series-sort'] === 'close' ? 'close' : 'all';
+  }
+  const seriesSortChips = () => filters('series-sort', [['all', '🕒 Recenti'], ['close', '🏁 Vicine alla fine']]).replace('m-filters', 'm-filters m-sort');
+  function watchingRow(s, compact = false, showLeft = false) {
     const nx = nextEp(s);
+    const nLeft = Math.max(0, totalEps(s) - seenEps(s));
+    const leftTxt = nLeft ? `${nLeft === 1 ? 'manca 1 episodio' : `mancano ${fmtInt.format(nLeft)} episodi`}` : 'hai visto tutti gli episodi';
     const side = `<span class="m-ep">${epLabel(s.at)}</span>${nx ? `<button type="button" class="btn small primary" data-m="plus-ep" data-mid="${esc(s.id)}" title="Segna visto S${nx.s} · E${nx.e}">+1 ep.</button>` : ''}`;
     if (compact) {
       return `<li class="mini-item m-click" data-m="progress" data-kind="series" data-mid="${esc(s.id)}">${cover(s.cover, s.title, 'xs')}
-        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seenEps(s)}/${totalEps(s)} episodi${tvNext(s) ? ` · prossimo ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
+        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seriesSort() === 'close' ? leftTxt : `${seenEps(s)}/${totalEps(s)} episodi`}${tvNext(s) ? ` · prossimo ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
         <span class="m-side">${side}</span></li>`;
     }
     return row({ kind: 'series', id: s.id, cov: s.cover, title: s.title, sub: `${seenEps(s)}/${totalEps(s)} episodi · ${s.seasons.length} stag.`, side, act: 'progress', extra: seasonBars(s),
-      tags: tvNext(s) ? [tag(`📅 Prossimo: ${esc(tvNextLabel(s))}`, 'blue')] : [] });
+      tags: [showLeft ? tag(`🏁 ${leftTxt}`, nLeft <= 3 ? 'ok' : '') : '', tvNext(s) ? tag(`📅 Prossimo: ${esc(tvNextLabel(s))}`, 'blue') : ''].filter(Boolean) });
   }
   function renderSeries() {
     const all = list('series'); const todo = list('series-watchlist');
     const ranked = all.filter((s) => s.score != null && s.status !== 'In corso').sort((a, b) => b.score - a.score || byTitle(a, b));
-    const watching = all.filter((s) => s.status === 'In corso').sort((a, b) => (b.updatedAt || b.addedAt || '').localeCompare(a.updatedAt || a.addedAt || ''));
+    // serie in corso: "Recenti" (ultima aggiornata prima) o "Vicine alla fine" (meno episodi mancanti, poi la percentuale più alta)
+    const recent = (a, b) => (b.updatedAt || b.addedAt || '').localeCompare(a.updatedAt || a.addedAt || '');
+    const left = (x) => Math.max(0, totalEps(x) - seenEps(x));
+    const pct = (x) => (totalEps(x) ? seenEps(x) / totalEps(x) : 0);
+    const sortClose = seriesSort() === 'close';
+    const watching = all.filter((s) => s.status === 'In corso').sort(sortClose ? (a, b) => left(a) - left(b) || pct(b) - pct(a) || recent(a, b) : recent);
     tvRefresh();
     if (cur.tab === 'home') {
       const eps = all.reduce((a, s) => a + seenEps(s), 0);
@@ -716,7 +730,7 @@ const Media = (() => {
         ${pickSeries().length ? pickCard('Cosa guardo stasera?', `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
         ${tvCard()}
         ${A().goalCard('series', goalCtx('series'))}
-        <div class="card">${cardHead('Stai guardando', 'incorso', pickSeries().length > 1)}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
+        <div class="card">${cardHead('Stai guardando', 'incorso', pickSeries().length > 1)}${watching.length > 1 ? seriesSortChips() : ''}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
         <div class="grid-2">
           <div class="card">${cardHead('Top 5', 'classifica')}<ol class="mini-list">${withRanks(ranked).slice(0, 5).map(({ x, rank }) => mini({ kind: 'series', id: x.id, cov: x.cover, title: x.title, sub: seasonsLabel(x), right: scoreBadge(x.score), rank })).join('') || '<li class="empty">Nessuna serie in classifica.</li>'}</ol></div>
           <div class="card">${cardHead('Da vedere', 'vedere')}<ol class="mini-list">${todo.slice().sort(byAdded).slice(0, 5).map((w) => mini({ kind: 'series-watchlist', id: w.id, cov: w.cover, title: w.title, sub: [w.year, seasonsLabel(w)].filter(Boolean).join(' · ') })).join('') || '<li class="empty">Niente da vedere.</li>'}</ol></div>
@@ -729,7 +743,8 @@ const Media = (() => {
       return `${head('In corso', 'Tocca una serie per scegliere stagione ed episodio; +1 ep. segna il successivo', 'Aggiungi serie')}
         ${pickSeries().length > 1 ? pickCard('Cosa guardo stasera?', `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
         ${tvCard()}
-        <ul class="m-list">${watching.map((s) => watchingRow(s)).join('') || '<li class="empty">Nessuna serie in corso. Inizia una serie da “Da vedere” o aggiungila con “+”.</li>'}</ul>
+        ${watching.length > 1 ? seriesSortChips() : ''}
+        <ul class="m-list">${watching.map((s) => watchingRow(s, false, sortClose)).join('') || '<li class="empty">Nessuna serie in corso. Inizia una serie da “Da vedere” o aggiungila con “+”.</li>'}</ul>
         <p class="muted small">Le serie in corso non hanno voto: lo dai quando le finisci o le abbandoni.</p>`;
     }
     if (cur.tab === 'classifica') {
@@ -1228,7 +1243,7 @@ const Media = (() => {
     if (m === 'volumes') openVolumes(id);
     if (m === 'buy') openBuy(id);
     if (m === 'progress') openProgress(id);
-    if (m === 'filter') { cur.filter[el.dataset.key] = el.dataset.val; render(); }
+    if (m === 'filter') { cur.filter[el.dataset.key] = el.dataset.val; if (el.dataset.key === 'series-sort') { try { localStorage.setItem(SORT_KEY, el.dataset.val); } catch { /* ignore */ } } render(); }
     if (m === 'toggle-read') { const b = find('books', id); if (b && canWrite()) update('books', id, { read: !b.read, readYear: b.readYear || (b.read ? null : new Date().getFullYear()) }, `${b.read ? 'Da leggere' : 'Letto'}: ${b.title}`); }
     if (m === 'bought-book') boughtBook(id);
     if (m === 'seen-movie') openRate({ type: 'movie', id });

@@ -28,7 +28,7 @@ Non serve per i commit dei soli dati.
   `users.json` → `sections` (assente = solo `games`). File nella cartella del profilo: `manga.json` (saghe: `total`, `pub` stato della pubblicazione `ongoing`/`ended`/vuoto, `vols` con
   `"own"`/`"read"`, i volumi assenti sono mancanti; `single: true` = volume unico autoconclusivo, `total` 1, stato in `vols["1"]`; `tags` = etichette libere tipo `["Batman", "DC"]`, in Libreria diventano gruppi a tendina con i totali; in Libreria solo i fumetti con almeno un volume in casa, gli altri stanno solo in Da comprare; `variants` = `{ "42": "plus" | "only" }` variant anche/solo, il volume conta una volta e chi ha solo la variant lo ha in `vols`), `books.json` (anche `saga`, `pub` e `readYear` anno di lettura), `books-wishlist.json`, `movies.json`, `movies-watchlist.json`,
   `movies-owned.json`, `series.json` (`seasons` = episodi per stagione, `status`, `score` null se "In corso", `at` = ultimo episodio visto),
-  `series-watchlist.json`. Ovunque `favorite: true` segna i preferiti
+  `series-watchlist.json`; le serie in corso si ordinano per "Recenti" o "Vicine alla fine" (meno episodi mancanti), scelta ricordata nel browser `tgl-series-sort`. Ovunque `favorite: true` segna i preferiti
 - `js/tvmaze.js` serie TV da TVmaze (API pubblica senza chiave, dati CC BY-SA, fonte sempre visibile): le serie possono avere `tvmazeId`
   (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
   browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone con Aggiorna/Ignora gli episodi per stagione di TVmaze
