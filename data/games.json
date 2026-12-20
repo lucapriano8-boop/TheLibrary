@@ -3119,18 +3119,18 @@
     "id": "e5fb466c-4b55-4dfa-83ac-832256e66564",
     "title": "Resident Evil 4",
     "cover": "https://upload.wikimedia.org/wikipedia/en/d/df/Resident_Evil_4_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "developer": "",
-    "genre": "",
-    "franchise": "",
+    "developer": "Capcom",
+    "genre": "Survival horror",
+    "franchise": "Resident Evil",
     "console": "Ps5",
-    "score": null,
-    "hours": 26,
-    "status": "In corso",
-    "releaseYear": null,
+    "score": 95,
+    "hours": 32,
+    "status": "Completato",
+    "releaseYear": 2023,
     "playedYear": 2026,
     "review": "",
     "startedAt": "2026-12-11",
     "createdAt": "2026-12-11T19:22:02.302Z",
-    "updatedAt": "2026-12-18T07:56:22.098Z"
+    "updatedAt": "2026-12-20T16:49:17.663Z"
   }
 ]
