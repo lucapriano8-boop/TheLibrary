@@ -55,13 +55,6 @@
         "row": null
       },
       {
-        "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
-        "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
-        "title": "Assassin’s Creed Shadows",
-        "cover": "https://i.ebayimg.com/images/g/LqoAAeSw58hobkBG/s-l500.jpg",
-        "row": null
-      },
-      {
         "id": "4ca55acb-9929-48a4-a7e5-4e7534f68c9b",
         "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
         "title": "Assassin's Creed: Rogue",
@@ -118,6 +111,13 @@
         "row": "82efe464-94cd-4bf8-b417-006479501f4e"
       },
       {
+        "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
+        "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
+        "title": "Assassin’s Creed Shadows",
+        "cover": "https://i.ebayimg.com/images/g/LqoAAeSw58hobkBG/s-l500.jpg",
+        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
+      },
+      {
         "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
         "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
         "title": "Assassin’s Creed Origins",
@@ -126,6 +126,6 @@
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:47.116Z"
+    "updatedAt": "2026-12-21T08:04:50.504Z"
   }
 ]
