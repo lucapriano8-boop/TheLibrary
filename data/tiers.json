@@ -31,13 +31,6 @@
     ],
     "items": [
       {
-        "id": "6dc9e05d-55c5-4985-95ee-e21a2084e18a",
-        "gameId": "ab6fe36c-eec9-4364-81f3-00f0d7916a23",
-        "title": "Assassin's Creed II",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/7/77/Assassins_Creed_2_Box_Art.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "749fbe6b-016b-457f-bbea-98f7932b730d",
         "gameId": "166829db-c076-4954-9f29-22920303e7d1",
         "title": "Assassin's Creed III",
@@ -113,9 +106,16 @@
         "title": "Assassin's Creed: Unity",
         "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Unity_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": null
+      },
+      {
+        "id": "6dc9e05d-55c5-4985-95ee-e21a2084e18a",
+        "gameId": "ab6fe36c-eec9-4364-81f3-00f0d7916a23",
+        "title": "Assassin's Creed II",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/7/77/Assassins_Creed_2_Box_Art.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "83c5ea26-a619-46ca-9e02-df6d60ef17c7"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:03:29.032Z"
+    "updatedAt": "2026-12-21T08:03:38.329Z"
   }
 ]
