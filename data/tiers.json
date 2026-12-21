@@ -48,13 +48,6 @@
         "row": null
       },
       {
-        "id": "d439ef56-18a3-490b-a604-218f2b971c2e",
-        "gameId": "82fdcb99-11ba-4fb3-ab65-a8081928f501",
-        "title": "Assassin's Creed: Syndicate",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "c0ac7f25-82ad-45d0-981e-7540af92b243",
         "gameId": "969b14be-35b6-4f37-b271-4ec0f7813b17",
         "title": "Assassin's Creed: Unity",
@@ -111,6 +104,13 @@
         "row": "82efe464-94cd-4bf8-b417-006479501f4e"
       },
       {
+        "id": "d439ef56-18a3-490b-a604-218f2b971c2e",
+        "gameId": "82fdcb99-11ba-4fb3-ab65-a8081928f501",
+        "title": "Assassin's Creed: Syndicate",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
+      },
+      {
         "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
         "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
         "title": "Assassin’s Creed Origins",
@@ -126,6 +126,6 @@
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:57.329Z"
+    "updatedAt": "2026-12-21T08:05:01.552Z"
   }
 ]
