@@ -588,5 +588,19 @@
       "complete": null
     },
     "addedAt": "2026-12-21T07:58:17.437Z"
+  },
+  {
+    "id": "8dd6fa8a-96dd-45a1-98ef-42addc56451f",
+    "title": "Kingdom Hearts",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/85/Kingdom_Hearts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T08:09:28.399Z"
   }
 ]
