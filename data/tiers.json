@@ -45,13 +45,6 @@
         "row": null
       },
       {
-        "id": "09568d07-2bb4-4b9c-ae74-284bab4503df",
-        "gameId": "b168c0e6-c114-4ae5-a4a3-a078176814bf",
-        "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
         "gameId": "b174f802-30cf-461c-a009-39f231b39686",
         "title": "Assassin's Creed Mirage",
@@ -113,9 +106,16 @@
         "title": "Assassin's Creed II",
         "cover": "https://upload.wikimedia.org/wikipedia/en/7/77/Assassins_Creed_2_Box_Art.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "83c5ea26-a619-46ca-9e02-df6d60ef17c7"
+      },
+      {
+        "id": "09568d07-2bb4-4b9c-ae74-284bab4503df",
+        "gameId": "b168c0e6-c114-4ae5-a4a3-a078176814bf",
+        "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:03:38.329Z"
+    "updatedAt": "2026-12-21T08:03:44.242Z"
   }
 ]
