@@ -616,5 +616,19 @@
       "complete": null
     },
     "addedAt": "2026-12-21T08:10:06.352Z"
+  },
+  {
+    "id": "4ce15fb0-41b0-4db2-a7d5-49afba5dbebd",
+    "title": "Kingdom Hearts III",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5c/Kingdom_Hearts_III_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Ps4",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T08:10:41.415Z"
   }
 ]
