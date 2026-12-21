@@ -55,13 +55,6 @@
         "row": null
       },
       {
-        "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
-        "gameId": "b174f802-30cf-461c-a009-39f231b39686",
-        "title": "Assassin's Creed Mirage",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
         "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
         "title": "Assassin’s Creed Origins",
@@ -123,9 +116,16 @@
         "title": "Assassin's Creed Valhalla",
         "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/Assassin%27s_Creed_Valhalla_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
+      },
+      {
+        "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
+        "gameId": "b174f802-30cf-461c-a009-39f231b39686",
+        "title": "Assassin's Creed Mirage",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:41.103Z"
+    "updatedAt": "2026-12-21T08:04:43.913Z"
   }
 ]
