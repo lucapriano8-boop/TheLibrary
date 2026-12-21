@@ -41,13 +41,6 @@
     ],
     "items": [
       {
-        "id": "749fbe6b-016b-457f-bbea-98f7932b730d",
-        "gameId": "166829db-c076-4954-9f29-22920303e7d1",
-        "title": "Assassin's Creed III",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Assassin%27s_Creed_III_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "46dfc144-6aa7-42a5-981c-34a4cce18e28",
         "gameId": "bf7481c7-964c-492e-8463-6a5636e1ecee",
         "title": "Assassin's Creed IV: Black Flag",
@@ -123,9 +116,16 @@
         "title": "Assassin’s Creed Origins",
         "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Assassin's_Creed_Origins_Cover_Art.png/250px-Assassin's_Creed_Origins_Cover_Art.png",
         "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
+      },
+      {
+        "id": "749fbe6b-016b-457f-bbea-98f7932b730d",
+        "gameId": "166829db-c076-4954-9f29-22920303e7d1",
+        "title": "Assassin's Creed III",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Assassin%27s_Creed_III_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:50.504Z"
+    "updatedAt": "2026-12-21T08:04:54.189Z"
   }
 ]
