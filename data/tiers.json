@@ -1,0 +1,36 @@
+[
+  {
+    "id": "a93fe094-fdbc-49d0-812d-c47b925d3e22",
+    "name": "Assassin’s Creed",
+    "rows": [
+      {
+        "id": "83c5ea26-a619-46ca-9e02-df6d60ef17c7",
+        "label": "S",
+        "color": "#ff8fab"
+      },
+      {
+        "id": "4fa1b88b-f803-4f4e-a371-8308bd49ddca",
+        "label": "A",
+        "color": "#ffd166"
+      },
+      {
+        "id": "284a3fbd-9a7c-43ba-bd6d-87debe652819",
+        "label": "B",
+        "color": "#4fd18b"
+      },
+      {
+        "id": "a31fd09a-83c8-4543-bfe1-1cb37a941556",
+        "label": "C",
+        "color": "#4fd1c5"
+      },
+      {
+        "id": "82efe464-94cd-4bf8-b417-006479501f4e",
+        "label": "D",
+        "color": "#8e9bf0"
+      }
+    ],
+    "items": [],
+    "createdAt": "2026-12-21T08:03:05.836Z",
+    "updatedAt": "2026-12-21T08:03:05.836Z"
+  }
+]
