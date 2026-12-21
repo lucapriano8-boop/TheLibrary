@@ -574,5 +574,19 @@
       "complete": null
     },
     "addedAt": "2026-12-20T23:37:28.393Z"
+  },
+  {
+    "id": "744ddbe5-cdfb-4fe2-b55a-be2c347ccd76",
+    "title": "Resident Evil Village",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/2c/Resident_Evil_Village.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "Shadows of Rose",
+    "owned": "yes",
+    "time": {
+      "main": 13,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T07:58:17.437Z"
   }
 ]
