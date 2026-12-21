@@ -29,8 +29,93 @@
         "color": "#8e9bf0"
       }
     ],
-    "items": [],
+    "items": [
+      {
+        "id": "6dc9e05d-55c5-4985-95ee-e21a2084e18a",
+        "gameId": "ab6fe36c-eec9-4364-81f3-00f0d7916a23",
+        "title": "Assassin's Creed II",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/7/77/Assassins_Creed_2_Box_Art.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "749fbe6b-016b-457f-bbea-98f7932b730d",
+        "gameId": "166829db-c076-4954-9f29-22920303e7d1",
+        "title": "Assassin's Creed III",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Assassin%27s_Creed_III_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "46dfc144-6aa7-42a5-981c-34a4cce18e28",
+        "gameId": "bf7481c7-964c-492e-8463-6a5636e1ecee",
+        "title": "Assassin's Creed IV: Black Flag",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Assassin%27s_Creed_IV_-_Black_Flag_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "09568d07-2bb4-4b9c-ae74-284bab4503df",
+        "gameId": "b168c0e6-c114-4ae5-a4a3-a078176814bf",
+        "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
+        "gameId": "b174f802-30cf-461c-a009-39f231b39686",
+        "title": "Assassin's Creed Mirage",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "801823f7-2745-43b4-af3b-8e50998af367",
+        "gameId": "24735acf-5f13-4b84-b574-52b03893f33d",
+        "title": "Assassin’s Creed Odyssey",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/ACOdysseyCoverArt.png/250px-ACOdysseyCoverArt.png",
+        "row": null
+      },
+      {
+        "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
+        "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
+        "title": "Assassin’s Creed Origins",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Assassin's_Creed_Origins_Cover_Art.png/250px-Assassin's_Creed_Origins_Cover_Art.png",
+        "row": null
+      },
+      {
+        "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
+        "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
+        "title": "Assassin’s Creed Shadows",
+        "cover": "https://i.ebayimg.com/images/g/LqoAAeSw58hobkBG/s-l500.jpg",
+        "row": null
+      },
+      {
+        "id": "d56272e3-bc12-459e-a1e6-f25c87945d11",
+        "gameId": "dfa4d841-9b1d-46d3-9faf-1942b8f28a14",
+        "title": "Assassin's Creed Valhalla",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/Assassin%27s_Creed_Valhalla_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "4ca55acb-9929-48a4-a7e5-4e7534f68c9b",
+        "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
+        "title": "Assassin's Creed: Rogue",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/a/ae/Assassin%27s_Creed_Rogue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "d439ef56-18a3-490b-a604-218f2b971c2e",
+        "gameId": "82fdcb99-11ba-4fb3-ab65-a8081928f501",
+        "title": "Assassin's Creed: Syndicate",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "c0ac7f25-82ad-45d0-981e-7540af92b243",
+        "gameId": "969b14be-35b6-4f37-b271-4ec0f7813b17",
+        "title": "Assassin's Creed: Unity",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Unity_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      }
+    ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:03:05.836Z"
+    "updatedAt": "2026-12-21T08:03:29.032Z"
   }
 ]
