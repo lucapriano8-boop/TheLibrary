@@ -41,13 +41,6 @@
     ],
     "items": [
       {
-        "id": "46dfc144-6aa7-42a5-981c-34a4cce18e28",
-        "gameId": "bf7481c7-964c-492e-8463-6a5636e1ecee",
-        "title": "Assassin's Creed IV: Black Flag",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Assassin%27s_Creed_IV_-_Black_Flag_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "6dc9e05d-55c5-4985-95ee-e21a2084e18a",
         "gameId": "ab6fe36c-eec9-4364-81f3-00f0d7916a23",
         "title": "Assassin's Creed II",
@@ -123,9 +116,16 @@
         "title": "Assassin's Creed: Unity",
         "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Unity_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "613017db-e6d6-475f-8007-181ceecabac8"
+      },
+      {
+        "id": "46dfc144-6aa7-42a5-981c-34a4cce18e28",
+        "gameId": "bf7481c7-964c-492e-8463-6a5636e1ecee",
+        "title": "Assassin's Creed IV: Black Flag",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Assassin%27s_Creed_IV_-_Black_Flag_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "284a3fbd-9a7c-43ba-bd6d-87debe652819"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:05:02.991Z"
+    "updatedAt": "2026-12-21T08:05:04.655Z"
   }
 ]
