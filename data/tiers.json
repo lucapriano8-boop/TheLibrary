@@ -55,13 +55,6 @@
         "row": null
       },
       {
-        "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
-        "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
-        "title": "Assassin’s Creed Origins",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Assassin's_Creed_Origins_Cover_Art.png/250px-Assassin's_Creed_Origins_Cover_Art.png",
-        "row": null
-      },
-      {
         "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
         "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
         "title": "Assassin’s Creed Shadows",
@@ -123,9 +116,16 @@
         "title": "Assassin's Creed Mirage",
         "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "82efe464-94cd-4bf8-b417-006479501f4e"
+      },
+      {
+        "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
+        "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
+        "title": "Assassin’s Creed Origins",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Assassin's_Creed_Origins_Cover_Art.png/250px-Assassin's_Creed_Origins_Cover_Art.png",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:43.913Z"
+    "updatedAt": "2026-12-21T08:04:47.116Z"
   }
 ]
