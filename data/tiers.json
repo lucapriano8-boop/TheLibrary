@@ -62,13 +62,6 @@
         "row": null
       },
       {
-        "id": "801823f7-2745-43b4-af3b-8e50998af367",
-        "gameId": "24735acf-5f13-4b84-b574-52b03893f33d",
-        "title": "Assassin’s Creed Odyssey",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/ACOdysseyCoverArt.png/250px-ACOdysseyCoverArt.png",
-        "row": null
-      },
-      {
         "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
         "gameId": "05c6e386-9733-4a93-92e3-10512587705f",
         "title": "Assassin’s Creed Origins",
@@ -123,9 +116,16 @@
         "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
         "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "d3344a26-2ca1-488d-8998-39739db507e9"
+      },
+      {
+        "id": "801823f7-2745-43b4-af3b-8e50998af367",
+        "gameId": "24735acf-5f13-4b84-b574-52b03893f33d",
+        "title": "Assassin’s Creed Odyssey",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/ACOdysseyCoverArt.png/250px-ACOdysseyCoverArt.png",
+        "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:28.377Z"
+    "updatedAt": "2026-12-21T08:04:36.987Z"
   }
 ]
