@@ -76,13 +76,6 @@
         "row": null
       },
       {
-        "id": "d56272e3-bc12-459e-a1e6-f25c87945d11",
-        "gameId": "dfa4d841-9b1d-46d3-9faf-1942b8f28a14",
-        "title": "Assassin's Creed Valhalla",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/Assassin%27s_Creed_Valhalla_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "4ca55acb-9929-48a4-a7e5-4e7534f68c9b",
         "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
         "title": "Assassin's Creed: Rogue",
@@ -123,9 +116,16 @@
         "title": "Assassin’s Creed Odyssey",
         "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/99/ACOdysseyCoverArt.png/250px-ACOdysseyCoverArt.png",
         "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
+      },
+      {
+        "id": "d56272e3-bc12-459e-a1e6-f25c87945d11",
+        "gameId": "dfa4d841-9b1d-46d3-9faf-1942b8f28a14",
+        "title": "Assassin's Creed Valhalla",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/ff/Assassin%27s_Creed_Valhalla_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-21T08:04:36.987Z"
+    "updatedAt": "2026-12-21T08:04:41.103Z"
   }
 ]
