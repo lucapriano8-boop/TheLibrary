@@ -3475,11 +3475,12 @@
     "id": "58643d2f-8831-4e67-a626-08983dbcb379",
     "title": "Resident Evil 7: Biohazard",
     "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/Resident_Evil_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "",
+    "console": "PS4",
     "format": "digital",
     "edition": "",
     "notes": "",
-    "addedAt": "2026-12-20T23:37:31.726Z"
+    "addedAt": "2026-12-20T23:37:31.726Z",
+    "value": null
   },
   {
     "id": "4215af99-36e0-4313-95ef-5072ff3bec4f",
