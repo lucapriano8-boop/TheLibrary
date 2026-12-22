@@ -35,10 +35,6 @@
           "cover": "https://upload.wikimedia.org/wikipedia/en/9/97/Mass_Effect_Legendary_Edition.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "title": "The Legend of Zelda: Ocarina of Time",
-          "cover": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
           "title": "Onimusha: Way of the Sword",
           "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
@@ -77,6 +73,14 @@
         {
           "title": "Yakuza Kiwami",
           "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/Yakuza_Kiwami_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "The Legend of Zelda: Ocarina of Time",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/7/7a/OcarinaofTime2026.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Rayman Legends Retold",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
     }
