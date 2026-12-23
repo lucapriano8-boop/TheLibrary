@@ -102,8 +102,9 @@ const Storage = (() => {
     if (body.content) {
       text = b64decode(body.content);
     } else if (body.download_url) {
-      // file > 1MB: la API non include il contenuto, lo scarichiamo a parte
-      const raw = await fetch(body.download_url, { cache: 'no-store' });
+      // file > 1MB: la API non include il contenuto, lo chiediamo a parte (sempre alla API: raw.githubusercontent.com può dare una copia vecchia)
+      const raw = await fetch(url, { headers: { ...headers(cfg), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (!raw.ok) throw await apiError(raw);
       text = await raw.text();
     } else {
       text = '[]';
@@ -162,7 +163,15 @@ const Storage = (() => {
    * Salva in modo sicuro: rilegge la versione più recente, applica `mutate(list)` e fa il commit.
    * Riprova automaticamente in caso di conflitto (modifica concorrente da un altro dispositivo).
    */
-  async function update(path, mutate, message) {
+  // I salvataggi dello stesso file vanno in fila, nell'ordine in cui sono stati chiesti:
+  // due modifiche ravvicinate (es. "+1 ep." toccato due volte) non si scavalcano.
+  const queues = {};
+  function update(path, mutate, message) {
+    const p = (queues[path] || Promise.resolve()).then(() => write(path, mutate, message));
+    queues[path] = p.catch(() => {});
+    return p;
+  }
+  async function write(path, mutate, message) {
     const cfg = getConfig();
     if (!canWrite(cfg)) {
       throw new Error('Per salvare serve il token GitHub: aprilo da Impostazioni (⚙).');

@@ -24,7 +24,7 @@ const Tiers = (() => {
   };
   const presetRows = (key) => PRESETS[key].rows.map((label, i) => ({ id: A().uid(), label, color: COLORS[i % COLORS.length] }));
 
-  const st = { pid: null, lists: null, loading: null, error: null, openId: null, sel: null, el: null, timers: {}, dirty: new Set(), work: null, drag: null };
+  const st = { pid: null, profile: null, lists: null, loading: null, error: null, openId: null, sel: null, el: null, timers: {}, dirty: new Set(), work: null, drag: null };
   const dlg = () => $('#tier-dialog');
   const lists = () => st.lists || [];
   const cur = () => lists().find((l) => l.id === st.openId) || null;
@@ -34,8 +34,9 @@ const Tiers = (() => {
   function checkProfile() {
     const pid = A().profile()?.id || null;
     if (pid === st.pid) return;
-    flushAll();
-    Object.assign(st, { pid, lists: null, loading: null, error: null, openId: null, sel: null });
+    flushAll(); // con st.profile: le modifiche in sospeso restano del profilo di prima
+    st.dirty.clear();
+    Object.assign(st, { pid, profile: A().profile(), lists: null, loading: null, error: null, openId: null, sel: null });
   }
   function load() {
     if (st.lists || st.loading) return;
@@ -43,6 +44,7 @@ const Tiers = (() => {
     st.loading = A().load('tiers').then((r) => {
       if (st.pid !== pid) return;
       st.lists = Array.isArray(r.data) ? r.data : [];
+      st.error = r.source === 'empty' ? r.warning || 'errore di lettura' : null;
       st.loading = null; render();
     }).catch((e) => { if (st.pid !== pid) return; st.loading = null; st.lists = []; st.error = e.message; render(); });
   }
@@ -63,22 +65,30 @@ const Tiers = (() => {
     if (!st.dirty.has(id)) return Promise.resolve();
     st.dirty.delete(id);
     const list = lists().find((l) => l.id === id); if (!list) return Promise.resolve();
-    const copy = structuredClone(list);
+    const copy = structuredClone(list); const { pid, profile } = st;
     return A().save('tiers', (all) => {
       const arr = Array.isArray(all) ? all : [];
       const i = arr.findIndex((l) => l.id === id);
       if (i >= 0) arr[i] = copy; else arr.push(copy);
       return arr;
-    }, `Tier list: ${copy.name}`).catch((e) => { st.dirty.add(id); A().toast(`Salvataggio non riuscito: ${e.message}`, 'error'); });
+    }, `Tier list: ${copy.name}`, profile).catch((e) => {
+      A().toast(`Salvataggio non riuscito: ${e.message}`, 'error');
+      if (st.pid !== pid || st.timers[id]) return;
+      st.dirty.add(id); st.timers[id] = setTimeout(() => flush(id), 20000); // riprova da solo
+    });
   }
   function flushAll() { [...st.dirty].forEach((id) => flush(id)); }
   async function removeList(id) {
     const list = lists().find((l) => l.id === id); if (!list) return;
-    clearTimeout(st.timers[id]); st.dirty.delete(id);
+    const { profile } = st;
+    clearTimeout(st.timers[id]); delete st.timers[id]; st.dirty.delete(id);
     st.lists = lists().filter((l) => l.id !== id);
     st.openId = null; st.sel = null; render();
     try { await A().save('tiers', (all) => (Array.isArray(all) ? all : []).filter((l) => l.id !== id), `Tier list eliminata: ${list.name}`); A().toast(`“${list.name}” eliminata`); }
-    catch (e) { A().toast(`Eliminazione non riuscita: ${e.message}`, 'error'); }
+    catch (e) {
+      A().toast(`Eliminazione non riuscita: ${e.message}`, 'error');
+      if (st.profile === profile && !lists().some((l) => l.id === id)) { st.lists = [...lists(), list]; render(); } // è ancora salvata: torna visibile
+    }
   }
 
   // giochi del profilo (classifica + Da giocare) da cui scegliere
@@ -294,7 +304,7 @@ const Tiers = (() => {
     touch(l, 0); closeDialog(); render();
     A().toast(`${add.length + extra.length} ${add.length + extra.length === 1 ? 'gioco aggiunto' : 'giochi aggiunti'} in “Da sistemare”`);
     // copertina dei giochi nuovi: la cerco da sola (se la trovo la salvo)
-    if (extra.length && window.Lookup) {
+    if (extra.length) {
       for (const it of extra) {
         try {
           const r = await Lookup.search(it.title, 3);
@@ -392,5 +402,14 @@ const Tiers = (() => {
   // uscendo dalla vista Tier (altra pagina o altra vista della classifica) la barra di selezione sparisce
   function hide() { st.sel = null; $('#tier-selbar')?.remove(); flushAll(); }
 
-  return { render, bind, hide, flushAll };
+  // riaprendo il sito: rilegge le liste (magari cambiate da un altro dispositivo) se qui non c'è niente in sospeso
+  async function refresh() {
+    if (!st.lists || st.loading || st.dirty.size || st.sel || st.pid !== A().profile()?.id) return;
+    const { pid } = st; const before = JSON.stringify(st.lists);
+    const r = await A().load('tiers');
+    if (st.pid !== pid || r.source === 'empty' || st.dirty.size || st.sel || dlg().open || JSON.stringify(st.lists) !== before || !Array.isArray(r.data)) return;
+    if (JSON.stringify(r.data) !== before) { st.lists = r.data; if (st.el && !st.el.hidden) render(); }
+  }
+
+  return { render, bind, hide, flushAll, refresh };
 })();

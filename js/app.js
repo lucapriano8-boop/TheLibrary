@@ -247,6 +247,7 @@
     if (view === 'statistiche' && state.profile) renderStatsView();
     if (view === 'collezione' && state.profile) renderCollection();
     if (view === 'calendario' && state.profile) { renderReleases(); loadReleases(); }
+    if (view === 'classifica' && state.profile) renderRanking();
     if (view === 'home') renderChart(); // il grafico si adatta alla larghezza visibile
     if (view === 'uscite' && state.scrollTo) { const el = $(`#${state.scrollTo}`); state.scrollTo = null; requestAnimationFrame(() => el.scrollIntoView()); }
     else window.scrollTo(0, 0);
@@ -255,8 +256,20 @@
   // ---------- caricamento ----------
   let lastLoad = 0;
   const fileFor = (kind) => `${state.profile.dir}/${kind}.json`;
-  function save(kind, mutate, message) {
-    return Storage.update(fileFor(kind), mutate, `${message} [${state.profile.name}]`);
+  // salvataggi in corso: prima di cambiare profilo si aspetta che finiscano (la risposta riguarda il profilo di prima)
+  const pendingSaves = new Set();
+  function save(kind, mutate, message, profile = state.profile) {
+    const p = Storage.update(`${profile.dir}/${kind}.json`, mutate, `${message} [${profile.name}]`);
+    pendingSaves.add(p);
+    const end = () => pendingSaves.delete(p);
+    p.then(end, end);
+    return p;
+  }
+  async function savesDone() {
+    while (pendingSaves.size) {
+      await Promise.allSettled([...pendingSaves]);
+      await new Promise((r) => setTimeout(r)); // chi aspettava può farne partire un altro (es. aggiungi e poi togli dalla lista)
+    }
   }
 
   async function loadAll() {
@@ -1090,6 +1103,7 @@
       } else {
         const game = { id: uid(), ...data, createdAt: now, updatedAt: now };
         state.games = await save('games', (list) => { list.push(game); return list; }, `Aggiunto gioco: ${data.title}`);
+        state.editingGameId = game.id; // se il passaggio dopo non riesce, premere di nuovo Salva non lo aggiunge due volte
       }
       if (removeUpcomingId) {
         state.upcoming = await save('upcoming', (list) => list.filter((u) => u.id !== removeUpcomingId), `Spostato in libreria: ${data.title}`);
@@ -1796,7 +1810,7 @@
       $('#coll-detail-dialog').close();
       openCollectionForm(null, { title: it.title, cover: it.cover, console: it.console, format: other, gameId: it.gameId });
     });
-    $('#coll-detail-dialog').showModal();
+    if (!$('#coll-detail-dialog').open) $('#coll-detail-dialog').showModal();
   }
 
   // dalla collezione al backlog (il gioco resta in collezione)
@@ -2271,7 +2285,7 @@
       const game = {
         id: uid(), title: b.title, cover: b.cover || '', developer: b.developer || '', genre: b.genre || '', franchise: b.franchise || '', console: b.console || '',
         score: null, hours: b.hours ?? null, status: PLAYING, releaseYear: b.releaseYear ?? null, playedYear: new Date().getFullYear(),
-        review: '', startedAt: (b.started && b.startedAt) || todayISO(), createdAt: now, updatedAt: now,
+        review: (b.started && b.notes) || '', startedAt: (b.started && b.startedAt) || todayISO(), createdAt: now, updatedAt: now,
       };
       state.games = await save('games', (list) => { list.push(game); return list; }, `${b.started ? 'Ripreso' : 'Iniziato'}: ${b.title}`);
       state.backlog = await save('backlog', (list) => list.filter((x) => x.id !== id), `Dal backlog a in corso: ${b.title}`);
@@ -2837,7 +2851,14 @@
     $('#home-title').textContent = `Libreria di ${state.profile.name}`;
   }
 
-  function selectProfile(id) {
+  async function selectProfile(id) {
+    if (state.profile && state.profile.id !== id && pendingSaves.size) {
+      if (state.switching) return;
+      state.switching = true;
+      toast('Finisco di salvare…', 'info');
+      try { await savesDone(); } finally { state.switching = false; }
+      if (document.body.dataset.view !== 'profili') return; // nel frattempo sei andato altrove
+    }
     const user = visibleUsers().find((u) => u.id === id);
     if (!user) return;
     const changed = !state.profile || state.profile.id !== user.id;
@@ -2862,6 +2883,13 @@
       state.favOnly = false;
       state.recapYear = null;
       state.compareWith = null;
+      state.collSearch = '';
+      $('#coll-search').value = '';
+      state.collFormat = '';
+      state.backlogOwned = '';
+      $('#backlog-owned').value = '';
+      state.valuesFilter = null;
+      state.rel.filter = null; // "Le mie console" dipende dal profilo
       Media.reset();
       renderAll();
       loadAll();
@@ -2996,7 +3024,7 @@
         if (u.deleted) { profiles.push({ ...u, data: null }); continue; }
         const data = {};
         for (const k of ['games', 'upcoming', 'backlog', 'collection', 'consoles', 'goals', 'manga', 'books', 'books-wishlist',
-          'movies', 'movies-watchlist', 'movies-owned', 'series', 'series-watchlist']) {
+          'movies', 'movies-watchlist', 'movies-owned', 'series', 'series-watchlist', 'tiers']) {
           status.textContent = `Leggo ${u.name}: ${k}…`;
           const r = await Storage.load(`${u.dir}/${k}.json`);
           if (r.source !== 'github') warnings.push(`${u.name}/${k}: letto dal sito, non da GitHub`);
@@ -3218,7 +3246,8 @@
         if (action === 'start-backlog') {
           const b = state.backlog.find((x) => x.id === id);
           state.pendingBacklogToRemove = id;
-          openGameForm(null, { title: b.title, cover: b.cover, console: b.console, playedYear: new Date().getFullYear(), status: 'Completato' });
+          openGameForm(null, { title: b.title, cover: b.cover, console: b.console, developer: b.developer, genre: b.genre, franchise: b.franchise,
+            releaseYear: b.releaseYear, hours: b.hours, review: b.started ? b.notes : '', playedYear: new Date().getFullYear(), status: 'Completato' });
         }
         if (action === 'edit-upcoming') openUpcomingForm(state.upcoming.find((u) => u.id === id));
         if (action === 'promote') {
@@ -3319,8 +3348,11 @@
     });
 
     // chiudi cliccando fuori dal dialog
+    // (solo se anche la pressione è iniziata fuori: selezionando un testo col mouse si può finire fuori senza volerlo)
+    let pressed = null;
+    document.addEventListener('pointerdown', (e) => { pressed = e.target; }, true);
     $$('dialog').forEach((d) => {
-      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      d.addEventListener('click', (e) => { if (e.target === d && pressed === d) d.close(); });
     });
     $('#game-dialog').addEventListener('close', () => {
       if (!state.busy) { state.pendingUpcomingToRemove = null; state.pendingBacklogToRemove = null; }
@@ -3462,7 +3494,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkForUpdate();
       if (document.visibilityState === 'visible' && Date.now() - lastLoad > 30000
-        && !state.busy && !document.querySelector('dialog[open]')) loadAll();
+        && !state.busy && !pendingSaves.size && !document.querySelector('dialog[open]')) { loadAll(); Media.refresh(); Tiers.refresh(); }
     });
 
     $('#game-form').addEventListener('submit', submitGame);
@@ -3513,7 +3545,7 @@
       let already = null;
       try { already = sessionStorage.getItem('tgl-reloaded-for'); } catch { /* ignore */ }
       if (already === version) return; // evita ricaricamenti a ripetizione
-      if (state.busy || document.querySelector('dialog[open]')) return; // non interrompere un salvataggio o un modulo aperto
+      if (state.busy || pendingSaves.size || document.querySelector('dialog[open]')) return; // non interrompere un salvataggio o un modulo aperto
       try { sessionStorage.setItem('tgl-reloaded-for', version); } catch { /* ignore */ }
       location.reload();
     } catch { /* offline: riprova più tardi */ }
@@ -4012,7 +4044,7 @@
     snow.innerHTML = Array.from({ length: flakes }, () => {
       const flake = Math.random() < 0.3;
       const size = flake ? 9 + Math.random() * 6 : 3 + Math.random() * 5;
-      return `<i class="${flake ? 'f' : ''}" style=""left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
+      return `<i class="${flake ? 'f' : ''}" style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;`
         + `animation-duration:${(8 + Math.random() * 10).toFixed(1)}s,${(3 + Math.random() * 3).toFixed(1)}s;`
         + `animation-delay:-${(Math.random() * 18).toFixed(1)}s,-${(Math.random() * 3).toFixed(1)}s;opacity:${(0.35 + Math.random() * 0.5).toFixed(2)}"></i>`;
     }).join('');
