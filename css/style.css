@@ -1672,14 +1672,23 @@ body[data-view="calendario"] .fab { display: none; }
    RITOCCHI 2: menu dell'avatar, copertine mancanti, righe da toccare, statistiche colorate
    ===================================================================== */
 .topbar-right { position: relative; }
-.avatar-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: 248px; background: var(--surface); border-radius: 18px; box-shadow: 0 18px 40px rgba(22, 22, 26, .18); padding: 8px; display: grid; gap: 2px; }
+.avatar-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: 272px; background: var(--surface); border-radius: 18px; box-shadow: 0 18px 40px rgba(22, 22, 26, .18); padding: 8px; display: grid; gap: 2px; }
 .am-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
 .am-head img { width: 40px; height: 40px; border-radius: 10px; image-rendering: pixelated; }
 .am-head > span { display: flex; flex-direction: column; min-width: 0; }
 .am-head strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.avatar-menu [role="menuitem"] { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
-.avatar-menu [role="menuitem"]:hover, .avatar-menu [role="menuitem"]:focus-visible { background: var(--surface-2); outline: none; }
+.avatar-menu [role^="menuitem"] { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.avatar-menu [role^="menuitem"]:hover, .avatar-menu [role^="menuitem"]:focus-visible { background: var(--surface-2); outline: none; }
 .avatar-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+/* aspetto: automatico, chiaro, scuro (js/theme.js) */
+.am-theme { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; display: grid; gap: 2px; }
+.am-label { font-size: .8rem; font-weight: 700; color: var(--muted); padding: 0 10px 4px; }
+.avatar-menu .am-theme button { min-height: 50px; }
+.am-theme button > span { flex: 1; min-width: 0; }
+.am-theme small { display: block; font-size: .76rem; font-weight: 500; color: var(--muted); }
+.am-theme button[aria-checked="true"] { background: var(--surface-2); }
+.am-radio { flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--muted); }
+.am-theme [aria-checked="true"] .am-radio { border: 5px solid var(--accent); }
 .profile-chip[aria-expanded="true"] { background: var(--surface); }
 
 /* copertina mancante: colore dal titolo, titolo intero quando c'è spazio */

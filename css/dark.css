@@ -1,0 +1,157 @@
+/* =====================================================================
+   TEMA SCURO "GRAFITE": attivo quando <html> ha la classe "dark" (js/theme.js).
+   Cambia solo i colori; forme e misure restano in style.css.
+   Regola: --ink resta il nero del testo sopra i riquadri colorati; quello che di giorno è un pulsante nero
+   qui è chiaro (--on / --on-ink), le schede nere diventano grigie (--panel).
+   Colori nuovi scritti a mano in style.css: aggiungere qui la versione scura.
+   ===================================================================== */
+html.dark {
+  --bg: #121214; --bg-2: #232328; --surface: #1e1e22; --surface-2: #2b2b31; --border: #35353d;
+  --text: #f4f3f0; --text-2: #c2c1c9; --muted: #9b9aa4;
+  --accent: #93a0ff; --accent-2: #aab4ff; --accent-ink: #16161a;
+  --danger: #ff8a8a; --gold: #f0c566; --green: #5fd394; --blue: #8fb4ff; --red: #ff8a8a;
+  --tile-green: #45b87a; --tile-yellow: #e8bd58; --tile-pink: #e07f97; --tile-teal: #45b8ad;
+  --on: #f4f3f0; --on-ink: #16161a; --panel: #26262c;
+  --s-green: #173526; --s-green-t: #7fe0a8; --s-yellow: #3a2e12; --s-yellow-t: #f3cd7a;
+  --s-blue: #252d52; --s-blue-t: #b3c0ff; --s-red: #46201f; --s-red-t: #ffa8a8;
+  --s-orange: #42291a; --s-orange-t: #ffbb8f; --s-pink: #431f2c; --s-pink-t: #ffafc5;
+  --s-teal: #17403d; --s-teal-t: #7fe3d8;
+  --shadow: 0 12px 30px rgba(0, 0, 0, .45);
+  color-scheme: dark; background: var(--bg);
+}
+.dark .banner { border-color: #57451c; background: var(--s-yellow); color: var(--s-yellow-t); }
+.dark .topbar img[src*="logo"], .dark .profiles-logo { box-shadow: 0 0 0 1px var(--border); border-radius: 24%; }
+
+/* pulsanti e scelte: da neri a chiari */
+.dark .tabs a.active, .dark .btn.primary, .dark .chip-btn[aria-pressed="true"], .dark .segmented button[aria-selected="true"],
+.dark .m-chip.on, .dark .section-bar .sec.active, .dark .rel-add, .dark .play-tabs a[aria-current="page"],
+.dark .pick-pool[aria-pressed="true"], .dark .tier-pick.on .tier-box { background: var(--on); border-color: var(--on); color: var(--on-ink); }
+.dark .btn.primary:hover, .dark .rel-add:hover { background: #fff; border-color: #fff; }
+.dark .btn:hover, .dark .hw-card:hover, .dark .m-item.m-click:hover, .dark .chip-link:hover, .dark .chip-btn:hover { border-color: #55555f; }
+.dark .btn.danger { border-color: #6b3434; }
+.dark .btn.danger:hover { background: var(--s-red); }
+.dark .fav-chip[aria-pressed="true"], .dark .fav-filter.on, .dark .qa-btn.on { background: var(--tile-yellow); border-color: var(--tile-yellow); color: #362600; }
+.dark input:focus, .dark select:focus, .dark textarea:focus { box-shadow: 0 0 0 3px rgba(147, 160, 255, .28); }
+.dark .switch { background: #4a4a54; }
+.dark .switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.dark .switch[aria-checked="true"]::after { background: #16161a; }
+
+/* schede nere: grigie, un gradino sopra lo sfondo */
+.dark .playing-card, .dark .goty, .dark .coll-shelf-link, .dark .values-cta, .dark .pick-promo { background: var(--panel); }
+.dark .coll-shelf-link:hover { background: #303037; }
+.dark .csl-covers img { box-shadow: 0 0 0 2px var(--panel); }
+.dark .playing-item { background: #303037; }
+.dark .playing-card .btn { background: #41414a; border-color: #41414a; }
+.dark .playing-card .btn:hover { background: #4d4d57; }
+.dark .playing-card .btn.primary { background: var(--tile-yellow); border-color: var(--tile-yellow); color: #362600; }
+.dark .recap-promo { background: linear-gradient(120deg, #26262c, #2c2d4d); }
+.dark .tooltip, .dark .toast, .dark .tier-selbar { background: #3a3a43; border-color: #4a4a54; color: #fff; }
+.dark .toast.error { background: #8f2c2c; border-color: #8f2c2c; }
+.dark .avatar-menu, .dark .dialog, .dark .fab-menu { box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
+.dark .avatar-menu { border: 1px solid var(--border); }
+.dark .dialog::backdrop, .dark .pick-sheet::backdrop { background: rgba(0, 0, 0, .62); }
+.dark .values-cta.done { background: var(--s-green); color: var(--s-green-t); }
+.dark .values-cta.done > span:first-child span { color: #a5d9bd; }
+
+/* voti */
+.dark .score-s { background: #35a86a; color: #04190f; }
+.dark .score-a { background: #86b443; color: #101c02; }
+.dark .score-b { background: #dca93c; color: #2b1f00; }
+.dark .score-c { background: #dc8443; color: #2a1200; }
+.dark .score-d { background: #c14a43; color: #fff; }
+.dark .sq-s { --sq: #35a86a; }
+.dark .stats .stat:nth-child(3n+1) { color: #06251a; }
+.dark .stats .stat:nth-child(3n+2) { color: #362600; }
+
+.dark .stats .stat .stat-label, .dark .stats .stat .stat-sub { opacity: 1; }
+.dark .recap-tiles .stat:nth-child(1) { color: #362600; }
+.dark .recap-tiles .stat:nth-child(2) { color: #06251a; }
+.dark .recap-tiles .stat:nth-child(3) { color: #3a0817; }
+.dark .m-chip.on .muted, .dark .chip-btn[aria-pressed="true"] span { color: #55545c; opacity: 1; }
+
+/* obiettivi: colore di sezione schiarito, scritte scure sopra */
+.dark .goal-games { --goal: #93a0ff; } .dark .goal-manga { --goal: #ff8fbd; } .dark .goal-books { --goal: #ecb94a; }
+.dark .goal-movies { --goal: #ff9191; } .dark .goal-series { --goal: #4fc9bd; }
+.dark .goal-year.on, .dark .goal-check { color: #16161a; }
+.dark .goal-item:not(.done) .goal-check { border-color: #6a6a75; }
+
+/* etichette tenui */
+.dark .st-done, .dark .countdown.done, .dark .buy-yes, .dark .m-tag.ok, .dark .v-ok, .dark .goal-done-tag, .dark .rel-add.done, .dark .rel-add.done:hover,
+.dark .release-dialog .form-actions .btn:disabled, .dark .rf-list.done em { background: var(--s-green); border-color: transparent; color: var(--s-green-t); }
+.dark .st-plat, .dark .started-chip, .dark .m-tag.warn, .dark .v-old, .dark .btn.pick-mini { background: var(--s-yellow); color: var(--s-yellow-t); }
+.dark .st-played, .dark .st-playing, .dark .countdown, .dark .time-chip.main, .dark .buy-pre, .dark .play-tag.playing, .dark .m-tag.blue, .dark .rel-plat i.my,
+.dark .rf-btn.todo { background: var(--s-blue); color: var(--s-blue-t); }
+.dark .countdown.done { background: var(--s-green); color: var(--s-green-t); }
+.dark .st-drop, .dark .m-tag.red, .dark .v-none, .dark .rf-btn.no { background: var(--s-red); color: var(--s-red-t); }
+.dark .buy-no, .dark .play-tag.backlog { background: var(--s-orange); color: var(--s-orange-t); }
+.dark .st-unrated { background: var(--surface-2); color: var(--text-2); }
+.dark .m-tag.mtag, .dark .chg-chip, .dark .rf-list em { background: var(--s-pink); color: var(--s-pink-t); }
+.dark .buy-options input:checked + span, .dark .import-row.on, .dark .link-card, .dark .pick-box, .dark .chart-records .rec-games { background: var(--s-blue); }
+.dark .link-card { border-color: #3a4579; }
+.dark .link-card:hover { background: #2d3763; }
+.dark .chart-records .rec-hours { background: var(--s-pink); }
+.dark .fact:nth-child(5n+1) .fact-icon { background: var(--s-blue); }
+.dark .fact:nth-child(5n+2) .fact-icon { background: var(--s-yellow); }
+.dark .fact:nth-child(5n+3) .fact-icon { background: var(--s-green); }
+.dark .fact:nth-child(5n+4) .fact-icon { background: var(--s-pink); }
+.dark .fact:nth-child(5n+5) .fact-icon { background: var(--s-teal); }
+
+/* serie, fumetti */
+.dark .m-ep, .dark .m-epb.seen { background: var(--s-teal); color: var(--s-teal-t); }
+.dark .m-epb.cur { background: #3fb8ac; border-color: #3fb8ac; color: #04211e; }
+.dark .m-seasons i b { background: #3fb8ac; }
+.dark .m-progress i.own { background: #b0658a; }
+.dark .m-vol, .dark .m-legend i { border-color: #6b5b30; background: transparent; color: #b9a672; }
+.dark .m-vol.own, .dark .m-legend i.own { border-color: #a5853a; background: #57451c; color: #ffe3a3; }
+.dark .m-vol.read, .dark .m-legend i.read { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dark .m-vol.var::before, .dark .m-legend .vdot { color: #ff8fbd; }
+.dark .m-vol.read.var::before { color: #16161a; }
+.dark .pick-label { color: var(--s-blue-t); }
+.dark .pick-bars i:not(.on), .dark .pick-line { background: #3b4678; }
+
+/* copertine mancanti: un po' meno accese */
+.dark .cover.ph { background: linear-gradient(135deg, #59618c, #434a70); color: #fff; }
+.dark .hw-img.ph { background: linear-gradient(135deg, #3b3f57, #2d3046); color: var(--text-2); }
+.dark .cover.ph.ph-0 { background: linear-gradient(150deg, #7483ea, #4f60cf); color: #fff; }
+.dark .cover.ph.ph-1 { background: linear-gradient(150deg, #ecc565, #d39f35); color: #2f2100; }
+.dark .cover.ph.ph-2 { background: linear-gradient(150deg, #6fcf9b, #3fa871); color: #052415; }
+.dark .cover.ph.ph-3 { background: linear-gradient(150deg, #e58ea2, #c96480); color: #2e0713; }
+.dark .cover.ph.ph-4 { background: linear-gradient(150deg, #6fcfc5, #3aa79c); color: #04211e; }
+.dark .hw-img:not(.ph), .dark .hw-pick { background: #e4e3df; }
+
+/* scheda del gioco */
+.dark .detail-hero-bg { background: linear-gradient(160deg, #3b3f57, #2d3046); }
+.dark .detail-hero-bg::after { background: linear-gradient(rgba(18, 18, 20, 0) 15%, var(--bg) 92%); }
+.dark .detail-close { background: rgba(30, 30, 34, .82); }
+
+/* uscite della settimana, calendario */
+.dark .week-card { background: var(--s-yellow); color: var(--text); }
+.dark .week-card h2, .dark .week-card .link, .dark .week-when { color: var(--s-yellow-t); }
+.dark .week-row { background: rgba(255, 255, 255, .06); }
+.dark .week-row.out { background: rgba(255, 255, 255, .11); }
+.dark .rel-row:hover, .dark .row-edit:hover { box-shadow: 0 0 0 1px #55555f; }
+
+/* grafici */
+.dark .chart .baseline { stroke: #4a4a54; }
+.dark .chart .hit.on { fill: rgba(255, 255, 255, .06); }
+.dark .chart .bar-label { fill: var(--s-blue-t); }
+.dark .chart .bar-label.in { fill: #16161a; }
+.dark .chart .axis-h { fill: #ff9fb8; }
+.dark .chart .hours-dot { fill: var(--surface); }
+.dark .chart .hours-label { fill: #ffa9c0; stroke: var(--surface); }
+.dark .goal-bar b { background: #fff; }
+
+/* tier list, raffica */
+.dark .tier-item.sel .cover { outline-color: #fff; }
+.dark .tier-menu-row.on { outline-color: #fff; }
+.dark .tier-row.target, .dark .tier-tray.target { outline-color: var(--accent); }
+.dark .tier-new, .dark .tier-new-game, .dark .tier-box { border-color: #55555f; }
+.dark .rf-list:hover { box-shadow: 0 0 0 2px var(--on) inset; }
+.dark .rf-stamp { background: rgba(18, 18, 20, .85); }
+.dark .profile-tile.add .profile-avatar { border-color: #55555f; }
+
+@media (max-width: 720px) {
+  .dark .topbar { background: var(--bg); }
+  .dark .bottom-nav { background: var(--surface); }
+  .dark .fab { background: var(--on); color: var(--on-ink); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+}

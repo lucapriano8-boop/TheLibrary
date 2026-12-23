@@ -3947,6 +3947,8 @@
       if ($('#avatar-menu').hidden) openAvatarMenu(); else closeAvatarMenu();
     });
     $('#avatar-menu').addEventListener('click', (e) => {
+      const th = e.target.closest('[data-theme-set]');
+      if (th) { Theme.set(th.dataset.themeSet); return; } // il menu resta aperto: si vede subito l'effetto
       const it = e.target.closest('[role="menuitem"]');
       if (!it) return;
       closeAvatarMenu();
