@@ -108,10 +108,11 @@
     "cover": "https://cdna.artstation.com/p/assets/covers/images/083/049/652/large/leon-aksin-leon-aksin-witcher-artstacover3.jpg?1734616544",
     "console": "Ps5",
     "releaseDate": "",
-    "releaseYear": null,
+    "releaseYear": 2028,
     "notes": "",
     "owned": "no",
-    "createdAt": "2026-11-16T12:54:06.047Z"
+    "createdAt": "2026-11-16T12:54:06.047Z",
+    "igdbId": 194662
   },
   {
     "id": "cf40f3bd-f1e6-4ed7-b951-0bc216d530b2",
