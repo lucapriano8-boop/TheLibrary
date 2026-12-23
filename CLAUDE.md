@@ -34,7 +34,8 @@ Non serve per i commit dei soli dati.
   browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone con Aggiorna/Ignora gli episodi per stagione di TVmaze
   (stagione in corso: resta il tuo numero se è tra usciti e annunciati); se TVmaze divide le stagioni in modo diverso (es. anime in una sola stagione) non propone niente
 - `js/arcs.js` saghe degli anime: tabella per id TVmaze (`primo episodio:nome`, episodi contati dall'inizio della serie, nome vuoto = nessuna saga);
-  accanto al contatore delle serie in corso compare la saga del prossimo episodio. Per aggiungere una serie o una saga nuova basta una riga lì
+  accanto al contatore delle serie in corso compare la saga del prossimo episodio, e nella finestra degli episodi ogni saga ha la sua parentesi
+  (`epGrid` in `media.js`; quelle non iniziate sono nascoste finché non si tocca "Mostra saghe"). Per aggiungere una serie o una saga nuova basta una riga lì
 - `js/pick.js` "Cosa guardo / gioco / leggo stasera?": finestra dal basso che consiglia a caso (solo consiglio, non salva niente).
   Serie in corso con il prossimo episodio già uscito; giochi in corso più, a scelta, Da giocare (accesa da sola se in corso ce n'è meno di 2);
   manga con il volume dopo l'ultimo letto già in casa. Scheda col dado in cima alla Home della sezione (giochi: "Da giocare") e 🎲 nell'intestazione delle liste in corso
@@ -56,7 +57,7 @@ Non serve per i commit dei soli dati.
 - Aspetto (menu dell'avatar): `js/theme.js` (caricato nell'`<head>`) mette la classe `dark` su `<html>`: automatico = scuro dalle 20:00 alle 7:00
   con l'ora del dispositivo, oppure sempre chiaro / sempre scuro; scelta nel browser `tgl-theme`. Colori scuri ("Grafite") in `css/dark.css`:
   ogni colore scritto a mano aggiunto in `style.css` va controllato anche lì (`--ink` resta scuro: è il testo sui riquadri colorati)
-- `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
+- `assets/sections/` icone delle sezioni (`<nome>.svg` e `<nome>-dark.svg` per il tema scuro) e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)
 - `assets/avatars/` avatar generati da `tools/make_avatars.py`
 - "Tutte le uscite" (`#calendario`, scheda di "Da giocare" accanto a "La mia lista" `#uscite`; non è più nella barra): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
