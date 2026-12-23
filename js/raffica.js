@@ -5,7 +5,7 @@
  * "Visto" lo mette tra i film visti senza voto (fuori classifica e fuori dai numeri dell'anno), "Da vedere" nella lista.
  * I "Non visto" restano solo in questo browser (localStorage) per non riproporli.
  *
- * Raffica.open(api) con api = { pid, movies(), watchlist(), save({ seen: [], todo: [] }), remove(kind, id), canWrite(), done() }
+ * Raffica.open(api) con api = { pid, movies(), watchlist(), save({ seen: [], todo: [] }) → quelli non salvati, remove(kind, id), canWrite(), done() }
  */
 (() => {
   const esc = (s) => window.App.esc(s);
@@ -76,7 +76,9 @@
     <button type="button" class="icon-btn" data-rf="close" aria-label="Chiudi">✕</button></div>`;
 
   async function open(api) {
-    st.api = api; st.list = null; st.pending = { seen: [], todo: [] }; st.history = [];
+    const same = st.api?.pid === api.pid; // stesso profilo: tiene quello che non si era riuscito a salvare
+    st.api = api; st.list = null; st.history = [];
+    if (!same) st.pending = { seen: [], todo: [] };
     const d = dlg();
     d.innerHTML = `${head('⚡ Raffica di film')}<p class="empty">Carico le liste…</p>`;
     if (!d.open) d.showModal();
@@ -183,7 +185,12 @@
       const key = h.what === 'seen' ? 'seen' : 'todo';
       const k = st.pending[key].findIndex((x) => x.id === h.item.id);
       if (k >= 0) st.pending[key].splice(k, 1);
-      else { if (st.saving) await st.saving; await st.api.remove(h.what === 'seen' ? 'movies' : 'movies-watchlist', h.item.id); }
+      else {
+        if (st.saving) await st.saving;
+        const j = st.pending[key].findIndex((x) => x.id === h.item.id); // non salvato: è tornato in sospeso
+        if (j >= 0) st.pending[key].splice(j, 1);
+        else await st.api.remove(h.what === 'seen' ? 'movies' : 'movies-watchlist', h.item.id);
+      }
     }
     st.i = h.i;
     drawCard();
@@ -193,8 +200,13 @@
     const batch = st.pending; if (!batch.seen.length && !batch.todo.length) return st.saving;
     st.pending = { seen: [], todo: [] };
     const prev = st.saving || Promise.resolve();
-    st.saving = prev.then(() => st.api.save(batch)).catch(() => {}).finally(() => { st.saving = null; });
-    return st.saving;
+    // quello che non si riesce a salvare torna in sospeso e si riprova col prossimo salvataggio
+    const job = prev.then(() => st.api.save(batch)).catch(() => batch).then((left) => {
+      if (left) st.pending = { seen: [...left.seen, ...st.pending.seen], todo: [...left.todo, ...st.pending.todo] };
+      if (st.saving === job) st.saving = null;
+    });
+    st.saving = job;
+    return job;
   }
 
   // ---------- gesti ----------
@@ -213,7 +225,8 @@
       const what = dx > 90 ? 'seen' : dx < -90 ? 'no' : dy < -100 ? 'todo' : null;
       if (!what) { card.style.transform = ''; card.dataset.hint = ''; return; }
       card.classList.add(`out-${what}`);
-      setTimeout(() => answer(what), 160);
+      const q = st.queue[st.i]?.q;
+      setTimeout(() => { if (st.queue[st.i]?.q === q) answer(what); }, 160); // se nel frattempo hai già risposto coi pulsanti, basta quella
     };
     card.addEventListener('pointerup', end);
     card.addEventListener('pointercancel', end);

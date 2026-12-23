@@ -35,7 +35,10 @@ jobs:
         if: env.TWITCH_CLIENT_ID != '' && env.TWITCH_CLIENT_SECRET != ''
         run: |
           git fetch -q --depth=1 origin igdb-data && git show FETCH_HEAD:covers.json > prev-covers.json 2>/dev/null || true
-          python3 tools/igdb_covers.py out/covers.json prev-covers.json || echo "::warning::Copertine da IGDB non aggiornate."
+          python3 tools/igdb_covers.py out/covers.json prev-covers.json || {
+            echo "::warning::Copertine da IGDB non aggiornate, resta il file di ieri."
+            if [ -s prev-covers.json ]; then mkdir -p out && cp prev-covers.json out/covers.json; fi
+          }
 
       - name: Salva nel branch igdb-data
         if: env.TWITCH_CLIENT_ID != '' && env.TWITCH_CLIENT_SECRET != ''

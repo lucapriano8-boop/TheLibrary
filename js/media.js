@@ -60,7 +60,7 @@ const Media = (() => {
   const pubSelect = (value, label) => `<label>${label}<select name="pub">${Object.entries(PUB).map(([k, l]) => `<option value="${k}" ${k === (value || '') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
 
   // ---------- dati ----------
-  const cache = { pid: null, data: {}, loaded: new Set(), loading: {} };
+  const cache = { pid: null, data: {}, loaded: new Set(), loading: {}, sync: {}, failed: new Set() };
   const cur = { section: null, tab: 'home', filter: {}, search: {}, open: new Set() };
   let work = null; // modifiche in corso dentro la finestra (volumi, episodi)
 
@@ -69,7 +69,7 @@ const Media = (() => {
   const profileId = () => A().profile()?.id || null;
 
   function checkProfile() {
-    if (cache.pid !== profileId()) { cache.pid = profileId(); cache.data = {}; cache.loaded = new Set(); cache.loading = {}; }
+    if (cache.pid !== profileId()) { cache.pid = profileId(); cache.data = {}; cache.loaded = new Set(); cache.loading = {}; cache.sync = {}; cache.failed = new Set(); }
   }
   function ensure(section) {
     checkProfile();
@@ -77,11 +77,14 @@ const Media = (() => {
     return Promise.all(SECTIONS[section].files.map((kind) => {
       if (cache.loaded.has(kind)) return null;
       if (!cache.loading[kind]) {
-        cache.loading[kind] = A().load(kind).then((r) => {
+        const { loading } = cache; // dopo un cambio profilo è un altro oggetto
+        cache.failed.delete(kind);
+        loading[kind] = A().load(kind).then((r) => {
           if (cache.pid !== pid) return;
+          if (r.source === 'empty') { cache.failed.add(kind); throw new Error(r.warning || 'Dati non disponibili'); } // illeggibile non vuol dire vuoto
           cache.data[kind] = Array.isArray(r.data) ? r.data : [];
           cache.loaded.add(kind);
-        }).finally(() => { delete cache.loading[kind]; });
+        }).finally(() => { delete loading[kind]; });
       }
       return cache.loading[kind];
     }));
@@ -93,21 +96,40 @@ const Media = (() => {
     A().toast('Per salvare serve il token GitHub (⚙ Impostazioni).', 'error');
     return false;
   }
-  // salva subito sullo schermo, poi su GitHub; se non riesce torna com'era
+  // salva subito sullo schermo, poi su GitHub; se non riesce torna com'era.
+  // Con più salvataggi in corso lo schermo si riallinea a GitHub solo dopo l'ultimo (base = ultima versione salvata)
   async function commit(kind, mutate, message) {
-    const before = list(kind);
-    cache.data[kind] = mutate(JSON.parse(JSON.stringify(before)));
+    const { pid } = cache;
+    const sync = cache.sync[kind] || (cache.sync[kind] = { n: 0, base: null });
+    if (!sync.n) sync.base = list(kind);
+    sync.n++;
+    cache.data[kind] = mutate(JSON.parse(JSON.stringify(list(kind))));
     render();
-    try {
-      cache.data[kind] = await A().save(kind, mutate, message);
-      render();
-      return true;
-    } catch (err) {
-      cache.data[kind] = before;
-      render();
-      A().toast(err.message, 'error');
-      return false;
-    }
+    let ok = true;
+    try { sync.base = await A().save(kind, mutate, message); } catch (err) { ok = false; A().toast(err.message, 'error'); }
+    sync.n--;
+    if (!sync.n && cache.pid === pid) { cache.data[kind] = sync.base; render(); }
+    return ok;
+  }
+  // riaprendo il sito: rilegge i file già caricati (magari cambiati da un altro dispositivo)
+  async function refresh() {
+    const { pid } = cache; if (!pid || pid !== profileId()) return;
+    let changed = false;
+    await Promise.all([...cache.loaded].map(async (kind) => {
+      const before = cache.data[kind];
+      const r = await A().load(kind);
+      // nel frattempo hai cambiato qualcosa (o profilo): non tocca niente
+      if (cache.pid !== pid || r.source !== 'github' || cache.sync[kind]?.n || cache.data[kind] !== before || work || dlg().open) return;
+      if (JSON.stringify(r.data) !== JSON.stringify(before)) { cache.data[kind] = r.data; changed = true; }
+    }));
+    if (changed) render();
+  }
+  // sposta un titolo da una lista all'altra una volta sola, anche se il pulsante viene toccato due volte
+  const moving = new Set();
+  async function once(id, fn) {
+    if (moving.has(id)) return;
+    moving.add(id);
+    try { await fn(); } finally { moving.delete(id); }
   }
   const update = (kind, id, patch, message) => commit(kind, (l) => l.map((x) => (x.id === id ? { ...x, ...patch, updatedAt: now() } : x)), message);
   const remove = (kind, id, message) => commit(kind, (l) => l.filter((x) => x.id !== id), message);
@@ -151,9 +173,9 @@ const Media = (() => {
   }
   function parseVols(txt, max) {
     const set = new Set();
-    (txt || '').split(/[,;\s]+/).forEach((part) => {
+    (txt || '').replace(/\s*[-–]\s*/g, '-').split(/[,;\s]+/).forEach((part) => { // "1 - 10" vale come "1-10"
       const m = part.match(/^(\d+)(?:[-–](\d+))?$/);
-      if (m) range(+m[1], +(m[2] || m[1])).forEach((n) => { if (n >= 1 && n <= max) set.add(n); });
+      if (m) range(Math.max(1, +m[1]), Math.min(max, +(m[2] || m[1]))).forEach((n) => set.add(n));
     });
     return [...set].sort((a, b) => a - b);
   }
@@ -190,8 +212,10 @@ const Media = (() => {
       movies: () => list('movies'), watchlist: () => list('movies-watchlist'),
       canWrite,
       save: async ({ seen, todo }) => {
-        if (seen.length) await commit('movies', (l) => merge(l, seen), `Raffica: ${seen.length} ${seen.length === 1 ? 'film visto' : 'film visti'}`);
-        if (todo.length) await commit('movies-watchlist', (l) => merge(l, todo), `Raffica: ${todo.length} da vedere`);
+        const left = { seen: [], todo: [] };
+        if (seen.length && !(await commit('movies', (l) => merge(l, seen), `Raffica: ${seen.length} ${seen.length === 1 ? 'film visto' : 'film visti'}`))) left.seen = seen;
+        if (todo.length && !(await commit('movies-watchlist', (l) => merge(l, todo), `Raffica: ${todo.length} da vedere`))) left.todo = todo;
+        return left;
       },
       remove: (kind, id) => remove(kind, id, 'Raffica: annullato'),
       done: () => render(),
@@ -402,10 +426,12 @@ const Media = (() => {
 
   const yearOf = (iso) => (iso ? Number(String(iso).slice(0, 4)) : null);
   const thisYear = () => new Date().getFullYear();
+  // anno in cui hai visto un film: quelli della raffica non hanno un anno (li hai visti in passato), anche dopo avergli dato il voto
+  const movieYear = (m) => m.watchedYear ?? (m.via === 'raffica' ? null : yearOf(m.addedAt));
   function goalDone(section, Y = thisYear()) {
     if (section === 'manga') return list('manga').reduce((a, m) => a + Object.entries(m.readYears || {}).filter(([v, y]) => y === Y && m.vols?.[v] === 'read').length, 0);
     if (section === 'books') return list('books').filter((b) => b.read && b.readYear === Y).length;
-    if (section === 'movies') return list('movies').filter((m) => m.score != null && (m.watchedYear ?? yearOf(m.addedAt)) === Y).length;
+    if (section === 'movies') return list('movies').filter((m) => m.score != null && movieYear(m) === Y).length;
     if (section === 'series') return list('series').filter((x) => x.status === 'Completata' && (x.finishedYear ?? yearOf(x.updatedAt || x.addedAt)) === Y).length;
     return 0;
   }
@@ -428,7 +454,7 @@ const Media = (() => {
     }
     if (section === 'movies') {
       ctx.candidates = list('movies-watchlist').map((w) => C(w, [w.year, w.director].filter(Boolean).join(' · ') || 'Da vedere'));
-      ctx.isDone = (t, year) => list('movies').some((m) => same(m.title, t) && m.score != null && fromYear(m.watchedYear ?? yearOf(m.addedAt), year));
+      ctx.isDone = (t, year) => list('movies').some((m) => same(m.title, t) && m.score != null && fromYear(movieYear(m), year));
     }
     if (section === 'series') {
       ctx.candidates = [...list('series').filter((x) => x.status === 'In corso').map((x) => C(x, `In corso · ${epLabel(x.at)}`)), ...list('series-watchlist').map((w) => C(w, 'Da vedere'))];
@@ -498,8 +524,15 @@ const Media = (() => {
     if (cur.section !== section) { cur.section = section; }
     cur.tab = SECTIONS[section].tabs.some(([k]) => k === tab) ? tab : 'home';
     renderNav();
+    loadSection();
+  }
+  function loadSection() {
+    const { section } = cur;
+    const redraw = () => { if (cur.section === section) render(); };
+    checkProfile();
+    const wait = isLoaded(section) ? null : ensure(section);
     render();
-    if (!isLoaded(section)) ensure(section).then(() => { if (cur.section === section) render(); }).catch((err) => A().toast(err.message, 'error'));
+    if (wait) wait.then(redraw).catch((err) => { redraw(); A().toast(err.message, 'error'); });
   }
   function setSection(section) { cur.section = section; renderNav(); }
 
@@ -507,7 +540,11 @@ const Media = (() => {
     const view = $('#view-media');
     if (!view || view.hidden || !cur.section) return;
     checkProfile();
-    if (!isLoaded(cur.section)) { view.innerHTML = `${head(SECTIONS[cur.section].label, '')}<p class="empty">Caricamento…</p>`; return; }
+    if (!isLoaded(cur.section)) {
+      const failed = SECTIONS[cur.section].files.some((k) => cache.failed.has(k));
+      view.innerHTML = `${head(SECTIONS[cur.section].label, '')}${failed ? '<div class="card empty-state"><p>Non riesco a leggere i dati di questa sezione.</p><button type="button" class="btn" data-m="reload">Riprova</button></div>' : '<p class="empty">Caricamento…</p>'}`;
+      return;
+    }
     const focus = document.activeElement?.dataset?.mSearch;
     view.innerHTML = { manga: renderManga, books: renderBooks, movies: renderMovies, series: renderSeries }[cur.section]();
     if (focus) { const inp = $(`[data-m-search="${focus}"]`, view); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
@@ -521,7 +558,7 @@ const Media = (() => {
       const tags = [tag('Volume unico'), st === 'read' ? tag('✓ Letto', 'ok') : st === 'own' ? tag('Da leggere', 'blue') : tag('Da comprare', 'warn'), ...tagChips(m)];
       return row({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: m.author, tags, side: star('manga', m.id, m.favorite), act: 'volumes' });
     }
-    const tags = [pubTag(m.pub), tag(`${s.own}/${m.total} vol.`), s.missing ? tag(`${s.missing} mancanti`, 'warn') : tag('Hai tutti i volumi', 'ok')].filter(Boolean);
+    const tags = [pubTag(m.pub), tag(`${s.own}/${m.total} vol.`), s.missing ? tag(`${s.missing} ${s.missing === 1 ? 'mancante' : 'mancanti'}`, 'warn') : tag('Hai tutti i volumi', 'ok')].filter(Boolean);
     if (s.toRead) tags.push(tag(`${s.toRead} da leggere`, 'blue')); else if (s.own) tags.push(tag('✓ Letto tutto', 'ok'));
     if (nVariants(m)) tags.push(tag(`✦ ${nVariants(m)} variant`, 'mtag'));
     tags.push(...tagChips(m));
@@ -538,7 +575,7 @@ const Media = (() => {
       const tot = g.items.map(mStats).reduce((a, s, i) => ({ vols: a.vols + g.items[i].total, own: a.own + s.own, read: a.read + s.read, toRead: a.toRead + s.toRead, missing: a.missing + s.missing }), { vols: 0, own: 0, read: 0, toRead: 0, missing: 0 });
       const open = searching || cur.open.has(`manga:${k}`);
       const covers = g.items.slice(0, 3).map((m) => cover(m.cover, m.title, 'xs')).join('');
-      const tags = [tag(`${tot.read} letti`, 'ok'), tot.toRead ? tag(`${tot.toRead} da leggere`, 'blue') : '', tot.missing ? tag(`${tot.missing} da comprare`, 'warn') : ''].filter(Boolean).join('');
+      const tags = [tag(`${tot.read} ${tot.read === 1 ? 'letto' : 'letti'}`, 'ok'), tot.toRead ? tag(`${tot.toRead} da leggere`, 'blue') : '', tot.missing ? tag(`${tot.missing} da comprare`, 'warn') : ''].filter(Boolean).join('');
       return `<li class="m-group${open ? ' open' : ''}">
         <button type="button" class="m-group-head" data-m="mgroup" data-v="${esc(k)}" aria-expanded="${open}">
           <span class="m-group-covers" aria-hidden="true">${covers}</span>
@@ -566,11 +603,11 @@ const Media = (() => {
       const sub = [count ? `${count} in libreria` : 'Nessun fumetto in libreria', nBuyOnly ? `${nBuyOnly} da comprare` : ''].filter(Boolean).join(' · ');
       return `${head('Fumetti', sub, 'Aggiungi')}
         <div class="stats">${stat('Volumi', fmtInt.format(tot.own), 'posseduti')}${stat('Letti', fmtInt.format(tot.read), `${tot.own ? Math.round((tot.read / tot.own) * 100) : 0}% dei posseduti`)}${stat('Mancanti', fmtInt.format(tot.missing), 'da comprare')}</div>
-        ${pickManga().length ? pickCard('Cosa leggo stasera?', `Ne scelgo una tra le ${pickManga().length} col prossimo volume in casa`) : ''}
+        ${pickManga().length ? pickCard('Cosa leggo stasera?', pickManga().length === 1 ? 'Ce n\'è uno pronto in casa' : `Ne scelgo uno tra i ${pickManga().length} col prossimo volume in casa`) : ''}
         ${A().goalCard('manga', goalCtx('manga'))}
         <div class="grid-2">
           <div class="card">${cardHead('Prossimo da leggere', 'libreria', pickManga().length > 1)}<ol class="mini-list">${reading.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: isSingle(m) ? m.title : `${m.title} · Vol. ${nextToRead(m)}`, sub: isSingle(m) ? 'Volume unico da leggere' : `${s.toRead} ${s.toRead === 1 ? 'volume' : 'volumi'} da leggere`, act: 'volumes' })).join('') || '<li class="empty">Hai letto tutti i volumi che possiedi.</li>'}</ol></div>
-          <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: isSingle(m) ? 'Volume unico' : `Vol. ${volRanges(missingVols(m))}`, right: isSingle(m) ? 'da comprare' : `${s.missing} mancanti`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
+          <div class="card">${cardHead('Più vicine al completamento', 'comprare')}<ol class="mini-list">${close.slice(0, 5).map(({ m, s }) => mini({ kind: 'manga', id: m.id, cov: m.cover, title: m.title, sub: isSingle(m) ? 'Volume unico' : `Vol. ${volRanges(missingVols(m))}`, right: isSingle(m) ? 'da comprare' : `${s.missing} ${s.missing === 1 ? 'mancante' : 'mancanti'}`, act: 'buy' })).join('') || '<li class="empty">Nessun volume mancante.</li>'}</ol></div>
         </div>
         <div class="card">${cardHead('★ Preferiti')}${favShelf('manga', all.filter((m) => m.favorite).sort(byTitle), 'volumes')}</div>`;
     }
@@ -727,7 +764,7 @@ const Media = (() => {
       const eps = all.reduce((a, s) => a + seenEps(s), 0);
       return `${head('Serie TV', `${ranked.length} serie viste · ${watching.length} in corso`, 'Aggiungi serie')}
         <div class="stats">${stat('Serie viste', ranked.length, 'in classifica')}${stat('Episodi', fmtInt.format(eps), 'visti')}${stat('Voto medio', avg(ranked), 'su 100')}</div>
-        ${pickSeries().length ? pickCard('Cosa guardo stasera?', `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
+        ${pickSeries().length ? pickCard('Cosa guardo stasera?', pickSeries().length === 1 ? 'Ce n\'è una pronta tra quelle in corso' : `Ne scelgo una tra le ${pickSeries().length} in corso`) : ''}
         ${tvCard()}
         ${A().goalCard('series', goalCtx('series'))}
         <div class="card">${cardHead('Stai guardando', 'incorso', pickSeries().length > 1)}${watching.length > 1 ? seriesSortChips() : ''}<ol class="mini-list">${watching.map((s) => watchingRow(s, true)).join('') || '<li class="empty">Nessuna serie in corso.</li>'}</ol></div>
@@ -777,7 +814,7 @@ const Media = (() => {
       const m = find('manga', w.id); if (!m) return;
       const s0 = mStats(m); const s1 = mStats({ ...m, vols: w.vols });
       const bought = s1.own - s0.own;
-      const msg = bought > 0 && s1.read === s0.read ? `Comprati ${bought} volumi: ${m.title}` : `Volumi aggiornati: ${m.title}`;
+      const msg = bought > 0 && s1.read === s0.read ? `${bought === 1 ? 'Comprato 1 volume' : `Comprati ${bought} volumi`}: ${m.title}` : `Volumi aggiornati: ${m.title}`;
       // anno in cui ogni volume è stato segnato come letto (per gli obiettivi dell'anno)
       const readYears = { ...(m.readYears || {}) };
       Object.keys(readYears).forEach((v) => { if (w.vols[v] !== 'read') delete readYears[v]; });
@@ -810,7 +847,7 @@ const Media = (() => {
     }
     openDialog(esc(m.title), `
       <div class="m-dlg-top">${cover(m.cover, m.title, 'md')}<div class="m-main"><span class="m-sub">${esc(m.author || '')}${m.author ? ' · ' : ''}${m.total} volumi nella saga</span>
-        <div class="m-tags">${tag(`${s.own} posseduti`)}${tag(`${s.read} letti`, 'blue')}${tag(`${s.missing} mancanti`, 'warn')}${nVariants({ ...m, variants: work.variants }) ? tag(`✦ ${nVariants({ ...m, variants: work.variants })} variant`, 'mtag') : ''}</div></div>${star('manga', m.id, m.favorite)}</div>
+        <div class="m-tags">${tag(`${s.own} ${s.own === 1 ? 'posseduto' : 'posseduti'}`)}${tag(`${s.read} ${s.read === 1 ? 'letto' : 'letti'}`, 'blue')}${tag(`${s.missing} ${s.missing === 1 ? 'mancante' : 'mancanti'}`, 'warn')}${nVariants({ ...m, variants: work.variants }) ? tag(`✦ ${nVariants({ ...m, variants: work.variants })} variant`, 'mtag') : ''}</div></div>${star('manga', m.id, m.favorite)}</div>
       <div class="segmented m-vmode" role="group" aria-label="Cosa segni toccando un volume">
         <button type="button" data-m="vmode" data-v="" aria-selected="${!work.vmode}">Posseduti e letti</button>
         <button type="button" data-m="vmode" data-v="1" aria-selected="${!!work.vmode}">✦ Variant</button></div>
@@ -843,7 +880,7 @@ const Media = (() => {
     const miss = missingVols(m);
     const scroll = dlg().scrollTop;
     openDialog(`${esc(m.title)}: da comprare`, miss.length ? `
-      <p class="muted small">${isSingle(m) ? 'Volume unico: segnalo quando l\'hai comprato' : `${miss.length} volumi mancanti su ${m.total}. Segna quelli che hai comprato`}: si salvano quando chiudi.</p>
+      <p class="muted small">${isSingle(m) ? 'Volume unico: segnalo quando l\'hai comprato' : `${miss.length === 1 ? '1 volume mancante' : `${miss.length} volumi mancanti`} su ${m.total}. Segna quelli che hai comprato`}: si salvano quando chiudi.</p>
       <ul class="m-buy-list">${miss.map((v) => { const got = !!work.vols[v]; return `<li class="${got ? 'got' : ''}"><span class="m-vn">${isSingle(m) ? 'Volume' : `Vol. ${v}`}</span><span class="m-sub">${got ? 'Comprato' : esc(m.title)}</span>
         <button type="button" class="btn small ${got ? 'ghost' : 'primary'}" data-m="buy-vol" data-v="${v}">${got ? 'Annulla' : '✔ Comprato'}</button></li>`; }).join('')}</ul>
       ${isSingle(m) ? `<div class="form-actions left"><button type="button" class="btn small ghost" data-m="edit" data-kind="manga" data-mid="${esc(m.id)}">Modifica</button></div>` : `<div class="form-actions left"><button type="button" class="btn small" data-m="buy-all">✔ Comprati tutti</button><button type="button" class="btn small ghost" data-m="volumes" data-kind="manga" data-mid="${esc(m.id)}">Apri la saga</button></div>`}`
@@ -951,7 +988,7 @@ const Media = (() => {
     if (kind === 'books') fields += input('author', 'Autore', item.author) + select('format', 'Formato', BOOK_FORMATS, item.format || 'Cartaceo')
       + input('saga', 'Saga <span class="muted">(se ne fa parte)</span>', item.saga, { ph: 'Es. Le cronache del ghiaccio e del fuoco' }) + pubSelect(item.pub, 'Pubblicazione della saga')
       + `<label class="m-check"><input type="checkbox" name="read" ${item.read ? 'checked' : ''}> L'ho già letto</label>`
-      + input('readYear', 'Anno di lettura', item.readYear || '', { type: 'number', min: 1900, max: 2100, ph: String(new Date().getFullYear()) })
+      + input('readYear', 'Anno di lettura', (item.read && item.readYear) || '', { type: 'number', min: 1900, max: 2100, ph: String(new Date().getFullYear()) })
       + textarea('notes', 'Note', item.notes);
     if (kind === 'books-wishlist') fields += input('author', 'Autore', item.author, { span: true }) + textarea('notes', 'Note', item.notes);
     if (kind === 'movies') fields += input('year', 'Anno', item.year || '', { type: 'number', min: 1880, max: 2100 }) + input('director', 'Regista', item.director)
@@ -1019,7 +1056,7 @@ const Media = (() => {
     if (kind === 'manga' && f.single.value) {
       const prev = id ? find('manga', id) : null;
       const st = val('sstate');
-      data = { ...base, author: val('author'), single: true, pub: '', total: 1, notes: val('notes'), tags: parseTags(val('tags')), vols: st ? { 1: st } : {} };
+      data = { ...base, author: val('author'), single: true, pub: '', total: 1, notes: val('notes'), tags: parseTags(val('tags')), vols: st ? { 1: st } : {}, variants: {} };
       // anno di lettura (per gli obiettivi): resta quello vecchio se era già letto
       const wasRead = prev?.vols?.[1] === 'read';
       data.readYears = st === 'read' ? (wasRead && prev.readYears?.[1] ? { 1: prev.readYears[1] } : { 1: thisYear() }) : {};
@@ -1044,7 +1081,7 @@ const Media = (() => {
       if (score == null && !noScore) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
       const prev = id ? find('movies', id) : null;
       // dalla raffica (visto in passato, anno sconosciuto): il voto dato adesso non lo fa contare nell'anno
-      const watchedYear = prev ? (prev.via === 'raffica' ? (prev.watchedYear ?? null) : (prev.watchedYear ?? yearOf(prev.addedAt))) : thisYear();
+      const watchedYear = prev ? movieYear(prev) : thisYear();
       data = { ...base, year: numv('year'), director: val('director'), score, review: val('review'), watchedYear };
     }
     if (kind === 'movies-watchlist') data = { ...base, year: numv('year'), director: val('director'), notes: val('notes') };
@@ -1097,6 +1134,7 @@ const Media = (() => {
 
   // --- voto quando un film/una serie esce da "da vedere", o quando una serie finisce
   function openRate(ctx) {
+    if (moving.has(ctx.id)) return;
     flushWork();
     const kind = ctx.type === 'movie' ? 'movies-watchlist' : ctx.type === 'series' ? 'series-watchlist' : 'series';
     const item = find(kind, ctx.id); if (!item) return;
@@ -1117,13 +1155,17 @@ const Media = (() => {
     if (score == null) { f.score.focus(); A().toast('Dai un voto da 0 a 100.', 'error'); return; }
     if (!canWrite()) return;
     work = null; dlg().close();
+    const status = f.status?.value;
+    await once(ctx.id, () => saveRate(ctx, score, status));
+  }
+  async function saveRate(ctx, score, status) {
     if (ctx.type === 'movie') {
       const w = find('movies-watchlist', ctx.id);
       const ok = await add('movies', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, director: w.director || '', score, review: '', watchedYear: thisYear(), addedAt: now() }, `Visto (voto ${score}): ${w.title}`);
       if (ok) { await remove('movies-watchlist', w.id, `Tolto dai film da vedere: ${w.title}`); A().toast(`“${w.title}” in classifica con ${score}`); location.hash = hashOf('movies', 'classifica'); }
     }
     if (ctx.type === 'series') {
-      const w = find('series-watchlist', ctx.id); const status = f.status.value; const seasons = w.seasons?.length ? w.seasons : [1];
+      const w = find('series-watchlist', ctx.id); const seasons = w.seasons?.length ? w.seasons : [1];
       const ok = await add('series', { id: A().uid(), title: w.title, cover: w.cover || '', year: w.year || null, seasons, tvmazeId: w.tvmazeId || null, status, score, review: '',
         at: status === 'Completata' ? { s: seasons.length, e: seasons[seasons.length - 1] } : null, finishedYear: status === 'Completata' ? thisYear() : null, addedAt: now() }, `Vista (voto ${score}): ${w.title}`);
       if (ok) { await remove('series-watchlist', w.id, `Tolta dalle serie da vedere: ${w.title}`); A().toast(`“${w.title}” in classifica con ${score}`); location.hash = hashOf('series', 'classifica'); }
@@ -1245,11 +1287,12 @@ const Media = (() => {
     if (m === 'progress') openProgress(id);
     if (m === 'filter') { cur.filter[el.dataset.key] = el.dataset.val; if (el.dataset.key === 'series-sort') { try { localStorage.setItem(SORT_KEY, el.dataset.val); } catch { /* ignore */ } } render(); }
     if (m === 'toggle-read') { const b = find('books', id); if (b && canWrite()) update('books', id, { read: !b.read, readYear: b.readYear || (b.read ? null : new Date().getFullYear()) }, `${b.read ? 'Da leggere' : 'Letto'}: ${b.title}`); }
-    if (m === 'bought-book') boughtBook(id);
+    if (m === 'reload') loadSection();
+    if (m === 'bought-book') once(id, () => boughtBook(id));
     if (m === 'seen-movie') openRate({ type: 'movie', id });
     if (m === 'raffica') openRaffica();
     if (m === 'seen-series') openRate({ type: 'series', id });
-    if (m === 'start-series') startSeries(id);
+    if (m === 'start-series') once(id, () => startSeries(id));
     if (m === 'plus-ep') plusEp(id);
     if (m === 'pick-random') openPick(); // dado: "pick" è la scelta di un risultato della ricerca dati
     // dentro la finestra
@@ -1312,6 +1355,12 @@ const Media = (() => {
       const t = e.target;
       if (t.name === 'status') statusExtra(find('series', work?.id) || {});
       if (t.name === 'at_s') refreshEpSelect();
+      // libri: togliendo "già letto" si svuota l'anno, scrivendo l'anno si spunta "già letto"
+      if (work?.type === 'form' && work.kind === 'books') {
+        const f = $('#m-form').elements;
+        if (t.name === 'read' && !t.checked) f.readYear.value = '';
+        if (t.name === 'readYear' && t.value) f.read.checked = true;
+      }
       if (t.dataset.tvI != null && work?.type === 'tvlink') work.choice[t.dataset.tvI] = t.checked;
       if (t.name === 'score') { const n = parseInt(t.value, 10); t.value = Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : ''; }
     });
@@ -1322,5 +1371,6 @@ const Media = (() => {
     });
   }
 
-  return { SECTIONS, FROM_HASH, show, render, renderNav, setSection, openAdd, bind, hashOf, reset: () => { cache.pid = null; checkProfile(); } };
+  return { SECTIONS, FROM_HASH, show, render, renderNav, setSection, openAdd, bind, hashOf, movieYear, refresh,
+    reset: () => { cache.pid = null; checkProfile(); Object.assign(cur, { filter: {}, search: {}, open: new Set() }); } };
 })();

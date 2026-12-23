@@ -56,7 +56,7 @@ const Recap = (() => {
       d.books = { n: read.length, list: read.slice().sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0)).slice(0, 3).map((b) => [b.title, b.author || '']) };
     }
     if (has('movies')) {
-      const seen = movies.filter((m) => m.score != null && (m.watchedYear ?? yearOf(m.addedAt)) === Y).sort((a, b) => b.score - a.score);
+      const seen = movies.filter((m) => m.score != null && Media.movieYear(m) === Y).sort((a, b) => b.score - a.score);
       d.movies = { n: seen.length, top: seen.slice(0, 3).map((m) => [m.title, m.score]) };
     }
     if (has('series')) {
