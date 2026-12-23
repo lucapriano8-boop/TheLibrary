@@ -333,7 +333,11 @@
     "console": "PC",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 23,
+      "extra": null,
+      "complete": null
+    },
     "addedAt": "2026-12-15T15:56:53.186Z"
   },
   {
