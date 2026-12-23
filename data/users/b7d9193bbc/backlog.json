@@ -285,7 +285,11 @@
     "console": "",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 7,
+      "extra": null,
+      "complete": null
+    },
     "started": true,
     "startedAt": "2026-11-15",
     "hours": 4,
