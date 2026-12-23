@@ -33,6 +33,8 @@ Non serve per i commit dei soli dati.
   (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
   browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone con Aggiorna/Ignora gli episodi per stagione di TVmaze
   (stagione in corso: resta il tuo numero se è tra usciti e annunciati); se TVmaze divide le stagioni in modo diverso (es. anime in una sola stagione) non propone niente
+- `js/arcs.js` saghe degli anime: tabella per id TVmaze (`primo episodio:nome`, episodi contati dall'inizio della serie, nome vuoto = nessuna saga);
+  accanto al contatore delle serie in corso compare la saga del prossimo episodio. Per aggiungere una serie o una saga nuova basta una riga lì
 - `js/pick.js` "Cosa guardo / gioco / leggo stasera?": finestra dal basso che consiglia a caso (solo consiglio, non salva niente).
   Serie in corso con il prossimo episodio già uscito; giochi in corso più, a scelta, Da giocare (accesa da sola se in corso ce n'è meno di 2);
   manga con il volume dopo l'ultimo letto già in casa. Scheda col dado in cima alla Home della sezione (giochi: "Da giocare") e 🎲 nell'intestazione delle liste in corso
@@ -51,6 +53,9 @@ Non serve per i commit dei soli dati.
   in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
   stesse regole dei numeri dell'anno
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente
+- Aspetto (menu dell'avatar): `js/theme.js` (caricato nell'`<head>`) mette la classe `dark` su `<html>`: automatico = scuro dalle 20:00 alle 7:00
+  con l'ora del dispositivo, oppure sempre chiaro / sempre scuro; scelta nel browser `tgl-theme`. Colori scuri ("Grafite") in `css/dark.css`:
+  ogni colore scritto a mano aggiunto in `style.css` va controllato anche lì (`--ink` resta scuro: è il testo sui riquadri colorati)
 - `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)
 - `assets/avatars/` avatar generati da `tools/make_avatars.py`
@@ -59,4 +64,5 @@ Non serve per i commit dei soli dati.
   chiave solo nei segreti `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET`, fonte IGDB.com sempre visibile, link a IGDB per ogni gioco
 - Stessa azione: `tools/igdb_covers.py` scrive `covers.json` (titolo → id immagine IGDB) per i giochi senza copertina; il sito le usa come
   ripiego in `coverHTML` (solo giochi). Le uscite in `upcoming.json` possono avere `igdbId` e `igdbSkip` (data IGDB ignorata a mano):
-  il sito confronta le date con IGDB e avvisa se cambiano; in Home il riquadro "Esce questa settimana"
+  il sito confronta le date con IGDB e avvisa se cambiano (`relClean` in `app.js` toglie il giorno finto che IGDB mette quando si sa solo
+  mese, trimestre o anno: l'uscita si salva con `releaseDate` vuota e `releaseYear`); in Home il riquadro "Esce questa settimana"

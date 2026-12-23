@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scarica da IGDB le uscite dei prossimi 12 mesi e le salva in un file JSON.
+"""Scarica da IGDB le uscite fino alla fine dell'anno dopo il prossimo e le salva in un file JSON.
 
 Lo usa l'azione .github/workflows/igdb-releases.yml ogni notte: il file finisce nel branch
 `igdb-data` (sempre con un solo commit, sovrascritto) e la pagina "Uscite" del sito lo legge.
@@ -85,15 +85,19 @@ def simplify(g):
     plats = sorted({PLATFORMS[p] for p in g.get('platforms', []) if p in PLATFORMS}, key=ORDER.index)
     dates = {}
     year = None
+    today = iso(time.time())
     for rd in g.get('release_dates', []) or []:
         name = PLATFORMS.get(rd.get('platform'))
         if not name:
             continue
         d = iso(rd.get('date'))
         year = year or rd.get('y')
-        # per ogni piattaforma la data più vicina
-        if name not in dates or (d and (not dates[name]['d'] or d < dates[name]['d'])):
-            dates[name] = {'p': name, 'd': d, 'h': rd.get('human') or ''}
+        # per ogni piattaforma la data più vicina, prima quelle ancora da venire (le passate sono prove o accessi anticipati)
+        rank = (0 if d and d >= today else 1 if d else 2, d or '')
+        if name not in dates or rank < dates[name]['rank']:
+            dates[name] = {'p': name, 'd': d, 'h': rd.get('human') or '', 'rank': rank}
+    for x in dates.values():
+        del x['rank']
     devs = [ic['company']['name'] for ic in g.get('involved_companies', []) or [] if ic.get('developer') and ic.get('company')]
     first = iso(g.get('first_release_date'))
     summary = (g.get('summary') or '').strip()
@@ -115,9 +119,11 @@ def main():
         sys.exit('Mancano TWITCH_CLIENT_ID e TWITCH_CLIENT_SECRET (segreti della repository).')
     igdb = Igdb(cid, token(cid, secret))
     now = int(time.time()) // DAY * DAY
-    dated = fetch(igdb, f'first_release_date >= {now} & first_release_date < {now + 366 * DAY} & hypes >= 2',
-                  'first_release_date asc', 500, 2)
-    undated = fetch(igdb, 'first_release_date = null & hypes >= 25', 'hypes desc', 60, 1)
+    # fino a fine anno, non a 12 mesi esatti: per "2027" IGDB mette il 31 dicembre 2027
+    end = int(datetime(datetime.now(timezone.utc).year + 3, 1, 1, tzinfo=timezone.utc).timestamp())
+    dated = fetch(igdb, f'first_release_date >= {now} & first_release_date < {end} & hypes >= 2',
+                  'first_release_date asc', 500, 4)
+    undated = fetch(igdb, 'first_release_date = null & hypes >= 10', 'hypes desc', 200, 1)
     seen, games = set(), []
     for g in dated + undated:
         if g['id'] in seen:

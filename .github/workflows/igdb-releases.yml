@@ -1,4 +1,4 @@
-# Ogni notte scarica da IGDB le uscite dei prossimi 12 mesi e le salva nel branch `igdb-data`
+# Ogni notte scarica da IGDB le uscite fino alla fine dell'anno dopo il prossimo e le salva nel branch `igdb-data`
 # (un solo commit, sovrascritto ogni volta: nessuna copia vecchia resta in giro).
 # La pagina "Uscite" del sito legge igdb-data/releases.json; covers.json ha le copertine IGDB
 # dei giochi che nel sito ne sono senza (tools/igdb_covers.py, i file in data/ non vengono modificati).
@@ -8,6 +8,9 @@ name: Uscite da IGDB
 on:
   schedule:
     - cron: '23 3 * * *'
+  push:
+    branches: [main]
+    paths: [tools/igdb_releases.py]
   workflow_dispatch:
 
 permissions:

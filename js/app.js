@@ -3613,6 +3613,37 @@
     const set = new Set([...state.games, ...state.collection].map((x) => platformOf(x.console)).filter(Boolean));
     return REL_PLATFORMS.filter((p) => set.has(p));
   }
+  // Date non precise: per "Jan 2027", "Q2 2027" o "2027" IGDB mette comunque un giorno (il primo del mese o l'ultimo del periodo).
+  // Qui quel giorno finto si toglie: restano y (anno), mo (mese, se si sa), w (testo) e ph (il giorno finto, per riconoscerlo nelle uscite già salvate).
+  const REL_QUARTERS = ['gen–mar', 'apr–giu', 'lug–set', 'ott–dic'];
+  function relFuzzy(iso, h) {
+    const y = Number(iso.slice(0, 4)); const mo = Number(iso.slice(5, 7));
+    if (/^Q[1-4] \d{4}$/.test(h)) return { d: null, y, mo: null, q: Number(h[1]), w: `${REL_QUARTERS[h[1] - 1]} ${y}`, ph: iso };
+    if (/^[A-Za-z]{3,} \d{4}$/.test(h)) return { d: null, y, mo, q: null, w: fmtMonth.format(relDate(iso)), ph: iso };
+    return { d: null, y, mo: null, q: null, w: String(y), ph: iso };
+  }
+  const relExact = (h) => /^[A-Za-z]{3,} \d{1,2}, \d{4}$/.test(h);
+  function relClean(g) {
+    const today = todayISO(); const thisYear = new Date().getFullYear();
+    const dates = g.dates.map((x) => ({ ...x, ...(x.d && !relExact(x.h) ? relFuzzy(x.d, x.h) : { y: x.d ? Number(x.d.slice(0, 4)) : null }) }));
+    let when = { d: g.d, y: g.d ? Number(g.d.slice(0, 4)) : null, mo: null, q: null, w: '', ph: null };
+    if (g.d) {
+      const raw = g.dates.filter((x) => x.d === g.d);
+      if (raw.length) { if (!raw.some((x) => relExact(x.h))) when = relFuzzy(g.d, raw[0].h); }
+      else if (/-12-31$/.test(g.d)) when = relFuzzy(g.d, '');
+      else if (/-(03-31|06-30|09-30)$/.test(g.d)) when = relFuzzy(g.d, `Q${Number(g.d.slice(5, 7)) / 3} ${g.d.slice(0, 4)}`);
+    } else {
+      // IGDB non ha la data generale: la prima delle console, se non è passata
+      const next = dates.filter((x) => (x.d ? x.d >= today : x.y >= thisYear)).sort((a, b) => (a.d || a.ph).localeCompare(b.d || b.ph))[0];
+      if (next) when = { d: next.d, y: next.y, mo: next.mo ?? null, q: next.q ?? null, w: next.w || '', ph: next.ph || null };
+      else if (g.y >= thisYear) when = { ...when, y: g.y, w: String(g.y) };
+    }
+    // date già passate di un gioco che deve ancora uscire (prove, accesso anticipato): vale la data generale
+    return { ...g, ...when, dates: dates.map((x) => (x.d && x.d < today && !(g.d && g.d < today) ? { p: x.p, h: '', ...when } : x)) };
+  }
+  // chiave per l'ordine: i giochi con solo il mese in fondo al mese, quelli con trimestre o anno in fondo all'anno
+  const relKey = (g) => g.d || (g.mo ? `${g.y}-${String(g.mo).padStart(2, '0')}-99` : g.y ? `${g.y}-99-${g.q || 9}` : '9999');
+
   const relInMine = (g) => state.upcoming.some((u) => u.igdbId === g.id || sameGameKey(u.title) === sameGameKey(g.t));
 
   async function loadReleases(force = false) {
@@ -3627,6 +3658,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!Array.isArray(data.games)) throw new Error('formato');
+      data.games = data.games.map(relClean);
       state.rel.data = data; state.rel.error = null; state.rel.at = Date.now();
     } catch (err) {
       state.rel.error = err.code === 'missing' ? 'missing' : 'network';
@@ -3666,8 +3698,8 @@
   function relWhen(g, u) {
     const plat = platformOf(u.console);
     const pd = plat && g.dates.find((x) => x.p === plat);
-    const d = (pd ? pd.d : g.d) || '';
-    return { date: d, year: d ? Number(d.slice(0, 4)) : (g.y || null) };
+    const x = pd || g;
+    return { date: x.d || '', year: x.y || null, ph: x.ph || null };
   }
   const upKey = (x) => x.releaseDate || `${x.releaseYear || 9999}-99-99`;
   // cambio di data rispetto a IGDB, o null. Con il solo anno su IGDB conta solo un rinvio all'anno dopo.
@@ -3678,12 +3710,13 @@
     const w = relWhen(g, u);
     let changed = false;
     if (w.date) changed = w.date !== u.releaseDate;
+    else if (w.ph && w.ph === u.releaseDate) changed = true; // salvata con il giorno finto di IGDB: si sa solo l'anno
     else if (w.year) changed = u.releaseDate ? Number(u.releaseDate.slice(0, 4)) < w.year : u.releaseYear !== w.year;
     if (!changed) return null;
     const sig = w.date || String(w.year);
     if (u.igdbSkip === sig) return null;
     const next = { releaseDate: w.date, releaseYear: w.year };
-    const kind = !u.releaseDate && (!u.releaseYear || (w.date && w.year === u.releaseYear)) ? 'Data annunciata' : upKey(next) > upKey(u) ? 'Rinviato' : 'Anticipato';
+    const kind = !w.date && u.releaseDate === w.ph ? 'Giorno da annunciare' : !u.releaseDate && (!u.releaseYear || (w.date && w.year === u.releaseYear)) ? 'Data annunciata' : upKey(next) > upKey(u) ? 'Rinviato' : 'Anticipato';
     return { u, g, ...w, sig, kind, next };
   }
 
@@ -3800,7 +3833,7 @@
     const days = d ? Math.round((d - new Date(new Date().toDateString())) / 86400000) : null;
     const added = relInMine(g);
     return `<div class="rel-row clickable-rel" data-rel="${g.id}" role="button" tabindex="0" aria-label="${esc(g.t)}">
-      <span class="rel-day">${d ? `<b>${d.getDate()}</b><small>${esc(fmtWeekday.format(d))}</small>` : '<b>?</b><small>data</small>'}</span>
+      <span class="rel-day">${d ? `<b>${d.getDate()}</b><small>${esc(fmtWeekday.format(d))}</small>` : g.y ? `<b class="yr">${g.mo ? esc(cap(fmtMonth.format(relDate(g.ph)).slice(0, 3))) : g.y}</b><small>${g.mo ? g.y : g.q ? REL_QUARTERS[g.q - 1] : 'anno'}</small>` : '<b>?</b><small>data</small>'}</span>
       ${g.cover ? `<img class="cover sm" src="${esc(relCover(g.cover, 'cover_small'))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${esc(initials(g.t))}">` : coverHTML('', g.t, 'sm')}
       <span class="rel-main"><span class="rel-t">${esc(g.t)}</span>
         <span class="rel-s">${esc([g.dev[0], g.genres[0], days != null ? (days === 0 ? 'oggi' : days === 1 ? 'domani' : `tra ${days} giorni`) : ''].filter(Boolean).join(' · '))}</span>
@@ -3833,9 +3866,9 @@
     const q = relNorm(r.q).trim();
     const matchQ = (g) => !q || [g.t, ...g.dev, ...g.genres].some((f) => relNorm(f).includes(q));
     const ok = (g) => r.filter === 'all' || (r.filter === 'mine' ? g.p.some((p) => mine.includes(p)) : r.filter === 'added' ? relInMine(g) : g.p.includes(r.filter));
-    const list = games.filter(ok).filter(matchQ).sort((a, b) => (a.d || '9999').localeCompare(b.d || '9999') || b.hypes - a.hypes);
+    const list = games.filter(ok).filter(matchQ).sort((a, b) => relKey(a).localeCompare(relKey(b)) || b.hypes - a.hypes);
     const groups = new Map();
-    list.forEach((g) => { const k = g.d ? cap(fmtMonth.format(relDate(g.d))) : g.y ? `Nel ${g.y}, senza data` : 'Data da annunciare'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
+    list.forEach((g) => { const k = g.d || g.mo ? cap(fmtMonth.format(relDate(g.d || g.ph))) : g.y ? `Nel ${g.y}, data da annunciare` : 'Data da annunciare'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
     const present = REL_PLATFORMS.filter((p) => games.some((g) => g.p.includes(p)));
     const chip = (v, label, cls = '') => `<button type="button" class="chip-btn ${cls}" data-rel-filter="${esc(v)}" aria-pressed="${r.filter === v}">${label}</button>`;
     const addedCount = games.filter(relInMine).length;
@@ -3843,13 +3876,13 @@
     const emptyMsg = q
       ? (allHits && r.filter !== 'all'
         ? `<div class="card empty-state"><p>Nessun risultato per “${esc(r.q.trim())}” con questo filtro.</p><button type="button" class="btn" data-rel-filter="all">Cerca in tutte le console (${allHits})</button></div>`
-        : `<p class="empty">Nessuna uscita trovata per “${esc(r.q.trim())}”. Qui ci sono solo i giochi in arrivo nei prossimi 12 mesi (e i più attesi senza data).</p>`)
+        : `<p class="empty">Nessuna uscita trovata per “${esc(r.q.trim())}”. Qui ci sono solo i giochi in arrivo fino alla fine del ${new Date().getFullYear() + 2} (e i più attesi senza data).</p>`)
       : r.filter === 'added' ? 'Non hai ancora aggiunto nessuna uscita: tocca “+ Le mie uscite” su un gioco.' : 'Nessuna uscita per questa console nei prossimi mesi.';
     body.innerHTML = `${q ? '' : `
       <h2 class="rel-h">Più attesi</h2>
       <div class="rel-hype">${hype.map((g) => `<button type="button" class="rel-hc" data-rel="${g.id}">
         <span class="rel-hc-cov">${g.cover ? `<img src="${esc(relCover(g.cover, 'cover_big'))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="rel-ph">${esc(g.t)}</span>`}<span class="rel-badge">♥ ${fmtK(g.hypes)}</span></span>
-        <span class="rel-hc-when">${esc(g.d ? fmtShort.format(relDate(g.d)) : g.y ? `${g.y}, senza data` : 'Data da annunciare')}</span>
+        <span class="rel-hc-when">${esc(g.d ? fmtShort.format(relDate(g.d)) : g.w ? cap(g.w) : 'Data da annunciare')}</span>
         <span class="rel-hc-t">${esc(g.t)}</span></button>`).join('')}</div>`}
       <h2 class="rel-h">${q ? `${list.length} ${list.length === 1 ? 'risultato' : 'risultati'}` : 'Calendario'}</h2>
       <div class="chip-row rel-chips">${mine.length ? chip('mine', `Le mie console (${esc(mine.join(', '))})`, 'fav-chip') : ''}${chip('all', 'Tutte')}${present.map((p) => chip(p, esc(p))).join('')}${chip('added', `Nelle mie uscite <span>${addedCount}</span>`)}</div>
@@ -3867,7 +3900,7 @@
         <div><div class="muted">${esc([g.dev.join(', '), g.genres.join(', ')].filter(Boolean).join(' · '))}</div>
         ${g.hypes ? `<div class="muted small">♥ ${fmtK(g.hypes)} persone lo aspettano su IGDB</div>` : ''}</div></div>
       ${g.sum ? `<p class="review">${esc(g.sum)}</p><p class="muted small">Descrizione da IGDB, in inglese.</p>` : ''}
-      <div class="kv-grid">${(g.dates.length ? g.dates : g.p.map((p) => ({ p, d: g.d, h: '' }))).map((x) => `<div class="kv"><span>${esc(x.p)}</span><strong>${esc(x.d ? fmtDate.format(relDate(x.d)) : x.h || 'Data da annunciare')}</strong></div>`).join('')}</div>
+      <div class="kv-grid">${(g.dates.length ? g.dates : g.p.map((p) => ({ p, d: g.d, w: g.w }))).map((x) => `<div class="kv"><span>${esc(x.p)}</span><strong>${esc(x.d ? fmtDate.format(relDate(x.d)) : x.w ? `${cap(x.w)} · giorno da annunciare` : 'Data da annunciare')}</strong></div>`).join('')}</div>
       <div class="form-actions">
         <a class="btn" href="${esc(g.url || 'https://www.igdb.com')}" target="_blank" rel="noopener">Apri su IGDB</a>
         <button type="button" class="btn primary" data-rel-add="${g.id}" ${added ? 'disabled' : ''}>${added ? '✓ Nelle tue uscite' : '+ Le mie uscite'}</button>
@@ -3881,7 +3914,7 @@
     if (!g) return;
     const mine = myPlatforms();
     const plat = g.p.find((p) => mine.includes(p)) || g.p[0] || '';
-    const date = (g.dates.find((x) => x.p === plat) || {}).d || g.d || '';
+    const { date, year } = relWhen(g, { console: plat });
     if ($('#release-dialog').open) $('#release-dialog').close();
     openUpcomingForm();
     state.upcomingIgdbId = g.id;
@@ -3890,7 +3923,7 @@
     f.cover.value = relCover(g.cover, 'cover_big');
     f.console.value = plat;
     if (date) { f.releaseDate.value = date; setReleaseMode('date'); }
-    else if (g.y) { f.releaseYear.value = g.y; setReleaseMode('year'); }
+    else if (year) { f.releaseYear.value = year; setReleaseMode('year'); }
     else setReleaseMode('tba');
     updateCoverPreview('upcoming');
   }
@@ -3914,6 +3947,8 @@
       if ($('#avatar-menu').hidden) openAvatarMenu(); else closeAvatarMenu();
     });
     $('#avatar-menu').addEventListener('click', (e) => {
+      const th = e.target.closest('[data-theme-set]');
+      if (th) { Theme.set(th.dataset.themeSet); return; } // il menu resta aperto: si vede subito l'effetto
       const it = e.target.closest('[role="menuitem"]');
       if (!it) return;
       closeAvatarMenu();
