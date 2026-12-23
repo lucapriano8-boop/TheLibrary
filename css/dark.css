@@ -106,6 +106,8 @@ html.dark {
 .dark .m-ep, .dark .m-epb.seen { background: var(--s-teal); color: var(--s-teal-t); }
 .dark .m-epb.cur { background: #3fb8ac; border-color: #3fb8ac; color: #04211e; }
 .dark .m-seasons i b { background: #3fb8ac; }
+.dark .m-brace { --brace: #4a4a54; }
+.dark .m-brace i { border-color: #3fb8ac; }
 .dark .m-progress i.own { background: #b0658a; }
 .dark .m-vol, .dark .m-legend i { border-color: #6b5b30; background: transparent; color: #b9a672; }
 .dark .m-vol.own, .dark .m-legend i.own { border-color: #a5853a; background: #57451c; color: #ffe3a3; }

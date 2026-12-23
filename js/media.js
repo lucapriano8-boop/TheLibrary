@@ -913,6 +913,32 @@ const Media = (() => {
     const a = arcOf(s, at); if (!a) return '';
     return `<span class="m-sub">Saga: <b class="m-arc">${esc(a.name)}</b> · ${a.total ? `${a.seen}/${a.total} episodi` : `${a.seen} ${a.seen === 1 ? 'episodio visto' : 'episodi visti'}, in corso`}</span>`;
   }
+  // episodi di una stagione; negli anime con le saghe (js/arcs.js) sono divisi per saga, ognuna sotto la sua parentesi che si
+  // allunga con gli episodi visti. Le saghe non ancora iniziate restano nascoste (niente spoiler) finché non si chiede di vederle
+  function epGrid(s, sel, at) {
+    const n = s.seasons[sel - 1]; const before = s.seasons.slice(0, sel - 1).reduce((a, b) => a + b, 0);
+    const cells = (from, to) => `<div class="m-ep-grid">${range(from, to).map((e) => {
+      const seen = sel < at.s || (sel === at.s && e <= at.e); const isCur = sel === at.s && e === at.e;
+      return `<button type="button" class="m-epb${isCur ? ' cur' : seen ? ' seen' : ''}" data-m="ep" data-v="${e}" aria-label="Stagione ${sel} episodio ${e}">${e}</button>`; }).join('')}</div>`;
+    const title = '<h3>Tocca l\'ultimo episodio che hai visto</h3>';
+    const arcs = (Arcs.list(s.tvmazeId) || []).map((a) => ({ ...a, to: Math.min(a.to || Infinity, totalEps(s)) }))
+      .filter((a) => a.from <= before + n && a.to > before);
+    if (!arcs.some((a) => a.name)) return title + cells(1, n);
+    const seen = seenEps({ ...s, at, status: '' }); const was = work.drawn ?? seen; work.drawn = seen;
+    const known = arcs.filter((a) => a.from <= seen + 1); const future = arcs.filter((a) => a.from > seen + 1);
+    const block = (a) => {
+      const from = Math.max(a.from - before, 1); const to = Math.min(a.to - before, n); const total = a.to - a.from + 1;
+      const pct = (x) => Math.round((Math.min(Math.max(x - a.from + 1, 0), total) / total) * 1000) / 10;
+      if (!a.name) return `<div class="m-saga">${cells(from, to)}</div>`;
+      const got = Math.min(Math.max(seen - a.from + 1, 0), total);
+      return `<div class="m-saga" style="--n:${to - from + 1}"><div class="m-saga-t"><b>${esc(a.name)}</b><span>${got}/${total}</span></div>
+        <div class="m-brace" aria-hidden="true">${got ? `<i class="${got === total ? 'full' : ''}" style="width:${pct(seen)}%;--was:${pct(was)}%"></i>` : ''}</div>${cells(from, to)}</div>`;
+    };
+    const hidden = future.some((a) => a.name); const show = !hidden || work.spoiler;
+    return `${title}${known.map(block).join('')}
+      ${hidden ? `<div class="m-saga-next"><span>${show ? 'Saghe future' : 'Prossimi episodi'}</span><button type="button" class="btn small" data-m="spoiler" aria-label="${show ? 'Nascondi' : 'Mostra'} le saghe future" title="Attenzione: spoiler">${show ? 'Nascondi' : '👁 Mostra saghe'}</button></div>` : ''}
+      ${show ? future.map(block).join('') : `<div class="m-saga">${cells(Math.max(future[0].from - before, 1), n)}</div>`}`;
+  }
   function openProgress(id, season, keepScroll = false) {
     const s = find('series', id); if (!s) return;
     if (!work || work.type !== 'progress' || work.id !== id) { flushWork(); work = { type: 'progress', id, at: s.at ? { ...s.at } : null, dirty: false }; }
@@ -925,10 +951,7 @@ const Media = (() => {
         <span>Arrivato a <strong class="m-ep">${epLabel(work.at)}</strong></span>${arcLine(s, work.at)}${seasonBars(s, work.at)}</div>${star('series', s.id, s.favorite)}</div>
       <h3>Stagione</h3>
       <div class="m-filters">${s.seasons.map((n, i) => `<button type="button" class="chip m-chip${i + 1 === sel ? ' on' : ''}" data-m="season" data-v="${i + 1}">S${i + 1} <span class="muted">(${n})</span></button>`).join('')}</div>
-      <h3>Tocca l'ultimo episodio che hai visto</h3>
-      <div class="m-ep-grid">${range(1, s.seasons[sel - 1]).map((e) => {
-        const seen = sel < at.s || (sel === at.s && e <= at.e); const isCur = sel === at.s && e === at.e;
-        return `<button type="button" class="m-epb${isCur ? ' cur' : seen ? ' seen' : ''}" data-m="ep" data-v="${e}" aria-label="Stagione ${sel} episodio ${e}">${e}</button>`; }).join('')}</div>
+      ${epGrid(s, sel, at)}
       <p class="muted small">Le modifiche si salvano quando chiudi.</p>
       <div class="form-actions left"><button type="button" class="btn small" data-m="finish" data-v="Completata">✔ Finita</button><button type="button" class="btn small" data-m="finish" data-v="Abbandonata">Abbandonata</button><button type="button" class="btn small ghost" data-m="edit" data-kind="series" data-mid="${esc(s.id)}">Modifica serie</button></div>`,
     '<span class="spacer"></span><button type="button" class="btn primary" data-close>Fatto</button>');
@@ -1338,6 +1361,7 @@ const Media = (() => {
     if (m === 'buy-vol') { if (work.vols[v]) delete work.vols[v]; else work.vols[v] = 'own'; work.dirty = true; openBuy(work.id, true); }
     if (m === 'buy-all') { const mm = find('manga', work.id); missingVols(mm).forEach((n) => { work.vols[n] = 'own'; }); work.dirty = true; openBuy(work.id, true); }
     if (m === 'season') openProgress(work.id, +v, true);
+    if (m === 'spoiler') { work.spoiler = !work.spoiler; openProgress(work.id, work.season, true); $('[data-m="spoiler"]', dlg())?.focus({ preventScroll: true }); }
     if (m === 'ep') setEp(+v);
     if (m === 'finish') { const sid = work.id; flushWork(); openRate({ type: 'finish', id: sid, status: v }); }
     if (m === 'delete') deleteItem();
