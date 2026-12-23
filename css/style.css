@@ -811,6 +811,7 @@ body[data-view="statistiche"] .fab { display: none !important; }
 .m-shelf-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-shelf-item:hover span { color: var(--text); }
 .m-ep { font-variant-numeric: tabular-nums; font-weight: 800; font-size: .84rem; padding: 3px 8px; border-radius: 8px; background: rgba(79, 209, 197, .14); color: #4fd1c5; white-space: nowrap; }
+.m-arc { color: var(--text); font-weight: 700; }
 .m-seasons { display: flex; gap: 3px; margin-top: 6px; max-width: 360px; }
 .m-seasons i { flex: 1; height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; position: relative; }
 .m-seasons i b { position: absolute; inset: 0 auto 0 0; background: #4fd1c5; }

@@ -33,6 +33,8 @@ Non serve per i commit dei soli dati.
   (collegamento; `tvmazeNo: true` = scollegata a mano) e `tvmazeSkip` (stagioni proposte e ignorate). Il sito controlla le serie collegate dal
   browser (memoria in `localStorage`, 12 ore / 7 giorni per le concluse) e propone con Aggiorna/Ignora gli episodi per stagione di TVmaze
   (stagione in corso: resta il tuo numero se è tra usciti e annunciati); se TVmaze divide le stagioni in modo diverso (es. anime in una sola stagione) non propone niente
+- `js/arcs.js` saghe degli anime: tabella per id TVmaze (`primo episodio:nome`, episodi contati dall'inizio della serie, nome vuoto = nessuna saga);
+  accanto al contatore delle serie in corso compare la saga del prossimo episodio. Per aggiungere una serie o una saga nuova basta una riga lì
 - `js/pick.js` "Cosa guardo / gioco / leggo stasera?": finestra dal basso che consiglia a caso (solo consiglio, non salva niente).
   Serie in corso con il prossimo episodio già uscito; giochi in corso più, a scelta, Da giocare (accesa da sola se in corso ce n'è meno di 2);
   manga con il volume dopo l'ultimo letto già in casa. Scheda col dado in cima alla Home della sezione (giochi: "Da giocare") e 🎲 nell'intestazione delle liste in corso

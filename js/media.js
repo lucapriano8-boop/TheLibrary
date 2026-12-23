@@ -194,6 +194,12 @@ const Media = (() => {
     if (a.s < s.seasons.length) return { s: a.s + 1, e: 1 };
     return null;
   }
+  // saga dell'anime in cui sei (js/arcs.js): quella del prossimo episodio, o dell'ultimo visto se non ce ne sono altri
+  function arcOf(s, at = s.at) {
+    const seen = seenEps({ ...s, at, status: '' }); const ep = Math.min(seen + 1, totalEps(s));
+    const a = Arcs.at(s.tvmazeId, ep);
+    return a && { ...a, seen: Math.max(0, seen - a.from + 1), total: a.to ? a.to - a.from + 1 : null };
+  }
   const isLastEp = (s, at) => at && at.s === s.seasons.length && at.e === s.seasons[s.seasons.length - 1];
   const seasonsLabel = (s) => (s.seasons?.length ? `${s.seasons.length} ${s.seasons.length === 1 ? 'stagione' : 'stagioni'} · ${totalEps(s)} episodi` : '');
   function seasonBars(s, at = s.at) {
@@ -471,10 +477,10 @@ const Media = (() => {
   const stat = (label, value, sub = '') => `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`;
   const cardHead = (title, tab, pick = false) => `<div class="card-head"><h2>${title}</h2>${pick || tab ? `<span class="card-head-r">${pick ? pickMini() : ''}${tab ? `<a href="${hashOf(cur.section, tab)}" class="link">Vedi tutti →</a>` : ''}</span>` : ''}</div>`;
 
-  function row({ kind, id, cov, title, sub = '', tags = [], side = '', rank = null, act = 'edit', extra = '' }) {
+  function row({ kind, id, cov, title, sub = '', note = '', tags = [], side = '', rank = null, act = 'edit', extra = '' }) {
     return `<li class="m-item m-click" data-m="${act}" data-kind="${kind}" data-mid="${esc(id)}">
       ${rank != null ? `<span class="m-rank">${rank}</span>` : ''}${cover(cov, title, 'md')}
-      <div class="m-main"><span class="m-title">${esc(title)}</span>${sub ? `<span class="m-sub">${esc(sub)}</span>` : ''}
+      <div class="m-main"><span class="m-title">${esc(title)}</span>${sub ? `<span class="m-sub">${esc(sub)}${note}</span>` : ''}
         ${tags.length ? `<div class="m-tags">${tags.join('')}</div>` : ''}${extra}</div>
       ${side ? `<div class="m-side">${side}</div>` : ''}</li>`;
   }
@@ -737,6 +743,7 @@ const Media = (() => {
     return cur.filter['series-sort'] === 'close' ? 'close' : 'all';
   }
   const seriesSortChips = () => filters('series-sort', [['all', '🕒 Recenti'], ['close', '🏁 Vicine alla fine']]).replace('m-filters', 'm-filters m-sort');
+  const arcNote = (s) => { const a = arcOf(s); return a ? ` · <b class="m-arc" title="Saga in cui sei arrivato">${esc(a.name)}</b>` : ''; };
   function watchingRow(s, compact = false, showLeft = false) {
     const nx = nextEp(s);
     const nLeft = Math.max(0, totalEps(s) - seenEps(s));
@@ -744,10 +751,10 @@ const Media = (() => {
     const side = `<span class="m-ep">${epLabel(s.at)}</span>${nx ? `<button type="button" class="btn small primary" data-m="plus-ep" data-mid="${esc(s.id)}" title="Segna visto S${nx.s} · E${nx.e}">+1 ep.</button>` : ''}`;
     if (compact) {
       return `<li class="mini-item m-click" data-m="progress" data-kind="series" data-mid="${esc(s.id)}">${cover(s.cover, s.title, 'xs')}
-        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seriesSort() === 'close' ? leftTxt : `${seenEps(s)}/${totalEps(s)} episodi`}${tvNext(s) ? ` · prossimo ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
+        <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seriesSort() === 'close' ? leftTxt : `${seenEps(s)}/${totalEps(s)} episodi`}${arcNote(s)}${tvNext(s) ? ` · prossimo ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
         <span class="m-side">${side}</span></li>`;
     }
-    return row({ kind: 'series', id: s.id, cov: s.cover, title: s.title, sub: `${seenEps(s)}/${totalEps(s)} episodi · ${s.seasons.length} stag.`, side, act: 'progress', extra: seasonBars(s),
+    return row({ kind: 'series', id: s.id, cov: s.cover, title: s.title, sub: `${seenEps(s)}/${totalEps(s)} episodi${arcOf(s) ? '' : ` · ${s.seasons.length} stag.`}`, note: arcNote(s), side, act: 'progress', extra: seasonBars(s),
       tags: [showLeft ? tag(`🏁 ${leftTxt}`, nLeft <= 3 ? 'ok' : '') : '', tvNext(s) ? tag(`📅 Prossimo: ${esc(tvNextLabel(s))}`, 'blue') : ''].filter(Boolean) });
   }
   function renderSeries() {
@@ -890,6 +897,10 @@ const Media = (() => {
   }
 
   // --- avanzamento di una serie
+  function arcLine(s, at) {
+    const a = arcOf(s, at); if (!a) return '';
+    return `<span class="m-sub">Saga: <b class="m-arc">${esc(a.name)}</b> · ${a.total ? `${a.seen}/${a.total} episodi` : `${a.seen} ${a.seen === 1 ? 'episodio visto' : 'episodi visti'}, in corso`}</span>`;
+  }
   function openProgress(id, season, keepScroll = false) {
     const s = find('series', id); if (!s) return;
     if (!work || work.type !== 'progress' || work.id !== id) { flushWork(); work = { type: 'progress', id, at: s.at ? { ...s.at } : null, dirty: false }; }
@@ -899,7 +910,7 @@ const Media = (() => {
     const scroll = dlg().scrollTop;
     openDialog(esc(s.title), `
       <div class="m-dlg-top">${cover(s.cover, s.title, 'md')}<div class="m-main"><span class="m-sub">${seasonsLabel(s)}</span>
-        <span>Arrivato a <strong class="m-ep">${epLabel(work.at)}</strong></span>${seasonBars(s, work.at)}</div>${star('series', s.id, s.favorite)}</div>
+        <span>Arrivato a <strong class="m-ep">${epLabel(work.at)}</strong></span>${arcLine(s, work.at)}${seasonBars(s, work.at)}</div>${star('series', s.id, s.favorite)}</div>
       <h3>Stagione</h3>
       <div class="m-filters">${s.seasons.map((n, i) => `<button type="button" class="chip m-chip${i + 1 === sel ? ' on' : ''}" data-m="season" data-v="${i + 1}">S${i + 1} <span class="muted">(${n})</span></button>`).join('')}</div>
       <h3>Tocca l'ultimo episodio che hai visto</h3>
