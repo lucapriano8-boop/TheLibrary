@@ -5,7 +5,8 @@
 Scrive:
   - assets/logo.svg            logo generale: piccola griglia di blocchi colorati su quadrato scuro arrotondato
   - assets/icon.svg            lo stesso a tutto quadrato, per le icone (iPhone, Android)
-  - assets/sections/<nome>.svg icona di ogni sezione (games, manga = Fumetti, books, movies, series), stile "Adesivi"
+  - assets/sections/<nome>.svg icona di ogni sezione (games, manga = Fumetti, books, movies, series), stile "Adesivi";
+                               <nome>-dark.svg è la versione per il tema scuro
 Le icone PNG (favicon, apple-touch-icon, icon-192/512) si ricavano da assets/icon.svg.
 """
 import os
@@ -76,7 +77,11 @@ SERIES = (f'<path d="M23 10l9 8 9-8" fill="none" {S}/>'
 GLYPH = {'games': GAMES, 'manga': MANGA, 'books': BOOKS, 'movies': MOVIES, 'series': SERIES}
 
 
-def section(name):
+def section(name, dark=False):
+    if dark:  # tema scuro: fondo grigio scuro; l'antenna della TV (solo contorno) diventa chiara, se no sparisce
+        glyph = GLYPH[name].replace(f'fill="none" {S}/><rect x="9"', f'fill="none" {S.replace("#16161a", "#c2c1c9")}/><rect x="9"')
+        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+                f'<rect width="64" height="64" rx="18" fill="#2e2e36"/>{glyph}</svg>\n')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
             '<rect x="2" y="2" width="60" height="60" rx="17" fill="#fff" stroke="#16161a" stroke-width="3"/>'
             f'{GLYPH[name]}</svg>\n')
@@ -88,6 +93,7 @@ def main():
     open(os.path.join(ROOT, 'assets', 'icon.svg'), 'w').write(logo(rounded=False))
     for name in GLYPH:
         open(os.path.join(ROOT, 'assets', 'sections', f'{name}.svg'), 'w').write(section(name))
+        open(os.path.join(ROOT, 'assets', 'sections', f'{name}-dark.svg'), 'w').write(section(name, dark=True))
     print('Loghi scritti in assets/ e assets/sections/')
 
 

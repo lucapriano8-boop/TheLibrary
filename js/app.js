@@ -3057,13 +3057,15 @@
   }
 
   // ---------- SEZIONI ----------
+  // icona della sezione, chiara e scura: css/style.css mostra quella del tema attivo
+  const sectionIcon = (k, w) => ['', '-dark'].map((v) => `<img class="ic${v || '-light'}" src="assets/sections/${k}${v}.svg" alt="" width="${w}" height="${w}">`).join('');
   function renderSectionBar() {
     const bar = $('#section-bar');
     const enabled = state.profile ? enabledSections() : [];
     bar.hidden = enabled.length < 2 || document.body.dataset.view === 'profili';
     bar.style.setProperty('--n', enabled.length);
     bar.innerHTML = enabled.map((k) => `<a href="#${SECTION_INFO[k].hash}" class="sec${state.section === k ? ' active' : ''}" ${state.section === k ? 'aria-current="page"' : ''} title="${SECTION_INFO[k].label}">
-      <img src="assets/sections/${k}.svg" alt="" width="26" height="26"><span>${SECTION_INFO[k].short}</span></a>`).join('');
+      ${sectionIcon(k, 26)}<span>${SECTION_INFO[k].short}</span></a>`).join('');
   }
 
   function renderSectionsList() {
@@ -3072,7 +3074,7 @@
       const on = enabled.includes(k);
       const last = on && enabled.length === 1;
       return `<div class="section-row">
-        <img src="assets/sections/${k}.svg" alt="" width="34" height="34">
+        ${sectionIcon(k, 34)}
         <div class="section-row-main"><strong>${SECTION_INFO[k].label}</strong><span class="muted small">${SECTION_INFO[k].desc}</span></div>
         <button type="button" class="switch" role="switch" aria-checked="${on}" data-section-toggle="${k}" aria-label="${SECTION_INFO[k].label}"
           ${last ? 'disabled title="Serve almeno una sezione accesa"' : ''}></button></div>`;

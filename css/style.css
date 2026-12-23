@@ -1215,6 +1215,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 .section-bar .sec:hover { background: var(--surface); color: var(--text); }
 .section-bar .sec.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .section-bar .sec img { width: 24px; height: 24px; border-radius: 7px; }
+html:not(.dark) .ic-dark, html.dark .ic-light { display: none !important; }
 @media (max-width: 640px) {
   .topbar { background: var(--bg); }
   .bottom-nav { background: var(--surface); border-top-color: var(--border); }

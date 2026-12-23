@@ -56,7 +56,7 @@ Non serve per i commit dei soli dati.
 - Aspetto (menu dell'avatar): `js/theme.js` (caricato nell'`<head>`) mette la classe `dark` su `<html>`: automatico = scuro dalle 20:00 alle 7:00
   con l'ora del dispositivo, oppure sempre chiaro / sempre scuro; scelta nel browser `tgl-theme`. Colori scuri ("Grafite") in `css/dark.css`:
   ogni colore scritto a mano aggiunto in `style.css` va controllato anche lì (`--ink` resta scuro: è il testo sui riquadri colorati)
-- `assets/sections/` icone delle sezioni e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
+- `assets/sections/` icone delle sezioni (`<nome>.svg` e `<nome>-dark.svg` per il tema scuro) e `assets/logo.svg` / `assets/icon.svg` (logo a blocchi) generati da `tools/make_logos.py`;
   le icone PNG si ricavano da `assets/icon.svg`. `assets/xmas-hat.svg` è il cappello di Natale (dicembre)
 - `assets/avatars/` avatar generati da `tools/make_avatars.py`
 - "Tutte le uscite" (`#calendario`, scheda di "Da giocare" accanto a "La mia lista" `#uscite`; non è più nella barra): giochi in arrivo da IGDB. `tools/igdb_releases.py` + `.github/workflows/igdb-releases.yml` scrivono ogni notte
