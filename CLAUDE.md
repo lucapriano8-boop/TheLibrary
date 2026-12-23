@@ -59,4 +59,5 @@ Non serve per i commit dei soli dati.
   chiave solo nei segreti `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET`, fonte IGDB.com sempre visibile, link a IGDB per ogni gioco
 - Stessa azione: `tools/igdb_covers.py` scrive `covers.json` (titolo → id immagine IGDB) per i giochi senza copertina; il sito le usa come
   ripiego in `coverHTML` (solo giochi). Le uscite in `upcoming.json` possono avere `igdbId` e `igdbSkip` (data IGDB ignorata a mano):
-  il sito confronta le date con IGDB e avvisa se cambiano; in Home il riquadro "Esce questa settimana"
+  il sito confronta le date con IGDB e avvisa se cambiano (`relClean` in `app.js` toglie il giorno finto che IGDB mette quando si sa solo
+  mese, trimestre o anno: l'uscita si salva con `releaseDate` vuota e `releaseYear`); in Home il riquadro "Esce questa settimana"

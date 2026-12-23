@@ -81,7 +81,7 @@ Il token resta salvato **solo nel browser di quel dispositivo**: su telefono e P
 > ⚠️ Non condividere mai il token con nessuno. Se pensi che sia stato esposto, eliminalo da GitHub e creane uno nuovo.
 
 ### 4. (Facoltativo) Uscite dei videogiochi da IGDB
-La pagina **Uscite** mostra i giochi in arrivo nei prossimi 12 mesi, presi da [IGDB.com](https://www.igdb.com).
+La pagina **Uscite** mostra i giochi in arrivo fino alla fine dell'anno dopo il prossimo, presi da [IGDB.com](https://www.igdb.com).
 Ogni notte l'azione `.github/workflows/igdb-releases.yml` (script `tools/igdb_releases.py`) li scarica e li salva nel branch
 `igdb-data` (un solo commit, sovrascritto ogni volta); il sito legge `igdb-data/releases.json`. Con gli stessi dati il sito avvisa
 quando cambia la data di un gioco in "Giochi in uscita" e in Home mostra i giochi che escono nella settimana. La stessa azione

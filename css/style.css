@@ -1597,6 +1597,7 @@ body[data-view="calendario"] .fab { display: none; }
 .rel-day { text-align: center; line-height: 1; }
 .rel-day b { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
 .rel-day small { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.rel-day b.yr { font-size: 1.02rem; padding: .22rem 0 .1rem; }
 .rel-main { display: flex; flex-direction: column; min-width: 0; }
 .rel-t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rel-s { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
