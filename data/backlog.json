@@ -652,7 +652,11 @@
     "console": "PS5",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 8,
+      "extra": null,
+      "complete": null
+    },
     "addedAt": "2026-12-23T22:21:01.468Z"
   }
 ]
