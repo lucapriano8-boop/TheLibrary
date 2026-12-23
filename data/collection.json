@@ -3515,5 +3515,17 @@
     "notes": "",
     "valueAt": "2026-12-22",
     "addedAt": "2026-12-22T10:34:29.806Z"
+  },
+  {
+    "id": "105ef710-863c-4ccd-8642-f4ef8d2ea83a",
+    "title": "Call of Duty: Modern Warfare 4",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Call_of_Duty_Modern_Warfare_4_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "format": "physical",
+    "edition": "",
+    "value": 50,
+    "notes": "",
+    "valueAt": "2026-12-23",
+    "addedAt": "2026-12-23T22:20:59.125Z"
   }
 ]
