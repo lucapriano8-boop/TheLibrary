@@ -3389,6 +3389,7 @@
         const span = document.createElement('span');
         const t = img.dataset.t || '';
         span.className = `${img.className} ph ph-${phTone(t)}`;
+        span.dataset.cover = `${img.className}|${img.getAttribute('src')}`; // ridisegnando la pagina si riusa (Media), senza riprovare ogni volta
         if (t) span.innerHTML = phInner(t); else span.textContent = img.dataset.ph || '?';
         img.replaceWith(span);
       }

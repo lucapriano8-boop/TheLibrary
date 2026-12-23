@@ -329,17 +329,19 @@ const Media = (() => {
   const tvNextLabel = (x) => { const n = tvNext(x); return n ? `S${n.s} · E${n.e} ${tvDate(n.date)}` : ''; };
   const TV_SRC = '<p class="muted small tv-src">Dati da <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze.com</a> (CC BY-SA)</p>';
 
-  // controlla le serie collegate (una per volta, dalla memoria se recenti) e ridisegna se qualcosa cambia
+  // controlla le serie collegate (una per volta, dalla memoria se recenti) e, solo alla fine, ridisegna se qualcosa è cambiato:
+  // con tante serie il controllo dura un minuto, e ridisegnare a ogni risposta faceva saltare la pagina
   async function tvRefresh(force = false) {
     if (tv.started && tv.pid === cache.pid && !force) return;
     tv.started = true; tv.pid = cache.pid;
-    const pid = cache.pid;
+    const pid = cache.pid; let changed = false;
     for (const { x } of tvItems()) {
       if (cache.pid !== pid) return;
       const before = JSON.stringify(TVmaze.cached(x.tvmazeId));
-      try { await TVmaze.show(x.tvmazeId); } catch { return; } // offline o TVmaze non raggiungibile: si riprova alla prossima apertura
-      if (JSON.stringify(TVmaze.cached(x.tvmazeId)) !== before) { clearTimeout(tv.timer); tv.timer = setTimeout(() => { if (cur.section === 'series') render(); }, 300); }
+      try { await TVmaze.show(x.tvmazeId); } catch { break; } // offline o TVmaze non raggiungibile: si riprova alla prossima apertura
+      if (JSON.stringify(TVmaze.cached(x.tvmazeId)) !== before) changed = true;
     }
+    if (changed && cache.pid === pid && cur.section === 'series') render();
   }
 
   function tvCard() {
@@ -542,6 +544,15 @@ const Media = (() => {
   }
   function setSection(section) { cur.section = section; renderNav(); }
 
+  // ridisegna riusando le copertine già in pagina: ricrearle le farebbe sparire per un attimo (lampeggio)
+  function paint(view, html) {
+    const t = document.createElement('template'); t.innerHTML = html;
+    const key = (el) => (el.tagName === 'IMG' ? `${el.className}|${el.getAttribute('src')}` : el.dataset.cover);
+    const old = new Map();
+    view.querySelectorAll('.cover').forEach((el) => { const k = key(el); if (k) old.set(k, [...(old.get(k) || []), el]); });
+    t.content.querySelectorAll('img.cover').forEach((el) => { const o = old.get(key(el))?.shift(); if (o) el.replaceWith(o); });
+    view.replaceChildren(t.content);
+  }
   function render() {
     const view = $('#view-media');
     if (!view || view.hidden || !cur.section) return;
@@ -552,7 +563,7 @@ const Media = (() => {
       return;
     }
     const focus = document.activeElement?.dataset?.mSearch;
-    view.innerHTML = { manga: renderManga, books: renderBooks, movies: renderMovies, series: renderSeries }[cur.section]();
+    paint(view, { manga: renderManga, books: renderBooks, movies: renderMovies, series: renderSeries }[cur.section]());
     if (focus) { const inp = $(`[data-m-search="${focus}"]`, view); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
   }
 

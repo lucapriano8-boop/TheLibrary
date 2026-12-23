@@ -2,7 +2,7 @@
    TEMA SCURO "GRAFITE": attivo quando <html> ha la classe "dark" (js/theme.js).
    Cambia solo i colori; forme e misure restano in style.css.
    Regola: --ink resta il nero del testo sopra i riquadri colorati; quello che di giorno è un pulsante nero
-   qui è chiaro (--on / --on-ink), le schede nere diventano grigie (--panel).
+   qui è blu (--act) o grigio se è la scelta attiva (--sel), le schede nere diventano grigie (--panel).
    Colori nuovi scritti a mano in style.css: aggiungere qui la versione scura.
    ===================================================================== */
 html.dark {
@@ -11,7 +11,7 @@ html.dark {
   --accent: #93a0ff; --accent-2: #aab4ff; --accent-ink: #16161a;
   --danger: #ff8a8a; --gold: #f0c566; --green: #5fd394; --blue: #8fb4ff; --red: #ff8a8a;
   --tile-green: #45b87a; --tile-yellow: #e8bd58; --tile-pink: #e07f97; --tile-teal: #45b8ad;
-  --on: #f4f3f0; --on-ink: #16161a; --panel: #26262c;
+  --act: #5365dc; --sel: #44444f; --panel: #26262c;
   --s-green: #173526; --s-green-t: #7fe0a8; --s-yellow: #3a2e12; --s-yellow-t: #f3cd7a;
   --s-blue: #252d52; --s-blue-t: #b3c0ff; --s-red: #46201f; --s-red-t: #ffa8a8;
   --s-orange: #42291a; --s-orange-t: #ffbb8f; --s-pink: #431f2c; --s-pink-t: #ffafc5;
@@ -22,11 +22,15 @@ html.dark {
 .dark .banner { border-color: #57451c; background: var(--s-yellow); color: var(--s-yellow-t); }
 .dark .topbar img[src*="logo"], .dark .profiles-logo { box-shadow: 0 0 0 1px var(--border); border-radius: 24%; }
 
-/* pulsanti e scelte: da neri a chiari */
-.dark .tabs a.active, .dark .btn.primary, .dark .chip-btn[aria-pressed="true"], .dark .segmented button[aria-selected="true"],
-.dark .m-chip.on, .dark .section-bar .sec.active, .dark .rel-add, .dark .play-tabs a[aria-current="page"],
-.dark .pick-pool[aria-pressed="true"], .dark .tier-pick.on .tier-box { background: var(--on); border-color: var(--on); color: var(--on-ink); }
-.dark .btn.primary:hover, .dark .rel-add:hover { background: #fff; border-color: #fff; }
+/* pulsanti e scelte: niente bianco. Azioni in blu, scelta attiva in grigio chiaro */
+.dark .tabs a.active, .dark .chip-btn[aria-pressed="true"], .dark .segmented button[aria-selected="true"],
+.dark .m-chip.on, .dark .section-bar .sec.active, .dark .play-tabs a[aria-current="page"],
+.dark .pick-pool[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #fff; }
+.dark .btn.primary, .dark .rel-add, .dark .rp-go, .dark .tier-pick.on .tier-box { background: var(--act); border-color: var(--act); color: #fff; }
+.dark .btn.primary:hover, .dark .rel-add:hover { background: #5c6ee2; border-color: #5c6ee2; }
+/* pulsanti ripetuti su ogni riga (+1 ep., ▶ Inizia): più tenui */
+.dark .m-item .btn.primary, .dark .mini-item .btn.primary { background: var(--s-blue); border-color: var(--s-blue); color: var(--s-blue-t); }
+.dark .m-item .btn.primary:hover, .dark .mini-item .btn.primary:hover { background: #323c6b; border-color: #323c6b; }
 .dark .btn:hover, .dark .hw-card:hover, .dark .m-item.m-click:hover, .dark .chip-link:hover, .dark .chip-btn:hover { border-color: #55555f; }
 .dark .btn.danger { border-color: #6b3434; }
 .dark .btn.danger:hover { background: var(--s-red); }
@@ -67,13 +71,15 @@ html.dark {
 .dark .recap-tiles .stat:nth-child(1) { color: #362600; }
 .dark .recap-tiles .stat:nth-child(2) { color: #06251a; }
 .dark .recap-tiles .stat:nth-child(3) { color: #3a0817; }
-.dark .m-chip.on .muted, .dark .chip-btn[aria-pressed="true"] span { color: #55545c; opacity: 1; }
+.dark .m-chip.on .muted, .dark .chip-btn[aria-pressed="true"] span { color: #d0cfd6; opacity: 1; }
 
 /* obiettivi: colore di sezione schiarito, scritte scure sopra */
 .dark .goal-games { --goal: #93a0ff; } .dark .goal-manga { --goal: #ff8fbd; } .dark .goal-books { --goal: #ecb94a; }
 .dark .goal-movies { --goal: #ff9191; } .dark .goal-series { --goal: #4fc9bd; }
 .dark .goal-year.on, .dark .goal-check { color: #16161a; }
 .dark .goal-item:not(.done) .goal-check { border-color: #6a6a75; }
+
+.dark .band-fav { background: #101013; color: #f0c566; }
 
 /* etichette tenui */
 .dark .st-done, .dark .countdown.done, .dark .buy-yes, .dark .m-tag.ok, .dark .v-ok, .dark .goal-done-tag, .dark .rel-add.done, .dark .rel-add.done:hover,
@@ -146,12 +152,12 @@ html.dark {
 .dark .tier-menu-row.on { outline-color: #fff; }
 .dark .tier-row.target, .dark .tier-tray.target { outline-color: var(--accent); }
 .dark .tier-new, .dark .tier-new-game, .dark .tier-box { border-color: #55555f; }
-.dark .rf-list:hover { box-shadow: 0 0 0 2px var(--on) inset; }
+.dark .rf-list:hover { box-shadow: 0 0 0 2px var(--accent) inset; }
 .dark .rf-stamp { background: rgba(18, 18, 20, .85); }
 .dark .profile-tile.add .profile-avatar { border-color: #55555f; }
 
 @media (max-width: 720px) {
   .dark .topbar { background: var(--bg); }
   .dark .bottom-nav { background: var(--surface); }
-  .dark .fab { background: var(--on); color: var(--on-ink); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+  .dark .fab { background: var(--act); color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
 }
