@@ -374,5 +374,19 @@
       "complete": null
     },
     "addedAt": "2026-12-25T20:36:18.927Z"
+  },
+  {
+    "id": "dddccb0b-44fd-41fd-b8ad-1c3d062799cc",
+    "title": "Yakuza Kiwami",
+    "cover": "https://cdn.mobygames.com/f207d8a2-abfe-11ed-b4f3-02420a000135.webp",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 19,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-25T20:37:12.630Z"
   }
 ]
