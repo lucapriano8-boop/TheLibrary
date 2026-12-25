@@ -1212,6 +1212,15 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 110, 
 /* episodi divisi per saga: nome, parentesi larga quanto i suoi episodi e la parte vista colorata sopra */
 .m-saga { --cols: 7; --w: min(100%, calc(var(--n, 7) / var(--cols) * (100% + 6px) - 6px)); margin-bottom: 14px; }
 .m-saga .m-ep-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); margin-bottom: 0; }
+/* backup settimanale (Impostazioni) */
+.bk-date { display: flex; flex-direction: column; gap: 5px; max-width: 360px; margin: 10px 0; }
+.bk-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.bk-list li { border-bottom: 1px solid var(--border); }
+.bk-list li:last-child { border-bottom: 0; }
+.bk-list label { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 9px 0; cursor: pointer; }
+.bk-list input { flex: none; width: 20px; height: 20px; margin: 0; }
+.bk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bk-n { flex: none; font-variant-numeric: tabular-nums; }
 /* episodi preferiti: stellina sul numero, elenco sotto la griglia, etichetta in classifica */
 .m-epb { position: relative; }
 .m-epb.fav::after { content: "★"; position: absolute; top: 0; right: 3px; font-size: .68rem; line-height: 1.3; color: #d99a00; }

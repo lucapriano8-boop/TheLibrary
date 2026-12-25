@@ -100,6 +100,8 @@ sostituiti ogni notte; niente pubblicità o usi commerciali senza un accordo con
 sviluppatore Twitch bisogna essere maggiorenni.
 
 ## Backup
+Ogni lunedì l'azione **Backup settimanale** copia tutti i dati nel branch `backup` (ultimi 12 backup più il primo di ogni mese). In **⚙ Impostazioni → Backup settimanale** scegli una data, vedi cosa è cambiato e ripristini le liste che vuoi del tuo profilo. Per farne uno subito: **Actions → Backup settimanale → Run workflow**. Sta nella stessa repository: ogni tanto conviene scaricare anche il backup totale.
+
 Da **⚙ Impostazioni → Esporta backup** scarichi un file JSON con i videogiochi e le uscite del profilo. Con **Importa backup** lo ripristini. Il **backup totale** (solo per Lukeson76) contiene tutti i profili, comprese le sezioni manga, libri, film e serie.
 
 ## Aggiornamenti del sito
