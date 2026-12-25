@@ -1921,5 +1921,15 @@
     "value": null,
     "notes": "",
     "addedAt": "2026-12-15T21:12:01.092Z"
+  },
+  {
+    "id": "ee2aa6e5-3bf8-456a-9fec-60c074d30da9",
+    "title": "Yakuza 0: Director's Cut",
+    "cover": "https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/yakuza0dc-vertical_cover.jpg.webp?itok=alAd1EsV",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "notes": "",
+    "addedAt": "2026-12-25T20:36:25.078Z"
   }
 ]
