@@ -360,5 +360,19 @@
     "franchise": "",
     "releaseYear": null,
     "addedAt": "2026-12-15T21:11:13.655Z"
+  },
+  {
+    "id": "5027c13e-4496-487a-96c3-1f8b1d7bb890",
+    "title": "Yakuza 0: Director's Cut",
+    "cover": "https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/yakuza0dc-vertical_cover.jpg.webp?itok=alAd1EsV",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 31.5,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-25T20:36:18.927Z"
   }
 ]
