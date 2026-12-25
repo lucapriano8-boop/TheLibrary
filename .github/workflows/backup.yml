@@ -1,0 +1,46 @@
+# Ogni settimana copia i dati del sito (data/) nel branch `backup`, in una cartella con la data (tools/backup.py).
+# Dal sito si ripristinano in ⚙ Impostazioni → Backup settimanale. Non serve nessuna chiave.
+# Parte anche quando cambia tools/backup.py e si può lanciare a mano (Actions → Backup settimanale → Run workflow).
+name: Backup settimanale
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  push:
+    branches: [main]
+    paths: [tools/backup.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Copia i dati nel branch backup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # 0 = il branch c'è, 2 = non c'è ancora; qualsiasi altro errore ferma tutto (mai ripartire da zero per sbaglio)
+          code=0; git ls-remote --exit-code --heads "$url" backup > /dev/null || code=$?
+          if [ "$code" = 0 ]; then git clone -q --depth 1 --branch backup "$url" out
+          elif [ "$code" = 2 ]; then git init -q -b backup out; git -C out remote add origin "$url"
+          else exit "$code"; fi
+          python3 tools/backup.py data out
+          cd out
+          printf 'Backup settimanali dei dati del sito: una cartella per data, elenco in index.json.\nSi ripristinano dal sito: Impostazioni, Backup settimanale.\n' > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Backup $(date -u +%Y-%m-%d)"
+          git push -q origin backup

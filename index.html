@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Library</title>
   <meta name="description" content="La mia libreria personale: videogiochi, fumetti, libri, film e serie TV.">
-  <meta name="app-version" content="20261225-223020">
+  <meta name="app-version" content="20261225-223623">
   <meta name="theme-color" content="#f3f2ee">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261225-223020">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261225-223020">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261225-223020">
-  <link rel="manifest" href="manifest.webmanifest?v=20261225-223020">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=20261225-223623">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261225-223623">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261225-223623">
+  <link rel="manifest" href="manifest.webmanifest?v=20261225-223623">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="The Library">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/style.css?v=20261225-223020">
-  <link rel="stylesheet" href="css/dark.css?v=20261225-223020">
-  <script src="js/theme.js?v=20261225-223020"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261225-223623">
+  <link rel="stylesheet" href="css/dark.css?v=20261225-223623">
+  <script src="js/theme.js?v=20261225-223623"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261225-223020" alt="" width="34" height="34"></span>
+      <span class="logo-wrap"><span class="xmas-hat small" aria-hidden="true"></span><img class="brand-icon" src="assets/logo.svg?v=20261225-223623" alt="" width="34" height="34"></span>
       <span class="brand-name">The Library</span>
     </div>
     <nav class="tabs" id="tabs">
@@ -66,7 +66,7 @@
   <main>
     <!-- PROFILI -->
     <section id="view-profili" class="view profiles-screen" hidden>
-      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261225-223020" alt="" width="64" height="64"></span>
+      <span class="logo-wrap"><span class="xmas-hat" aria-hidden="true"></span><img class="profiles-logo" src="assets/logo.svg?v=20261225-223623" alt="" width="64" height="64"></span>
       <div class="splash-wrap">
         <h1 class="splash-title">The Library</h1>
         <button type="button" class="splash" id="splash" title="Tocca per un'altra frase" aria-live="polite"></button>
@@ -478,7 +478,13 @@
       </div>
 
       <div class="card">
-        <h2>Backup</h2>
+        <h2>Backup settimanale</h2>
+        <p class="muted">Ogni lunedì il sito salva da solo una copia di tutti i profili. Da qui riporti le tue liste a una di quelle date.</p>
+        <div id="backup-weekly"></div>
+      </div>
+
+      <div class="card">
+        <h2>Backup su file</h2>
         <p class="muted">Scarica una copia dei videogiochi e delle uscite del profilo o ripristinala da un file di backup.</p>
         <div class="form-actions left">
           <button class="btn" id="export-btn">Esporta backup (JSON)</button>
@@ -1028,15 +1034,16 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="js/storage.js?v=20261225-223020"></script>
-  <script src="js/lookup.js?v=20261225-223020"></script>
-  <script src="js/raffica.js?v=20261225-223020"></script>
-  <script src="js/pick.js?v=20261225-223020"></script>
-  <script src="js/tvmaze.js?v=20261225-223020"></script>
-  <script src="js/arcs.js?v=20261225-223020"></script>
-  <script src="js/media.js?v=20261225-223020"></script>
-  <script src="js/tiers.js?v=20261225-223020"></script>
-  <script src="js/recap.js?v=20261225-223020"></script>
-  <script src="js/app.js?v=20261225-223020"></script>
+  <script src="js/storage.js?v=20261225-223623"></script>
+  <script src="js/lookup.js?v=20261225-223623"></script>
+  <script src="js/raffica.js?v=20261225-223623"></script>
+  <script src="js/pick.js?v=20261225-223623"></script>
+  <script src="js/tvmaze.js?v=20261225-223623"></script>
+  <script src="js/arcs.js?v=20261225-223623"></script>
+  <script src="js/media.js?v=20261225-223623"></script>
+  <script src="js/tiers.js?v=20261225-223623"></script>
+  <script src="js/recap.js?v=20261225-223623"></script>
+  <script src="js/backup.js?v=20261225-223623"></script>
+  <script src="js/app.js?v=20261225-223623"></script>
 </body>
 </html>
