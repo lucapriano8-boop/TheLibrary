@@ -106,6 +106,10 @@ html.dark {
 .dark .m-ep, .dark .m-epb.seen { background: var(--s-teal); color: var(--s-teal-t); }
 .dark .m-epb.cur { background: #3fb8ac; border-color: #3fb8ac; color: #04211e; }
 .dark .m-seasons i b { background: #3fb8ac; }
+.dark .m-epb.fav::after { color: #f2b632; }
+.dark .m-epb.fav.cur::after { color: #04211e; }
+.dark .m-epb[aria-pressed="true"], .dark button.m-epfav.on { background: #4a3a12; color: #ffd98a; }
+.dark .m-epb.fav[aria-pressed="true"]::after { color: #f2b632; }
 .dark .m-brace { --brace: #4a4a54; }
 .dark .m-brace i { border-color: #3fb8ac; }
 .dark .m-progress i.own { background: #b0658a; }

@@ -24,7 +24,7 @@ const TVmaze = (() => {
   // coda: una richiesta alla volta, con una pausa tra l'una e l'altra
   let chain = Promise.resolve();
   let last = 0;
-  function get(path) {
+  function get(path, now = false) { // now: subito, senza aspettare la coda (una richiesta chiesta da chi usa il sito)
     const run = async () => {
       for (let attempt = 0; attempt < 3; attempt++) {
         const wait = last + GAP - Date.now();
@@ -38,6 +38,7 @@ const TVmaze = (() => {
       }
       throw new Error('TVmaze è occupato, riprova tra poco');
     };
+    if (now) return run();
     const p = chain.then(run, run);
     chain = p.catch(() => {});
     return p;
@@ -85,6 +86,22 @@ const TVmaze = (() => {
     return mem[id];
   }
 
+  /** Titoli degli episodi già usciti, per stagione: [["Pilot", …], …] (solo finché la pagina è aperta). */
+  const names = {};
+  async function episodes(id) {
+    id = Number(id);
+    if (!id) return null;
+    if (!names[id]) {
+      names[id] = get(`/shows/${id}/episodes`, true).then((eps) => {
+        const out = [];
+        regular(eps).filter((e) => aired(e, Date.now())).forEach((e) => { (out[e.season - 1] = out[e.season - 1] || [])[e.number - 1] = e.name || ''; });
+        return Array.from(out, (x) => Array.from(x || [], (n) => n || ''));
+      });
+      names[id].catch(() => { delete names[id]; });
+    }
+    return names[id];
+  }
+
   /** Ricerca per titolo: [{ tvmazeId, title, year, cover, network, status, url }] */
   async function search(q) {
     const res = (await get(`/search/shows?q=${encodeURIComponent(q)}`)) || [];
@@ -120,7 +137,7 @@ const TVmaze = (() => {
   }
 
   return {
-    show, search, match,
+    show, search, match, episodes,
     cached: (id) => mem[Number(id)] || null,
     url: (id) => `https://www.tvmaze.com/shows/${Number(id)}`,
     _summarize: summarize,
