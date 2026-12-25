@@ -5,6 +5,21 @@
   // Ordine "logico" degli stati, usato anche per l'ordinamento per stato
   const PLAYING = 'In corso';
   const KNOWN_CONSOLES = ['PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP', 'Xbox Series X|S', 'Xbox One', 'Xbox 360', 'Switch', 'Switch 2', 'Wii U', 'Wii', '3DS', 'DS', 'Game Boy', 'PC', 'Steam Deck', 'Mobile'];
+  // Nomi delle console scritti sempre allo stesso modo ("Ps5" → "PS5", "Playstation 4" → "PlayStation 4"): vale per i dati letti,
+  // per quelli salvati e per i campi dei moduli. Cambia solo maiuscole e spazi; le parole che non conosce restano come sono
+  const CONSOLE_WORDS = new Map(['PS', 'PSP', 'PC', 'VR', 'DS', 'DSi', '2DS', '3DS', 'XL', 'NES', 'SNES', 'N64', 'GBA', 'GBC', 'SP',
+    'PlayStation', 'Vita', 'One', 'Nintendo', 'Switch', 'Wii', 'U', 'Game', 'Boy', 'GameBoy', 'Advance', 'Color', 'GameCube', 'Lite',
+    'Xbox', 'Xbox360', 'Series', 'Steam', 'Deck', 'Mobile'].map((w) => [w.toLowerCase(), w]));
+  const fixConsole = (name) => name.trim().replace(/\s+/g, ' ')
+    .replace(/[a-z0-9]+/gi, (w) => CONSOLE_WORDS.get(w.toLowerCase()) || w)
+    .replace(/\bPS ?([1-5])\b/gi, 'PS$1')
+    .replace(/\bSeries ([xs])(\|s)?(?![a-z0-9])/gi, (m) => `Series${m.slice(6).toUpperCase()}`);
+  const CONSOLE_FIELD = { games: 'console', upcoming: 'console', backlog: 'console', collection: 'console', consoles: 'name' };
+  function fixConsoles(kind, list) {
+    const k = CONSOLE_FIELD[kind];
+    if (!k || !Array.isArray(list)) return list;
+    return list.map((x) => { const v = x && typeof x[k] === 'string' ? fixConsole(x[k]) : null; return v == null || v === x[k] ? x : { ...x, [k]: v }; });
+  }
   // stato di acquisto per uscite e backlog
   const OWNED = {
     no: { icon: '🛒', label: 'Da comprare', cls: 'buy-no' },
@@ -259,7 +274,7 @@
   // salvataggi in corso: prima di cambiare profilo si aspetta che finiscano (la risposta riguarda il profilo di prima)
   const pendingSaves = new Set();
   function save(kind, mutate, message, profile = state.profile) {
-    const p = Storage.update(`${profile.dir}/${kind}.json`, mutate, `${message} [${profile.name}]`);
+    const p = Storage.update(`${profile.dir}/${kind}.json`, (list) => fixConsoles(kind, mutate(list)), `${message} [${profile.name}]`);
     pendingSaves.add(p);
     const end = () => pendingSaves.delete(p);
     p.then(end, end);
@@ -281,11 +296,11 @@
       Storage.load(fileFor('collection')), Storage.load(fileFor('consoles')), Storage.load(fileFor('goals')),
     ]);
     if (!state.profile || state.profile.id !== profileId) return; // nel frattempo è cambiato profilo
-    state.games = g.data;
-    state.upcoming = u.data;
-    state.backlog = b.data;
-    state.collection = c.data;
-    state.hardware = hw.data;
+    state.games = fixConsoles('games', g.data);
+    state.upcoming = fixConsoles('upcoming', u.data);
+    state.backlog = fixConsoles('backlog', b.data);
+    state.collection = fixConsoles('collection', c.data);
+    state.hardware = fixConsoles('consoles', hw.data);
     state.goals = Array.isArray(gl.data) ? gl.data : [];
     updateBanner(g.warning || u.warning, g.source);
     renderAll();
@@ -2497,7 +2512,7 @@
     const c = state.compareCache[user.id];
     if (c && Date.now() - c.at < 60000) return c.games;
     const r = await Storage.load(`${user.dir}/games.json`);
-    const games = r.data.filter((g) => !isPlaying(g));
+    const games = fixConsoles('games', r.data).filter((g) => !isPlaying(g));
     state.compareCache[user.id] = { games, at: Date.now() };
     return games;
   }
@@ -3454,6 +3469,10 @@
     $('#hw-image-search').addEventListener('click', searchHwImages);
     $('#hw-image-remove').addEventListener('click', () => setHwImage(''));
     $('#hw-form').elements.image.addEventListener('input', (e) => { state.hwPhoto = null; renderHwPreview(e.target.value.trim()); });
+    ['game', 'upcoming', 'backlog', 'collection', 'hw'].forEach((id) => {
+      const field = $(`#${id}-form`).elements[id === 'hw' ? 'name' : 'console'];
+      field.addEventListener('change', () => { field.value = fixConsole(field.value); });
+    });
     $('#collection-form').elements.console.addEventListener('input', renderConsoleChips);
     $('#collection-delete').addEventListener('click', () => deleteCollectionItem(state.editingCollId, '#collection-dialog'));
     $('#coll-detail-delete').addEventListener('click', () => deleteCollectionItem(state.collDetailId, '#coll-detail-dialog'));
@@ -4029,7 +4048,7 @@
   // funzioni condivise con media.js (manga, libri, film, serie)
   window.App = {
     profile: () => state.profile,
-    load: (kind) => Storage.load(fileFor(kind)),
+    load: async (kind) => { const r = await Storage.load(fileFor(kind)); return { ...r, data: fixConsoles(kind, r.data) }; },
     save,
     toast,
     esc,

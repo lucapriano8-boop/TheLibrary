@@ -21,6 +21,8 @@ Non serve per i commit dei soli dati.
 - `data/users.json` profili; ogni profilo ha `dir` con `games.json`, `upcoming.json`, `backlog.json`, `collection.json`
   (collezione: `format` `physical`/`digital`, `value` valore attuale in € o null, `valueAt` data della stima `YYYY-MM-DD`, `gameId` facoltativo che collega un gioco della classifica)
   e `consoles.json` (console possedute: `name`, `model`, `image`, `value`, `notes`); le foto caricate stanno in `<dir>/images/`
+- Nomi delle console: `fixConsole` in `app.js` li scrive sempre allo stesso modo ("Ps5" → "PS5", "Playstation 4" → "PlayStation 4") quando il sito
+  legge, salva (`save`) e nei campi dei moduli; per una parola nuova basta aggiungerla a `CONSOLE_WORDS`
 - `js/recap.js` riepilogo dell'anno a storie ("Il tuo 2026"): si apre dalla Home a dicembre/gennaio (o con `?riepilogo`) e dalle Statistiche;
   usa le stesse regole degli obiettivi. I giochi "Giocato senza voto" (ore messe dalla collezione) non contano mai nei numeri dell'anno
   (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
