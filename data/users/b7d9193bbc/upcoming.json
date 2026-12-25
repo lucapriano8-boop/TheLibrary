@@ -38,10 +38,11 @@
     "cover": "https://images.everyeye.it/img-cover/the-witcher-4-v8-44461.jpg",
     "console": "PS5",
     "releaseDate": "",
-    "releaseYear": null,
+    "releaseYear": 2028,
     "notes": "",
     "owned": "no",
-    "createdAt": "2026-11-16T13:08:42.338Z"
+    "createdAt": "2026-11-16T13:08:42.338Z",
+    "igdbId": 194662
   },
   {
     "id": "08d359df-f8df-4deb-90a4-128e225ecd75",
