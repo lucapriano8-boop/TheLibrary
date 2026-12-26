@@ -53,12 +53,16 @@
       "11": "own",
       "12": "own",
       "13": "own",
-      "15": "own"
+      "15": "own",
+      "17": "own",
+      "18": "own",
+      "19": "own"
     },
     "addedAt": "2026-11-18T11:40:15.540Z",
-    "updatedAt": "2026-12-09T12:29:17.205Z",
+    "updatedAt": "2026-12-26T02:23:08.849Z",
     "favorite": true,
-    "readYears": {}
+    "readYears": {},
+    "variants": {}
   },
   {
     "id": "2cd4980a-1552-44a2-aae0-460b2be2598c",
