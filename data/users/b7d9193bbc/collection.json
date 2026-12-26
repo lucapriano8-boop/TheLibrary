@@ -248,7 +248,7 @@
     "id": "ce9c64b9-8d4b-4175-be46-659f94c38a76",
     "title": "Far Cry 3",
     "cover": "https://upload.wikimedia.org/wikipedia/en/c/c6/Far_Cry_3_PAL_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Ps3",
+    "console": "PS3",
     "format": "physical",
     "edition": "",
     "notes": "",
@@ -309,7 +309,7 @@
     "id": "f82935d3-e6dd-47e0-8ca5-5f5dfd450151",
     "title": "Grand Theft Auto IV",
     "cover": "https://upload.wikimedia.org/wikipedia/en/b/b7/Grand_Theft_Auto_IV_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "console": "Steam deck",
+    "console": "Steam Deck",
     "format": "digital",
     "edition": "",
     "notes": "",
@@ -1952,5 +1952,15 @@
     "value": null,
     "notes": "",
     "addedAt": "2026-12-25T20:38:08.265Z"
+  },
+  {
+    "id": "9aabf308-3a89-4ac1-b979-aad5ec6af853",
+    "title": "Dispatch",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Dispatch_game_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "notes": "",
+    "addedAt": "2026-12-26T11:32:37.336Z"
   }
 ]
