@@ -391,7 +391,7 @@
     "developer": "Ubisoft Montreal",
     "genre": "Action-adventure",
     "franchise": "Far Cry",
-    "console": "Ps3",
+    "console": "PS3",
     "score": 90,
     "hours": null,
     "status": "Completato",
@@ -545,7 +545,7 @@
     "developer": "Rockstar North",
     "genre": "Action-adventure",
     "franchise": "Grand Theft Auto",
-    "console": "Steam deck",
+    "console": "Steam Deck",
     "score": 85,
     "hours": null,
     "status": "Completato",
@@ -1866,13 +1866,13 @@
     "franchise": "",
     "console": "PC",
     "score": null,
-    "hours": 3,
+    "hours": 5,
     "status": "In corso",
     "releaseYear": null,
     "playedYear": 2026,
     "review": "",
     "startedAt": "2026-12-17",
     "createdAt": "2026-12-17T21:43:12.254Z",
-    "updatedAt": "2026-12-22T21:09:53.504Z"
+    "updatedAt": "2026-12-26T21:54:58.837Z"
   }
 ]
