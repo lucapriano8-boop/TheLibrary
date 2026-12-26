@@ -514,5 +514,24 @@
     "single": null,
     "vols": {},
     "addedAt": "2026-12-15T15:21:42.817Z"
+  },
+  {
+    "id": "7681768c-d393-42bc-a631-665b9fdc3104",
+    "title": "Il Batman che ride",
+    "cover": "https://www.panini.it/media/catalog/product/m/1/m1pock024isbn_0.jpg",
+    "author": "Scott Snyder",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "variants": {},
+    "readYears": {},
+    "addedAt": "2026-12-26T02:22:32.752Z"
   }
 ]
