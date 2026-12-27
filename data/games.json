@@ -3132,5 +3132,23 @@
     "startedAt": "2026-12-11",
     "createdAt": "2026-12-11T19:22:02.302Z",
     "updatedAt": "2026-12-20T16:49:17.663Z"
+  },
+  {
+    "id": "58bee966-53b6-4e15-950b-4ed497efe0ef",
+    "title": "Rayman Legends Retold",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "Nintendo Switch 2",
+    "score": null,
+    "hours": null,
+    "status": "In corso",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "startedAt": "2026-12-27",
+    "createdAt": "2026-12-27T13:26:21.745Z",
+    "updatedAt": "2026-12-27T13:26:21.745Z"
   }
 ]
