@@ -201,6 +201,19 @@ const Storage = (() => {
     throw lastErr;
   }
 
+  // Storia dei salvataggi di una cartella, dal più recente: [[sha, data ISO, messaggio]] (usata dal diario)
+  async function commits(path, until, n = 100) {
+    const cfg = getConfig();
+    if (!hasRepo(cfg)) throw new Error('Repository non configurata (⚙ Impostazioni).');
+    const q = new URLSearchParams({ sha: cfg.branch || 'main', path, per_page: n, ...(until ? { until } : {}) });
+    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/commits?${q}`, { headers: headers(cfg), cache: 'no-cache' });
+    if (!res.ok) {
+      if (!cfg.token && (res.status === 403 || res.status === 429)) throw new Error('troppe richieste a GitHub, riprova tra un\'ora (con il token il limite non c\'è quasi).');
+      throw await apiError(res);
+    }
+    return (await res.json()).map((c) => [c.sha.slice(0, 12), c.commit.author.date, c.commit.message.split('\n')[0]]);
+  }
+
   // Carica un file binario (es. una foto JPEG già in base64) nella repository e restituisce il suo indirizzo.
   async function uploadFile(path, base64, message) {
     const cfg = getConfig();
@@ -241,5 +254,6 @@ const Storage = (() => {
     _forget() { safeRemove(CONFIG_KEY); },
     uploadFile,
     rawUrl,
+    commits,
   };
 })();

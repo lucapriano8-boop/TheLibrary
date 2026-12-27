@@ -59,6 +59,10 @@ Non serve per i commit dei soli dati.
   il voto non conta; `gameId` collega un gioco della classifica o dei Da giocare, senza = gioco aggiunto solo nella tier list);
   in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
   stesse regole dei numeri dell'anno
+- Diario (`#diario`, icona in alto col pallino rosso e riquadro "Novità dagli altri" in Home): `js/diary.js`, novità di tutti i profili a cartoline, un giorno alla volta;
+  se oggi non c'è niente apre l'ultimo giorno con novità e le frecce saltano i giorni vuoti. Non salva niente: legge i messaggi dei commit su `data/` (`Storage.commits`, memoria
+  nel browser `tgl-diary-<repo>`), quindi **i messaggi di salvataggio contano**: un messaggio nuovo o cambiato va aggiornato anche in `RULES` (chi non è riconosciuto non compare).
+  "Mi piace" in `data/likes.json`, comune a tutti i profili: `[{ id: "<giorno>|<id profilo>|<novità>", by: [<id profilo>] }]`
 - Grafica "Bento" (chiara e colorata): il blocco TEMA "BENTO" in fondo a `css/style.css` sostituisce i colori del tema scuro precedente
 - Aspetto (menu dell'avatar): `js/theme.js` (caricato nell'`<head>`) mette la classe `dark` su `<html>`: automatico = scuro dalle 20:00 alle 7:00
   con l'ora del dispositivo, oppure sempre chiaro / sempre scuro; scelta nel browser `tgl-theme`. Colori scuri ("Grafite") in `css/dark.css`:
