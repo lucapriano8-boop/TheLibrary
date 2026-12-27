@@ -12,11 +12,6 @@
           "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "title": "Batman: Arkham City",
-          "cover": "https://upload.wikimedia.org/wikipedia/en/0/00/Batman_Arkham_City_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "done": true
-        },
-        {
           "title": "Resident Evil 2",
           "cover": "https://store-images.s-microsoft.com/image/apps.36567.71571739681700792.c61fa2d7-3d69-4edf-8e51-accc41d47823.a8c614fc-0dcb-4788-89ed-958635753296"
         },
@@ -45,10 +40,6 @@
           "cover": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "title": "Baldur's Gate 3",
-          "cover": "https://i.redd.it/m2lmw222h0ka1.png"
-        },
-        {
           "title": "Call of Duty: Modern Warfare 3",
           "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/Call_of_Duty_Modern_Warfare_3_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
@@ -63,6 +54,14 @@
         {
           "title": "Yakuza 0: Director's Cut",
           "cover": "https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/yakuza0dc-vertical_cover.jpg.webp?itok=alAd1EsV"
+        },
+        {
+          "title": "Batman: Arkham Origins",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/Batman-Arkham-Origins-Box-Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Batman: Arkham Knight",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/6c/Batman_Arkham_Knight_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "manga": [
