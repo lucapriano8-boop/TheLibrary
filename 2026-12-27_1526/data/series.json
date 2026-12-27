@@ -1,0 +1,2205 @@
+[
+  {
+    "id": "4cb898c6-288d-418b-bb0b-c3e057be6fb6",
+    "title": "Breaking Bad",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.4OWkThUk6LbdkkrawM8RvQHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2008,
+    "seasons": [
+      7,
+      13,
+      13,
+      13,
+      16
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 97,
+    "at": {
+      "s": 5,
+      "e": 16
+    },
+    "addedAt": "2026-11-18T12:09:43.710Z",
+    "favorite": true,
+    "updatedAt": "2026-11-27T16:05:31.255Z",
+    "tvmazeId": 169
+  },
+  {
+    "id": "f32dad0c-a44b-42dc-81e5-85731df620f2",
+    "title": "The Office",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.1HbIrApbWPHjAatCzQIJzwHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2005,
+    "seasons": [
+      6,
+      22,
+      25,
+      19,
+      28,
+      26,
+      27,
+      24,
+      25
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 22
+    },
+    "addedAt": "2026-11-18T12:11:13.085Z",
+    "updatedAt": "2026-12-12T16:09:07.913Z",
+    "favorite": true,
+    "tvmazeId": 526,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "06ea689e-f915-4b7f-a767-d24ad61ac668",
+    "title": "Andor",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.HC5ub2CF8ZBsocHAq569tgHaK9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      12,
+      12
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 93,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "addedAt": "2026-11-18T12:11:41.174Z",
+    "updatedAt": "2026-12-17T00:19:36.379Z",
+    "tvmazeId": 52341,
+    "tvmazeNo": null,
+    "finishedYear": 2026,
+    "favorite": true
+  },
+  {
+    "id": "73be37c7-d3a2-425e-b18f-bd08419ff775",
+    "title": "Sex Education",
+    "cover": "https://www.serialminds.com/wp-content/uploads/2019/01/Sex-Education-1-357x500.jpg",
+    "year": 2019,
+    "seasons": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 87,
+    "at": {
+      "s": 4,
+      "e": 8
+    },
+    "addedAt": "2026-11-18T12:12:24.138Z",
+    "updatedAt": "2026-12-17T00:18:33.517Z",
+    "tvmazeId": 36795,
+    "favorite": true,
+    "tvmazeNo": null,
+    "finishedYear": 2026
+  },
+  {
+    "id": "47f5d565-3370-4edb-9528-0c47c5383870",
+    "title": "Modern Family",
+    "cover": "https://m.media-amazon.com/images/M/MV5BYzFlOWFjNzQtODViNC00NzgzLThhZmItZTc1N2VlZDgwODUwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "year": 2009,
+    "seasons": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      22,
+      22,
+      22,
+      22,
+      18
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 5,
+      "e": 9
+    },
+    "addedAt": "2026-11-18T12:12:55.791Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
+    "tvmazeId": 80,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "b85f9b6b-86c0-4a39-9d12-04bfc69196e5",
+    "title": "The Mandalorian",
+    "cover": "https://thumbor.evrimagaci.org/Xu9srlGv4PpxO4m5s5Mk8dbYfH8=/filters:quality(85)/old/mi_media/99a7b66040486ec39bf79cd8c1f91f64.jpeg",
+    "year": 2019,
+    "seasons": [
+      8,
+      8,
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 3,
+      "e": 8
+    },
+    "addedAt": "2026-11-18T12:13:20.072Z",
+    "updatedAt": "2026-11-27T14:46:49.612Z",
+    "tvmazeId": 38963
+  },
+  {
+    "id": "1deb726b-7f4e-4f8a-ae26-183056468497",
+    "title": "Ahsoka",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.GI14-UHH66PpsrJ3D2h7igHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2023,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T14:48:56.477Z",
+    "updatedAt": "2026-11-27T14:49:03.465Z",
+    "tvmazeId": 52343
+  },
+  {
+    "id": "3c7883fc-03bf-4187-a55b-0ef3b59108d8",
+    "title": "Squid Game",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.Fr4-C09phzSCLkOEAQ7cVAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2021,
+    "seasons": [
+      9,
+      7,
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 78,
+    "at": {
+      "s": 3,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T14:49:35.272Z",
+    "updatedAt": "2026-11-27T16:04:07.195Z",
+    "tvmazeId": 43687
+  },
+  {
+    "id": "b666b5b7-fbf1-4aae-bf0c-24ae92bf2e99",
+    "title": "The Flash",
+    "cover": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/03/the-flash-season-9-poster.jpg",
+    "year": 2015,
+    "seasons": [
+      23,
+      23,
+      23,
+      23,
+      22,
+      19,
+      18,
+      20,
+      13
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 1
+    },
+    "addedAt": "2026-11-27T14:50:47.064Z",
+    "favorite": true,
+    "updatedAt": "2026-12-14T11:22:31.988Z",
+    "tvmazeId": 13,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "2a066af7-60ab-4d7a-887a-4acc031b3a4d",
+    "title": "The Boys",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.jdIs0qhc0oOh7gRxEX4kEQHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2019,
+    "seasons": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 5,
+      "e": 1
+    },
+    "addedAt": "2026-11-27T14:52:04.732Z",
+    "tvmazeId": 15299
+  },
+  {
+    "id": "0030603d-5170-44d8-89e7-a9859e856b71",
+    "title": "Mr. Plankton",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c1/Mr._Plankton_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2024,
+    "seasons": [
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 84,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T14:52:26.823Z",
+    "favorite": true,
+    "updatedAt": "2026-11-27T16:04:19.745Z",
+    "tvmazeId": 80048
+  },
+  {
+    "id": "a437134f-98cb-45fa-b6bd-1fa787d5ae23",
+    "title": "I segugi",
+    "cover": "https://www.filmtv.it/imgbank/GALLERYXL/R202305/ftv59-646e2d9e0c283-AAAABaNRdpD3XcoLSOU3z5_nrwAkbfJVmLdnmEpcdnMZIUmaWN-VLr6tdFpdKqs0jTSpJGSH8f9sSMws4W5tyZVbimRiMtsitm9VByGjD0pz6homESPR3i9xzcUBNfbzOrAzy783iA.jpg",
+    "year": 2023,
+    "seasons": [
+      8,
+      7
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 1
+    },
+    "addedAt": "2026-11-27T14:52:57.732Z",
+    "tvmazeId": 63870,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-17T00:20:58.452Z",
+    "favorite": false
+  },
+  {
+    "id": "19ea34d5-4dcb-493e-8433-3cc0fa6ae4df",
+    "title": "Ted Lasso",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.56lD9XRxZbxMtOLyRj1loQHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2020,
+    "seasons": [
+      10,
+      12,
+      12,
+      10
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 4,
+      "e": 1
+    },
+    "addedAt": "2026-11-27T14:53:15.428Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
+    "tvmazeId": 44458,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "ebd4e884-32f0-4e3b-b50f-f61336cadc3a",
+    "title": "Boyfriend on Demand",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0f/Boyfriend_on_Demand_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2026,
+    "seasons": [
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 78,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T14:53:36.312Z",
+    "tvmazeId": 89678,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-15T00:09:29.061Z",
+    "tvmazeNo": null,
+    "finishedYear": 2026
+  },
+  {
+    "id": "2272d1bf-f2ec-417e-b1ab-bc2c3d8b5b22",
+    "title": "Fallout",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.6-qGQbE3U32R4JfGM7vWhgHaK-?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2024,
+    "seasons": [
+      8,
+      8
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 7
+    },
+    "addedAt": "2026-11-27T14:53:52.134Z",
+    "updatedAt": "2026-11-27T15:43:49.205Z",
+    "tvmazeId": 49041
+  },
+  {
+    "id": "5ecf11a8-b566-4d3e-b61d-0325e8f3701e",
+    "title": "L'estate nei tuoi occhi",
+    "cover": "https://tse1.explicit.bing.net/th/id/OIP.9MnnDrnmGMKwSy8z4iJrJwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      7,
+      8,
+      11
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T14:54:12.723Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
+    "tvmazeId": 53443,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "76833a50-0ce9-4e2c-b6e1-96c380e0dca4",
+    "title": "The Last of Us",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.6QPWUhxJE1cyqAYtmoKqfgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2023,
+    "seasons": [
+      9,
+      7
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T14:54:29.538Z",
+    "updatedAt": "2026-12-14T11:22:31.988Z",
+    "tvmazeId": 46562,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "943ce26d-ec08-47fa-83b9-f58c4da51099",
+    "title": "Il Signore degli Anelli - Gli Anelli del Potere",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.nJzrM-0Rg1QCjj0p_EfViwHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      8,
+      8,
+      8
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T14:54:48.428Z",
+    "updatedAt": "2026-11-27T15:44:07.380Z",
+    "tvmazeId": 33352
+  },
+  {
+    "id": "c7cc76ce-d49a-4968-ae26-da299430bf2c",
+    "title": "The Book of Boba Fett",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.Fh-sqBnnDhZAV8FIQE9SgQHaK9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2021,
+    "seasons": [
+      7
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 1,
+      "e": 7
+    },
+    "addedAt": "2026-11-27T14:55:14.348Z",
+    "updatedAt": "2026-11-27T16:04:30.020Z",
+    "tvmazeId": 52523
+  },
+  {
+    "id": "fbc55b9a-70c2-400d-acf7-2959e7e425e9",
+    "title": "Gen V",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.xhgqvYjWDDxRManBDEMCKAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2023,
+    "seasons": [
+      8,
+      8
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T14:55:30.099Z",
+    "updatedAt": "2026-11-27T15:43:32.307Z",
+    "tvmazeId": 62998
+  },
+  {
+    "id": "38e8f8b0-d4d2-45c2-9c4f-c2834e77f38a",
+    "title": "Loki",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.aExgmDoUI_p9Mvbcbr7V9wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2021,
+    "seasons": [
+      6,
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 82,
+    "at": {
+      "s": 2,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T14:55:44.951Z",
+    "updatedAt": "2026-12-17T00:16:19.499Z",
+    "tvmazeId": 41007,
+    "tvmazeNo": null,
+    "finishedYear": 2026
+  },
+  {
+    "id": "b65a1013-4a64-48df-aeea-cbc673a54fb1",
+    "title": "The Vampire Diaries",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.tVjc_2-h4R8eZW4SCfPj8AHaLW?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2009,
+    "seasons": [
+      22,
+      22,
+      22,
+      23,
+      22,
+      22,
+      22,
+      16
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 5,
+      "e": 1
+    },
+    "addedAt": "2026-11-27T15:03:01.715Z",
+    "updatedAt": "2026-11-27T15:59:37.653Z",
+    "favorite": true,
+    "tvmazeId": 63
+  },
+  {
+    "id": "094a95bb-a865-45c7-8458-60dbe6d92f02",
+    "title": "Off Campus",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.9VOWZXUMOJhgmwM4lj-AbQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2026,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 78,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:03:40.746Z",
+    "updatedAt": "2026-11-27T16:04:36.121Z",
+    "tvmazeId": 79932
+  },
+  {
+    "id": "ac0a9db8-17c2-4873-afd7-2e058cdf0609",
+    "title": "Arrow",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1b/Arrow_Intertitle.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2012,
+    "seasons": [
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      22,
+      10
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 22
+    },
+    "addedAt": "2026-11-27T15:04:02.023Z",
+    "updatedAt": "2026-11-27T15:59:35.636Z",
+    "favorite": true,
+    "tvmazeId": 4
+  },
+  {
+    "id": "6e2144ff-303a-4aec-b237-78de31c361ca",
+    "title": "Hawkeye",
+    "cover": "https://media.glamour.mx/photos/61a808e6686434451bda4f15/master/w_1600%2Cc_limit/Hawkeye%2520serie.jpg",
+    "year": 2021,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:05:15.765Z",
+    "updatedAt": "2026-11-27T16:04:50.792Z",
+    "tvmazeId": 43102
+  },
+  {
+    "id": "b3bc0652-65d2-4e11-96bf-412d8fa15432",
+    "title": "La casa di carta",
+    "cover": "https://cs.ilgiardinodeilibri.it/cop/c/w640/casa-di-carta-accademia-libro.jpg?_=1640949346",
+    "year": 2017,
+    "seasons": [
+      13,
+      9,
+      8,
+      8,
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 5,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T15:07:31.264Z",
+    "tvmazeId": 27436,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:07.913Z"
+  },
+  {
+    "id": "2e3be746-29be-4a3b-9409-d7f0edf87944",
+    "title": "Cobra Kai",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d6/CobraKaiTitleScreen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2018,
+    "seasons": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      15
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 5,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T15:07:46.197Z",
+    "tvmazeId": 30960,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:31.988Z"
+  },
+  {
+    "id": "a358baaf-f82b-47a8-a248-520606ad33b4",
+    "title": "You",
+    "cover": "https://www.sentireascoltare.com/wp-content/uploads/2021/10/you-season-3-poster-netflix-02.jpg",
+    "year": 2018,
+    "seasons": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 75,
+    "at": {
+      "s": 5,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T15:08:20.398Z",
+    "updatedAt": "2026-11-27T16:05:05.239Z",
+    "tvmazeId": 26856
+  },
+  {
+    "id": "0ef98f81-8518-4601-9509-3d1a6491fc59",
+    "title": "The End of the F***ing World",
+    "cover": "https://th.bing.com/th/id/OIP.Jv5zZmEqAKF3swQZ-aE9VQHaLJ?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2017,
+    "seasons": [
+      8,
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 79,
+    "at": {
+      "s": 2,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:08:40.021Z",
+    "updatedAt": "2026-11-27T15:46:37.581Z",
+    "tvmazeId": 28866
+  },
+  {
+    "id": "4e4a0659-a464-4520-9e7c-2c526c3b4f0b",
+    "title": "Bet",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/cc/Bet_Title_Card.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2025,
+    "seasons": [
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 74,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T15:08:52.859Z",
+    "updatedAt": "2026-11-27T16:04:57.275Z",
+    "tvmazeId": 84221
+  },
+  {
+    "id": "3f19d718-377e-47e5-bc37-70dc941fb7d8",
+    "title": "Supergirl",
+    "cover": "https://images.everyeye.it/img-cover/supergirl-stagione-1-v2-29048.jpg",
+    "year": 2015,
+    "seasons": [
+      20,
+      22,
+      23,
+      22,
+      19,
+      20
+    ],
+    "status": "Abbandonata",
+    "review": "",
+    "score": 73,
+    "at": {
+      "s": 3,
+      "e": 23
+    },
+    "addedAt": "2026-11-27T15:09:07.919Z",
+    "updatedAt": "2026-11-27T16:02:38.030Z",
+    "tvmazeId": 1850
+  },
+  {
+    "id": "da63a77f-e2ca-4825-901a-c170e108f7a8",
+    "title": "Legends of Tomorrow",
+    "cover": "https://image.tmdb.org/t/p/original/lN7Hx9MbnCbUdGAmomk6pCmUOJ8.jpg",
+    "year": 2016,
+    "seasons": [
+      16,
+      17,
+      18,
+      16,
+      15,
+      15,
+      13
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 71,
+    "at": {
+      "s": 7,
+      "e": 13
+    },
+    "addedAt": "2026-11-27T15:09:26.091Z",
+    "updatedAt": "2026-11-27T16:04:39.129Z",
+    "tvmazeId": 1851
+  },
+  {
+    "id": "87f9c948-80fc-4d3e-bd56-d9063d35e7b9",
+    "title": "Obi-Wan Kenobi",
+    "cover": "https://pad.mymovies.it/serietv/immagini/7585/Obi.jpg",
+    "year": 2022,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:10:39.597Z",
+    "tvmazeId": 52260
+  },
+  {
+    "id": "85cada39-bb91-4058-838c-8207cfd4a255",
+    "title": "My Lady Jane",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/2/2a/My_lady_jane_title_card.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2024,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 71,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:10:53.418Z",
+    "tvmazeId": 64086
+  },
+  {
+    "id": "273e8e5d-80fa-41d0-b6af-bb454c9726f7",
+    "title": "Crew Girl",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Crew_girl_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2026,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 74,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:11:08.564Z",
+    "tvmazeId": 86983,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:31.988Z"
+  },
+  {
+    "id": "8432abf2-5db9-4a69-a1b1-f45efa5bf18b",
+    "title": "Come vendere droga online (in fretta)",
+    "cover": "https://images.justwatch.com/poster/302352462/s718/come-vendere-droga-online-in-fretta.jpg",
+    "year": 2019,
+    "seasons": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 3,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:12:19.323Z",
+    "updatedAt": "2026-11-27T15:42:32.886Z",
+    "tvmazeId": 39319
+  },
+  {
+    "id": "5f120333-b2c2-42b9-a478-c5604aebb90a",
+    "title": "The Falcon and the Winter Soldier",
+    "cover": "https://th.bing.com/th/id/R.c4fa7cecb2bf7a6369af54a363e9c027?rik=eNO9%2b0qsMGJdxg&pid=ImgRaw&r=0",
+    "year": 2021,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 73,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:12:42.092Z",
+    "updatedAt": "2026-11-27T15:47:25.142Z",
+    "tvmazeId": 41749
+  },
+  {
+    "id": "60c0fb60-57cb-48fc-9cb5-3d376d46ca68",
+    "title": "WandaVision",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.-jiPaUJMwN99Iaw5ApIyPwHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2021,
+    "seasons": [
+      9
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 69,
+    "at": {
+      "s": 1,
+      "e": 9
+    },
+    "addedAt": "2026-11-27T15:13:04.513Z",
+    "updatedAt": "2026-11-27T15:48:02.239Z",
+    "tvmazeId": 41748
+  },
+  {
+    "id": "a9021cc7-6c12-4dec-b73e-9c6e797fbb51",
+    "title": "Élite",
+    "cover": "https://i.pinimg.com/736x/23/bb/ad/23bbadad243f718c6b68bf00afb2dae0.jpg",
+    "year": 2018,
+    "seasons": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "status": "Abbandonata",
+    "review": "",
+    "score": 64,
+    "at": {
+      "s": 5,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:13:33.411Z",
+    "updatedAt": "2026-11-27T16:03:00.578Z",
+    "tvmazeId": 37854
+  },
+  {
+    "id": "393dd6b1-1eca-4349-b979-1c67723570f1",
+    "title": "Maxton Hall - Il mondo tra di noi",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c6/Maxton_Hall_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2024,
+    "seasons": [
+      6,
+      6,
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 69,
+    "at": {
+      "s": 2,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:13:48.318Z",
+    "tvmazeId": 63973,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-23T22:06:30.762Z"
+  },
+  {
+    "id": "2d8b4f57-54cc-43e5-8a39-fecd415b2d3f",
+    "title": "The Acolyte - La seguace",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.za7uQLIdL3Kxm4b-TaLGuAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2024,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 69,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:14:06.885Z",
+    "updatedAt": "2026-11-27T15:47:47.202Z",
+    "tvmazeId": 52339
+  },
+  {
+    "id": "b8089a3e-50cd-49ba-80ad-327a4b740728",
+    "title": "Star Wars: Skeleton Crew",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.jsnFc4BrkYPukKN16lX0bAHaIi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2024,
+    "seasons": [
+      8
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 67,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-11-27T15:14:23.653Z",
+    "updatedAt": "2026-11-27T15:48:29.971Z",
+    "tvmazeId": 62271
+  },
+  {
+    "id": "d3809916-216c-4869-95d7-3e2cb87b50d5",
+    "title": "Ms. Marvel",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.HnISNKV3dNNHGlfBNF5t2AHaK-?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 67,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:14:38.280Z",
+    "updatedAt": "2026-11-27T15:48:14.897Z",
+    "tvmazeId": 43519
+  },
+  {
+    "id": "e54b4a90-437b-47f4-8216-b92669f07e14",
+    "title": "Skam Italia",
+    "cover": "https://images.justwatch.com/poster/317003411/s718/stagione-6.jpg",
+    "year": 2018,
+    "seasons": [
+      11,
+      10,
+      11,
+      10,
+      10,
+      10
+    ],
+    "status": "Abbandonata",
+    "review": "",
+    "score": 68,
+    "at": {
+      "s": 3,
+      "e": 10
+    },
+    "addedAt": "2026-11-27T15:14:52.271Z",
+    "updatedAt": "2026-11-27T16:04:43.659Z",
+    "tvmazeId": 35280
+  },
+  {
+    "id": "e05986d5-8193-4a30-8d93-2e101ccf186a",
+    "title": "Black Lightning",
+    "cover": "https://images.everyeye.it/img-cover/black-lightning-stagione-1-v18-11059.jpg",
+    "year": 2018,
+    "seasons": [
+      13,
+      16,
+      16,
+      13
+    ],
+    "status": "Abbandonata",
+    "review": "",
+    "score": 60,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "addedAt": "2026-11-27T15:15:05.162Z",
+    "updatedAt": "2026-11-27T16:02:49.508Z",
+    "tvmazeId": 20683
+  },
+  {
+    "id": "df2472af-3d19-4724-baf4-be71ad30e927",
+    "title": "Moon Knight",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.d_tVFj23PArcPbknsMdQlQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 64,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:15:19.866Z",
+    "updatedAt": "2026-11-27T15:48:45.715Z",
+    "tvmazeId": 43518
+  },
+  {
+    "id": "80754610-fde7-43a3-ab76-6a12bbf2cd3a",
+    "title": "She-Hulk: Attorney at Law",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.8dmBdIaxnA3Sa-xo-mxzHgHaKl?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2022,
+    "seasons": [
+      9
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 53,
+    "at": {
+      "s": 1,
+      "e": 9
+    },
+    "addedAt": "2026-11-27T15:15:36.405Z",
+    "updatedAt": "2026-11-27T15:49:01.013Z",
+    "tvmazeId": 43517
+  },
+  {
+    "id": "4e6ebc7e-6525-449c-b6f9-ca6e02cc9b35",
+    "title": "Secret Invasion",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.XSdTnoLVoXCvT-fwn0LRegHaK-?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2023,
+    "seasons": [
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 36,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:15:51.589Z",
+    "updatedAt": "2026-11-27T15:49:14.780Z",
+    "tvmazeId": 52352
+  },
+  {
+    "id": "17e1cbf6-f1bd-4991-92ef-4b66a3149e6f",
+    "title": "Peaky Blinders",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e8/Peaky_Blinders_titlecard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2013,
+    "seasons": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-27T15:55:38.414Z",
+    "tvmazeId": 269
+  },
+  {
+    "id": "dfb50e78-13c7-41c7-9aa9-49994d22d291",
+    "title": "One Piece",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262497.jpg",
+    "year": 1999,
+    "seasons": [
+      1180
+    ],
+    "tvmazeId": 1505,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 919
+    },
+    "addedAt": "2026-12-11T18:45:56.210Z",
+    "updatedAt": "2026-12-17T00:20:46.637Z",
+    "favorite": true
+  },
+  {
+    "id": "9dd7d832-c281-4960-82de-22f375ffbe6b",
+    "title": "L'attacco dei giganti",
+    "cover": "https://th.bing.com/th/id/R.211f7ec568039c6cdc3b2910d7e45da1?rik=uaAbsljXi39Dxg&pid=ImgRaw&r=0",
+    "year": 2013,
+    "seasons": [
+      25,
+      12,
+      22,
+      30
+    ],
+    "tvmazeId": 919,
+    "status": "Completata",
+    "review": "",
+    "score": 98,
+    "at": {
+      "s": 4,
+      "e": 30
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:48:19.739Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-17T00:19:12.929Z",
+    "favorite": true
+  },
+  {
+    "id": "97c92f7b-0629-4094-8e86-42d8bfe31b3b",
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214095.jpg",
+    "year": 2009,
+    "seasons": [
+      64
+    ],
+    "tvmazeId": 2071,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 96,
+    "at": {
+      "s": 1,
+      "e": 64
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:49:19.086Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:19:31.873Z"
+  },
+  {
+    "id": "b63ce703-cd11-46ab-8f67-6c5de9ac23ea",
+    "title": "Code Geass: Hangyaku no Lelouch",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/580/1451498.jpg",
+    "year": 2006,
+    "seasons": [
+      25,
+      25
+    ],
+    "tvmazeId": 5276,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 95,
+    "at": {
+      "s": 2,
+      "e": 25
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:49:46.506Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:19:14.946Z"
+  },
+  {
+    "id": "289f7e39-e8f8-463e-9a01-1d8d1e506837",
+    "title": "Vinland Saga",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1270295.jpg",
+    "year": 2019,
+    "seasons": [
+      24,
+      24
+    ],
+    "tvmazeId": 42155,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 97,
+    "at": {
+      "s": 2,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:50:21.912Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:19:22.814Z"
+  },
+  {
+    "id": "b61c9709-db4e-4da1-b3b2-5d1242f42b66",
+    "title": "Sfondamento dei cieli Gurren Lagann",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/20/Gurren_Lagann_key_visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2007,
+    "seasons": [
+      27
+    ],
+    "tvmazeId": 5421,
+    "status": "Completata",
+    "review": "",
+    "score": 94,
+    "at": {
+      "s": 1,
+      "e": 27
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:50:59.708Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:19:34.028Z"
+  },
+  {
+    "id": "0f5c6dd8-5362-4532-a4e6-7bc5ac747668",
+    "title": "Neon Genesis Evangelion",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/11/27792.jpg",
+    "year": 1995,
+    "seasons": [
+      26
+    ],
+    "tvmazeId": 1925,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 93,
+    "at": {
+      "s": 1,
+      "e": 26
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:51:27.682Z"
+  },
+  {
+    "id": "f894d938-436f-4472-8036-0a46e4a364a1",
+    "title": "Frieren: Beyond Journey's End",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/479/1198409.jpg",
+    "year": 2023,
+    "seasons": [
+      28,
+      10
+    ],
+    "tvmazeId": 69956,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 92,
+    "at": {
+      "s": 2,
+      "e": 10
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:51:48.708Z"
+  },
+  {
+    "id": "38e44a41-5bcb-469d-956a-6679cad10171",
+    "title": "Made in Abyss",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1272346.jpg",
+    "year": 2017,
+    "seasons": [
+      13,
+      12
+    ],
+    "tvmazeId": 28675,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 91,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:52:12.506Z"
+  },
+  {
+    "id": "a623081f-3214-48e3-b756-18efc52d759b",
+    "title": "Death Note",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/499/1249019.jpg",
+    "year": 2006,
+    "seasons": [
+      37
+    ],
+    "tvmazeId": 40,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 90,
+    "at": {
+      "s": 1,
+      "e": 37
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:52:38.922Z"
+  },
+  {
+    "id": "0b0f443e-b1d0-413c-8da3-31297cb1d7ad",
+    "title": "Cowboy Bebop",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/178/446548.jpg",
+    "year": 1998,
+    "seasons": [
+      26
+    ],
+    "tvmazeId": 1121,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 90,
+    "at": {
+      "s": 1,
+      "e": 26
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:00.910Z",
+    "updatedAt": "2026-12-17T00:18:51.456Z"
+  },
+  {
+    "id": "d6b12204-1fbb-4941-93c1-ae8d7d99b630",
+    "title": "Witch Hat Atelier",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/625/1563985.jpg",
+    "year": 2026,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 80316,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 88,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:19.801Z"
+  },
+  {
+    "id": "de1beb62-24a0-4dc8-8fb5-8af0e53d3d02",
+    "title": "My Hero Academia",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/599/1499141.jpg",
+    "year": 2016,
+    "seasons": [
+      13,
+      25,
+      25,
+      25,
+      25,
+      25,
+      21,
+      11
+    ],
+    "tvmazeId": 13615,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 87,
+    "at": {
+      "s": 8,
+      "e": 11
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:53:46.630Z"
+  },
+  {
+    "id": "49074bb4-5e57-4047-9e7d-1c0c5fdc5ae4",
+    "title": "Jujutsu Kaisen",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/608/1521905.jpg",
+    "year": 2020,
+    "seasons": [
+      24,
+      23,
+      12
+    ],
+    "tvmazeId": 48450,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 23
+    },
+    "addedAt": "2026-12-11T18:54:15.966Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:21:20.315Z"
+  },
+  {
+    "id": "4edcb7f8-5a4d-418f-92dc-c702bb7c943e",
+    "title": "Daemons of the Shadow Realm",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/620/1551213.jpg",
+    "year": 2026,
+    "seasons": [
+      24
+    ],
+    "tvmazeId": 90197,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 1,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:54:31.633Z",
+    "updatedAt": "2026-12-17T00:20:04.167Z"
+  },
+  {
+    "id": "2427d8b6-7343-4c9c-8bec-98a373765183",
+    "title": "Devilman Crybaby",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/122/307389.jpg",
+    "year": 2018,
+    "seasons": [
+      10
+    ],
+    "tvmazeId": 30915,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:54:47.871Z"
+  },
+  {
+    "id": "d4709461-bd1c-48da-9150-515a57c5984c",
+    "title": "Vampire Knight",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/573/1432851.jpg",
+    "year": 2008,
+    "seasons": [
+      13,
+      13
+    ],
+    "tvmazeId": 5646,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 84,
+    "at": {
+      "s": 2,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:55:03.858Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:18:18.541Z"
+  },
+  {
+    "id": "8fbc5e30-921f-4b92-8aa5-aa548e33f466",
+    "title": "Dandadan",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/537/1344868.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 73023,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 83,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:55:20.379Z"
+  },
+  {
+    "id": "ea4e889e-3eb1-4d36-9ca8-7fdbba7cd6eb",
+    "title": "Cyberpunk: Edgerunners",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/498/1246519.jpg",
+    "year": 2022,
+    "seasons": [
+      10,
+      10
+    ],
+    "tvmazeId": 48945,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 10
+    },
+    "addedAt": "2026-12-11T18:55:51.930Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:21:16.858Z"
+  },
+  {
+    "id": "52078f19-200f-4d1e-8a65-07b1e6029a6f",
+    "title": "Love Unseen Beneath the Clear Night Sky",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580614.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92623,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 82,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:56:25.647Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:18:16.191Z"
+  },
+  {
+    "id": "32c04839-93a9-4d9d-9396-858351f2c1cd",
+    "title": "L'estate in cui Hikaru è morto",
+    "cover": "https://images.justwatch.com/poster/332064106/s718/lestate-in-cui-hikaru-e-morto.jpg",
+    "year": 2025,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 81130,
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T18:56:51.431Z",
+    "finishedYear": 2026,
+    "updatedAt": "2026-12-15T13:33:49.603Z",
+    "tvmazeNo": null
+  },
+  {
+    "id": "7a4502dd-df81-4844-8d1c-c0d97921ce2f",
+    "title": "Chainsaw Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/422/1056726.jpg",
+    "year": 2022,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 63451,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 81,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:11.147Z"
+  },
+  {
+    "id": "f5eb7caa-7a16-49bd-b97c-bfe8af7e28fa",
+    "title": "My Dress-Up Darling",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1271784.jpg",
+    "year": 2022,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 59412,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:29.928Z"
+  },
+  {
+    "id": "9c36922d-41a7-4f17-8c30-ddf0b84d64de",
+    "title": "Zenshuu",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/550/1376500.jpg",
+    "year": 2025,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 81297,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:57:48.358Z"
+  },
+  {
+    "id": "1431ad67-130a-4229-90a8-059d0f025fcb",
+    "title": "My Love Story with Yamada-kun at Lv999",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/613/1532566.jpg",
+    "year": 2023,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 67351,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 79,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:11.848Z"
+  },
+  {
+    "id": "1fe28425-b4cf-429e-9db1-f06f884598b0",
+    "title": "Arcane: League of Legends",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+    "year": 2021,
+    "seasons": [
+      9,
+      9
+    ],
+    "tvmazeId": 55138,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 86,
+    "at": {
+      "s": 2,
+      "e": 9
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:29.675Z",
+    "updatedAt": "2026-12-17T00:18:04.741Z"
+  },
+  {
+    "id": "2d218a44-674e-4b67-a393-12b0d3a4f0a0",
+    "title": "Gachiakuta",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/593/1483989.jpg",
+    "year": 2025,
+    "seasons": [
+      24
+    ],
+    "tvmazeId": 81834,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 77,
+    "at": {
+      "s": 1,
+      "e": 24
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:58:56.463Z"
+  },
+  {
+    "id": "57a7bb7a-964f-4d0c-9bd3-b2998c3d18aa",
+    "title": "Dragon Ball Z",
+    "cover": "https://www.fumetto-online.it/ew/ew_albi/images/STAR%20COMICS/dballz5.jpg",
+    "year": 1989,
+    "seasons": [
+      39,
+      35,
+      33,
+      32,
+      26,
+      29,
+      25,
+      34,
+      38
+    ],
+    "tvmazeId": 2103,
+    "status": "Completata",
+    "review": "",
+    "score": 84,
+    "at": {
+      "s": 9,
+      "e": 38
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:59:17.283Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-17T00:18:21.813Z",
+    "tvmazeNo": null,
+    "favorite": true
+  },
+  {
+    "id": "e75cae88-6574-4173-a03a-fb283934ad13",
+    "title": "Dragon Ball",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/436/1091415.jpg",
+    "year": 1986,
+    "seasons": [
+      28,
+      29,
+      44,
+      21,
+      31
+    ],
+    "tvmazeId": 2102,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 80,
+    "at": {
+      "s": 5,
+      "e": 31
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T18:59:54.612Z",
+    "updatedAt": "2026-12-17T00:16:38.381Z"
+  },
+  {
+    "id": "6eada5f8-5743-403b-ad29-8dfb76c6c873",
+    "title": "Demon Slayer",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/456/1140750.jpg",
+    "year": 2019,
+    "seasons": [
+      26,
+      18,
+      11,
+      8
+    ],
+    "tvmazeId": 41469,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 86,
+    "at": {
+      "s": 4,
+      "e": 8
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:10.588Z",
+    "updatedAt": "2026-12-17T00:16:51.909Z"
+  },
+  {
+    "id": "c9df0c56-b3f1-4bd4-bb7a-53e6f014f25e",
+    "title": "Tokyo Ghoul",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510953.jpg",
+    "year": 2014,
+    "seasons": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "tvmazeId": 1440,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 77,
+    "at": {
+      "s": 4,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:32.768Z",
+    "updatedAt": "2026-12-17T00:17:42.609Z"
+  },
+  {
+    "id": "59f98b9f-81d2-4bff-9463-cc9d191b26f3",
+    "title": "One-Punch Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/598/1496471.jpg",
+    "year": 2015,
+    "seasons": [
+      12,
+      12,
+      12
+    ],
+    "tvmazeId": 4201,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 3,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:00:51.683Z"
+  },
+  {
+    "id": "55760704-699f-427d-afa5-854e959bae84",
+    "title": "Why Raeliana Ended Up at the Duke's Mansion",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/612/1532113.jpg",
+    "year": 2023,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 66845,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 71,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:01:13.834Z"
+  },
+  {
+    "id": "a2a701b8-66a2-402c-a408-4265ff7772ac",
+    "title": "My Hero Academia: Vigilantes",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/562/1407257.jpg",
+    "year": 2025,
+    "seasons": [
+      13,
+      13
+    ],
+    "tvmazeId": 81686,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 13
+    },
+    "addedAt": "2026-12-11T19:01:35.577Z"
+  },
+  {
+    "id": "5c2a2724-1f95-41ed-beaf-6f86e0fbac2f",
+    "title": "Solo Leveling",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/497/1244908.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      13
+    ],
+    "tvmazeId": 64632,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 2,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:01:50.559Z",
+    "updatedAt": "2026-12-17T00:17:14.206Z"
+  },
+  {
+    "id": "6adce768-1f44-4bf1-beb5-888c1b99b0dd",
+    "title": "Record of Ragnarok",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510966.jpg",
+    "year": 2021,
+    "seasons": [
+      12,
+      15,
+      15
+    ],
+    "tvmazeId": 54353,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 69,
+    "at": {
+      "s": 3,
+      "e": 15
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:02:11.455Z"
+  },
+  {
+    "id": "18fe548c-511f-4543-88f3-ae233c6cd1ad",
+    "title": "7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/482/1205379.jpg",
+    "year": 2024,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 72066,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 68,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:02:28.356Z"
+  },
+  {
+    "id": "8f1f7c02-dcb9-4a2d-bc34-dceb807e6876",
+    "title": "Yakuza Fiancé",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/532/1331591.jpg",
+    "year": 2024,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 79134,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 76,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:02:43.634Z",
+    "updatedAt": "2026-12-17T00:17:48.983Z"
+  },
+  {
+    "id": "60fe99a9-2b6e-4e51-ab31-e664ce13e44c",
+    "title": "Devil May Cry",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/555/1389167.jpg",
+    "year": 2025,
+    "seasons": [
+      8,
+      8
+    ],
+    "tvmazeId": 71529,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 8
+    },
+    "addedAt": "2026-12-11T19:02:59.147Z"
+  },
+  {
+    "id": "511050b0-ff00-4b30-8be3-581892eecbcf",
+    "title": "Dragon Ball Daima",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.qspO2nTkeR4EMslnKBSbTwHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2024,
+    "seasons": [
+      20
+    ],
+    "tvmazeId": 75093,
+    "status": "Completata",
+    "review": "",
+    "score": 84,
+    "at": {
+      "s": 1,
+      "e": 20
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:15.229Z",
+    "tvmazeNo": null,
+    "updatedAt": "2026-12-17T00:16:31.436Z"
+  },
+  {
+    "id": "f744d771-a057-4d71-be0d-17463edbf7fb",
+    "title": "Blue Lock",
+    "cover": "https://static0.srcdn.com/wordpress/wp-content/uploads/2023/05/blue-lock-tv-series-poster.jpg?q=49&fit=contain&w=480&dpr=2",
+    "year": 2022,
+    "seasons": [
+      24,
+      14,
+      13
+    ],
+    "tvmazeId": 60383,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 3,
+      "e": 13
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:44.504Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-15T13:36:22.951Z",
+    "tvmazeNo": null
+  },
+  {
+    "id": "6cf25448-ea13-4366-a08f-4033ef6ce059",
+    "title": "BNA: Brand New Animal",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/248/620817.jpg",
+    "year": 2020,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 46924,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 72,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:03:59.619Z"
+  },
+  {
+    "id": "88e2abe6-a24b-45f6-920b-0399c68129b4",
+    "title": "Dragon Ball Super",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/498/1247253.jpg",
+    "year": 2015,
+    "seasons": [
+      14,
+      13,
+      19,
+      30,
+      55
+    ],
+    "tvmazeId": 2368,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 5,
+      "e": 55
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:04:32.138Z"
+  },
+  {
+    "id": "f77236e1-38c1-4ac0-b9b3-855e55911dc0",
+    "title": "Dragon Ball Super: Beerus",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/639/1599787.jpg",
+    "year": 2026,
+    "seasons": [
+      11
+    ],
+    "tvmazeId": 93969,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 1
+    },
+    "addedAt": "2026-12-11T19:04:48.248Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-22T10:48:37.786Z"
+  },
+  {
+    "id": "805e7dab-3887-44f8-8fb5-a38c691e2bdc",
+    "title": "Dragon Ball GT",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/412/1030119.jpg",
+    "year": 1996,
+    "seasons": [
+      16,
+      24,
+      7,
+      17
+    ],
+    "tvmazeId": 2104,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 68,
+    "at": {
+      "s": 4,
+      "e": 17
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:05:05.483Z"
+  },
+  {
+    "id": "49688982-1605-4c93-af91-457d4cfba22d",
+    "title": "Kakegurui",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/456/1140397.jpg",
+    "year": 2017,
+    "seasons": [
+      12,
+      12
+    ],
+    "tvmazeId": 29096,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 70,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "finishedYear": 2026,
+    "addedAt": "2026-12-11T19:05:20.888Z"
+  },
+  {
+    "id": "ff38b3b3-dd99-45b9-92b3-1a9651edb288",
+    "title": "Beastars",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/208/521199.jpg",
+    "year": 2019,
+    "seasons": [
+      12,
+      12,
+      24
+    ],
+    "tvmazeId": 43426,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T19:05:36.050Z"
+  },
+  {
+    "id": "5f04fa0c-1106-4f47-b79b-60a326826f92",
+    "title": "Fool Night",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/653/1633552.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92747,
+    "tvmazeNo": null,
+    "status": "Completata",
+    "review": "",
+    "score": 79,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T19:05:58.972Z",
+    "updatedAt": "2026-12-17T00:16:06.123Z",
+    "finishedYear": 2026
+  },
+  {
+    "id": "83283ef7-1692-4921-88e3-a7fa879b2ba9",
+    "title": "The Promised Neverland",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/177/444843.jpg",
+    "year": 2019,
+    "seasons": [
+      12,
+      11
+    ],
+    "tvmazeId": 40147,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-11T19:14:05.009Z"
+  },
+  {
+    "id": "a59fac3f-d0af-45af-85a2-a84619bf8a97",
+    "title": "Violet Evergarden",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/504/1261954.jpg",
+    "year": 2018,
+    "seasons": [
+      13
+    ],
+    "tvmazeId": 34013,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "addedAt": "2026-12-11T19:17:08.308Z",
+    "favorite": true,
+    "updatedAt": "2026-12-17T00:21:12.021Z"
+  },
+  {
+    "id": "bc220d15-76a7-472a-bea7-0a8c0e3b704b",
+    "title": "The Ghost in the Shell",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/615/1539490.jpg",
+    "year": 2026,
+    "seasons": [
+      10
+    ],
+    "tvmazeId": 90589,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-11T19:18:48.376Z"
+  },
+  {
+    "id": "94b905a9-5bc2-4b57-a97b-d870ca9f2716",
+    "title": "The Ogre's Bride",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/648/1620789.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 92627,
+    "status": "Completata",
+    "score": 70,
+    "at": {
+      "s": 1,
+      "e": 12
+    },
+    "review": "",
+    "addedAt": "2026-12-19T22:43:17.462Z",
+    "updatedAt": "2026-12-20T00:26:45.015Z",
+    "finishedYear": 2026,
+    "tvmazeNo": null
+  }
+]

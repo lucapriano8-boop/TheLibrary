@@ -1,0 +1,541 @@
+[
+  {
+    "id": "d7c9a47d-1a85-403e-9d10-d2b3a8022165",
+    "title": "20th Century Boys",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.Cqy1sK3CMtVOzEPMb61C7wHaKZ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "author": "Naoki Urasawa",
+    "total": 9,
+    "notes": "Deluxe",
+    "vols": {
+      "1": "own",
+      "2": "own",
+      "3": "own"
+    },
+    "addedAt": "2026-11-18T10:15:31.720Z",
+    "updatedAt": "2026-12-01T13:38:26.669Z"
+  },
+  {
+    "id": "cbdae3c5-3806-48be-aa54-cc32c76ab2a0",
+    "title": "Fullmetal Alchemist",
+    "cover": "https://www.panini.it/media/catalog/product/M/F/MFULDE001ISBN_0.jpg",
+    "author": "Hiromu Arakawa",
+    "total": 18,
+    "notes": "Deluxe",
+    "vols": {
+      "1": "read",
+      "2": "own",
+      "3": "own",
+      "4": "own",
+      "6": "own"
+    },
+    "addedAt": "2026-11-18T11:39:06.194Z",
+    "updatedAt": "2026-12-01T13:38:39.841Z",
+    "favorite": true
+  },
+  {
+    "id": "83ab5fce-5c31-4d42-a0ce-0fde2921ab2b",
+    "title": "Vagabond",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/99/Vagabond_%28manga%29_vol._1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Takehiko Inoue",
+    "total": 37,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "own",
+      "6": "own",
+      "7": "own",
+      "8": "own",
+      "9": "own",
+      "10": "own",
+      "11": "own",
+      "12": "own",
+      "13": "own",
+      "15": "own",
+      "17": "own",
+      "18": "own",
+      "19": "own"
+    },
+    "addedAt": "2026-11-18T11:40:15.540Z",
+    "updatedAt": "2026-12-26T02:23:08.849Z",
+    "favorite": true,
+    "readYears": {},
+    "variants": {}
+  },
+  {
+    "id": "2cd4980a-1552-44a2-aae0-460b2be2598c",
+    "title": "Slam Dunk",
+    "cover": "https://www.ibs.it/images/9788891296016_0_0_536_0_75.jpg",
+    "author": "Takehiko Inoue",
+    "total": 20,
+    "notes": "",
+    "vols": {
+      "1": "own",
+      "2": "own",
+      "3": "own",
+      "4": "own",
+      "5": "own",
+      "6": "own"
+    },
+    "addedAt": "2026-11-18T11:41:18.563Z",
+    "updatedAt": "2026-12-01T13:38:44.401Z"
+  },
+  {
+    "id": "5d015915-a2e0-4bc4-aeac-75563ee2c18f",
+    "title": "My Hero Academia",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/Boku_no_Hero_Academia_Volume_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Kōhei Horikoshi",
+    "total": 42,
+    "notes": "",
+    "vols": {
+      "1": "own",
+      "2": "own",
+      "3": "own",
+      "4": "own",
+      "5": "own",
+      "6": "own",
+      "7": "own",
+      "8": "own",
+      "9": "own",
+      "10": "own",
+      "11": "own",
+      "12": "own",
+      "13": "own",
+      "14": "own",
+      "15": "own",
+      "16": "own",
+      "17": "own",
+      "18": "own",
+      "19": "own",
+      "20": "own",
+      "21": "own",
+      "22": "own",
+      "23": "own",
+      "24": "own",
+      "25": "own",
+      "26": "own",
+      "27": "own",
+      "28": "own",
+      "29": "own",
+      "30": "own",
+      "31": "own",
+      "32": "own",
+      "33": "own",
+      "34": "own",
+      "35": "own",
+      "36": "own",
+      "37": "own",
+      "38": "own",
+      "39": "own",
+      "40": "own",
+      "41": "own",
+      "42": "own"
+    },
+    "addedAt": "2026-11-18T11:42:00.155Z",
+    "updatedAt": "2026-12-22T10:52:48.407Z",
+    "readYears": {},
+    "variants": {
+      "39": "plus"
+    }
+  },
+  {
+    "id": "47eccac1-cf74-4851-a720-5f141d27039f",
+    "title": "Akira",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/70/Akira_Volume_1_Cover_Japanese_Version_%28Manga%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Katsuhiro Ōtomo",
+    "total": 6,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "read",
+      "6": "read"
+    },
+    "addedAt": "2026-11-18T11:43:22.234Z",
+    "updatedAt": "2026-11-18T11:57:38.921Z",
+    "favorite": true
+  },
+  {
+    "id": "5aedf887-ad94-4622-961c-cbf25c19b73d",
+    "title": "Dragon Ball Super",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/43/Dragon_Ball_Super_Volume_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Akira Toriyama, Toyotaro",
+    "total": 24,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "read",
+      "6": "read",
+      "7": "read",
+      "8": "read",
+      "9": "read",
+      "10": "read",
+      "11": "read",
+      "12": "read",
+      "13": "read",
+      "14": "read",
+      "15": "read",
+      "16": "read",
+      "17": "read",
+      "18": "read",
+      "19": "read",
+      "20": "read",
+      "21": "read",
+      "22": "read",
+      "23": "read",
+      "24": "read"
+    },
+    "addedAt": "2026-11-18T11:44:16.682Z",
+    "updatedAt": "2026-11-18T11:44:23.638Z"
+  },
+  {
+    "id": "1bd17767-080f-4ffc-983d-c39801ae3cfe",
+    "title": "Dragon Ball Fullcolor",
+    "cover": "https://mangayo.it/1112-full_default/dragon-ball-full-color-1-la-saga-del-giovane-goku-1.jpg",
+    "author": "Akira Toriyama",
+    "total": 32,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "read",
+      "6": "read",
+      "7": "read",
+      "8": "read",
+      "9": "read",
+      "10": "read",
+      "11": "read",
+      "12": "read"
+    },
+    "addedAt": "2026-11-18T11:47:52.297Z",
+    "updatedAt": "2026-11-23T23:27:05.799Z",
+    "favorite": true
+  },
+  {
+    "id": "6d44a280-b7da-4a5c-a820-db6f37d02095",
+    "title": "Frieren - Oltre la fine del viaggio",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/60/Frieren_Beyond_Journey%27s_End.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Kanehito Yamada",
+    "total": 15,
+    "notes": "",
+    "vols": {
+      "1": "own",
+      "2": "own",
+      "3": "own",
+      "4": "own",
+      "5": "own",
+      "6": "own",
+      "7": "own",
+      "8": "own",
+      "9": "own",
+      "10": "own",
+      "11": "own",
+      "12": "own",
+      "13": "own",
+      "14": "own"
+    },
+    "addedAt": "2026-11-18T11:49:49.336Z",
+    "updatedAt": "2026-12-22T10:52:27.406Z",
+    "favorite": true,
+    "readYears": {},
+    "variants": {
+      "1": "plus"
+    }
+  },
+  {
+    "id": "43c26d56-3f1d-4622-94ab-bf8d6323d685",
+    "title": "Elden Ring: The Road to the Erdtree",
+    "cover": "https://m.media-amazon.com/images/I/71jRdnezvAL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Nikiichi Tobita",
+    "total": 11,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "read",
+      "6": "read"
+    },
+    "addedAt": "2026-11-18T11:50:29.013Z",
+    "updatedAt": "2026-11-18T11:55:28.012Z"
+  },
+  {
+    "id": "33edb422-5c2b-4f80-bbb1-d0430f082e73",
+    "title": "Bloodborne",
+    "cover": "https://m.media-amazon.com/images/I/815R6XNaQdL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Piotr Kowalsky",
+    "total": 6,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read",
+      "3": "read",
+      "4": "read",
+      "5": "read",
+      "6": "read"
+    },
+    "addedAt": "2026-11-18T11:52:35.724Z",
+    "updatedAt": "2026-11-18T11:52:42.727Z"
+  },
+  {
+    "id": "c2d0bb14-d294-4efa-bcfd-99828a4013e5",
+    "title": "Dark Souls Redemption",
+    "cover": "https://m.media-amazon.com/images/I/818acoZzk8L._AC_UF1000,1000_QL80_.jpg",
+    "author": "Julien Blondel",
+    "total": 3,
+    "notes": "",
+    "vols": {
+      "1": "read",
+      "2": "read"
+    },
+    "addedAt": "2026-11-18T11:54:26.071Z",
+    "updatedAt": "2026-11-18T11:54:36.623Z"
+  },
+  {
+    "id": "41fae21e-3e53-4c4c-a15a-8338364b2966",
+    "title": "Atelier of Witch Hat",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ca/Witch_Hat_Atelier_vol1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Kamome Shirahama",
+    "total": 16,
+    "notes": "",
+    "vols": {
+      "1": "read"
+    },
+    "addedAt": "2026-11-18T11:57:18.316Z",
+    "updatedAt": "2026-11-18T11:57:23.277Z"
+  },
+  {
+    "id": "484d4c33-9cf6-4c00-add7-de07e22a9409",
+    "title": "Shibatarian",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP._AbfETLd0N7DyIUvR9ieQwHaKa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "author": "Katsuya Iwamuro",
+    "pub": "ended",
+    "total": 6,
+    "notes": "",
+    "vols": {
+      "1": "own"
+    },
+    "addedAt": "2026-12-01T13:40:58.087Z",
+    "updatedAt": "2026-12-22T10:52:52.401Z",
+    "readYears": {},
+    "variants": {
+      "1": "plus"
+    }
+  },
+  {
+    "id": "63d4cedb-2caa-4e81-95a2-e3692b8cbd2c",
+    "title": "Il pianeta verde",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.QiHjOexZiP3KvxgHlXTRBAHaJ1?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "author": "Keigo Shinzo",
+    "pub": "ended",
+    "total": 4,
+    "notes": "",
+    "vols": {
+      "1": "own"
+    },
+    "addedAt": "2026-12-01T13:42:50.847Z",
+    "updatedAt": "2026-12-22T10:52:40.961Z",
+    "readYears": {},
+    "variants": {
+      "1": "plus"
+    }
+  },
+  {
+    "id": "3ee6100b-d160-43c9-be18-647ea879a5f5",
+    "title": "Vinland Saga",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/51/Vinland_Saga_volume_01_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Makoto Yukimura",
+    "pub": "ended",
+    "total": 29,
+    "notes": "",
+    "vols": {},
+    "addedAt": "2026-12-15T13:42:21.805Z"
+  },
+  {
+    "id": "3b973b5c-2c10-42f1-8b7c-193ae1a2581c",
+    "title": "Superman: Stagioni",
+    "cover": "https://www.lafeltrinelli.it/images/9791221924121_0_0_536_0_75.jpg",
+    "author": "Jeph Loeb, Tim Sale",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Superman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "readYears": {},
+    "addedAt": "2026-12-15T15:05:44.665Z"
+  },
+  {
+    "id": "3187198e-c67d-4b99-aa56-341fea055e15",
+    "title": "Batman: Il ritorno del Cavaliere Oscuro",
+    "cover": "https://www.panini.it/media/catalog/product/M/1/M1POCK013ISBN_0.jpg",
+    "author": "Frank Miller",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {
+      "1": "read"
+    },
+    "readYears": {
+      "1": 2026
+    },
+    "addedAt": "2026-12-15T15:08:57.051Z",
+    "variants": {},
+    "updatedAt": "2026-12-23T22:19:30.914Z"
+  },
+  {
+    "id": "19387dda-f924-4368-a32c-021a4b9a7383",
+    "title": "Buonanotte, Punpun",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8mOapsTGrtBq2NcZ1KOG5YMsDmRIbkoFH20BSEa6YMO7WbTudc2CH3jDSI3h0sQfd8zlV0uhqgrXmtcqu849abDJBqVC5cAHOYUfi1A&s=10",
+    "author": "Inio Asano",
+    "pub": "ended",
+    "total": 7,
+    "notes": "New Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:12:31.736Z"
+  },
+  {
+    "id": "6de66bb6-2e4f-4c47-98d3-1ef86378b007",
+    "title": "Death Note",
+    "cover": "https://www.panini.it/media/catalog/product/m/d/mdnbl001isbnr6_0_tvj7xhdm3klb7zqt.jpg",
+    "author": "Tsugumi Ōba",
+    "pub": "ended",
+    "total": 7,
+    "notes": "Black Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:13:55.287Z",
+    "updatedAt": "2026-12-15T15:16:53.782Z"
+  },
+  {
+    "id": "16539e29-b4d2-4913-87d1-bbd3ec5d9195",
+    "title": "Made in Abyss",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9a/Made_in_Abyss_volume_1_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Akihito Tsukushi",
+    "pub": "ongoing",
+    "total": 15,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:15:02.403Z"
+  },
+  {
+    "id": "c247b279-eb28-4ef0-9da5-bddf67d5faca",
+    "title": "Monster",
+    "cover": "https://m.media-amazon.com/images/I/815xJbtOVfL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Naoki Urasawa",
+    "pub": "ended",
+    "total": 9,
+    "notes": "Deluxe Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:16:12.491Z"
+  },
+  {
+    "id": "22cd367b-94b5-4fbf-9527-ce53d25d2ffd",
+    "title": "Neon Genesis Evangelion",
+    "cover": "https://m.media-amazon.com/images/I/61pnXjnQEKL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Yoshiyuki Sadamoto",
+    "pub": "ended",
+    "total": 7,
+    "notes": "Collectors Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:18:01.624Z"
+  },
+  {
+    "id": "5c425171-633d-4a96-8f15-9075b89d1187",
+    "title": "Pluto",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ef/Pluto_%28manga%29_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Naoki Urasawa, Takashi Nagasaki",
+    "pub": "ended",
+    "total": 8,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:18:30.426Z"
+  },
+  {
+    "id": "3ee8036b-b2dd-40b8-91ca-e77789f6776f",
+    "title": "Vampire Knight",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/Vampire_Knight%2C_Volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Matsuri Hino",
+    "pub": "ended",
+    "total": 19,
+    "notes": "Deluxe Edition",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:19:17.439Z"
+  },
+  {
+    "id": "b02a8968-6404-4112-871a-28cfe8e35981",
+    "title": "Vampire Knight: Memories",
+    "cover": "https://m.media-amazon.com/images/I/91yMhGw5BRL._AC_UF1000,1000_QL80_.jpg",
+    "author": "Matsuri Hino",
+    "pub": "ended",
+    "total": 11,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:20:32.432Z"
+  },
+  {
+    "id": "fe363706-5e09-4e59-899d-a71870f7f218",
+    "title": "Yomi no tsugai",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/24/Yomi_no_Tsugai_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Hiromu Arakawa",
+    "pub": "ongoing",
+    "total": 14,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "addedAt": "2026-12-15T15:21:42.817Z"
+  },
+  {
+    "id": "7681768c-d393-42bc-a631-665b9fdc3104",
+    "title": "Il Batman che ride",
+    "cover": "https://www.panini.it/media/catalog/product/m/1/m1pock024isbn_0.jpg",
+    "author": "Scott Snyder",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Batman"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "variants": {},
+    "readYears": {},
+    "addedAt": "2026-12-26T02:22:32.752Z"
+  }
+]

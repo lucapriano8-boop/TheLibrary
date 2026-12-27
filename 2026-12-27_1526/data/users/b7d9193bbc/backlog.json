@@ -1,0 +1,406 @@
+[
+  {
+    "id": "3b137fd7-a1dc-4505-b8ec-717cdc5c1474",
+    "title": "Bloodborne",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "notes": "",
+    "time": {
+      "main": 32,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T00:10:50.683Z",
+    "owned": "yes"
+  },
+  {
+    "id": "f26a93b9-0a0e-47d7-9a47-7362db885566",
+    "title": "Death Stranding 2: On the Beach",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e0/Death_Stranding_2_Icon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "time": {
+      "main": 35,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T00:11:08.025Z",
+    "owned": "no"
+  },
+  {
+    "id": "b54e6e95-4734-4112-b69b-b2e218237efb",
+    "title": "BioShock Infinite",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a3/Official_cover_art_for_Bioshock_Infinite.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 12,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T15:11:24.856Z",
+    "owned": "yes"
+  },
+  {
+    "id": "bbb76f10-4d46-4c51-9122-646211634b72",
+    "title": "Batman: Arkham Knight",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6c/Batman_Arkham_Knight_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 20,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T15:12:34.668Z",
+    "owned": "yes"
+  },
+  {
+    "id": "18a8e196-9b3f-4e21-9f5b-ffc4dad2afac",
+    "title": "Call of Duty: Black Ops",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/CoD_Black_Ops_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 7,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T15:13:07.977Z",
+    "owned": "yes"
+  },
+  {
+    "id": "f681e1a3-31fb-4771-a9f3-28755668ea75",
+    "title": "Crimson desert",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsu9DJerTEinkCaE5CplqXY4ZrtqSXrpoA60-bM1coeIsAYhwx_RrI70s&s=10",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 70,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T15:14:17.906Z",
+    "owned": "yes"
+  },
+  {
+    "id": "dbf1f3b0-3adb-4547-8922-1f0b2d54cdb8",
+    "title": "Kingdom Hearts III",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5c/Kingdom_Hearts_III_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 29,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-14T15:14:41.831Z",
+    "owned": "no"
+  },
+  {
+    "id": "678f430a-9346-4f6e-9d6b-290a44fc536a",
+    "title": "Days Gone",
+    "cover": "https://imgproxy.eneba.games/HoaxYHRm2y_YKu7YBRY2Q7fN6Wbqf7huXBPvaDTXd60/rs:fit:300/ar:1/czM6Ly9wcm9kdWN0/cy5lbmViYS5nYW1l/cy9wcm9kdWN0cy9i/d0Y5NlM2SW1iTC00/bDlnUnlvOE52ZC1v/V2NiR0l0V3lmYU1D/XzBBN3NrLmpwZWc",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 36,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T14:54:42.832Z",
+    "owned": "yes"
+  },
+  {
+    "id": "51c66954-4380-4f2e-984a-5f23b1b63edc",
+    "title": "La Terra di Mezzo: L'ombra di Mordor",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/01/Shadow_of_Mordor_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 15,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T14:55:18.934Z",
+    "owned": "yes"
+  },
+  {
+    "id": "3d125f23-f1d7-4bfc-b899-9eb15f0f2866",
+    "title": "La Terra di Mezzo: L'ombra della guerra",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8f/MiddleEarthShadowOfWar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 21,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T14:55:42.041Z",
+    "owned": "yes"
+  },
+  {
+    "id": "8acaa6f6-f198-42bd-92ac-77c7b87ba12e",
+    "title": "Assassin's Creed",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/52/Assassin%27s_Creed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 15,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T14:58:54.052Z",
+    "owned": "yes"
+  },
+  {
+    "id": "1929d15c-8c61-4061-9819-c810f1989ce6",
+    "title": "Star Wars Jedi: Fallen Order",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Cover_art_of_Star_Wars_Jedi_Fallen_Order.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 17,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:00:10.183Z",
+    "owned": "yes"
+  },
+  {
+    "id": "b683c757-ef75-4d40-b2ea-4fe303f9a710",
+    "title": "Resident Evil 3",
+    "cover": "https://www.everyeye.it/public/immagini/03122019/resident-evil-3-remake_notizia-4-3-2.png",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 6,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:01:26.845Z",
+    "owned": "yes"
+  },
+  {
+    "id": "310c8770-7bb2-4280-af76-2e2c33720368",
+    "title": "Halo: The Master Chief Collection",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a3/Halo_TMCC_KeyArt_Vert_2019.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 60,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:02:07.592Z",
+    "owned": "yes"
+  },
+  {
+    "id": "08ad09b0-8dc7-40e3-a594-d15b47478aa6",
+    "title": "Fallout: New Vegas",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/4/43/Free_depiction_of_the_Fallout_New_Vegas_Xbox_360_box_art_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "time": {
+      "main": 26,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:02:30.366Z",
+    "owned": "yes"
+  },
+  {
+    "id": "18504d4c-fb99-4350-8a73-aae73a71b878",
+    "title": "Lords of the Fallen",
+    "cover": "https://cdn.loaded.com/500x706/media/catalog/product/n/e/new_project_-_2023-05-22t155012.513_3.jpg",
+    "console": "PS5",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 28,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:13:22.749Z"
+  },
+  {
+    "id": "5c953f52-7902-4d9a-a1c2-5d81419e0c6e",
+    "title": "Baldur's Gate 3",
+    "cover": "https://i.redd.it/m2lmw222h0ka1.png",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 73,
+      "extra": null,
+      "complete": null
+    },
+    "started": true,
+    "startedAt": "2026-11-14",
+    "hours": 49,
+    "developer": "Larian Studios",
+    "genre": "RPG",
+    "franchise": "Baldur's Gate",
+    "releaseYear": null,
+    "addedAt": "2026-11-17T20:30:46.763Z"
+  },
+  {
+    "id": "ea5aa0d3-7468-411a-a053-bfb523603896",
+    "title": "Assassin's Creed: Revelations",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d9/Assassins_Creed_Revelations_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "started": true,
+    "startedAt": "2026-11-15",
+    "hours": 5,
+    "developer": "Ubisoft Montreal",
+    "genre": "Action-adventure",
+    "franchise": "Assassin's Creed",
+    "releaseYear": null,
+    "addedAt": "2026-11-17T20:30:55.398Z"
+  },
+  {
+    "id": "4d2a625b-5087-429d-980c-0efe70729726",
+    "title": "Clair Obscur: Expedition 33",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "started": true,
+    "startedAt": "2026-11-14",
+    "hours": null,
+    "developer": "Sandfall Interactive",
+    "genre": "RPG",
+    "franchise": "Clair Obscur",
+    "releaseYear": null,
+    "addedAt": "2026-11-17T20:31:03.417Z"
+  },
+  {
+    "id": "9d1f0015-c387-4ce9-a085-a8b8771759fd",
+    "title": "Call of Duty: Modern Warfare 3",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/Call_of_Duty_Modern_Warfare_3_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 7,
+      "extra": null,
+      "complete": null
+    },
+    "started": true,
+    "startedAt": "2026-11-15",
+    "hours": 4,
+    "developer": "Infinity Ward, Sledgehammer Games",
+    "genre": "First-person shooter",
+    "franchise": "Call of Duty",
+    "releaseYear": null,
+    "addedAt": "2026-11-17T20:31:11.089Z"
+  },
+  {
+    "id": "26c81663-0ad6-4ddc-bf97-9a2a01242589",
+    "title": "The Elder Scrolls IV Oblivion Remastered",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202504/0320/3d4ad7dd46baa8aeb93741a1a07a422f26bdff904f7b243e.jpg",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "addedAt": "2026-11-17T20:58:43.049Z"
+  },
+  {
+    "id": "4ecde1cb-fe96-4845-b5b3-52000b559eba",
+    "title": "Red Dead Redemption",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Red_Dead_Redemption.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 18,
+      "extra": null,
+      "complete": null
+    },
+    "started": true,
+    "startedAt": "2026-11-17",
+    "hours": 5,
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "releaseYear": null,
+    "addedAt": "2026-11-17T21:16:35.748Z"
+  },
+  {
+    "id": "08eee088-4bf5-4496-b6c2-3edf783d400d",
+    "title": "L.A. Noire",
+    "cover": "https://m.media-amazon.com/images/M/MV5BZDFkMDQ3ZTMtM2Q5Yy00NTJlLTkwOWItNzNjZjFhMzQ3ZThlXkEyXkFqcGc@._V1_.jpg",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 23,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-15T15:56:53.186Z"
+  },
+  {
+    "id": "e3d8744b-2a3e-474e-9882-d49c4209f656",
+    "title": "LEGO Il Signore degli Anelli",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a0/Lego_Lord_of_the_Rings_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "started": true,
+    "startedAt": "2026-12-07",
+    "hours": 1,
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "releaseYear": null,
+    "addedAt": "2026-12-15T21:11:13.655Z"
+  },
+  {
+    "id": "5027c13e-4496-487a-96c3-1f8b1d7bb890",
+    "title": "Yakuza 0: Director's Cut",
+    "cover": "https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/yakuza0dc-vertical_cover.jpg.webp?itok=alAd1EsV",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 31.5,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-25T20:36:18.927Z"
+  },
+  {
+    "id": "dddccb0b-44fd-41fd-b8ad-1c3d062799cc",
+    "title": "Yakuza Kiwami",
+    "cover": "https://cdn.mobygames.com/f207d8a2-abfe-11ed-b4f3-02420a000135.webp",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 19,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-25T20:37:12.630Z"
+  },
+  {
+    "id": "136d551d-e963-4e34-8b9a-30b6e5c6cc60",
+    "title": "Dispatch",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Dispatch_game_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 9,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-26T11:32:35.028Z"
+  }
+]
