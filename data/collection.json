@@ -3764,5 +3764,17 @@
     "value": null,
     "notes": "",
     "addedAt": "2026-12-26T02:29:18.282Z"
+  },
+  {
+    "id": "c8ab5583-62c0-4424-8a53-c72ad5772e62",
+    "title": "Pro Evolution Soccer 6",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/0f/PES6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "format": "physical",
+    "edition": "",
+    "value": 5,
+    "notes": "",
+    "valueAt": "2026-12-27",
+    "addedAt": "2026-12-27T19:56:42.932Z"
   }
 ]
