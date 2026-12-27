@@ -363,7 +363,11 @@
     "console": "PC",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 10,
+      "extra": null,
+      "complete": null
+    },
     "started": true,
     "startedAt": "2026-12-07",
     "hours": 1,
