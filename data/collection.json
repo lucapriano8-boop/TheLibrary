@@ -3788,5 +3788,17 @@
     "notes": "",
     "valueAt": "2026-12-27",
     "addedAt": "2026-12-27T19:58:22.470Z"
+  },
+  {
+    "id": "efb05af5-ac44-4a6f-beac-e97c503eba92",
+    "title": "Onimusha: Way of the Sword",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "format": "physical",
+    "edition": "",
+    "value": 50,
+    "notes": "",
+    "valueAt": "2026-12-27",
+    "addedAt": "2026-12-27T20:02:00.538Z"
   }
 ]
