@@ -3123,6 +3123,7 @@
   function fillSettings() {
     renderSectionsList();
     $('#full-backup-card').hidden = !isBackupAdmin();
+    Backup.show();
     const cfg = Storage.getConfig();
     const f = $('#settings-form').elements;
     f.owner.value = cfg.owner || '';
@@ -3543,6 +3544,7 @@
       updateBanner(null, 'github');
       $('#settings-status').textContent = 'Token rimosso da questo browser.';
     });
+    Backup.bind();
     $('#export-btn').addEventListener('click', exportBackup);
     $('#full-backup-btn').addEventListener('click', exportFullBackup);
     $('#import-file').addEventListener('change', importBackup);
@@ -4050,6 +4052,9 @@
     profile: () => state.profile,
     load: async (kind) => { const r = await Storage.load(fileFor(kind)); return { ...r, data: fixConsoles(kind, r.data) }; },
     save,
+    normalize: fixConsoles,
+    reload: () => loadAll(),
+    busy: (on, label) => setBusy(on, label),
     toast,
     esc,
     uid,

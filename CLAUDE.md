@@ -23,6 +23,9 @@ Non serve per i commit dei soli dati.
   e `consoles.json` (console possedute: `name`, `model`, `image`, `value`, `notes`); le foto caricate stanno in `<dir>/images/`
 - Nomi delle console: `fixConsole` in `app.js` li scrive sempre allo stesso modo ("Ps5" → "PS5", "Playstation 4" → "PlayStation 4") quando il sito
   legge, salva (`save`) e nei campi dei moduli; per una parola nuova basta aggiungerla a `CONSOLE_WORDS`
+- Backup settimanale: `tools/backup.py` + `.github/workflows/backup.yml` ogni lunedì copiano `data/` nel branch `backup` (una cartella per data, `index.json`;
+  ultimi 12 più il primo di ogni mese; mai push forzati). `js/backup.js` (Impostazioni) confronta una data con adesso e ripristina le liste scelte del profilo aperto,
+  con annulla. Una lista nuova va aggiunta a `KINDS` (`backup.py`), a `LABELS` (`backup.js`) e al backup totale in `app.js`
 - `js/recap.js` riepilogo dell'anno a storie ("Il tuo 2026"): si apre dalla Home a dicembre/gennaio (o con `?riepilogo`) e dalle Statistiche;
   usa le stesse regole degli obiettivi. I giochi "Giocato senza voto" (ore messe dalla collezione) non contano mai nei numeri dell'anno
   (riepilogo, Statistiche, grafico per anno, obiettivi): contano solo i giochi in corso e quelli finiti
