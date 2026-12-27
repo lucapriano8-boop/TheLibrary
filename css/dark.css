@@ -167,3 +167,10 @@ html.dark {
   .dark .bottom-nav { background: var(--surface); }
   .dark .fab { background: var(--act); color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
 }
+
+/* diario */
+.dark .di-main { color: var(--text); background: color-mix(in srgb, var(--c) 20%, #1e1e22); }
+.dark .di-text h3 { color: var(--text); }
+.dark .di-text p { color: var(--text-2); }
+.dark .di-like.on { background: var(--s-pink); color: var(--s-pink-t); }
+.dark .di-covers .di-year { background: #44444f; }

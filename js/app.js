@@ -218,7 +218,7 @@
   }
 
   // ---------- routing ----------
-  const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche', 'impostazioni'];
+  const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche', 'diario', 'impostazioni'];
   function route() {
     const [v, arg] = (location.hash || '#home').slice(1).split('/');
     // la sezione Manga ora si chiama Fumetti: i vecchi indirizzi #manga portano lì
@@ -259,6 +259,8 @@
     $$('dialog[open]').forEach((d) => d.close());
     $('#fab-menu').hidden = true;
     if (view === 'impostazioni') fillSettings();
+    if (view === 'diario') Diary.show(arg); else Diary.hide();
+    if (state.profile && view !== 'profili') Diary.home();
     if (view === 'statistiche' && state.profile) renderStatsView();
     if (view === 'collezione' && state.profile) renderCollection();
     if (view === 'calendario' && state.profile) { renderReleases(); loadReleases(); }
@@ -1097,6 +1099,15 @@
     };
   }
 
+  // il diario (js/diary.js) riconosce questi messaggi: iniziato, finito, aggiunto in classifica
+  function gameMessage(data, prev) {
+    const vote = data.score != null ? ` (voto ${data.score})` : '';
+    if (data.status === PLAYING && prev?.status !== PLAYING) return `Iniziato: ${data.title}`;
+    if (prev?.status === PLAYING && data.status !== PLAYING && data.status !== UNRATED) return `${{ Platinato: 'Platinato', Abbandonato: 'Abbandonato' }[data.status] || 'Finito'}${vote}: ${data.title}`;
+    if (prev) return `Modificato gioco: ${data.title}`;
+    return `Aggiunto gioco${data.status === UNRATED ? '' : vote}: ${data.title}`;
+  }
+
   async function submitGame(e) {
     e.preventDefault();
     if (state.busy) return;
@@ -1114,10 +1125,10 @@
           if (i === -1) throw new Error('Il gioco non esiste più (forse è stato eliminato da un altro dispositivo).');
           list[i] = { ...list[i], ...data, updatedAt: now };
           return list;
-        }, `Modificato gioco: ${data.title}`);
+        }, gameMessage(data, state.games.find((g) => g.id === editingId)));
       } else {
         const game = { id: uid(), ...data, createdAt: now, updatedAt: now };
-        state.games = await save('games', (list) => { list.push(game); return list; }, `Aggiunto gioco: ${data.title}`);
+        state.games = await save('games', (list) => { list.push(game); return list; }, gameMessage(data, null));
         state.editingGameId = game.id; // se il passaggio dopo non riesce, premere di nuovo Salva non lo aggiunge due volte
       }
       if (removeUpcomingId) {
@@ -3517,7 +3528,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkForUpdate();
       if (document.visibilityState === 'visible' && Date.now() - lastLoad > 30000
-        && !state.busy && !pendingSaves.size && !document.querySelector('dialog[open]')) { loadAll(); Media.refresh(); Tiers.refresh(); }
+        && !state.busy && !pendingSaves.size && !document.querySelector('dialog[open]')) { loadAll(); Media.refresh(); Tiers.refresh(); Diary.home(); }
     });
 
     $('#game-form').addEventListener('submit', submitGame);
@@ -4066,6 +4077,10 @@
     backlog: () => state.backlog,
     gameCover: (url, title, cls) => coverHTML(url, title, cls), // con il ripiego delle copertine IGDB
     goals: () => state.goals,
+    avatarUrl,
+    sections: () => enabledSections(),
+    // una lista salvata da un altro modulo (il diario): lo schermo si riallinea
+    saved: (kind, list) => { if (kind === 'backlog') { state.backlog = list; renderAll(); } else Media.refresh(); },
   };
 
   // ---------- NATALE: a dicembre il sito si decora da solo (per provarlo: ?natale nell'indirizzo) ----------
@@ -4160,6 +4175,7 @@
     bind();
     Media.bind();
     Tiers.bind();
+    Diary.bind(visibleUsers);
     updateProfileChip();
     route();
     loadUsers().then(() => {
