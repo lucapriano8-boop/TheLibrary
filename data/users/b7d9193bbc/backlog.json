@@ -272,7 +272,11 @@
     "console": "PS5",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
     "started": true,
     "startedAt": "2026-11-14",
     "hours": null,
