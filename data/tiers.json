@@ -174,13 +174,6 @@
         "row": null
       },
       {
-        "id": "9ca5244d-4454-4f87-a02f-f2f424ed2601",
-        "gameId": "b26cbbdb-0854-460f-83fe-9b9a2fa2e40b",
-        "title": "Star Wars Jedi: Fallen Order",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Cover_art_of_Star_Wars_Jedi_Fallen_Order.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "f1ed5565-1957-45a0-8ac3-3e6904dc1f53",
         "gameId": "8c1b0ade-5437-4905-95c8-d243a27028c3",
         "title": "Star Wars Jedi: Survivor",
@@ -286,6 +279,13 @@
         "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
       },
       {
+        "id": "9ca5244d-4454-4f87-a02f-f2f424ed2601",
+        "gameId": "b26cbbdb-0854-460f-83fe-9b9a2fa2e40b",
+        "title": "Star Wars Jedi: Fallen Order",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Cover_art_of_Star_Wars_Jedi_Fallen_Order.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
+      },
+      {
         "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
         "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
         "title": "Lies of P",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:43:20.940Z"
+    "updatedAt": "2026-12-28T16:43:24.409Z"
   }
 ]
