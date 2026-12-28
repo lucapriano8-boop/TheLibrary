@@ -1,0 +1,97 @@
+[
+  {
+    "id": "bc72388d-fa92-423c-98ee-8bb5b98783e4",
+    "title": "The Office",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/4/4b/The_Office_US_sigla.png/500px-The_Office_US_sigla.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2024,
+    "seasons": [
+      6,
+      22,
+      25,
+      19,
+      28,
+      26,
+      26,
+      24,
+      25
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 1
+    },
+    "addedAt": "2026-12-01T21:03:13.042Z"
+  },
+  {
+    "id": "f12ee7de-33ad-4823-87f3-6aaeb085c5a7",
+    "title": "The Vampire Diaries",
+    "cover": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/The_Vampire_Diaries_Logo.svg/500px-The_Vampire_Diaries_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "seasons": [
+      22,
+      22,
+      22,
+      23,
+      22,
+      22,
+      22,
+      16
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 87,
+    "at": {
+      "s": 8,
+      "e": 16
+    },
+    "addedAt": "2026-12-01T21:03:50.113Z"
+  },
+  {
+    "id": "7048d5fc-1d48-46b7-9d5e-098ddf040d45",
+    "title": "Modern Family",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Modern_Family.png/500px-Modern_Family.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "seasons": [
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 8,
+      "e": 5
+    },
+    "addedAt": "2026-12-01T21:04:18.621Z",
+    "updatedAt": "2026-12-01T21:04:26.506Z"
+  },
+  {
+    "id": "98b60a6c-e735-4e52-ae92-8db7ce76bbe7",
+    "title": "Kakegurui",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/70/Kakegurui_anime_key_visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2017,
+    "seasons": [
+      12,
+      12
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 96,
+    "at": {
+      "s": 2,
+      "e": 12
+    },
+    "addedAt": "2026-12-01T21:05:02.102Z"
+  }
+]

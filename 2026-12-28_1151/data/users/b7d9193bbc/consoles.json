@@ -1,0 +1,101 @@
+[
+  {
+    "id": "032b3e81-c950-4565-b3b3-b0fc090e4f6c",
+    "name": "PlayStation 5",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/960px-Black_and_white_Playstation_5_base_edition_with_controller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:07:16.905Z"
+  },
+  {
+    "id": "41af05bf-11ec-4a0a-831f-90922c4f6416",
+    "name": "PlayStation 4",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Sony-PlayStation-4-PS4-wDualShock-4.jpg/960px-Sony-PlayStation-4-PS4-wDualShock-4.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": null,
+    "notes": "Day One",
+    "addedAt": "2026-11-16T15:07:36.975Z"
+  },
+  {
+    "id": "f42d2d70-7e78-41c3-8f61-7753864af52d",
+    "name": "PlayStation 3",
+    "model": "",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwYQDT6T9uR_QcRZ2Urp90hNSh23KsdCRa099-L5jacm8GHs5R8VrOA8w&s=10",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:09:32.084Z"
+  },
+  {
+    "id": "7915e068-65d6-46ef-b1c8-eecfd957a8ce",
+    "name": "PlayStation 2",
+    "model": "",
+    "image": "https://d2e6ccujb3mkqf.cloudfront.net/2eb54452-73ab-4cc2-83ce-dece99b9a1f9-1_959ca981-d879-41b7-807e-204efb73d96d.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:10:32.979Z"
+  },
+  {
+    "id": "46e47809-6e7e-4677-9ae8-e175fe975d84",
+    "name": "PlayStation 2",
+    "model": "",
+    "image": "https://i.ebayimg.com/images/g/xMUAAOSwDoxi9Qtm/s-l1200.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:11:15.008Z"
+  },
+  {
+    "id": "e24330ab-7218-4a98-814b-56743738401d",
+    "name": "Playstation One",
+    "model": "",
+    "image": "https://m.media-amazon.com/images/I/419CVQ8K9HL.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:11:30.305Z"
+  },
+  {
+    "id": "20dafdfb-aaed-4ccb-b040-faaa5c9a2094",
+    "name": "PlayStation 1",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/960px-PlayStation-SCPH-1000-with-Controller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T15:11:42.258Z"
+  },
+  {
+    "id": "12eb984a-b3c0-4b7c-8f5e-48847acf1c71",
+    "name": "Xbox360 Pro",
+    "model": "",
+    "image": "https://i.ebayimg.com/images/g/heUAAOSwHmJmUPfg/s-l1200.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T22:36:38.057Z"
+  },
+  {
+    "id": "68b14eaf-8fcb-4e36-8a24-dd408667603d",
+    "name": "Xbox",
+    "model": "",
+    "image": "https://d2e6ccujb3mkqf.cloudfront.net/5dddd096-b848-40a7-8350-3da081f1bc0e-1_7a744b8e-790e-4839-9a50-9e1ac6611375.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-16T22:36:49.489Z"
+  },
+  {
+    "id": "828482e6-e28b-46ab-b610-ec17db34213d",
+    "name": "Steam Deck",
+    "model": "",
+    "image": "https://m.media-amazon.com/images/I/617CcvetibL.jpg",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-17T20:47:23.896Z"
+  },
+  {
+    "id": "e16fbd30-1d09-4db0-9d1e-8a1274f8fe3f",
+    "name": "PS2",
+    "model": "",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5BFVH65XiI6fZsMM3wYMp5hDkNKSqOUx9j53sHla81Q&s=10",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-11-28T13:33:41.123Z"
+  }
+]

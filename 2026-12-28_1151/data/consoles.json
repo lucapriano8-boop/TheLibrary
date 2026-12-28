@@ -1,0 +1,155 @@
+[
+  {
+    "id": "d5095e63-2c65-460c-a4d2-0f2af2c81a03",
+    "name": "PlayStation 5",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/960px-Black_and_white_Playstation_5_base_edition_with_controller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 500,
+    "notes": "",
+    "addedAt": "2026-11-16T15:20:49.852Z"
+  },
+  {
+    "id": "6f1fa760-9456-4f21-a7ad-f97cff9828f4",
+    "name": "Playstation 4",
+    "model": "Pro",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/PS4_consoles_montage.jpg/960px-PS4_consoles_montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 130,
+    "notes": "",
+    "addedAt": "2026-11-16T15:21:35.059Z"
+  },
+  {
+    "id": "2ad33803-04e4-42bd-af17-6881bdfa08fb",
+    "name": "PlayStation 3",
+    "model": "Super slim",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/PS3_consoles_montage_HQ.png/960px-PS3_consoles_montage_HQ.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 95,
+    "notes": "",
+    "addedAt": "2026-11-16T15:22:05.140Z"
+  },
+  {
+    "id": "c884ffda-96fc-43e3-ad35-daa12c7222f3",
+    "name": "PlayStation 2",
+    "model": "Slim",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/PS2-Versions.jpg/960px-PS2-Versions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 80,
+    "notes": "",
+    "addedAt": "2026-11-16T15:22:23.032Z"
+  },
+  {
+    "id": "1ac37b19-bf21-4e33-8dd9-db50764078c6",
+    "name": "PlayStation 1",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/960px-PlayStation-SCPH-1000-with-Controller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 50,
+    "notes": "",
+    "addedAt": "2026-11-16T15:22:40.305Z"
+  },
+  {
+    "id": "bfe25eec-55fa-4b15-ba8f-87183af367ab",
+    "name": "Psp",
+    "model": "3000",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/PSP-1000.png/960px-PSP-1000.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 88,
+    "notes": "",
+    "addedAt": "2026-11-16T15:23:12.952Z"
+  },
+  {
+    "id": "cd4559db-721b-4b5a-aea0-e28808551f20",
+    "name": "PlayStation 2",
+    "model": "Slim",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/PS2-Versions.jpg/960px-PS2-Versions.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 80,
+    "notes": "",
+    "addedAt": "2026-11-17T15:05:09.435Z"
+  },
+  {
+    "id": "deb451a4-dc7e-4822-a903-d3dd9dfab0d7",
+    "name": "Nintendo Wii",
+    "model": "Black",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-deb451a4-1794928373877.jpg",
+    "value": 140,
+    "notes": "",
+    "addedAt": "2026-11-17T15:07:09.961Z"
+  },
+  {
+    "id": "6aa4b976-1e97-4052-9479-79fce3b44f93",
+    "name": "Psp",
+    "model": "E1004",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/PSP_E1000_illustration.svg/960px-PSP_E1000_illustration.svg.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 130,
+    "notes": "",
+    "addedAt": "2026-11-17T15:07:48.462Z"
+  },
+  {
+    "id": "58bb9d1a-b407-4596-94ed-6a422b88b6f5",
+    "name": "Nintendo 3ds",
+    "model": "Flame Red (LUCA)",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-58bb9d1a-1794928159987.jpg",
+    "value": 110,
+    "notes": "",
+    "addedAt": "2026-11-17T15:09:22.318Z"
+  },
+  {
+    "id": "c299a9aa-9531-442a-a2b6-4e4cc560c684",
+    "name": "Nintendo 3ds",
+    "model": "Flame red moddata",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-c299a9aa-1794928190037.jpg",
+    "value": 110,
+    "notes": "",
+    "addedAt": "2026-11-17T15:09:52.700Z"
+  },
+  {
+    "id": "56efc2ad-8835-4187-9bf3-3650576fe5d5",
+    "name": "Nintendo DS Lite",
+    "model": "Ice blue",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-56efc2ad-1794928361619.jpg",
+    "value": 50,
+    "notes": "",
+    "addedAt": "2026-11-17T15:12:43.989Z"
+  },
+  {
+    "id": "a07e13bf-afd5-49fb-a58d-b5c11cb9ebd7",
+    "name": "Nintendo DS Lite",
+    "model": "Silver (LUCA)",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-a07e13bf-1794928407657.jpg",
+    "value": 50,
+    "notes": "",
+    "addedAt": "2026-11-17T15:13:29.862Z"
+  },
+  {
+    "id": "10e9689b-a536-41b4-a60e-e288b0160af4",
+    "name": "Nintendo DS",
+    "model": "Red",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-10e9689b-1794928435192.jpg",
+    "value": 40,
+    "notes": "",
+    "addedAt": "2026-11-17T15:13:57.305Z"
+  },
+  {
+    "id": "4098f449-5bab-4b4b-8502-38e30ba7c3f2",
+    "name": "Nintendo GameBoy Advance SP",
+    "model": "Silver (LUCA)",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-4098f449-1794928547340.jpg",
+    "value": 50,
+    "notes": "",
+    "addedAt": "2026-11-17T15:15:49.436Z"
+  },
+  {
+    "id": "acf233e7-52cd-4972-b814-ca2c513eef85",
+    "name": "Psp",
+    "model": "E1000 White",
+    "image": "https://raw.githubusercontent.com/lucapriano8-boop/TheGameLibrary/main/data/images/console-acf233e7-1794928583070.jpg",
+    "value": 70,
+    "notes": "",
+    "addedAt": "2026-11-17T15:16:25.165Z"
+  },
+  {
+    "id": "0b4120f3-2088-4589-8af0-f8f3c0f577a4",
+    "name": "Nintendo Switch 2",
+    "model": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Nintendo_Switch_2_20250605_HOF4954_RAW-Export.png/960px-Nintendo_Switch_2_20250605_HOF4954_RAW-Export.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "value": 450,
+    "notes": "",
+    "addedAt": "2026-11-17T15:16:52.339Z"
+  }
+]

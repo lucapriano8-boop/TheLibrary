@@ -1,0 +1,88 @@
+[
+  {
+    "year": 2026,
+    "lists": {
+      "games": [
+        {
+          "title": "Resident Evil 4",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/d/df/Resident_Evil_4_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Grand Theft Auto VI",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Resident Evil 7: Biohazard",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/Resident_Evil_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  },
+  {
+    "year": 2027,
+    "lists": {
+      "games": [
+        {
+          "title": "Phantom Blade Zero",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Phantom_Blade_Zero_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "The Blood of Dawnwalker",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Blood_of_Dawnwalker_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Mass Effect Legendary Edition",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/9/97/Mass_Effect_Legendary_Edition.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Onimusha: Way of the Sword",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Mortal Shell II",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Mortal_Shell_II_key_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Hades",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Kingdom Hearts",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/8/85/Kingdom_Hearts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Kingdom Hearts II",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/Kingdom_Hearts_II_%28PS2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Kingdom Hearts III",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/5/5c/Kingdom_Hearts_III_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Resident Evil Village",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/2/2c/Resident_Evil_Village.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Astro Bot",
+          "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png"
+        },
+        {
+          "title": "Final Fantasy Resonance",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Final_Fantasy_Resonance_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Yakuza Kiwami",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/Yakuza_Kiwami_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "The Legend of Zelda: Ocarina of Time",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/7/7a/OcarinaofTime2026.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Rayman Legends Retold",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  }
+]

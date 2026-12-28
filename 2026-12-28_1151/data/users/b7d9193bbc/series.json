@@ -1,0 +1,524 @@
+[
+  {
+    "id": "239d57b1-acf9-44c2-b3b5-3b8fefd14e32",
+    "title": "Il Trono di Spade",
+    "cover": "https://www.ibs.it/images/9788804666844_0_0_536_0_75.jpg",
+    "year": 2011,
+    "seasons": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      7,
+      6
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 3,
+      "e": 6
+    },
+    "addedAt": "2026-11-24T14:00:18.125Z",
+    "tvmazeId": 82
+  },
+  {
+    "id": "1a5e0186-b7a9-4db5-b19f-f87d08c4f1d9",
+    "title": "Hunter × Hunter",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hunter_x_hunter.png/500px-Hunter_x_hunter.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2011,
+    "seasons": [
+      26,
+      12,
+      20,
+      17,
+      61,
+      12
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 2
+    },
+    "addedAt": "2026-11-24T14:04:59.033Z",
+    "updatedAt": "2026-12-27T23:55:34.040Z",
+    "tvmazeId": 1536,
+    "tvmazeSkip": null,
+    "favEps": [
+      {
+        "s": 1,
+        "e": 20,
+        "name": "フカカイ×ナ×テンカイ",
+        "at": "2026-12-25T22:32:13.464Z"
+      },
+      {
+        "s": 1,
+        "e": 21,
+        "name": "キョウダイ×ノ×モンダイ",
+        "at": "2026-12-25T22:32:13.847Z"
+      },
+      {
+        "s": 1,
+        "e": 24,
+        "name": "ゾルディック×ノ×カゾク",
+        "at": "2026-12-27T11:55:24.834Z"
+      },
+      {
+        "s": 1,
+        "e": 23,
+        "name": "バンニン×ノ×セキニン",
+        "at": "2026-12-27T11:55:42.206Z"
+      }
+    ]
+  },
+  {
+    "id": "df515705-b40d-4512-9141-fa6942821e33",
+    "title": "How I Met Your Mother",
+    "cover": "https://m.media-amazon.com/images/I/81wl0PL9A-L._AC_UF350,350_QL80_.jpg",
+    "year": 2005,
+    "seasons": [
+      22,
+      22,
+      20,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 90,
+    "at": {
+      "s": 9,
+      "e": 24
+    },
+    "addedAt": "2026-11-24T14:07:50.231Z",
+    "favorite": true,
+    "updatedAt": "2026-11-25T10:30:48.833Z",
+    "tvmazeId": 171
+  },
+  {
+    "id": "3f347d23-6c78-4432-83e9-e9c7c29f59fd",
+    "title": "The Big Bang Theory",
+    "cover": "https://media.posterstore.com/site_images/68631d2392c536b9cc92b068_1743910009_WB0081-8.jpg",
+    "year": 2007,
+    "seasons": [
+      17,
+      23,
+      23,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 78,
+    "at": {
+      "s": 12,
+      "e": 24
+    },
+    "addedAt": "2026-11-24T14:08:31.902Z",
+    "tvmazeId": 66,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "fa1aa3b0-ef20-472f-9e4d-d5f9be5edf41",
+    "title": "Brooklyn Nine-Nine",
+    "cover": "https://m.media-amazon.com/images/M/MV5BNzBiODQxZTUtNjc0MC00Yzc1LThmYTMtN2YwYTU3NjgxMmI4XkEyXkFqcGc@._V1_.jpg",
+    "year": 2013,
+    "seasons": [
+      22,
+      23,
+      23,
+      22,
+      22,
+      18,
+      13,
+      10
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 82,
+    "at": {
+      "s": 8,
+      "e": 10
+    },
+    "addedAt": "2026-11-24T14:09:01.883Z",
+    "tvmazeId": 49,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "432a1f08-86ce-4cd7-8e02-8c4d90c9b4fe",
+    "title": "L'attacco dei giganti",
+    "cover": "https://m.media-amazon.com/images/I/71NdNnKe8AL.jpg",
+    "year": 2013,
+    "seasons": [
+      25,
+      12,
+      22,
+      30
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 92,
+    "at": {
+      "s": 4,
+      "e": 30
+    },
+    "addedAt": "2026-11-24T14:09:52.752Z",
+    "tvmazeId": 919,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "9eb596b6-5436-461f-b216-215916af8b6a",
+    "title": "The Office",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVG_MBiLiDSW9DbHPcp1LGDsdP7mnZu1TOJRZiXNK3Bg&s=10",
+    "year": 2005,
+    "seasons": [
+      6,
+      22,
+      25,
+      19,
+      28,
+      26,
+      27,
+      24,
+      25
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 96,
+    "at": {
+      "s": 9,
+      "e": 25
+    },
+    "addedAt": "2026-11-25T10:30:33.867Z",
+    "favorite": true,
+    "updatedAt": "2026-12-13T12:09:55.016Z",
+    "tvmazeId": 526,
+    "tvmazeSkip": null
+  },
+  {
+    "id": "52ceaa5c-f2f3-476e-8b0d-5df240453c67",
+    "title": "Frieren - Oltre la fine del viaggio",
+    "cover": "https://a.storyblok.com/f/178900/1280x1809/68550494ec/frieren-beyond-journey-s-end-key-visual.jpg/m/filters:quality(95)format(webp)",
+    "year": 2023,
+    "seasons": [
+      28,
+      10
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 5
+    },
+    "addedAt": "2026-11-25T13:13:51.807Z",
+    "updatedAt": "2026-11-25T13:56:30.035Z",
+    "tvmazeId": 69956
+  },
+  {
+    "id": "63c743c5-ee25-414e-acd3-c9ef3e955211",
+    "title": "Jujutsu kaisen",
+    "cover": "https://www.animeclick.it/immagini/anime/Jujutsu_Kaisen/cover/Jujutsu_Kaisen-cover.jpg",
+    "year": 2020,
+    "seasons": [
+      24,
+      23,
+      12
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 11
+    },
+    "addedAt": "2026-11-25T13:16:19.973Z",
+    "tvmazeId": 48450,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "e4c53da9-7b2f-4317-ba53-4c01f079a1c1",
+    "title": "Rick and Morty",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKi96KNJYfuwHS6YtWHtrvn2y0EUMRQt8REeii7vwTJa4mXnHqPUv2288&s=10",
+    "year": 2013,
+    "seasons": [
+      11,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 9
+    },
+    "addedAt": "2026-11-25T13:55:51.148Z",
+    "tvmazeId": 216,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:09:55.016Z"
+  },
+  {
+    "id": "f686bf2b-3642-494c-a033-ea92c76fb5cc",
+    "title": "Modern Family",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Modern_Family.png/500px-Modern_Family.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "seasons": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      22,
+      22,
+      22,
+      22,
+      18
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 92,
+    "at": {
+      "s": 11,
+      "e": 18
+    },
+    "addedAt": "2026-11-25T13:57:11.440Z",
+    "tvmazeId": 80,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "0cdf3638-23b1-46fe-bf03-a5058540e9f2",
+    "title": "Young Sheldon",
+    "cover": "https://m.media-amazon.com/images/I/81h3MAb9K8L._AC_UF894,1000_QL80_.jpg",
+    "year": 2017,
+    "seasons": [
+      22,
+      22,
+      21,
+      18,
+      22,
+      22,
+      14
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 7,
+      "e": 2
+    },
+    "addedAt": "2026-11-25T13:58:15.542Z",
+    "tvmazeId": 26020
+  },
+  {
+    "id": "20de4901-252c-4383-a56a-4c7eba9bc365",
+    "title": "I Griffin",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStTGuBHqEJ-O1n27oxW9U-7JU89k46C0WOg48CwAY3S6WU7QEijcEpMo0a&s=10",
+    "year": 1999,
+    "seasons": [
+      7,
+      21,
+      22,
+      30,
+      18,
+      12,
+      16,
+      21,
+      18,
+      23,
+      22,
+      21,
+      18,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      15,
+      18,
+      15
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 13,
+      "e": 1
+    },
+    "addedAt": "2026-11-25T13:59:57.510Z",
+    "tvmazeId": 84,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "43982be0-f811-4b33-942b-ef749afd08e0",
+    "title": "This Is Us",
+    "cover": "https://themantovanis.blog/wp-content/uploads/2019/04/this-is-us.jpg",
+    "year": 2016,
+    "seasons": [
+      18,
+      18,
+      18,
+      18,
+      16,
+      18
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 6,
+      "e": 9
+    },
+    "addedAt": "2026-11-25T14:01:56.947Z",
+    "tvmazeId": 17128,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "b9ab1507-1750-4869-bc4f-a8e0b80678c3",
+    "title": "Futurama",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8LmzuSQcs2OBZJG8VGwcMVjeS-udSW6xllx1Tn7CmzUSlqqUTg0ElbI_r&s=10",
+    "year": 1999,
+    "seasons": [
+      9,
+      20,
+      15,
+      12,
+      16,
+      26,
+      26,
+      10,
+      10,
+      10,
+      10
+    ],
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 6
+    },
+    "addedAt": "2026-11-25T14:03:03.134Z",
+    "tvmazeId": 538,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-13T12:18:13.000Z"
+  },
+  {
+    "id": "464bb58b-a6a9-4fe3-aecb-d0e6eb8b81e3",
+    "title": "Loki",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/4e/Loki_%28TV_series%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2021,
+    "seasons": [
+      6,
+      6
+    ],
+    "status": "Completata",
+    "review": "",
+    "score": 85,
+    "at": {
+      "s": 2,
+      "e": 6
+    },
+    "addedAt": "2026-11-30T11:35:07.228Z",
+    "updatedAt": "2026-12-17T21:26:35.044Z",
+    "tvmazeId": 41007,
+    "finishedYear": 2026
+  },
+  {
+    "id": "081e0a8b-9116-4fd5-b3f5-0cdb397dbf43",
+    "title": "The Lord of the Rings: The Rings of Power",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg",
+    "year": 2022,
+    "seasons": [
+      8,
+      8,
+      8
+    ],
+    "tvmazeId": 33352,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 8
+    },
+    "addedAt": "2026-12-12T12:54:42.672Z"
+  },
+  {
+    "id": "7ea0c03b-b798-4d63-b8a3-f23565a6fdd1",
+    "title": "Fallout",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/599/1499142.jpg",
+    "year": 2024,
+    "seasons": [
+      8,
+      8
+    ],
+    "tvmazeId": 49041,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 2,
+      "e": 2
+    },
+    "addedAt": "2026-12-12T12:55:07.886Z"
+  },
+  {
+    "id": "b1624564-b0db-4a8f-a5cb-f3581d0c6a9c",
+    "title": "Marvel's Ultimate Spider-Man",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/17/43035.jpg",
+    "year": 2012,
+    "seasons": [
+      26,
+      26,
+      26,
+      26
+    ],
+    "tvmazeId": 3114,
+    "tvmazeNo": null,
+    "status": "In corso",
+    "review": "",
+    "score": null,
+    "at": {
+      "s": 1,
+      "e": 3
+    },
+    "addedAt": "2026-12-20T22:41:39.466Z",
+    "finishedYear": 2026,
+    "updatedAt": "2026-12-20T22:42:28.895Z"
+  }
+]

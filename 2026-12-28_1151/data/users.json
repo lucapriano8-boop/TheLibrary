@@ -1,0 +1,50 @@
+[
+  {
+    "id": "d05468f771",
+    "name": "Franceus",
+    "avatar": "drago",
+    "dir": "data",
+    "createdAt": "2026-11-13T15:33:10.572Z",
+    "sections": [
+      "games",
+      "manga",
+      "series"
+    ]
+  },
+  {
+    "id": "b7d9193bbc",
+    "name": "Lukeson76",
+    "avatar": "cavaliere",
+    "dir": "data/users/b7d9193bbc",
+    "createdAt": "2026-11-13T15:33:23.928Z",
+    "sections": [
+      "games",
+      "manga",
+      "books",
+      "series"
+    ]
+  },
+  {
+    "id": "029fa35adf",
+    "name": "Alesos",
+    "avatar": "fantasma",
+    "dir": "data/users/029fa35adf",
+    "createdAt": "2026-11-18T07:51:04.707Z",
+    "sections": [
+      "games",
+      "movies",
+      "series"
+    ]
+  },
+  {
+    "id": "da2640ac1a",
+    "name": "CanineBell",
+    "avatar": "slime",
+    "dir": "data/users/da2640ac1a",
+    "createdAt": "2026-12-01T20:52:50.563Z",
+    "sections": [
+      "books",
+      "series"
+    ]
+  }
+]

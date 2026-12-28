@@ -1,0 +1,640 @@
+[
+  {
+    "id": "4dcf3eb3-121d-42de-b7bb-8e1536414b62",
+    "title": "Alan Wake",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.D3AGenJEGnjOWuXKsqyqJAHaKR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "PS5",
+    "notes": "",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T18:55:49.579Z"
+  },
+  {
+    "id": "982ae81a-fefa-4ad1-99d3-8005e3a6419c",
+    "title": "Batman: Arkham Asylum",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/42/Batman_Arkham_Asylum_Videogame_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 12,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:19:24.125Z",
+    "owned": "yes"
+  },
+  {
+    "id": "44a23b8e-b606-4a62-aaa1-1b7e01f7f993",
+    "title": "Blasphemous",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.ksbRWHXJFkB36is1vDbHGwHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "PS4",
+    "notes": "",
+    "time": {
+      "main": 14,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:21:24.057Z"
+  },
+  {
+    "id": "f146ab8c-efa4-4b03-af33-7e5dfddac7f8",
+    "title": "Cat Quest: Pirates of the Purribean",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/70/Cat_Quest_III_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 6,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:29:18.478Z"
+  },
+  {
+    "id": "d2484aa1-90d5-4521-a9a6-07b73820400c",
+    "title": "Control",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e5/Control_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:31:31.213Z"
+  },
+  {
+    "id": "eef74e72-d03f-4d0f-b5de-e2211ada0ae4",
+    "title": "Crimson desert",
+    "cover": "https://tse4.mm.bing.net/th/id/OIP.trHCHD-tGtg3bc_FDW5lzAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "PS5",
+    "notes": "",
+    "time": {
+      "main": 70,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:32:09.926Z",
+    "owned": "yes"
+  },
+  {
+    "id": "07d8f1a5-20b6-4713-ab8e-a7fc0dfd1449",
+    "title": "Devil May Cry",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1e/DMC1FrontCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 6,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T19:42:19.979Z"
+  },
+  {
+    "id": "0f834047-c51c-4ca4-9466-49446c4a4f56",
+    "title": "Final Fantasy XV",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/FF_XV_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 28,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T20:56:57.509Z",
+    "owned": "yes"
+  },
+  {
+    "id": "124a4ed0-fb34-468b-b582-a2c59cc14f19",
+    "title": "Grim Fandango",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/76/Grim_Fandango_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T21:06:57.157Z",
+    "owned": "yes"
+  },
+  {
+    "id": "0d699a1a-72a8-4ef7-858e-4f08e0a98eb4",
+    "title": "Hades",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 24,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-13T21:07:19.487Z",
+    "owned": "yes"
+  },
+  {
+    "id": "510e6bc7-fefd-4486-b701-49ea6e436bff",
+    "title": "Indiana Jones e l'antico cerchio",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Indiana_Jones_and_the_Great_Circle-box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 16,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T14:07:40.366Z",
+    "owned": "yes"
+  },
+  {
+    "id": "2c9d9ea2-b44e-4f1c-b53b-e44ccb1f4411",
+    "title": "Mass Effect Legendary Edition",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/97/Mass_Effect_Legendary_Edition.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "time": {
+      "main": 110,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:05:47.480Z",
+    "owned": "yes"
+  },
+  {
+    "id": "c7736c72-b5bd-4ff6-aaa3-601234aebc7c",
+    "title": "Outer Wilds",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Outer_Wilds_Steam_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 17,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:18:09.816Z"
+  },
+  {
+    "id": "ed1b2b76-5b1f-4123-8b93-8ea5e2c12670",
+    "title": "Tomb Raider",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f1/TombRaider2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:41:29.407Z"
+  },
+  {
+    "id": "05763459-de8e-4024-8d01-8cae953c1d65",
+    "title": "Wuchang: Fallen Feathers",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c4/Wuchang_Fallen_Feathers_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 26,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T15:52:22.076Z"
+  },
+  {
+    "id": "2f32a1c1-30c1-468b-8385-ed77f073fe9e",
+    "title": "Kingdom Hearts",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/85/Kingdom_Hearts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "time": {
+      "main": 29,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-15T19:11:29.298Z"
+  },
+  {
+    "id": "4463a494-8219-49e6-9c1e-81019482d1b7",
+    "title": "Code Vein",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/Code_vein.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 27,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:36:27.424Z"
+  },
+  {
+    "id": "1b77e496-99f6-42f0-b675-27025df1b147",
+    "title": "God of War Sons of Sparta",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/God_of_War_Sons_of_Sparta.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 21,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:37:19.130Z"
+  },
+  {
+    "id": "b9f3eba3-ee93-45e9-8650-c8ae7b4aed2e",
+    "title": "Super Mario Galaxy 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/65/Super_Mario_Galaxy_2_Box_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 13,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:37:55.475Z"
+  },
+  {
+    "id": "dcb1cd0a-a041-48e8-96aa-7585821fe709",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Switch 2",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 50,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:38:32.197Z"
+  },
+  {
+    "id": "8c8c86ef-8c04-4a9d-9ce2-c4d95201295b",
+    "title": "Kena: Bridge of Spirits",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/65/Kena_Bridge_of_Spirits_key_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:38:55.546Z"
+  },
+  {
+    "id": "907a15fa-816a-4564-8aee-4c8c6c8e29ed",
+    "title": "Super Mario 3D World + Bowser's Fury",
+    "cover": "https://upload.wikimedia.org/wikipedia/it/8/89/Bowser%27s_Fury_cover.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Switch 2",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 10,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:39:39.405Z"
+  },
+  {
+    "id": "8298fc09-65e4-4d01-86c8-32c6ab9d5dd7",
+    "title": "The First Berserker: Khazan",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/64/The_First_Berserker_Khazan_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 33,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:40:14.546Z"
+  },
+  {
+    "id": "015d8a04-3205-4e9d-96a6-625ec3bd297d",
+    "title": "Devil May Cry",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1e/DMC1FrontCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 6,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:40:44.754Z"
+  },
+  {
+    "id": "cf932c1a-d638-4bb6-9db9-a63f4bc27ef2",
+    "title": "Ōkami",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/be/OkamiNTSCcoverFinal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 33,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:41:10.012Z"
+  },
+  {
+    "id": "8a63d927-a5f7-4306-8282-de80e39ee7cb",
+    "title": "Yakuza Kiwami",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/02/Yakuza_Kiwami_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 18,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:41:45.752Z"
+  },
+  {
+    "id": "ae639971-bd4d-47d2-8fad-de66ecf14fb4",
+    "title": "ICO",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/40/Ico_cover_-_EU%2BJP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS3",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 10,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:42:05.135Z"
+  },
+  {
+    "id": "38dc15f4-a5e5-4112-87ba-d5521da5efd2",
+    "title": "Dragon Quest III",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.Ek6lqr3bXscgfEuXe9STAAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "Nintendo Switch 2",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 32,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:42:43.043Z"
+  },
+  {
+    "id": "e3035107-d326-4dc6-826f-38c5a796823c",
+    "title": "Pragmata",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pragmata_cover.jpg/500px-Pragmata_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 12,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:43:11.155Z"
+  },
+  {
+    "id": "7ca4a518-ec47-4c68-befe-f9ffa3f0ba37",
+    "title": "Phantom Blade Zero",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Phantom_Blade_Zero_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 27,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:43:35.269Z"
+  },
+  {
+    "id": "0d0d4cb7-e9b9-4ae3-9718-66a5b141b417",
+    "title": "Onimusha: Way of the Sword",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 23,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:44:01.945Z"
+  },
+  {
+    "id": "37f7cb60-df3d-4c23-8cfc-8c4762c6cd66",
+    "title": "007 First Light",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/2b/007_First_Light_%282026%29_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 16,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:44:32.865Z"
+  },
+  {
+    "id": "067a07f0-34a2-496d-bce9-588b950ba0c2",
+    "title": "Final Fantasy Resonance",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Final_Fantasy_Resonance_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 40,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:45:03.332Z"
+  },
+  {
+    "id": "09bb75b2-82f5-40c6-abcf-56d0e5a92aa9",
+    "title": "Mortal Shell II",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Mortal_Shell_II_key_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:45:30.870Z"
+  },
+  {
+    "id": "62563210-32b7-489b-97ed-796dce1e84ed",
+    "title": "The Blood of Dawnwalker",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Blood_of_Dawnwalker_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 25,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:46:09.281Z"
+  },
+  {
+    "id": "346d602f-f8cb-4e42-b80d-24a9e2a5110c",
+    "title": "Marvel's Wolverine",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/Marvel%27s_Wolverine_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 15,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:46:31.929Z"
+  },
+  {
+    "id": "1d332be8-d1b3-481d-8bed-7aa08504f1ff",
+    "title": "Castelvania Belmont’s Curse",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.SlSLKNYvrv8Lo0p2wlK0gQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "PS5",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 20,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-16T12:47:12.882Z"
+  },
+  {
+    "id": "c454b53d-92b5-4c97-969c-f78982e1512e",
+    "title": "Resident Evil HD Remaster",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.5cZbHPw-7O9lQrllbMKZFgHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "console": "PS4",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-17T11:30:30.515Z"
+  },
+  {
+    "id": "29d22597-c4ff-4030-9d20-9011f1d2c7aa",
+    "title": "Crysis Remastered",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/e9/Crysis_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 9,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-11-17T20:48:48.782Z"
+  },
+  {
+    "id": "2ebd821f-427f-4451-afe9-24ea1daa476e",
+    "title": "Astro Bot",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png",
+    "console": "PS5",
+    "notes": "",
+    "time": {
+      "main": 11,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-02T01:59:35.526Z",
+    "owned": "yes"
+  },
+  {
+    "id": "744ddbe5-cdfb-4fe2-b55a-be2c347ccd76",
+    "title": "Resident Evil Village",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/2c/Resident_Evil_Village.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "Shadows of Rose",
+    "owned": "yes",
+    "time": {
+      "main": 13,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T07:58:17.437Z"
+  },
+  {
+    "id": "8dd6fa8a-96dd-45a1-98ef-42addc56451f",
+    "title": "Kingdom Hearts",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/85/Kingdom_Hearts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T08:09:28.399Z"
+  },
+  {
+    "id": "99caac0b-2b4b-4c24-8671-efa3e40b6c31",
+    "title": "Kingdom Hearts II",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/Kingdom_Hearts_II_%28PS2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS2",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 35,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T08:10:06.352Z"
+  },
+  {
+    "id": "4ce15fb0-41b0-4db2-a7d5-49afba5dbebd",
+    "title": "Kingdom Hearts III",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5c/Kingdom_Hearts_III_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS4",
+    "notes": "",
+    "owned": "no",
+    "time": {
+      "main": 30,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-21T08:10:41.415Z"
+  },
+  {
+    "id": "8970ae16-87ca-4f3a-9d35-953522723ffc",
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7a/OcarinaofTime2026.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "Nintendo Switch 2",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 20,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-22T10:37:29.798Z"
+  },
+  {
+    "id": "be54c39f-f3ea-4d55-b702-eb63cdd61455",
+    "title": "Call of Duty: Modern Warfare 4",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Call_of_Duty_Modern_Warfare_4_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "notes": "",
+    "owned": "yes",
+    "time": {
+      "main": 8,
+      "extra": null,
+      "complete": null
+    },
+    "addedAt": "2026-12-23T22:21:01.468Z"
+  }
+]

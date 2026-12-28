@@ -1,0 +1,120 @@
+[
+  {
+    "id": "73cbd23b-6de8-4aea-9ead-edb4d14156b7",
+    "title": "Creep",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/56/Creep_%282014_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2014,
+    "director": "Patrick Brice",
+    "notes": "",
+    "addedAt": "2026-12-13T16:43:04.276Z"
+  },
+  {
+    "id": "99a2da52-97c8-4b68-8812-a50c6aeea1b1",
+    "title": "The Big Kahuna",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/51/The_Big_Kahuna_DVD_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 1999,
+    "director": "John Swanbeck",
+    "notes": "",
+    "addedAt": "2026-12-13T16:43:23.460Z"
+  },
+  {
+    "id": "04ef35ba-dce7-44fd-b09c-7db76eb84ed9",
+    "title": "Space Jam",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/b/b2/Space_Jam.png/500px-Space_Jam.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1996,
+    "director": "Tony Cervone, Joe Pytka",
+    "wikidataId": "Q207659",
+    "addedAt": "2026-12-13T20:48:53.977Z",
+    "notes": ""
+  },
+  {
+    "id": "90dad3d5-2a60-48e2-a1f4-6b1bb4b6f48d",
+    "title": "Space Jam: New Legends",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/37/Space_Jam_-_New_Legends.jpg/500px-Space_Jam_-_New_Legends.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2021,
+    "director": "Spike Brandt, Malcolm D. Lee",
+    "wikidataId": "Q56850065",
+    "addedAt": "2026-12-13T20:49:05.542Z",
+    "notes": ""
+  },
+  {
+    "id": "08c7d2c0-37da-4e99-b7db-0eefaeecd329",
+    "title": "Il gobbo di Notre Dame II",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/4/44/Il_gobbo_di_Notre_Dame_II.png/500px-Il_gobbo_di_Notre_Dame_II.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2002,
+    "director": "Bradley Raymond",
+    "wikidataId": "Q1193937",
+    "addedAt": "2026-12-13T20:49:32.631Z",
+    "notes": ""
+  },
+  {
+    "id": "df1b8faa-c485-467a-a282-19a28e7ce851",
+    "title": "Casino Royale",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/3d/Casino_Royale.jpg/500px-Casino_Royale.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2006,
+    "director": "Martin Campbell",
+    "wikidataId": "Q151904",
+    "addedAt": "2026-12-13T20:50:45.589Z",
+    "notes": ""
+  },
+  {
+    "id": "94ba566a-174f-44e6-9cae-7b7ba6cd9964",
+    "title": "L'ultimo imperatore",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/6/68/L%27ultimo_imperatore.jpg/500px-L%27ultimo_imperatore.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1987,
+    "director": "Bernardo Bertolucci",
+    "wikidataId": "Q212775",
+    "addedAt": "2026-12-13T20:50:49.855Z",
+    "notes": ""
+  },
+  {
+    "id": "c30588a9-7cb1-455c-aad8-0ad94df063e9",
+    "title": "Angeli e demoni",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/0/0e/Angeli_e_demoni%2C_2009.jpg/500px-Angeli_e_demoni%2C_2009.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2009,
+    "director": "Ron Howard",
+    "wikidataId": "Q192934",
+    "addedAt": "2026-12-13T20:51:06.592Z",
+    "notes": ""
+  },
+  {
+    "id": "6a24985d-6a0f-4b74-9abb-ab2658b6803c",
+    "title": "8½",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/9/98/Marcello_Mastroianni_in_8%C2%BD.jpeg/500px-Marcello_Mastroianni_in_8%C2%BD.jpeg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1963,
+    "director": "Federico Fellini",
+    "wikidataId": "Q12018",
+    "addedAt": "2026-12-13T20:51:09.970Z",
+    "notes": ""
+  },
+  {
+    "id": "923580aa-36e6-4151-b515-d19eced17bd3",
+    "title": "Il dottor Živago",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Trailer-Doctor_Zhivago-Yuri_Zhivago_and_Lara.JPG/500px-Trailer-Doctor_Zhivago-Yuri_Zhivago_and_Lara.JPG?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1965,
+    "director": "David Lean",
+    "wikidataId": "Q323827",
+    "addedAt": "2026-12-13T20:51:11.993Z",
+    "notes": ""
+  },
+  {
+    "id": "328125c8-1ed3-49da-b222-5f77b23bb4d4",
+    "title": "Nuovo cinema Paradiso",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/3/3c/Nuovo_Cinema_Paradiso.jpg/500px-Nuovo_Cinema_Paradiso.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 1988,
+    "director": "Giuseppe Tornatore",
+    "wikidataId": "Q464032",
+    "addedAt": "2026-12-13T20:51:20.886Z",
+    "notes": ""
+  },
+  {
+    "id": "93364c67-eb2a-4ea0-a7bd-533bf41e199f",
+    "title": "Hannibal",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/c/c5/Hannibal_Hopkins.jpg/500px-Hannibal_Hopkins.jpg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2001,
+    "director": "Ridley Scott",
+    "wikidataId": "Q722682",
+    "addedAt": "2026-12-13T20:51:25.782Z",
+    "notes": ""
+  }
+]

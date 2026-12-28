@@ -1,0 +1,212 @@
+[
+  {
+    "id": "52d10480-5e8e-4623-935a-3a8d633e5ffc",
+    "title": "Le due Torri",
+    "cover": "https://www.ibs.it/images/9788830105270_0_0_536_0_75.jpg",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "read": false,
+    "notes": "",
+    "addedAt": "2026-12-08T19:48:05.388Z"
+  },
+  {
+    "id": "b1acb6e4-2e29-4015-873e-5273af543d93",
+    "title": "Harry Potter e la pietra filosofale",
+    "cover": "https://www.salani.it/libri/harry-potter-e-la-pietra-filosofale-9788831003827/image_preview",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:27:50.012Z"
+  },
+  {
+    "id": "459178db-1a62-4fdf-a05c-b678b8eacdbc",
+    "title": "Harry Potter e la camera dei segreti",
+    "cover": "https://www.libraccio.it/images/9788831003834_0_500_0_75.jpg",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:28:21.334Z"
+  },
+  {
+    "id": "8bbd2a93-a9b8-4cb3-8eca-f3485a39b0d6",
+    "title": "Harry Potter e il prigioniero di Azkaban",
+    "cover": "https://www.salani.it/libri/harry-potter-e-il-prigioniero-di-azkaban-9788831003841/image_preview",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:28:51.131Z"
+  },
+  {
+    "id": "2710bb89-5f7a-4003-9847-2a0bbc580293",
+    "title": "Harry Potter e il calice di fuoco",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShfrkPntx5ay_EK8w2ZbxK4507DztelfoBl7LYBi-lbQ&s=10",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "read": false,
+    "notes": "",
+    "addedAt": "2026-11-20T09:29:57.565Z"
+  },
+  {
+    "id": "166b71f9-f9ad-4a67-b1a7-7c94f86bff7d",
+    "title": "Harry Potter e l'Ordine della Fenice",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRANaXnKTe2cg4s-kmgnmgZGPZk7MQZY5G1-Ek9RlU1fQ&s=10",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "read": false,
+    "notes": "",
+    "addedAt": "2026-11-20T09:30:20.088Z"
+  },
+  {
+    "id": "bd5b724f-3d69-4909-a9d1-8f819b58396b",
+    "title": "Il processo",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThPLGfTV0yGVygY6DjaiNq-4krXvqJZ_-j62KAI91q0A&s=10",
+    "author": "Franz Kafka",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:31:44.067Z"
+  },
+  {
+    "id": "195d80b1-b672-46f9-b983-c091a2a8b71a",
+    "title": "Lo Hobbit",
+    "cover": "https://www.ibs.it/images/9791221704914_0_0_536_0_75.jpg",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:32:17.552Z",
+    "favorite": true,
+    "updatedAt": "2026-11-20T09:48:09.317Z"
+  },
+  {
+    "id": "a79f8930-4374-4610-b479-01c6a47085c6",
+    "title": "The Loop",
+    "cover": "https://m.media-amazon.com/images/I/81GSAXFU+PL._UF1000,1000_QL80_.jpg",
+    "author": "Ben Oliver",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:32:56.513Z",
+    "favorite": true,
+    "updatedAt": "2026-11-20T09:48:17.825Z"
+  },
+  {
+    "id": "50775943-5aea-4ccf-96c8-4e6e5ee302d1",
+    "title": "The Block",
+    "cover": "https://www.chickenhousebooks.com/wp-content/uploads/2021/01/The-Block-webres.png",
+    "author": "Ben Oliver",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:40:04.455Z"
+  },
+  {
+    "id": "adbbae82-c8c0-44fb-92ab-26dd06fdf27e",
+    "title": "The Arc",
+    "cover": "https://m.media-amazon.com/images/I/81UEkn7qD0L._AC_UF1000,1000_QL80_.jpg",
+    "author": "Ben Oliver",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:40:24.847Z"
+  },
+  {
+    "id": "3d386a5b-4372-45c7-bc3c-daf481ac357a",
+    "title": "Stepsover Cambio Rotta",
+    "cover": "https://m.media-amazon.com/images/I/61GPT9bVilL._AC_UF1000,1000_QL80_.jpg",
+    "author": "",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:41:13.482Z"
+  },
+  {
+    "id": "0f9c768d-3536-4d9c-b4ef-3d7bb7d08d13",
+    "title": "1984",
+    "cover": "https://www.lafeltrinelli.it/images/9788807903816_0_0_536_0_75.jpg",
+    "author": "George Orwell",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:42:11.601Z"
+  },
+  {
+    "id": "946547c7-0afa-47bc-bab0-4967b933857d",
+    "title": "Il cacciatore di draghi",
+    "cover": "https://m.media-amazon.com/images/I/616x9-JBKsL._AC_UF1000,1000_QL80_.jpg",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:42:41.892Z"
+  },
+  {
+    "id": "72e81d4e-4584-4bfe-80e9-c215a85376c9",
+    "title": "La Compagnia dell'Anello",
+    "cover": "https://m.media-amazon.com/images/I/6190PaQZkrL._AC_UF1000,1000_QL80_.jpg",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:43:14.305Z",
+    "favorite": true,
+    "updatedAt": "2026-11-20T09:48:07.507Z"
+  },
+  {
+    "id": "27da952b-483a-4061-940e-62e6a5c04615",
+    "title": "L'ordine del tempo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/10/The_Order_of_Time_%28book%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Carlo Rovelli",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:45:06.833Z"
+  },
+  {
+    "id": "78206c26-6add-4b2e-ba86-31e3b05b7516",
+    "title": "Natura",
+    "cover": "https://m.media-amazon.com/images/I/81jFdgW5dYS._AC_UF1000,1000_QL80_.jpg",
+    "author": "Ralph Waldo Emerson",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:47:07.067Z",
+    "favorite": true,
+    "updatedAt": "2026-11-20T09:48:10.874Z"
+  },
+  {
+    "id": "37acce6e-3c0c-4837-85a7-f6640ebcf700",
+    "title": "Tre volte all'alba",
+    "cover": "https://www.feltrinellieditore.it/media/copertina/quarta/52/9788807897252_quarta.jpg.800x800_q75.jpg",
+    "author": "Alessandro Baricco",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:47:43.803Z"
+  },
+  {
+    "id": "64e10cb5-54a4-4abf-a3f1-37a4ce32f9bc",
+    "title": "Non è un paese per vecchi",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/Cormac_McCarthy_NoCountryForOldMen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Cormac McCarthy",
+    "format": "Cartaceo",
+    "read": true,
+    "notes": "",
+    "addedAt": "2026-11-20T09:48:01.099Z",
+    "favorite": true,
+    "updatedAt": "2026-11-20T09:48:14.630Z"
+  },
+  {
+    "id": "39ec3b1b-8519-46a1-8c42-c5c83ad1e1d0",
+    "title": "Il conte di Montecristo",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-NOq9qMgMJa-3wZTgf-3gJtgsfgx2m_X1c3OwEGMJotPCW6jDuG19F3pp&s=10",
+    "author": "Alexandre Dumas padre, Auguste Maquet",
+    "format": "Cartaceo",
+    "read": false,
+    "notes": "",
+    "addedAt": "2026-11-20T09:49:08.209Z"
+  }
+]

@@ -1,0 +1,725 @@
+[
+  {
+    "id": "f09ec9a2-aa70-4e31-85b0-beafdb9c184f",
+    "title": "Better Call Saul",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.YM4XpLpeSz3mOnHyKV5kQwHaK9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2015,
+    "seasons": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      13
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:49:58.426Z",
+    "updatedAt": "2026-11-27T15:50:17.250Z",
+    "tvmazeId": 618
+  },
+  {
+    "id": "71b2b076-399a-4610-bd4d-1a68e15093ed",
+    "title": "Dexter",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.Q3rOmEp0UIaRlgimMqyifQHaKj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2007,
+    "seasons": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:51:01.311Z",
+    "tvmazeId": 161
+  },
+  {
+    "id": "f42817b1-4eb2-4fef-a413-8ac66bb0f95d",
+    "title": "I Soprano",
+    "cover": "https://tse2.mm.bing.net/th/id/OIP.DeCITaREcXBRN225V7Db5gHaL8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 1999,
+    "seasons": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      21
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:51:33.840Z",
+    "tvmazeId": 527
+  },
+  {
+    "id": "c7bb1084-77d8-4f87-b4bc-723089bfbfb6",
+    "title": "Il Trono di Spade",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.FHe78jPImsy6A7w5A8poZAHaLZ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2011,
+    "seasons": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      7,
+      6
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:52:16.274Z",
+    "tvmazeId": 82
+  },
+  {
+    "id": "172a401f-5414-4402-a267-33299888ed0b",
+    "title": "Young Sheldon",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.JpySOmgd5rwwMFBoy4DcfgHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2017,
+    "seasons": [
+      22,
+      22,
+      21,
+      18,
+      22,
+      22,
+      14
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:53:18.336Z",
+    "updatedAt": "2026-11-27T15:53:35.843Z",
+    "tvmazeId": 26020
+  },
+  {
+    "id": "6d93acde-07af-487d-bba0-8189a120f694",
+    "title": "Scrubs - Medici ai primi ferri",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/7/7c/Scrubs_titoli_di_testa.png/500px-Scrubs_titoli_di_testa.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2001,
+    "seasons": [
+      24,
+      22,
+      22,
+      25,
+      24,
+      22,
+      11,
+      19,
+      13
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:53:53.650Z",
+    "tvmazeId": 532,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-12T16:09:09.134Z"
+  },
+  {
+    "id": "cd97d5e8-67da-4281-a073-23c97b79efed",
+    "title": "Chernobyl",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chernobyl_2019_Miniseries.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2019,
+    "seasons": [
+      5
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:54:34.157Z",
+    "tvmazeId": 30770,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:33.008Z"
+  },
+  {
+    "id": "77dd39e1-229e-4813-a403-2ce022ca8ff9",
+    "title": "Lost",
+    "cover": "https://tse3.mm.bing.net/th/id/OIP.ocgoprrTf61xTtR-77X_4wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2004,
+    "seasons": [
+      25,
+      24,
+      23,
+      14,
+      17,
+      18
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:55:07.370Z",
+    "tvmazeId": 123
+  },
+  {
+    "id": "d4606ee0-dd2b-4009-a6a8-6a0f0a2bb411",
+    "title": "Stranger Things",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Stranger_Things_logo.png/500px-Stranger_Things_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2016,
+    "seasons": [
+      8,
+      9,
+      8,
+      9,
+      8
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:56:14.511Z",
+    "tvmazeId": 2993
+  },
+  {
+    "id": "a48c13aa-cd6c-487c-9af5-1d73fba203f8",
+    "title": "Prison Break",
+    "cover": "https://thumb.wikimedia.org/wikipedia/it/thumb/a/a0/PrisonBreak.jpeg/500px-PrisonBreak.jpeg?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "year": 2005,
+    "seasons": [
+      22,
+      22,
+      13,
+      22,
+      9
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:56:59.044Z",
+    "tvmazeId": 541,
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-14T11:22:33.008Z"
+  },
+  {
+    "id": "00c227ef-93cd-407c-a35a-9de2b232898b",
+    "title": "Lanterns",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.5nXPiHa25G5P10PLOwdDnAHaJQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2026,
+    "seasons": [
+      8
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-11-27T15:57:29.763Z",
+    "tvmazeId": 44776
+  },
+  {
+    "id": "1606faac-ca5d-4945-bb60-471eab2aff8c",
+    "title": "Maiden Blood",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/f/f3/Maiden_Blood_teaser.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2027,
+    "seasons": [
+      10
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-07T20:46:29.660Z"
+  },
+  {
+    "id": "b5ccf66a-6ad2-4930-b3de-a5f6e2df9ac5",
+    "title": "demVamps",
+    "cover": "https://tse1.mm.bing.net/th/id/OIP.c0e0yJI6XcJI48fkQa74zQHaFP?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    "year": 2027,
+    "seasons": [
+      12
+    ],
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-10T12:02:54.980Z",
+    "tvmazeId": null,
+    "updatedAt": "2026-12-15T13:40:26.996Z"
+  },
+  {
+    "id": "881153cd-3083-4f2e-9cd1-53e942f15b13",
+    "title": "Re:ZERO -Starting Life in Another World-",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/49/122624.jpg",
+    "year": 2016,
+    "seasons": [
+      25,
+      25,
+      16,
+      19
+    ],
+    "tvmazeId": 14459,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:08:51.541Z"
+  },
+  {
+    "id": "4d591559-14dc-48b5-9d4f-66c26a2579e9",
+    "title": "Sekiro: No Defeat",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/583/1459480.jpg",
+    "year": 2027,
+    "seasons": [
+      8
+    ],
+    "tvmazeId": 86669,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:09:06.318Z"
+  },
+  {
+    "id": "3a5f63d7-5db1-45da-8eb4-2a09ebcd63d3",
+    "title": "Kaiju No. 8",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/508/1271203.jpg",
+    "year": 2024,
+    "seasons": [
+      12,
+      11
+    ],
+    "tvmazeId": 73362,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:09:21.760Z"
+  },
+  {
+    "id": "053f93b2-743f-4512-addb-d8a643abf68f",
+    "title": "Hunter x Hunter",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/223/559165.jpg",
+    "year": 2011,
+    "seasons": [
+      148
+    ],
+    "tvmazeId": 1536,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:09:35.604Z"
+  },
+  {
+    "id": "15cc5e04-f47f-47c8-a166-a0dc33a1c98d",
+    "title": "Naruto",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/3/9744.jpg",
+    "year": 2002,
+    "seasons": [
+      220
+    ],
+    "tvmazeId": 495,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:10:09.361Z"
+  },
+  {
+    "id": "37bb409d-4d53-4721-b122-b4b055daa528",
+    "title": "Naruto: Shippūden",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/3/9413.jpg",
+    "year": 2007,
+    "seasons": [
+      500
+    ],
+    "tvmazeId": 488,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:10:30.983Z"
+  },
+  {
+    "id": "d14c42ce-3f56-42d5-a1c6-de319b69fec8",
+    "title": "Boruto: Naruto Next Generations",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/101/253829.jpg",
+    "year": 2016,
+    "seasons": [
+      293
+    ],
+    "tvmazeId": 23796,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:10:53.357Z"
+  },
+  {
+    "id": "d9820806-b70e-4aa2-aba5-f1115a06bf6f",
+    "title": "Black Clover",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/564/1411801.jpg",
+    "year": 2017,
+    "seasons": [
+      170,
+      12
+    ],
+    "tvmazeId": 31396,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:10.678Z",
+    "tvmazeSkip": null,
+    "updatedAt": "2026-12-19T22:43:23.655Z"
+  },
+  {
+    "id": "d963416e-dc53-43a5-9790-563955223071",
+    "title": "Deca-Dence",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/503/1259793.jpg",
+    "year": 2020,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 48548,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:23.334Z"
+  },
+  {
+    "id": "cbcf6875-51b7-4d33-bb45-391ed6f9135c",
+    "title": "Baki",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/160/401566.jpg",
+    "year": 2018,
+    "seasons": [
+      13,
+      13,
+      13
+    ],
+    "tvmazeId": 37673,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:31.198Z"
+  },
+  {
+    "id": "45f74abc-ddcf-44ea-b961-cb43baded750",
+    "title": "Baki Hanma",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/362/905567.jpg",
+    "year": 2021,
+    "seasons": [
+      12,
+      27
+    ],
+    "tvmazeId": 57991,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:37.010Z"
+  },
+  {
+    "id": "e631feee-6a71-4fee-9964-bf1698df8fee",
+    "title": "JoJo's Bizarre Adventure",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/420/1052327.jpg",
+    "year": 2012,
+    "seasons": [
+      26,
+      48,
+      39,
+      39,
+      38
+    ],
+    "tvmazeId": 8287,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:48.066Z"
+  },
+  {
+    "id": "62a09ee1-4347-4332-b4b6-ee7f6101da69",
+    "title": "Steel Ball Run: JoJo's Bizarre Adventure",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/617/1544931.jpg",
+    "year": 2026,
+    "seasons": [
+      1,
+      11
+    ],
+    "tvmazeId": 90817,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:11:54.612Z"
+  },
+  {
+    "id": "7610a194-aea3-4d4e-8029-ecb4fe621da0",
+    "title": "Bleach",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/459/1148800.jpg",
+    "year": 2004,
+    "seasons": [
+      366
+    ],
+    "tvmazeId": 1905,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:17.356Z"
+  },
+  {
+    "id": "fe566206-62ea-449e-8a04-ca0f5094a579",
+    "title": "Bleach: Thousand-Year Blood War",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/630/1575962.jpg",
+    "year": 2022,
+    "seasons": [
+      13,
+      13,
+      14,
+      10
+    ],
+    "tvmazeId": 80375,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:29.479Z"
+  },
+  {
+    "id": "496cf6dd-2822-4ebc-bf17-4acbc613273c",
+    "title": "Invincible",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
+    "year": 2021,
+    "seasons": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "tvmazeId": 37196,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:13:43.970Z"
+  },
+  {
+    "id": "b3474ceb-de85-4588-b384-1fa6166fc790",
+    "title": "Ouran High School Host Club",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/55/138118.jpg",
+    "year": 2011,
+    "seasons": [
+      11
+    ],
+    "tvmazeId": 16580,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:14:24.668Z"
+  },
+  {
+    "id": "035f18c7-bdd0-4fd0-a9be-a09164b91747",
+    "title": "[Oshi no Ko]",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/608/1521297.jpg",
+    "year": 2023,
+    "seasons": [
+      11,
+      13,
+      11
+    ],
+    "tvmazeId": 67635,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:14:40.180Z"
+  },
+  {
+    "id": "f4e0c861-7c5d-40e5-9528-ff06fb63ec8f",
+    "title": "Dr. Stone",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/620/1550756.jpg",
+    "year": 2019,
+    "seasons": [
+      24,
+      11,
+      22,
+      37
+    ],
+    "tvmazeId": 42372,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:14:54.150Z"
+  },
+  {
+    "id": "55c39a30-03ef-4be6-b27f-8ec1f63988fe",
+    "title": "Tatsuki Fujimoto 17-26",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/617/1542827.jpg",
+    "year": 2025,
+    "seasons": [
+      8
+    ],
+    "tvmazeId": 86913,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:15:09.346Z"
+  },
+  {
+    "id": "945ff31b-22f9-462b-8b15-7fc0e7ca2edb",
+    "title": "A silent voice",
+    "cover": "https://www.picclickimg.com/840AAOSwI05mVfy4/Yoshitoki-Oima-A-Silent-Voice-Luxury-Edition.webp",
+    "year": 2013,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:15:31.488Z",
+    "updatedAt": "2026-12-15T13:38:53.125Z"
+  },
+  {
+    "id": "f8728f3e-9221-43fd-a2af-f5c373d45c95",
+    "title": "Haikyuu!!",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/65/164065.jpg",
+    "year": 2014,
+    "seasons": [
+      25,
+      25,
+      10,
+      25
+    ],
+    "tvmazeId": 5193,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:15:59.886Z"
+  },
+  {
+    "id": "41fee14e-4050-4bee-928a-1d8d2c4b6f91",
+    "title": "Hajime no Ippo",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/34/87260.jpg",
+    "year": 2000,
+    "seasons": [
+      76,
+      26,
+      25
+    ],
+    "tvmazeId": 10292,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:16:09.735Z"
+  },
+  {
+    "id": "7438d4c1-92c5-4772-9b43-ce132c011533",
+    "title": "Yuri!!! on Ice",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/82/Yuri_on_Ice_Key_Visual.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "year": 2016,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 20409,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:16:21.970Z"
+  },
+  {
+    "id": "b6bac4c2-24c6-4f4f-b2e1-3f3e97de4375",
+    "title": "Your Lie in april",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/25/62602.jpg",
+    "year": 2014,
+    "seasons": [
+      22
+    ],
+    "tvmazeId": 6605,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:16:39.889Z"
+  },
+  {
+    "id": "34fd6fb3-7043-4a60-814f-af07044e583f",
+    "title": "InuYasha",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/651/1627745.jpg",
+    "year": 2000,
+    "seasons": [
+      27,
+      27,
+      28,
+      28,
+      28,
+      29,
+      26
+    ],
+    "tvmazeId": 4247,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:25.028Z"
+  },
+  {
+    "id": "168d6b27-c446-494f-a199-a93c5f041ef8",
+    "title": "Hell's Paradise",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/608/1520006.jpg",
+    "year": 2023,
+    "seasons": [
+      13,
+      12
+    ],
+    "tvmazeId": 65876,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:36.980Z"
+  },
+  {
+    "id": "8eb3e7be-22f6-431d-abf3-8aa604daa538",
+    "title": "Fairy Tail",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/62/156497.jpg",
+    "year": 2009,
+    "seasons": [
+      48,
+      48,
+      54,
+      25,
+      51,
+      39,
+      12,
+      51
+    ],
+    "tvmazeId": 2069,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:17:52.433Z"
+  },
+  {
+    "id": "3aa32dcd-efe7-44d9-a74d-77dd65af0e0f",
+    "title": "Fairy Tail: 100 Years Quest",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/526/1316484.jpg",
+    "year": 2024,
+    "seasons": [
+      25
+    ],
+    "tvmazeId": 75928,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:18:00.898Z"
+  },
+  {
+    "id": "8e251291-f76b-4050-8436-8a2bf962fcd4",
+    "title": "Shaman King",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/404/1011777.jpg",
+    "year": 2001,
+    "seasons": [
+      64
+    ],
+    "tvmazeId": 4097,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:18:17.849Z"
+  },
+  {
+    "id": "8903b8f0-b742-49ba-badb-9d27cc8aacc4",
+    "title": "The Seven Deadly Sins",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/282/707000.jpg",
+    "year": 2014,
+    "seasons": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "tvmazeId": 8524,
+    "tvmazeNo": null,
+    "where": "",
+    "notes": "",
+    "addedAt": "2026-12-11T19:18:30.734Z"
+  },
+  {
+    "id": "c769971a-04f5-4566-8886-b209e461c522",
+    "title": "Sentenced to Be a Hero",
+    "cover": "https://static.tvmaze.com/uploads/images/original_untouched/623/1559774.jpg",
+    "year": 2026,
+    "seasons": [
+      12
+    ],
+    "tvmazeId": 77376,
+    "tvmazeNo": null,
+    "where": "Crunchyroll",
+    "notes": "",
+    "addedAt": "2026-12-19T22:42:54.290Z"
+  }
+]

@@ -1,5 +1,46 @@
 [
  {
+  "id": "2026-12-28_1151",
+  "at": "2026-12-28T11:51:31Z",
+  "profiles": {
+   "d05468f771": {
+    "games": 185,
+    "upcoming": 22,
+    "backlog": 46,
+    "collection": 319,
+    "consoles": 17,
+    "goals": 2,
+    "tiers": 1,
+    "manga": 28,
+    "series": 101,
+    "series-watchlist": 45
+   },
+   "b7d9193bbc": {
+    "games": 110,
+    "upcoming": 13,
+    "backlog": 27,
+    "collection": 167,
+    "consoles": 11,
+    "goals": 1,
+    "manga": 13,
+    "books": 20,
+    "books-wishlist": 1,
+    "movies": 9,
+    "movies-watchlist": 12,
+    "series": 19,
+    "series-watchlist": 6
+   },
+   "029fa35adf": {
+    "games": 2,
+    "collection": 1
+   },
+   "da2640ac1a": {
+    "books": 3,
+    "series": 4
+   }
+  }
+ },
+ {
   "id": "2026-12-27_1526",
   "at": "2026-12-27T15:26:34Z",
   "profiles": {

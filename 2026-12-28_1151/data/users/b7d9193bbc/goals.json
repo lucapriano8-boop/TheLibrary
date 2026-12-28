@@ -1,0 +1,111 @@
+[
+  {
+    "year": 2027,
+    "lists": {
+      "games": [
+        {
+          "title": "Death Stranding 2: On the Beach",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/e/e0/Death_Stranding_2_Icon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Bloodborne",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Resident Evil 2",
+          "cover": "https://store-images.s-microsoft.com/image/apps.36567.71571739681700792.c61fa2d7-3d69-4edf-8e51-accc41d47823.a8c614fc-0dcb-4788-89ed-958635753296"
+        },
+        {
+          "title": "Kingdom Hearts II",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/Kingdom_Hearts_II_%28PS2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Red Dead Redemption",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Red_Dead_Redemption.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Lords of the Fallen",
+          "cover": "https://cdn.loaded.com/500x706/media/catalog/product/n/e/new_project_-_2023-05-22t155012.513_3.jpg"
+        },
+        {
+          "title": "Clair Obscur: Expedition 33",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Kingdom Hearts III",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/5/5c/Kingdom_Hearts_III_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Grand Theft Auto VI",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Call of Duty: Modern Warfare 3",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/Call_of_Duty_Modern_Warfare_3_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Resident Evil 3",
+          "cover": "https://www.everyeye.it/public/immagini/03122019/resident-evil-3-remake_notizia-4-3-2.png"
+        },
+        {
+          "title": "Dispatch",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Dispatch_game_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Yakuza 0: Director's Cut",
+          "cover": "https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/yakuza0dc-vertical_cover.jpg.webp?itok=alAd1EsV"
+        },
+        {
+          "title": "Batman: Arkham Origins",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/Batman-Arkham-Origins-Box-Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "title": "Batman: Arkham Knight",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/6/6c/Batman_Arkham_Knight_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "manga": [
+        {
+          "title": "Berserk",
+          "cover": "https://mangaverse.it/cdn/shop/files/berserk-collection-serie-nera-vol-1-panini-planet-manga-italiano.webp?v=1772201325"
+        },
+        {
+          "title": "Dragon Ball Full Color",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZgLoOn9WutAPrHs9nTgUYWvsk3nDm2b6c8nj80j4yTPh8AhwkwBIZo-DP&s=10"
+        },
+        {
+          "title": "20th Century Boys",
+          "cover": "https://www.panini.it/media/catalog/product/m/2/m2cbu001isbn_0.jpg"
+        }
+      ],
+      "books": [
+        {
+          "title": "Le due Torri",
+          "cover": "https://www.ibs.it/images/9788830105270_0_0_536_0_75.jpg"
+        },
+        {
+          "title": "Il ritorno del Re",
+          "cover": "https://www.libraccio.it/images/9788830105287_0_500_0_75.jpg"
+        },
+        {
+          "title": "Il conte di Montecristo",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-NOq9qMgMJa-3wZTgf-3gJtgsfgx2m_X1c3OwEGMJotPCW6jDuG19F3pp&s=10"
+        }
+      ],
+      "series": [
+        {
+          "title": "Frieren - Oltre la fine del viaggio",
+          "cover": "https://a.storyblok.com/f/178900/1280x1809/68550494ec/frieren-beyond-journey-s-end-key-visual.jpg/m/filters:quality(95)format(webp)"
+        },
+        {
+          "title": "Rick and Morty",
+          "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKi96KNJYfuwHS6YtWHtrvn2y0EUMRQt8REeii7vwTJa4mXnHqPUv2288&s=10"
+        },
+        {
+          "title": "Young Sheldon",
+          "cover": "https://m.media-amazon.com/images/I/81h3MAb9K8L._AC_UF894,1000_QL80_.jpg"
+        }
+      ]
+    }
+  }
+]
