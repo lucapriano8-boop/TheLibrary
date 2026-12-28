@@ -374,10 +374,14 @@
       "Superman"
     ],
     "vols": {
-      "1": "own"
+      "1": "read"
     },
-    "readYears": {},
-    "addedAt": "2026-12-15T15:05:44.665Z"
+    "readYears": {
+      "1": 2026
+    },
+    "addedAt": "2026-12-15T15:05:44.665Z",
+    "variants": {},
+    "updatedAt": "2026-12-28T16:20:42.476Z"
   },
   {
     "id": "3187198e-c67d-4b99-aa56-341fea055e15",
