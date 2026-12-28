@@ -317,7 +317,7 @@
   },
   {
     "id": "11315669-96f9-4f73-95af-77e8185b72a8",
-    "title": "Spiderman",
+    "title": "Spider-man",
     "cover": "https://mycomics.it/wp-content/uploads/sites/16/2024/03/Spider-Men-I-Mondi-Collidono.jpg",
     "author": "",
     "single": true,
@@ -332,6 +332,7 @@
     },
     "variants": {},
     "readYears": {},
-    "addedAt": "2026-12-28T14:33:49.750Z"
+    "addedAt": "2026-12-28T14:33:49.750Z",
+    "updatedAt": "2026-12-28T14:34:03.750Z"
   }
 ]
