@@ -48,13 +48,6 @@
         "row": "83c5ea26-a619-46ca-9e02-df6d60ef17c7"
       },
       {
-        "id": "09568d07-2bb4-4b9c-ae74-284bab4503df",
-        "gameId": "b168c0e6-c114-4ae5-a4a3-a078176814bf",
-        "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": "d3344a26-2ca1-488d-8998-39739db507e9"
-      },
-      {
         "id": "801823f7-2745-43b4-af3b-8e50998af367",
         "gameId": "24735acf-5f13-4b84-b574-52b03893f33d",
         "title": "Assassin’s Creed Odyssey",
@@ -74,13 +67,6 @@
         "title": "Assassin's Creed IV: Black Flag",
         "cover": "https://upload.wikimedia.org/wikipedia/en/2/28/Assassin%27s_Creed_IV_-_Black_Flag_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
-      },
-      {
-        "id": "c0ac7f25-82ad-45d0-981e-7540af92b243",
-        "gameId": "969b14be-35b6-4f37-b271-4ec0f7813b17",
-        "title": "Assassin's Creed: Unity",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Unity_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": "613017db-e6d6-475f-8007-181ceecabac8"
       },
       {
         "id": "8fe1ef62-5a81-41ad-9618-a9ef252da3c8",
@@ -123,9 +109,23 @@
         "title": "Assassin's Creed: Syndicate",
         "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
+      },
+      {
+        "id": "c0ac7f25-82ad-45d0-981e-7540af92b243",
+        "gameId": "969b14be-35b6-4f37-b271-4ec0f7813b17",
+        "title": "Assassin's Creed: Unity",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/4/41/Assassin%27s_Creed_Unity_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
+      },
+      {
+        "id": "09568d07-2bb4-4b9c-ae74-284bab4503df",
+        "gameId": "b168c0e6-c114-4ae5-a4a3-a078176814bf",
+        "title": "Assassin's Creed IV: Black Flag - Freedom Cry",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3d/FreedomCry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "613017db-e6d6-475f-8007-181ceecabac8"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-28T16:32:55.464Z"
+    "updatedAt": "2026-12-28T16:32:57.582Z"
   }
 ]
