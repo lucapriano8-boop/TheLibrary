@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "287269fb-d843-443f-9699-58a130795bc1",
-        "gameId": "6ec463ed-08f4-4e87-9aea-cf29798ec65c",
-        "title": "Lords of the Fallen",
-        "cover": "https://blog.latam.playstation.com/uploads/sites/3/2023/10/0c2f6f3fd1cd9ae728671eed11c6b1d1a03efcb9.png",
-        "row": null
-      },
-      {
         "id": "a4452825-1842-47eb-a7f8-2d2602db5465",
         "gameId": "9e0f7eec-4824-44e4-b9b1-80243dfe18f4",
         "title": "Ashen",
@@ -314,6 +307,13 @@
         "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
       },
       {
+        "id": "287269fb-d843-443f-9699-58a130795bc1",
+        "gameId": "6ec463ed-08f4-4e87-9aea-cf29798ec65c",
+        "title": "Lords of the Fallen",
+        "cover": "https://blog.latam.playstation.com/uploads/sites/3/2023/10/0c2f6f3fd1cd9ae728671eed11c6b1d1a03efcb9.png",
+        "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
+      },
+      {
         "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
         "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
         "title": "Elden Ring Nightreign",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:53.429Z"
+    "updatedAt": "2026-12-28T16:39:56.131Z"
   }
 ]
