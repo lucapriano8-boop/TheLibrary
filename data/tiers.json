@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "b4faf042-b28d-4c94-b128-16f965dcdf45",
-        "gameId": "e31d9163-0dbf-4aad-8314-df375defa11f",
-        "title": "Salt and Sacrifice",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Salt_and_Sacrifice_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "95823649-f914-4dde-9b22-2e6da0d17215",
         "gameId": "1f5096fa-4a52-45da-9a0e-f37b712dfe97",
         "title": "Salt and Sanctuary",
@@ -321,10 +314,10 @@
         "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
       },
       {
-        "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
-        "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
-        "title": "Elden Ring Nightreign",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "id": "b4faf042-b28d-4c94-b128-16f965dcdf45",
+        "gameId": "e31d9163-0dbf-4aad-8314-df375defa11f",
+        "title": "Salt and Sacrifice",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Salt_and_Sacrifice_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
       },
       {
@@ -333,9 +326,16 @@
         "title": "Lies of P",
         "cover": "https://upload.wikimedia.org/wikipedia/pt/thumb/d/de/Lies_of_p_cover_art.jpg/250px-Lies_of_p_cover_art.jpg",
         "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
+      },
+      {
+        "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
+        "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
+        "title": "Elden Ring Nightreign",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:18.585Z"
+    "updatedAt": "2026-12-28T16:39:23.439Z"
   }
 ]
