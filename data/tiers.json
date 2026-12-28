@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "a4452825-1842-47eb-a7f8-2d2602db5465",
-        "gameId": "9e0f7eec-4824-44e4-b9b1-80243dfe18f4",
-        "title": "Ashen",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Ashen_official_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "b61a7eef-aa91-458c-a137-f20b5e1c711c",
         "gameId": "736a18b0-c9b0-4b79-b78e-b19b896aae16",
         "title": "Black Mith: Wukong",
@@ -293,6 +286,13 @@
         "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
       },
       {
+        "id": "a4452825-1842-47eb-a7f8-2d2602db5465",
+        "gameId": "9e0f7eec-4824-44e4-b9b1-80243dfe18f4",
+        "title": "Ashen",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Ashen_official_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
+      },
+      {
         "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
         "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
         "title": "Lies of P",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:56.131Z"
+    "updatedAt": "2026-12-28T16:39:59.232Z"
   }
 ]
