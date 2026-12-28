@@ -277,5 +277,17 @@
     "owned": "no",
     "igdbId": 387020,
     "createdAt": "2026-12-28T16:16:14.075Z"
+  },
+  {
+    "id": "51d4759f-765d-4f18-9c9e-0bc1430aa249",
+    "title": "Pokémon Waves",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobo9j.jpg",
+    "console": "Switch 2",
+    "releaseDate": "",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 393104,
+    "createdAt": "2026-12-28T16:16:37.130Z"
   }
 ]
