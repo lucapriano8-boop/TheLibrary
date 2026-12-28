@@ -174,20 +174,6 @@
         "row": null
       },
       {
-        "id": "f1ed5565-1957-45a0-8ac3-3e6904dc1f53",
-        "gameId": "8c1b0ade-5437-4905-95c8-d243a27028c3",
-        "title": "Star Wars Jedi: Survivor",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/4/43/Star_Wars_Jedi_Survivor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
-        "id": "9974c140-a92a-459f-817c-bdc098cde341",
-        "gameId": "7af9d1d8-33a3-40e7-b95d-217d6e24218f",
-        "title": "Wo Long: Fallen Dynasty",
-        "cover": "https://tse2.mm.bing.net/th/id/OIP.auFHaRFq99N8Xx_yhxy3ywHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-        "row": null
-      },
-      {
         "id": "9b825f3a-3a4f-4171-91f5-c87a8cbba1a5",
         "gameId": "44d4c3c3-8f6e-467e-84b7-5104b743cb6a",
         "title": "Thymesia",
@@ -220,6 +206,13 @@
         "gameId": "e8f66adc-82ce-42a0-942e-011549cf78ce",
         "title": "Demon's Souls",
         "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "343dab63-08eb-4fc7-98d7-55ec6432f70e"
+      },
+      {
+        "id": "f1ed5565-1957-45a0-8ac3-3e6904dc1f53",
+        "gameId": "8c1b0ade-5437-4905-95c8-d243a27028c3",
+        "title": "Star Wars Jedi: Survivor",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/4/43/Star_Wars_Jedi_Survivor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "343dab63-08eb-4fc7-98d7-55ec6432f70e"
       },
       {
@@ -333,9 +326,16 @@
         "title": "Lords of the Fallen",
         "cover": "https://upload.wikimedia.org/wikipedia/en/6/64/Lords_of_The_Fallen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
+      },
+      {
+        "id": "9974c140-a92a-459f-817c-bdc098cde341",
+        "gameId": "7af9d1d8-33a3-40e7-b95d-217d6e24218f",
+        "title": "Wo Long: Fallen Dynasty",
+        "cover": "https://tse2.mm.bing.net/th/id/OIP.auFHaRFq99N8Xx_yhxy3ywHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:43:24.409Z"
+    "updatedAt": "2026-12-28T16:43:27.763Z"
   }
 ]
