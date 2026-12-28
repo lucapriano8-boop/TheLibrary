@@ -27,7 +27,7 @@
   {
     "id": "1a5e0186-b7a9-4db5-b19f-f87d08c4f1d9",
     "title": "Hunter × Hunter",
-    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hunter_x_hunter.png/500px-Hunter_x_hunter.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "cover": "https://m.media-amazon.com/images/M/MV5BYzYxOTlkYzctNGY2MC00MjNjLWIxOWMtY2QwYjcxZWIwMmEwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     "year": 2011,
     "seasons": [
       26,
@@ -45,7 +45,7 @@
       "e": 6
     },
     "addedAt": "2026-11-24T14:04:59.033Z",
-    "updatedAt": "2026-12-28T21:43:25.247Z",
+    "updatedAt": "2026-12-28T21:44:29.370Z",
     "tvmazeId": 1536,
     "tvmazeSkip": null,
     "favEps": [
@@ -73,7 +73,8 @@
         "name": "バンニン×ノ×セキニン",
         "at": "2026-12-27T11:55:42.206Z"
       }
-    ]
+    ],
+    "tvmazeNo": null
   },
   {
     "id": "df515705-b40d-4512-9141-fa6942821e33",
