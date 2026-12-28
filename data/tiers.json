@@ -76,34 +76,6 @@
         "row": "4fa1b88b-f803-4f4e-a371-8308bd49ddca"
       },
       {
-        "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
-        "gameId": "b174f802-30cf-461c-a009-39f231b39686",
-        "title": "Assassin's Creed Mirage",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
-      },
-      {
-        "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
-        "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
-        "title": "Assassin’s Creed Shadows",
-        "cover": "https://i.ebayimg.com/images/g/LqoAAeSw58hobkBG/s-l500.jpg",
-        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
-      },
-      {
-        "id": "4ca55acb-9929-48a4-a7e5-4e7534f68c9b",
-        "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
-        "title": "Assassin's Creed: Rogue",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/a/ae/Assassin%27s_Creed_Rogue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
-      },
-      {
-        "id": "d439ef56-18a3-490b-a604-218f2b971c2e",
-        "gameId": "82fdcb99-11ba-4fb3-ab65-a8081928f501",
-        "title": "Assassin's Creed: Syndicate",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": "82efe464-94cd-4bf8-b417-006479501f4e"
-      },
-      {
         "id": "c0ac7f25-82ad-45d0-981e-7540af92b243",
         "gameId": "969b14be-35b6-4f37-b271-4ec0f7813b17",
         "title": "Assassin's Creed: Unity",
@@ -123,9 +95,37 @@
         "title": "Assassin's Creed III",
         "cover": "https://upload.wikimedia.org/wikipedia/en/2/29/Assassin%27s_Creed_III_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "284a3fbd-9a7c-43ba-bd6d-87debe652819"
+      },
+      {
+        "id": "537a67cc-4fae-4e1e-b92c-aef161ee5a3e",
+        "gameId": "b174f802-30cf-461c-a009-39f231b39686",
+        "title": "Assassin's Creed Mirage",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/2/23/Assassin%27s_Creed_Mirage_cover.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
+      },
+      {
+        "id": "4ca55acb-9929-48a4-a7e5-4e7534f68c9b",
+        "gameId": "b8e08ea2-9dea-4395-838a-5d1508d5d58b",
+        "title": "Assassin's Creed: Rogue",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/a/ae/Assassin%27s_Creed_Rogue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
+      },
+      {
+        "id": "2dd03c94-272a-4e7a-9df0-b95f5668b4ad",
+        "gameId": "152da600-97a8-451e-a20c-5d2106a3dc83",
+        "title": "Assassin’s Creed Shadows",
+        "cover": "https://i.ebayimg.com/images/g/LqoAAeSw58hobkBG/s-l500.jpg",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
+      },
+      {
+        "id": "d439ef56-18a3-490b-a604-218f2b971c2e",
+        "gameId": "82fdcb99-11ba-4fb3-ab65-a8081928f501",
+        "title": "Assassin's Creed: Syndicate",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f2/Assassin%27s_Creed_Syndicate_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "a31fd09a-83c8-4543-bfe1-1cb37a941556"
       }
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
-    "updatedAt": "2026-12-28T16:32:51.761Z"
+    "updatedAt": "2026-12-28T16:32:55.464Z"
   }
 ]
