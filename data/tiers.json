@@ -174,13 +174,6 @@
         "row": null
       },
       {
-        "id": "11913752-1c31-47cf-8253-0a25d7e530e4",
-        "gameId": "08867b83-76ea-4d5d-ad37-32c835f5a3bf",
-        "title": "Sekiro: Shadows Die Twice",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "9ca5244d-4454-4f87-a02f-f2f424ed2601",
         "gameId": "b26cbbdb-0854-460f-83fe-9b9a2fa2e40b",
         "title": "Star Wars Jedi: Fallen Order",
@@ -272,6 +265,13 @@
         "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
       },
       {
+        "id": "11913752-1c31-47cf-8253-0a25d7e530e4",
+        "gameId": "08867b83-76ea-4d5d-ad37-32c835f5a3bf",
+        "title": "Sekiro: Shadows Die Twice",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
+      },
+      {
         "id": "95823649-f914-4dde-9b22-2e6da0d17215",
         "gameId": "1f5096fa-4a52-45da-9a0e-f37b712dfe97",
         "title": "Salt and Sanctuary",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:40:08.907Z"
+    "updatedAt": "2026-12-28T16:43:20.940Z"
   }
 ]
