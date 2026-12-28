@@ -56,7 +56,7 @@ Non serve per i commit dei soli dati.
   film `watchedYear` (o anno di `addedAt`), serie `finishedYear` (o anno di `updatedAt`)
 - Classifica giochi: vista "Fasce" (predefinita, `RANK_BANDS` in `app.js`: 100, 95–99, 90–94, 85–89, 80–84, 75–79, 60–74, sotto 60) o "Lista" (tabella) o "Tier" (`js/tiers.js`: tier list personali in `tiers.json` della cartella del profilo,
   `[{ id, name, rows: [{ id, label, color }], items: [{ id, gameId?, title, cover, row }] }]`, `row` null = "Da sistemare", ordine nella fila = ordine di `items`;
-  il voto non conta; `gameId` collega un gioco della classifica o dei Da giocare, senza = gioco aggiunto solo nella tier list);
+  il voto non conta; `gameId` collega un gioco della classifica o dei Da giocare, senza = gioco aggiunto solo nella tier list; `shared: true` + `sharedAt` = condivisa: gli altri profili la vedono in sola lettura in "Dagli altri" e nel diario, indirizzo `#classifica/tier/<id profilo>/<id lista>`);
   in Home "Giochi per anno": vista "Giochi e ore" (barre = giochi, linea = ore, predefinita) o "Quadrati" (un quadrato per gioco colorato per voto),
   stesse regole dei numeri dell'anno
 - Diario (`#diario`, icona in alto col pallino rosso e riquadro "Novità dagli altri" in Home): `js/diary.js`, novità di tutti i profili a cartoline, un giorno alla volta;

@@ -2221,3 +2221,17 @@ button.di-like, .di-add { cursor: pointer; }
 .dh-row .cover.sm { width: 36px; flex: none; }
 .dh-main { flex: 1; min-width: 0; font-size: .93rem; line-height: 1.35; }
 .dh-main small { display: block; margin-top: 2px; color: var(--muted); }
+
+/* tier list condivise */
+.tier-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 14px; }
+.tier-sub p { margin: 0; }
+.tier-share { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.tier-share-i { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tier-share.on { background: #d3f4e1; border-color: #d3f4e1; color: #14613a; }
+.tier-others { margin: 28px 0 12px; }
+.tier-by { display: flex; align-items: center; gap: 7px; }
+.tier-by img { border-radius: 6px; flex: none; }
+.tier-card-s .tier-by { margin-bottom: 3px; font-weight: 700; color: var(--text-2); }
+.tier-share-on { display: flex; flex-direction: column; gap: 6px; margin: 0; line-height: 1.45; }
+.tier-share-b { display: flex; flex-wrap: wrap; gap: 8px; }
+a.di-add { text-decoration: none; }

@@ -174,3 +174,5 @@ html.dark {
 .dark .di-text p { color: var(--text-2); }
 .dark .di-like.on { background: var(--s-pink); color: var(--s-pink-t); }
 .dark .di-covers .di-year { background: #44444f; }
+
+.dark .tier-share.on { background: var(--s-green); border-color: var(--s-green); color: var(--s-green-t); }
