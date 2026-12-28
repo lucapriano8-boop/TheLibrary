@@ -325,5 +325,17 @@
     "owned": "no",
     "igdbId": 325611,
     "createdAt": "2026-12-28T16:17:25.151Z"
+  },
+  {
+    "id": "45b0bd3e-b1e9-4906-bdc3-cb1f96d18ff7",
+    "title": "Kingdom Hearts IV",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocp35.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 196761,
+    "createdAt": "2026-12-28T16:17:40.155Z"
   }
 ]
