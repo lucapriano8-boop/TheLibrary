@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "347a37f9-6e19-4e59-8700-cc832e90cb5b",
-        "gameId": "05cb8045-02b8-44e3-898c-726ec20fa36e",
-        "title": "Hollow Knight: Silksong",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "a86745b6-c914-4b82-85b5-255a24768508",
         "gameId": "563947b1-220c-4073-bbac-498d971a2435",
         "title": "Lords of the Fallen",
@@ -300,6 +293,13 @@
         "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
       },
       {
+        "id": "347a37f9-6e19-4e59-8700-cc832e90cb5b",
+        "gameId": "05cb8045-02b8-44e3-898c-726ec20fa36e",
+        "title": "Hollow Knight: Silksong",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
+      },
+      {
         "id": "95823649-f914-4dde-9b22-2e6da0d17215",
         "gameId": "1f5096fa-4a52-45da-9a0e-f37b712dfe97",
         "title": "Salt and Sanctuary",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:44.788Z"
+    "updatedAt": "2026-12-28T16:39:46.439Z"
   }
 ]
