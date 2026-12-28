@@ -334,5 +334,24 @@
     "readYears": {},
     "addedAt": "2026-12-28T14:33:49.750Z",
     "updatedAt": "2026-12-28T14:34:03.750Z"
+  },
+  {
+    "id": "b7aabd77-5c47-49a8-b028-4024961e486b",
+    "title": "Fantastici Quattro 1234",
+    "cover": "https://m.media-amazon.com/images/I/71jfrHaaIrL._AC_UF1000,1000_QL80_.jpg",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Marvel"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "variants": {},
+    "readYears": {},
+    "addedAt": "2026-12-28T14:35:10.028Z"
   }
 ]
