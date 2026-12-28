@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "2c9fef02-ee1e-402b-ad1b-9043817a3500",
-        "gameId": "b016d95f-d156-4d81-a74b-635c702f269b",
-        "title": "Elden Ring",
-        "cover": "https://tse4.mm.bing.net/th/id/OIP.9lpxHqexA_wUhZxTD3tNoAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-        "row": null
-      },
-      {
         "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
         "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
         "title": "Elden Ring Nightreign",
@@ -328,6 +321,13 @@
         "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
       },
       {
+        "id": "2c9fef02-ee1e-402b-ad1b-9043817a3500",
+        "gameId": "b016d95f-d156-4d81-a74b-635c702f269b",
+        "title": "Elden Ring",
+        "cover": "https://tse4.mm.bing.net/th/id/OIP.9lpxHqexA_wUhZxTD3tNoAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
+      },
+      {
         "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
         "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
         "title": "Dark Souls: Remastered",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:10.546Z"
+    "updatedAt": "2026-12-28T16:39:12.512Z"
   }
 ]
