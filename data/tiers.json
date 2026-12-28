@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "b61a7eef-aa91-458c-a137-f20b5e1c711c",
-        "gameId": "736a18b0-c9b0-4b79-b78e-b19b896aae16",
-        "title": "Black Mith: Wukong",
-        "cover": "https://tse4.mm.bing.net/th/id/OIP.65roSnp8EUN75Lmp_IiqygHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-        "row": null
-      },
-      {
         "id": "4323075d-77bf-46bf-9c9e-fea9a2b31e99",
         "gameId": "44a23b8e-b606-4a62-aaa1-1b7e01f7f993",
         "title": "Blasphemous",
@@ -314,6 +307,13 @@
         "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
       },
       {
+        "id": "b61a7eef-aa91-458c-a137-f20b5e1c711c",
+        "gameId": "736a18b0-c9b0-4b79-b78e-b19b896aae16",
+        "title": "Black Mith: Wukong",
+        "cover": "https://tse4.mm.bing.net/th/id/OIP.65roSnp8EUN75Lmp_IiqygHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
+      },
+      {
         "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
         "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
         "title": "Elden Ring Nightreign",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:59.232Z"
+    "updatedAt": "2026-12-28T16:40:08.907Z"
   }
 ]
