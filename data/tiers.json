@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "030c646f-2015-4e89-8438-e08efa8f910d",
-        "gameId": "e8f66adc-82ce-42a0-942e-011549cf78ce",
-        "title": "Demon's Souls",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "2c9fef02-ee1e-402b-ad1b-9043817a3500",
         "gameId": "b016d95f-d156-4d81-a74b-635c702f269b",
         "title": "Elden Ring",
@@ -321,6 +314,13 @@
         "row": "343dab63-08eb-4fc7-98d7-55ec6432f70e"
       },
       {
+        "id": "030c646f-2015-4e89-8438-e08efa8f910d",
+        "gameId": "e8f66adc-82ce-42a0-942e-011549cf78ce",
+        "title": "Demon's Souls",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "343dab63-08eb-4fc7-98d7-55ec6432f70e"
+      },
+      {
         "id": "b067ab48-65a8-4fb0-a188-dd94b417fe2f",
         "gameId": "1650cbc2-9636-4e33-a640-e5437ead3b88",
         "title": "Dark Souls III",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:07.809Z"
+    "updatedAt": "2026-12-28T16:39:10.546Z"
   }
 ]
