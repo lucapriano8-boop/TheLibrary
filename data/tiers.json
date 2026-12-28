@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
-        "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
-        "title": "Lies of P",
-        "cover": "https://upload.wikimedia.org/wikipedia/pt/thumb/d/de/Lies_of_p_cover_art.jpg/250px-Lies_of_p_cover_art.jpg",
-        "row": null
-      },
-      {
         "id": "b4faf042-b28d-4c94-b128-16f965dcdf45",
         "gameId": "e31d9163-0dbf-4aad-8314-df375defa11f",
         "title": "Salt and Sacrifice",
@@ -333,9 +326,16 @@
         "title": "Elden Ring Nightreign",
         "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
+      },
+      {
+        "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
+        "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
+        "title": "Lies of P",
+        "cover": "https://upload.wikimedia.org/wikipedia/pt/thumb/d/de/Lies_of_p_cover_art.jpg/250px-Lies_of_p_cover_art.jpg",
+        "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:16.467Z"
+    "updatedAt": "2026-12-28T16:39:18.585Z"
   }
 ]
