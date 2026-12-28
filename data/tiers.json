@@ -158,8 +158,184 @@
         "color": "#ff6b6b"
       }
     ],
-    "items": [],
+    "items": [
+      {
+        "id": "3417c690-b868-46cb-9fe0-79c104414e37",
+        "gameId": "c8790213-c517-4211-a04a-6f6e5e71c57f",
+        "title": "Dark Souls II: Scholar of the First Sin",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThiJ0yHIOuFd1BEviHq_WHqWINtdL18Hq6LZQedeB7aVYeXrH4UdoI_pY1&s=10",
+        "row": null
+      },
+      {
+        "id": "b067ab48-65a8-4fb0-a188-dd94b417fe2f",
+        "gameId": "1650cbc2-9636-4e33-a640-e5437ead3b88",
+        "title": "Dark Souls III",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/b/bb/Dark_souls_3_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
+        "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
+        "title": "Dark Souls: Remastered",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Dark_Souls_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "030c646f-2015-4e89-8438-e08efa8f910d",
+        "gameId": "e8f66adc-82ce-42a0-942e-011549cf78ce",
+        "title": "Demon's Souls",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "2c9fef02-ee1e-402b-ad1b-9043817a3500",
+        "gameId": "b016d95f-d156-4d81-a74b-635c702f269b",
+        "title": "Elden Ring",
+        "cover": "https://tse4.mm.bing.net/th/id/OIP.9lpxHqexA_wUhZxTD3tNoAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": null
+      },
+      {
+        "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
+        "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
+        "title": "Elden Ring Nightreign",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "a47536ff-776f-4060-a720-e9277f3eff42",
+        "gameId": "d816be37-4fd0-44f4-b5f4-941f48107b31",
+        "title": "Bloodborne",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
+        "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
+        "title": "Lies of P",
+        "cover": "https://upload.wikimedia.org/wikipedia/pt/thumb/d/de/Lies_of_p_cover_art.jpg/250px-Lies_of_p_cover_art.jpg",
+        "row": null
+      },
+      {
+        "id": "b4faf042-b28d-4c94-b128-16f965dcdf45",
+        "gameId": "e31d9163-0dbf-4aad-8314-df375defa11f",
+        "title": "Salt and Sacrifice",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Salt_and_Sacrifice_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "95823649-f914-4dde-9b22-2e6da0d17215",
+        "gameId": "1f5096fa-4a52-45da-9a0e-f37b712dfe97",
+        "title": "Salt and Sanctuary",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/b/bf/SaltAndSanctuary.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "b4501d67-0bc4-49ef-8b8a-90376c055a5e",
+        "gameId": "de397a70-6bb4-4283-b4d4-90b829aae483",
+        "title": "Hollow Knight",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "347a37f9-6e19-4e59-8700-cc832e90cb5b",
+        "gameId": "05cb8045-02b8-44e3-898c-726ec20fa36e",
+        "title": "Hollow Knight: Silksong",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/0/05/Silksong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "a86745b6-c914-4b82-85b5-255a24768508",
+        "gameId": "563947b1-220c-4073-bbac-498d971a2435",
+        "title": "Lords of the Fallen",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/64/Lords_of_The_Fallen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "287269fb-d843-443f-9699-58a130795bc1",
+        "gameId": "6ec463ed-08f4-4e87-9aea-cf29798ec65c",
+        "title": "Lords of the Fallen",
+        "cover": "https://blog.latam.playstation.com/uploads/sites/3/2023/10/0c2f6f3fd1cd9ae728671eed11c6b1d1a03efcb9.png",
+        "row": null
+      },
+      {
+        "id": "a4452825-1842-47eb-a7f8-2d2602db5465",
+        "gameId": "9e0f7eec-4824-44e4-b9b1-80243dfe18f4",
+        "title": "Ashen",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Ashen_official_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "b61a7eef-aa91-458c-a137-f20b5e1c711c",
+        "gameId": "736a18b0-c9b0-4b79-b78e-b19b896aae16",
+        "title": "Black Mith: Wukong",
+        "cover": "https://tse4.mm.bing.net/th/id/OIP.65roSnp8EUN75Lmp_IiqygHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": null
+      },
+      {
+        "id": "4323075d-77bf-46bf-9c9e-fea9a2b31e99",
+        "gameId": "44a23b8e-b606-4a62-aaa1-1b7e01f7f993",
+        "title": "Blasphemous",
+        "cover": "https://tse4.mm.bing.net/th/id/OIP.ksbRWHXJFkB36is1vDbHGwHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": null
+      },
+      {
+        "id": "8554b9c8-aefe-438b-b883-3734c8ccb853",
+        "gameId": "4463a494-8219-49e6-9c1e-81019482d1b7",
+        "title": "Code Vein",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/Code_vein.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "11913752-1c31-47cf-8253-0a25d7e530e4",
+        "gameId": "08867b83-76ea-4d5d-ad37-32c835f5a3bf",
+        "title": "Sekiro: Shadows Die Twice",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "9ca5244d-4454-4f87-a02f-f2f424ed2601",
+        "gameId": "b26cbbdb-0854-460f-83fe-9b9a2fa2e40b",
+        "title": "Star Wars Jedi: Fallen Order",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/1/13/Cover_art_of_Star_Wars_Jedi_Fallen_Order.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "f1ed5565-1957-45a0-8ac3-3e6904dc1f53",
+        "gameId": "8c1b0ade-5437-4905-95c8-d243a27028c3",
+        "title": "Star Wars Jedi: Survivor",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/4/43/Star_Wars_Jedi_Survivor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "9974c140-a92a-459f-817c-bdc098cde341",
+        "gameId": "7af9d1d8-33a3-40e7-b95d-217d6e24218f",
+        "title": "Wo Long: Fallen Dynasty",
+        "cover": "https://tse2.mm.bing.net/th/id/OIP.auFHaRFq99N8Xx_yhxy3ywHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": null
+      },
+      {
+        "id": "9b825f3a-3a4f-4171-91f5-c87a8cbba1a5",
+        "gameId": "44d4c3c3-8f6e-467e-84b7-5104b743cb6a",
+        "title": "Thymesia",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/33/Thymesiacoverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      },
+      {
+        "id": "7e802ac6-96bb-4416-ba20-02b33dbf931a",
+        "gameId": "654e80c3-ef69-4fe8-a883-2b90e84c4c57",
+        "title": "Mortal Shell",
+        "cover": "https://tse2.mm.bing.net/th/id/OIP.WX542RBWW5T8zPFMO76DnAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": null
+      },
+      {
+        "id": "8059c96a-e71c-47c7-99ec-8b74e687a9a1",
+        "gameId": "09bb75b2-82f5-40c6-abcf-56d0e5a92aa9",
+        "title": "Mortal Shell II",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f6/Mortal_Shell_II_key_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": null
+      }
+    ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:35:15.759Z"
+    "updatedAt": "2026-12-28T16:38:48.697Z"
   }
 ]
