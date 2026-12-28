@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "a86745b6-c914-4b82-85b5-255a24768508",
-        "gameId": "563947b1-220c-4073-bbac-498d971a2435",
-        "title": "Lords of the Fallen",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/6/64/Lords_of_The_Fallen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "287269fb-d843-443f-9699-58a130795bc1",
         "gameId": "6ec463ed-08f4-4e87-9aea-cf29798ec65c",
         "title": "Lords of the Fallen",
@@ -333,9 +326,16 @@
         "title": "Salt and Sacrifice",
         "cover": "https://upload.wikimedia.org/wikipedia/en/0/0d/Salt_and_Sacrifice_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
+      },
+      {
+        "id": "a86745b6-c914-4b82-85b5-255a24768508",
+        "gameId": "563947b1-220c-4073-bbac-498d971a2435",
+        "title": "Lords of the Fallen",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/64/Lords_of_The_Fallen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:46.439Z"
+    "updatedAt": "2026-12-28T16:39:53.429Z"
   }
 ]
