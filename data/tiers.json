@@ -181,13 +181,6 @@
         "row": null
       },
       {
-        "id": "7e802ac6-96bb-4416-ba20-02b33dbf931a",
-        "gameId": "654e80c3-ef69-4fe8-a883-2b90e84c4c57",
-        "title": "Mortal Shell",
-        "cover": "https://tse2.mm.bing.net/th/id/OIP.WX542RBWW5T8zPFMO76DnAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-        "row": null
-      },
-      {
         "id": "8059c96a-e71c-47c7-99ec-8b74e687a9a1",
         "gameId": "09bb75b2-82f5-40c6-abcf-56d0e5a92aa9",
         "title": "Mortal Shell II",
@@ -333,9 +326,16 @@
         "title": "Wo Long: Fallen Dynasty",
         "cover": "https://tse2.mm.bing.net/th/id/OIP.auFHaRFq99N8Xx_yhxy3ywHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
         "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
+      },
+      {
+        "id": "7e802ac6-96bb-4416-ba20-02b33dbf931a",
+        "gameId": "654e80c3-ef69-4fe8-a883-2b90e84c4c57",
+        "title": "Mortal Shell",
+        "cover": "https://tse2.mm.bing.net/th/id/OIP.WX542RBWW5T8zPFMO76DnAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "row": "890548fa-70a4-4828-8df8-8b724983a3f1"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:43:27.763Z"
+    "updatedAt": "2026-12-28T16:43:30.531Z"
   }
 ]
