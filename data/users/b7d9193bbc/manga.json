@@ -314,5 +314,24 @@
     },
     "addedAt": "2026-12-28T14:08:34.082Z",
     "updatedAt": "2026-12-28T14:28:22.423Z"
+  },
+  {
+    "id": "11315669-96f9-4f73-95af-77e8185b72a8",
+    "title": "Spiderman",
+    "cover": "https://mycomics.it/wp-content/uploads/sites/16/2024/03/Spider-Men-I-Mondi-Collidono.jpg",
+    "author": "",
+    "single": true,
+    "pub": "",
+    "total": 1,
+    "notes": "",
+    "tags": [
+      "Marvel"
+    ],
+    "vols": {
+      "1": "own"
+    },
+    "variants": {},
+    "readYears": {},
+    "addedAt": "2026-12-28T14:33:49.750Z"
   }
 ]
