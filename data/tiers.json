@@ -174,13 +174,6 @@
         "row": null
       },
       {
-        "id": "9b825f3a-3a4f-4171-91f5-c87a8cbba1a5",
-        "gameId": "44d4c3c3-8f6e-467e-84b7-5104b743cb6a",
-        "title": "Thymesia",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/3/33/Thymesiacoverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "8059c96a-e71c-47c7-99ec-8b74e687a9a1",
         "gameId": "09bb75b2-82f5-40c6-abcf-56d0e5a92aa9",
         "title": "Mortal Shell II",
@@ -272,6 +265,13 @@
         "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
       },
       {
+        "id": "9b825f3a-3a4f-4171-91f5-c87a8cbba1a5",
+        "gameId": "44d4c3c3-8f6e-467e-84b7-5104b743cb6a",
+        "title": "Thymesia",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/33/Thymesiacoverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
+      },
+      {
         "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
         "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
         "title": "Lies of P",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:43:30.531Z"
+    "updatedAt": "2026-12-28T16:43:34.284Z"
   }
 ]
