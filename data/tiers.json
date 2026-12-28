@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
-        "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
-        "title": "Dark Souls: Remastered",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Dark_Souls_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "030c646f-2015-4e89-8438-e08efa8f910d",
         "gameId": "e8f66adc-82ce-42a0-942e-011549cf78ce",
         "title": "Demon's Souls",
@@ -333,9 +326,16 @@
         "title": "Dark Souls III",
         "cover": "https://upload.wikimedia.org/wikipedia/en/b/bb/Dark_souls_3_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
+      },
+      {
+        "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
+        "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
+        "title": "Dark Souls: Remastered",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Dark_Souls_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:05.492Z"
+    "updatedAt": "2026-12-28T16:39:07.809Z"
   }
 ]
