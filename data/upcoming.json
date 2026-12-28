@@ -253,5 +253,17 @@
     "owned": "no",
     "igdbId": 220277,
     "createdAt": "2026-12-17T00:28:05.618Z"
+  },
+  {
+    "id": "5c5594c9-3a9b-4e82-a279-c4cdb0006b9f",
+    "title": "BioShock",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/codxbg.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": 2028,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 434458,
+    "createdAt": "2026-12-28T16:13:17.744Z"
   }
 ]
