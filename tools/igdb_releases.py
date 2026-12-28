@@ -24,6 +24,8 @@ API = 'https://api.igdb.com/v4'
 PLATFORMS = {167: 'PS5', 6: 'PC', 169: 'Xbox Series', 508: 'Switch 2', 130: 'Switch', 48: 'PS4', 49: 'Xbox One'}
 ORDER = list(PLATFORMS.values())
 DAY = 86400
+# date che non sono l'uscita: accesso anticipato di chi compra un'edizione speciale ("Advanced Access"), prove, chiusure
+NOT_RELEASE = {'advanced access', 'alpha', 'beta', 'offline', 'cancelled', 'canceled'}
 
 
 def post(url, body, headers):
@@ -52,7 +54,7 @@ class Igdb:
 
 FIELDS = ('fields name,url,first_release_date,hypes,summary,cover.image_id,genres.name,platforms,'
           'involved_companies.developer,involved_companies.company.name,'
-          'release_dates.date,release_dates.y,release_dates.platform,release_dates.human;')
+          'release_dates.date,release_dates.y,release_dates.platform,release_dates.human,release_dates.status.name;')
 
 
 def fetch(igdb, where, sort, limit, pages):
@@ -85,21 +87,25 @@ def simplify(g):
     plats = sorted({PLATFORMS[p] for p in g.get('platforms', []) if p in PLATFORMS}, key=ORDER.index)
     dates = {}
     year = None
+    first = iso(g.get('first_release_date'))
     today = iso(time.time())
     for rd in g.get('release_dates', []) or []:
         name = PLATFORMS.get(rd.get('platform'))
         if not name:
             continue
+        status = ((rd.get('status') or {}).get('name') or '').strip().lower()
+        if status in NOT_RELEASE:
+            continue
         d = iso(rd.get('date'))
         year = year or rd.get('y')
-        # per ogni piattaforma la data più vicina, prima quelle ancora da venire (le passate sono prove o accessi anticipati)
-        rank = (0 if d and d >= today else 1 if d else 2, d or '')
+        # per ogni piattaforma: prima le date ancora da venire, poi le uscite complete rispetto all'"Early Access",
+        # poi quella che IGDB mostra come data del gioco, infine la più vicina
+        rank = (0 if d and d >= today else 1 if d else 2, status == 'early access', d != first, d or '')
         if name not in dates or rank < dates[name]['rank']:
             dates[name] = {'p': name, 'd': d, 'h': rd.get('human') or '', 'rank': rank}
     for x in dates.values():
         del x['rank']
     devs = [ic['company']['name'] for ic in g.get('involved_companies', []) or [] if ic.get('developer') and ic.get('company')]
-    first = iso(g.get('first_release_date'))
     summary = (g.get('summary') or '').strip()
     if len(summary) > 300:
         summary = summary[:297].rsplit(' ', 1)[0] + '…'
