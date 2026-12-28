@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "b4501d67-0bc4-49ef-8b8a-90376c055a5e",
-        "gameId": "de397a70-6bb4-4283-b4d4-90b829aae483",
-        "title": "Hollow Knight",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "347a37f9-6e19-4e59-8700-cc832e90cb5b",
         "gameId": "05cb8045-02b8-44e3-898c-726ec20fa36e",
         "title": "Hollow Knight: Silksong",
@@ -321,6 +314,13 @@
         "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
       },
       {
+        "id": "b4501d67-0bc4-49ef-8b8a-90376c055a5e",
+        "gameId": "de397a70-6bb4-4283-b4d4-90b829aae483",
+        "title": "Hollow Knight",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Hollow_Knight_2026_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "6de928c7-d42e-4808-9fde-d25f9c5b0828"
+      },
+      {
         "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
         "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
         "title": "Elden Ring Nightreign",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:31.878Z"
+    "updatedAt": "2026-12-28T16:39:44.788Z"
   }
 ]
