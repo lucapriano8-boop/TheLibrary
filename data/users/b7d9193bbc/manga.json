@@ -296,7 +296,7 @@
   {
     "id": "652eb6cd-0019-4a86-a38f-b1818ed0ad68",
     "title": "Superman Red Son",
-    "cover": "",
+    "cover": "https://mycomics.it/_next/image?url=https%3A%2F%2Fmycomics.it%2Fwp-content%2Fuploads%2Fsites%2F16%2F2024%2F11%2FSuperman-Red-Son-DC-Pocket-Collection.jpg&w=1920&q=75",
     "author": "",
     "single": true,
     "pub": "",
@@ -312,6 +312,7 @@
     "readYears": {
       "1": 2026
     },
-    "addedAt": "2026-12-28T14:08:34.082Z"
+    "addedAt": "2026-12-28T14:08:34.082Z",
+    "updatedAt": "2026-12-28T14:28:22.423Z"
   }
 ]
