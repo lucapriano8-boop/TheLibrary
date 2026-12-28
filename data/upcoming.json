@@ -265,5 +265,17 @@
     "owned": "no",
     "igdbId": 434458,
     "createdAt": "2026-12-28T16:13:17.744Z"
+  },
+  {
+    "id": "5c30c79b-624a-4e83-8f7e-e91ca766f8de",
+    "title": "Dragon Ball: Xenoverse 3",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coby8b.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 387020,
+    "createdAt": "2026-12-28T16:16:14.075Z"
   }
 ]
