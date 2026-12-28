@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "a47536ff-776f-4060-a720-e9277f3eff42",
-        "gameId": "d816be37-4fd0-44f4-b5f4-941f48107b31",
-        "title": "Bloodborne",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "e7b4920d-2f30-4ee4-881f-3caaa4f2b33d",
         "gameId": "d563d50d-8d53-4270-bdcb-8dcd7fce9187",
         "title": "Lies of P",
@@ -321,6 +314,13 @@
         "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
       },
       {
+        "id": "a47536ff-776f-4060-a720-e9277f3eff42",
+        "gameId": "d816be37-4fd0-44f4-b5f4-941f48107b31",
+        "title": "Bloodborne",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
+      },
+      {
         "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
         "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
         "title": "Dark Souls: Remastered",
@@ -336,6 +336,6 @@
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:14.482Z"
+    "updatedAt": "2026-12-28T16:39:16.467Z"
   }
 ]
