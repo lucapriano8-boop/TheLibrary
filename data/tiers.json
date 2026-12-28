@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "b067ab48-65a8-4fb0-a188-dd94b417fe2f",
-        "gameId": "1650cbc2-9636-4e33-a640-e5437ead3b88",
-        "title": "Dark Souls III",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/b/bb/Dark_souls_3_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "2864d032-fd71-4659-b1c0-4b3c0503e4ce",
         "gameId": "f6a58c39-248d-4cdb-8717-c3a3bd5eca21",
         "title": "Dark Souls: Remastered",
@@ -333,9 +326,16 @@
         "title": "Dark Souls II: Scholar of the First Sin",
         "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThiJ0yHIOuFd1BEviHq_WHqWINtdL18Hq6LZQedeB7aVYeXrH4UdoI_pY1&s=10",
         "row": "343dab63-08eb-4fc7-98d7-55ec6432f70e"
+      },
+      {
+        "id": "b067ab48-65a8-4fb0-a188-dd94b417fe2f",
+        "gameId": "1650cbc2-9636-4e33-a640-e5437ead3b88",
+        "title": "Dark Souls III",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/b/bb/Dark_souls_3_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:38:58.232Z"
+    "updatedAt": "2026-12-28T16:39:05.492Z"
   }
 ]
