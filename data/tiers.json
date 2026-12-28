@@ -160,13 +160,6 @@
     ],
     "items": [
       {
-        "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
-        "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
-        "title": "Elden Ring Nightreign",
-        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "row": null
-      },
-      {
         "id": "a47536ff-776f-4060-a720-e9277f3eff42",
         "gameId": "d816be37-4fd0-44f4-b5f4-941f48107b31",
         "title": "Bloodborne",
@@ -333,9 +326,16 @@
         "title": "Dark Souls: Remastered",
         "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Dark_Souls_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "row": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679"
+      },
+      {
+        "id": "d3f71609-9589-4e33-af52-be162e5dab6d",
+        "gameId": "c1b64dbe-0533-4f96-8ac7-0893b54b87cf",
+        "title": "Elden Ring Nightreign",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/f/f0/Elden_Ring_Nightreign_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "row": "f0799db7-914d-477f-915c-8c03ab2be94f"
       }
     ],
     "createdAt": "2026-12-28T16:35:15.759Z",
-    "updatedAt": "2026-12-28T16:39:12.512Z"
+    "updatedAt": "2026-12-28T16:39:14.482Z"
   }
 ]
