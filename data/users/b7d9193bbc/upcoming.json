@@ -150,5 +150,16 @@
     "owned": "no",
     "igdbId": 434491,
     "createdAt": "2026-12-25T00:26:47.804Z"
+  },
+  {
+    "id": "1e384831-12b6-4aa0-b332-4237354b7763",
+    "title": "Dispatch Season 2",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/de/Dispatch_game_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "releaseDate": "",
+    "releaseYear": null,
+    "notes": "",
+    "owned": "no",
+    "createdAt": "2026-12-28T15:58:56.375Z"
   }
 ]
