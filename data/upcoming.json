@@ -301,5 +301,17 @@
     "owned": "no",
     "igdbId": 434491,
     "createdAt": "2026-12-28T16:16:46.037Z"
+  },
+  {
+    "id": "252e60b1-e248-4d79-a52e-e3ad7544560d",
+    "title": "Kena: Scars of Kosmora",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobny5.jpg",
+    "console": "PS5",
+    "releaseDate": "",
+    "releaseYear": 2027,
+    "notes": "",
+    "owned": "no",
+    "igdbId": 389419,
+    "createdAt": "2026-12-28T16:17:15.321Z"
   }
 ]
