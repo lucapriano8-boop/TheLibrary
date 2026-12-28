@@ -122,5 +122,44 @@
     ],
     "createdAt": "2026-12-21T08:03:05.836Z",
     "updatedAt": "2026-12-28T16:33:02.638Z"
+  },
+  {
+    "id": "9ec1c98a-c580-4f3a-b9f4-e0f4bbbbf099",
+    "name": "Soulslike",
+    "rows": [
+      {
+        "id": "ac6a52ee-b8d2-4d72-ad7c-a810758feb17",
+        "label": "S",
+        "color": "#ff8fab"
+      },
+      {
+        "id": "16ae6c33-0a0f-4688-8ac4-ac6bea6f0679",
+        "label": "A",
+        "color": "#ffd166"
+      },
+      {
+        "id": "6de928c7-d42e-4808-9fde-d25f9c5b0828",
+        "label": "B",
+        "color": "#4fd18b"
+      },
+      {
+        "id": "343dab63-08eb-4fc7-98d7-55ec6432f70e",
+        "label": "C",
+        "color": "#4fd1c5"
+      },
+      {
+        "id": "f0799db7-914d-477f-915c-8c03ab2be94f",
+        "label": "D",
+        "color": "#8e9bf0"
+      },
+      {
+        "id": "890548fa-70a4-4828-8df8-8b724983a3f1",
+        "label": "E",
+        "color": "#ff6b6b"
+      }
+    ],
+    "items": [],
+    "createdAt": "2026-12-28T16:35:15.759Z",
+    "updatedAt": "2026-12-28T16:35:15.759Z"
   }
 ]
