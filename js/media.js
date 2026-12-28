@@ -201,15 +201,17 @@ const Media = (() => {
     return a && { ...a, seen: Math.max(0, seen - a.from + 1), total: a.to ? a.to - a.from + 1 : null };
   }
   // episodi preferiti: favEps = [{ s, e, name? (titolo da TVmaze), at (quando) }]
+  // TVmaze a volte ha solo il titolo originale: giapponese, cinese e coreano non si mostrano (resta "Episodio 24")
+  const readable = (t) => (t && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t) ? t : '');
   const favEps = (s) => (Array.isArray(s.favEps) ? s.favEps : []).filter((x) => x.s >= 1 && x.s <= (s.seasons || []).length && x.e >= 1 && x.e <= s.seasons[x.s - 1])
-    .sort((a, b) => a.s - b.s || a.e - b.e);
+    .map((x) => (x.name && !readable(x.name) ? { ...x, name: undefined } : x)).sort((a, b) => a.s - b.s || a.e - b.e);
   // titolo di un episodio dall'elenco di TVmaze, solo se le stagioni corrispondono (o almeno il totale, contando dall'inizio)
   function epName(s, names, { s: se, e }) {
     if (!names) return '';
     const L = s.seasons; const T = names.map((x) => x.length);
-    if (L.slice(0, se - 1).every((n, i) => n === T[i]) && e <= (T[se - 1] || 0) && L[se - 1] <= T[se - 1]) return names[se - 1][e - 1];
+    if (L.slice(0, se - 1).every((n, i) => n === T[i]) && e <= (T[se - 1] || 0) && L[se - 1] <= T[se - 1]) return readable(names[se - 1][e - 1]);
     if (totalEps(s) !== T.reduce((a, b) => a + b, 0)) return '';
-    return names.flat()[L.slice(0, se - 1).reduce((a, b) => a + b, 0) + e - 1] || '';
+    return readable(names.flat()[L.slice(0, se - 1).reduce((a, b) => a + b, 0) + e - 1]);
   }
   const isLastEp = (s, at) => at && at.s === s.seasons.length && at.e === s.seasons[s.seasons.length - 1];
   const seasonsLabel = (s) => (s.seasons?.length ? `${s.seasons.length} ${s.seasons.length === 1 ? 'stagione' : 'stagioni'} · ${totalEps(s)} episodi` : '');

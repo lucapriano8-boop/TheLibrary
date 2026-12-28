@@ -6,6 +6,8 @@
  *   - l'ordine dentro una fila è l'ordine di `items` (il primo è il preferito)
  *   - gameId collega un gioco della classifica o dei Da giocare: titolo e copertina si prendono da lì;
  *     i giochi aggiunti "come nuovi" vivono solo nella tier list
+ * Condivise: `shared: true` (e `sharedAt`) = gli altri profili la vedono, in sola lettura, in "Dagli altri" e nel diario;
+ *   indirizzo diretto #classifica/tier/<id profilo>/<id lista>
  * Il voto della classifica qui non conta: l'ordine è solo quello scelto a mano.
  */
 const Tiers = (() => {
@@ -24,11 +26,13 @@ const Tiers = (() => {
   };
   const presetRows = (key) => PRESETS[key].rows.map((label, i) => ({ id: A().uid(), label, color: COLORS[i % COLORS.length] }));
 
-  const st = { pid: null, profile: null, lists: null, loading: null, error: null, openId: null, sel: null, el: null, timers: {}, dirty: new Set(), work: null, drag: null };
+  const st = { pid: null, profile: null, lists: null, loading: null, error: null, openId: null, sel: null, el: null, timers: {}, dirty: new Set(), work: null, drag: null,
+    users: () => [], others: null, othersAt: 0, othersLoading: null, see: null, theirs: new Map(), sharing: false };
   const dlg = () => $('#tier-dialog');
   const lists = () => st.lists || [];
   const cur = () => lists().find((l) => l.id === st.openId) || null;
   const now = () => new Date().toISOString();
+  const SHARE = '<svg class="tier-share-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>';
 
   // ---------- dati ----------
   function checkProfile() {
@@ -36,7 +40,8 @@ const Tiers = (() => {
     if (pid === st.pid) return;
     flushAll(); // con st.profile: le modifiche in sospeso restano del profilo di prima
     st.dirty.clear();
-    Object.assign(st, { pid, profile: A().profile(), lists: null, loading: null, error: null, openId: null, sel: null });
+    Object.assign(st, { pid, profile: A().profile(), lists: null, loading: null, error: null, openId: null, sel: null, see: null, others: null, othersAt: 0, othersLoading: null });
+    st.theirs.clear();
   }
   function load() {
     if (st.lists || st.loading) return;
@@ -69,7 +74,8 @@ const Tiers = (() => {
     return A().save('tiers', (all) => {
       const arr = Array.isArray(all) ? all : [];
       const i = arr.findIndex((l) => l.id === id);
-      if (i >= 0) arr[i] = copy; else arr.push(copy);
+      // condivisa o no lo decide solo setShared: un dispositivo rimasto indietro non deve toglierla
+      if (i >= 0) { const { shared, sharedAt } = arr[i]; arr[i] = { ...copy, shared, sharedAt }; } else arr.push(copy);
       return arr;
     }, `Tier list: ${copy.name}`, profile).catch((e) => {
       A().toast(`Salvataggio non riuscito: ${e.message}`, 'error');
@@ -89,6 +95,81 @@ const Tiers = (() => {
       A().toast(`Eliminazione non riuscita: ${e.message}`, 'error');
       if (st.profile === profile && !lists().some((l) => l.id === id)) { st.lists = [...lists(), list]; render(); } // è ancora salvata: torna visibile
     }
+  }
+
+  // ---------- condivise ----------
+  // le tier list che gli altri profili hanno condiviso: [{ u, l }]
+  function loadOthers(force) {
+    if (st.othersLoading || (!force && Date.now() - st.othersAt < 60000)) return st.othersLoading || Promise.resolve();
+    const { pid } = st;
+    const p = Promise.all(st.users().filter((u) => u.id !== pid).map(async (u) => {
+      const r = await Storage.load(`${u.dir}/tiers.json`);
+      return (Array.isArray(r.data) ? r.data : []).filter((l) => l?.shared && Array.isArray(l.rows) && Array.isArray(l.items)).map((l) => ({ u, l }));
+    })).then((all) => {
+      if (st.pid !== pid) return;
+      const next = all.flat().sort((a, b) => (b.l.sharedAt || '').localeCompare(a.l.sharedAt || ''));
+      const changed = JSON.stringify(next.map((x) => x.l)) !== JSON.stringify((st.others || []).map((x) => x.l)) || !st.others;
+      st.others = next; st.othersAt = Date.now(); st.othersLoading = null;
+      if ((changed || st.see) && !cur()) render();
+    }).catch(() => { if (st.pid === pid) { st.others = st.others || []; st.othersAt = Date.now(); st.othersLoading = null; if (!cur()) render(); } });
+    st.othersLoading = p;
+    return p;
+  }
+  // titoli e copertine di adesso dei giochi collegati, dalle liste di chi ha condiviso
+  async function loadTheirs(u) {
+    if (st.theirs.has(u.id)) return;
+    const { pid } = st; st.theirs.set(u.id, new Map());
+    const files = await Promise.all(['games', 'backlog'].map((k) => Storage.load(`${u.dir}/${k}.json`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(() => [])));
+    if (st.pid !== pid) return;
+    st.theirs.set(u.id, new Map(files.flat().map((g) => [g.id, g])));
+    if (st.see?.pid === u.id) render();
+  }
+  // apre una tier list dal suo indirizzo (anche una mia)
+  function open(pid, id) {
+    try { pid = decodeURIComponent(pid); id = decodeURIComponent(id); } catch { /* link scritto male: "non disponibile" */ }
+    checkProfile(); st.sel = null;
+    if (pid === st.pid) { st.see = null; st.openId = id; } else { st.openId = null; st.see = { pid, id }; loadOthers(true); }
+  }
+  const linkOf = (l) => `${location.origin}${location.pathname}#classifica/tier/${encodeURIComponent(st.pid)}/${encodeURIComponent(l.id)}`;
+  function openShare() {
+    const l = cur(); if (!l) return;
+    st.work = { type: 'share', id: l.id };
+    const link = linkOf(l);
+    openDialog('Condividi', l.shared ? `
+      <p class="tier-share-on"><strong>“${esc(l.name)}” è condivisa</strong><span>Gli altri profili la trovano in Classifica → Tier e nel diario. Possono solo guardarla; se la cambi vedono la versione nuova.</span></p>
+      <label class="tier-name">Indirizzo<input id="tier-link" readonly value="${esc(link)}"></label>
+      <div class="tier-share-b"><button type="button" class="btn primary" data-tier="copy">Copia il link</button>${navigator.share ? '<button type="button" class="btn" data-tier="send">Invia…</button>' : ''}</div>`
+      : `<p>“${esc(l.name)}” comparirà agli altri profili in Classifica → Tier e nel diario. Potranno solo guardarla.</p>
+      <p class="muted small">Avrai anche un link da mandare a chi vuoi. Puoi smettere di condividerla in qualsiasi momento.</p>`,
+    l.shared ? '<button type="button" class="btn danger" data-tier="unshare">Smetti di condividere</button><span class="spacer"></span><button type="button" class="btn ghost" data-tier="close">Fatto</button>'
+      : '<span class="spacer"></span><button type="button" class="btn ghost" data-tier="close">Annulla</button><button type="button" class="btn primary" data-tier="share-on">Condividi</button>');
+  }
+  async function setShared(on) {
+    const l = cur(); if (!l || st.sharing || !canWrite()) return;
+    if (on && !l.items.some((i) => l.rows.some((r) => r.id === i.row))) { A().toast('Metti prima almeno un gioco in una fila.', 'error'); return; }
+    const { pid, profile } = st; const before = { shared: l.shared, sharedAt: l.sharedAt };
+    const put = (v) => { if (v.shared) Object.assign(l, v); else { delete l.shared; delete l.sharedAt; } };
+    st.sharing = true;
+    $$('[data-tier="share-on"], [data-tier="unshare"]', dlg()).forEach((b) => { b.disabled = true; });
+    // il salvataggio porta con sé anche gli spostamenti ancora in sospeso
+    clearTimeout(st.timers[l.id]); delete st.timers[l.id]; st.dirty.delete(l.id);
+    put(on ? { shared: true, sharedAt: now() } : {});
+    const copy = structuredClone(l);
+    try {
+      await A().save('tiers', (all) => { const arr = Array.isArray(all) ? all : []; const i = arr.findIndex((x) => x.id === copy.id); if (i >= 0) arr[i] = copy; else arr.push(copy); return arr; },
+        `${on ? 'Tier list condivisa' : 'Tier list non più condivisa'}: ${copy.name}`, profile);
+      A().toast(on ? `“${copy.name}” è condivisa ✔` : `“${copy.name}” ora la vedi solo tu`);
+    } catch (e) {
+      put(before); if (st.pid === pid) touch(l, 20000); // gli spostamenti in sospeso si riprovano, la condivisione no
+      A().toast(e.message, 'error');
+    } finally { st.sharing = false; }
+    if (st.pid !== pid) return;
+    if (st.work?.type === 'share' && st.work.id === l.id) { if (on || l.shared) openShare(); else closeDialog(); }
+    render();
+  }
+  async function copyLink() {
+    const l = cur(); if (!l) return;
+    try { await navigator.clipboard.writeText(linkOf(l)); A().toast('Link copiato ✔'); } catch { const i = $('#tier-link'); i?.focus(); i?.select(); A().toast('Tieni premuto sull\'indirizzo per copiarlo.', 'info'); }
   }
 
   // giochi del profilo (classifica + Da giocare) da cui scegliere
@@ -113,27 +194,50 @@ const Tiers = (() => {
     checkProfile(); load();
     if (!st.lists) { st.el.innerHTML = '<p class="empty">Carico le tier list…</p>'; return; }
     const list = cur();
-    st.el.innerHTML = list ? listView(list) : overview();
+    st.el.innerHTML = list ? listView(list) : st.see ? seeView() : overview();
     selBar();
   }
 
   function overview() {
     const ls = lists().slice().sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-    const cards = ls.map((l) => {
+    loadOthers();
+    const card = (l, u) => {
       const rows = l.rows.map((r) => ({ r, its: l.items.filter((i) => i.row === r.id) })).filter((x) => x.its.length).slice(0, 3);
       const todo = l.items.filter((i) => !l.rows.some((r) => r.id === i.row)).length;
       const mini = rows.length ? rows.map(({ r, its }) => `<div class="tier-mini-row"><span class="tier-mini-l" style="background:${r.color}">${esc(r.label.slice(0, 2))}</span>${its.slice(0, 4).map((i) => cover(i)).join('')}</div>`).join('')
         : '<div class="tier-mini-empty">vuota</div>';
       const n = l.items.length;
-      return `<li><button type="button" class="tier-card" data-tier-open="${esc(l.id)}">
+      return `<li><button type="button" class="tier-card" data-tier-open="${esc(l.id)}"${u ? ` data-tier-of="${esc(u.id)}"` : ''}>
         <span class="tier-mini">${mini}</span>
-        <span class="tier-card-main"><span class="tier-card-t">${esc(l.name)}</span><span class="tier-card-s">${n} ${n === 1 ? 'gioco' : 'giochi'}${todo ? ` · ${todo} da sistemare` : ''}</span></span>
+        <span class="tier-card-main"><span class="tier-card-t">${esc(l.name)}</span><span class="tier-card-s">${u ? `<span class="tier-by"><img src="${esc(A().avatarUrl(u.avatar))}" alt="" width="20" height="20">${esc(u.name)}</span>` : ''}${n} ${n === 1 ? 'gioco' : 'giochi'}${!u && todo ? ` · ${todo} da sistemare` : ''}${!u && l.shared ? ' · condivisa' : ''}</span></span>
         <span class="tier-chev" aria-hidden="true">›</span></button></li>`;
-    }).join('');
+    };
+    const cards = ls.map((l) => card(l)).join('');
+    const others = st.others || [];
     return `<div class="tier-head"><h2>Le mie tier list</h2><span class="muted small">${ls.length} ${ls.length === 1 ? 'lista' : 'liste'}</span></div>
       <p class="muted small tier-note">Il tuo ordine personale: qui il voto della classifica non conta.</p>
       ${st.error ? `<p class="muted small">Non sono riuscito a leggere le tier list: ${esc(st.error)}</p>` : ''}
-      <ul class="tier-cards">${cards}<li><button type="button" class="tier-new" data-tier="new">+ Nuova tier list</button></li></ul>`;
+      <ul class="tier-cards">${cards}<li><button type="button" class="tier-new" data-tier="new">+ Nuova tier list</button></li></ul>
+      ${others.length ? `<div class="tier-head tier-others"><h2>Dagli altri</h2><span class="muted small">${others.length} ${others.length === 1 ? 'lista' : 'liste'}</span></div>
+      <ul class="tier-cards">${others.map(({ u, l }) => card(l, u)).join('')}</ul>` : ''}`;
+  }
+
+  // tier list condivisa da un altro profilo: si guarda soltanto
+  function seeView() {
+    const back = '<button type="button" class="icon-btn tier-back" data-tier="back" aria-label="Torna alle tier list">‹</button>';
+    const x = (st.others || []).find(({ u, l }) => u.id === st.see.pid && l.id === st.see.id);
+    if (!x) {
+      const wait = !st.others || st.othersLoading;
+      return `<div class="tier-top">${back}<h2 class="tier-title">${wait ? 'Tier list' : 'Tier list non disponibile'}</h2></div><p class="empty">${wait ? 'Carico la tier list…' : 'Chi l\'ha fatta non la condivide più, oppure il link non è completo.'}</p>`;
+    }
+    const { u, l } = x; loadTheirs(u);
+    const games = st.theirs.get(u.id);
+    const item = (i) => { const g = games?.get(i.gameId); const t = g?.title || i.title; return `<button type="button" class="tier-item" data-tier-name="${esc(t)}" title="${esc(t)}" aria-label="${esc(t)}">${A().gameCover(g?.cover || i.cover, t)}</button>`; };
+    const n = l.items.filter((i) => l.rows.some((r) => r.id === i.row)).length; const todo = l.items.length - n;
+    return `<div class="tier-top">${back}<h2 class="tier-title">${esc(l.name)}</h2></div>
+      <p class="muted small tier-note tier-by"><img src="${esc(A().avatarUrl(u.avatar))}" alt="" width="20" height="20"><span>Di ${esc(u.name)}, ${n} ${n === 1 ? 'gioco' : 'giochi'}${todo ? ` (altri ${todo} ancora da sistemare)` : ''}. Tocca una copertina per il titolo.</span></p>
+      <div class="tier-rows">${l.rows.map((r) => `<div class="tier-row"><div class="tier-label${String(r.label).length > 2 ? ' long' : ''}" style="background:${esc(r.color)}">${esc(r.label)}</div>
+        <div class="tier-items">${l.items.filter((i) => i.row === r.id).map(item).join('')}</div></div>`).join('')}</div>`;
   }
 
   function listView(l) {
@@ -148,7 +252,8 @@ const Tiers = (() => {
     const n = l.items.length;
     return `<div class="tier-top"><button type="button" class="icon-btn tier-back" data-tier="back" aria-label="Torna alle tier list">‹</button>
         <h2 class="tier-title">${esc(l.name)}</h2><button type="button" class="btn small" data-tier="edit">✎ Modifica</button></div>
-      <p class="muted small tier-note">${n} ${n === 1 ? 'gioco' : 'giochi'} · ${n ? 'tocca un gioco, poi la fila dove metterlo' : 'aggiungi i giochi da mettere in ordine'}</p>
+      <div class="tier-sub"><p class="muted small">${n} ${n === 1 ? 'gioco' : 'giochi'} · ${n ? 'tocca un gioco, poi la fila dove metterlo' : 'aggiungi i giochi da mettere in ordine'}</p>
+        <button type="button" class="btn small tier-share${l.shared ? ' on' : ''}" data-tier="share">${SHARE}${l.shared ? 'Condivisa' : 'Condividi'}</button></div>
       <div class="tier-rows">${rows || '<p class="empty">Nessuna fila: aggiungine una da Modifica.</p>'}</div>
       <div class="tier-tray${st.sel ? ' target' : ''}" data-tier-row="">
         <div class="tier-tray-head"><strong>Da sistemare · ${todo.length}</strong><button type="button" class="link-btn" data-tier="add">+ Aggiungi giochi</button></div>
@@ -319,7 +424,12 @@ const Tiers = (() => {
   function onClick(e) {
     const t = e.target;
     const open = t.closest('[data-tier-open]');
-    if (open) { st.openId = open.dataset.tierOpen; st.sel = null; render(); window.scrollTo({ top: 0 }); return; }
+    if (open) {
+      if (open.dataset.tierOf) { st.see = { pid: open.dataset.tierOf, id: open.dataset.tierOpen }; st.openId = null; } else { st.see = null; st.openId = open.dataset.tierOpen; }
+      st.sel = null; render(); window.scrollTo({ top: 0 }); return;
+    }
+    const name = t.closest('[data-tier-name]');
+    if (name) { A().toast(name.dataset.tierName, 'info'); return; }
     const item = t.closest('[data-tier-item]');
     if (item && st.el?.contains(item)) {
       const id = item.dataset.tierItem;
@@ -336,7 +446,12 @@ const Tiers = (() => {
     const act = a.dataset.tier; const i = Number(a.dataset.i);
     const w = st.work;
     if (act === 'new') { if (canWrite()) openEdit(true); }
-    if (act === 'back') { if (cur()) flush(cur().id); st.openId = null; st.sel = null; render(); }
+    if (act === 'back') { if (cur()) flush(cur().id); st.openId = null; st.see = null; st.sel = null; if (/^#classifica\/tier\//.test(location.hash)) history.replaceState(null, '', '#classifica'); render(); window.scrollTo({ top: 0 }); }
+    if (act === 'share') { if (canWrite()) openShare(); }
+    if (act === 'share-on') setShared(true);
+    if (act === 'unshare') setShared(false);
+    if (act === 'copy') copyLink();
+    if (act === 'send') { const l = cur(); if (l) navigator.share({ title: l.name, text: `La mia tier list: ${l.name}`, url: linkOf(l) }).catch(() => {}); }
     if (act === 'edit') openEdit(false);
     if (act === 'add') { if (canWrite()) openAdd(); }
     if (act === 'close') closeDialog();
@@ -378,7 +493,8 @@ const Tiers = (() => {
     render();
   }
 
-  function bind() {
+  function bind(users) {
+    st.users = users;
     document.addEventListener('click', (e) => {
       if (e.target.closest('#tier-view, #tier-dialog, #tier-selbar')) onClick(e);
     });
@@ -404,6 +520,7 @@ const Tiers = (() => {
 
   // riaprendo il sito: rilegge le liste (magari cambiate da un altro dispositivo) se qui non c'è niente in sospeso
   async function refresh() {
+    if (st.others && st.el && !st.el.hidden && !st.sel && !cur()) loadOthers(true);
     if (!st.lists || st.loading || st.dirty.size || st.sel || st.pid !== A().profile()?.id) return;
     const { pid } = st; const before = JSON.stringify(st.lists);
     const r = await A().load('tiers');
@@ -411,5 +528,5 @@ const Tiers = (() => {
     if (JSON.stringify(r.data) !== before) { st.lists = r.data; if (st.el && !st.el.hidden) render(); }
   }
 
-  return { render, bind, hide, flushAll, refresh };
+  return { render, bind, open, hide, flushAll, refresh };
 })();

@@ -220,7 +220,7 @@
   // ---------- routing ----------
   const VIEWS = ['profili', 'home', 'classifica', 'collezione', 'calendario', 'uscite', 'statistiche', 'diario', 'impostazioni'];
   function route() {
-    const [v, arg] = (location.hash || '#home').slice(1).split('/');
+    const [v, arg, arg2, arg3] = (location.hash || '#home').slice(1).split('/');
     // la sezione Manga ora si chiama Fumetti: i vecchi indirizzi #manga portano lì
     if (v === 'manga') { location.replace(`#fumetti${arg ? `/${arg}` : ''}`); return; }
     const mediaHash = Media.FROM_HASH[v] ? v : null;
@@ -228,7 +228,7 @@
     state.collConsole = view === 'collezione' && arg ? decodeURIComponent(arg) : null;
     if (view !== 'profili' && !state.profile) {
       // nessun profilo scelto: prima la schermata "Chi gioca?"
-      state.afterProfile = mediaHash ? (location.hash || '').slice(1) : view;
+      state.afterProfile = mediaHash || VIEWS.includes(v) ? (location.hash || '').slice(1) : view;
       view = 'profili';
     }
     if (view !== 'profili' && state.profile) {
@@ -264,6 +264,8 @@
     if (view === 'statistiche' && state.profile) renderStatsView();
     if (view === 'collezione' && state.profile) renderCollection();
     if (view === 'calendario' && state.profile) { renderReleases(); loadReleases(); }
+    // tier list condivisa: #classifica/tier/<profilo>/<lista>
+    if (view === 'classifica' && arg === 'tier' && arg3 && state.profile) { state.rankView = 'tier'; Tiers.open(arg2, arg3); }
     if (view === 'classifica' && state.profile) renderRanking();
     if (view === 'home') renderChart(); // il grafico si adatta alla larghezza visibile
     if (view === 'uscite' && state.scrollTo) { const el = $(`#${state.scrollTo}`); state.scrollTo = null; requestAnimationFrame(() => el.scrollIntoView()); }
@@ -3065,6 +3067,7 @@
         exportedBy: state.profile.name,
         repository: (() => { const c = Storage.getConfig(); return `${c.owner}/${c.repo}@${c.branch}`; })(),
         profiles,
+        likes: (await Storage.load('data/likes.json')).data,
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -4174,7 +4177,7 @@
     checkForUpdate();
     bind();
     Media.bind();
-    Tiers.bind();
+    Tiers.bind(visibleUsers);
     Diary.bind(visibleUsers);
     updateProfileChip();
     route();

@@ -39,6 +39,7 @@ const Diary = (() => {
     seen: { verb: 'ha visto' },
     read: { verb: 'ha finito di leggere' },
     goalDone: { verb: 'ha raggiunto un obiettivo', extra: 'obiettivo raggiunto' },
+    tierShare: { verb: 'ha condiviso la tier list', extra: 'condivisa' },
     start: { verb: 'ha iniziato' },
     resume: { verb: 'ha ripreso' },
     eps: { verb: 'ha visto' },
@@ -87,6 +88,8 @@ const Diary = (() => {
     [/^Aggiunta console: (.+)$/, (m) => ({ k: 'console', sec: 'consoles', t: m[1] })],
     [/^Aggiunto ai preferiti: (.+)$/, (m) => ({ k: 'fav', sec: null, t: m[1] })],
     [/^Episodi preferiti: (.+)$/, (m) => ({ k: 'favEps', sec: 'series', t: m[1] })],
+    [/^Tier list condivisa: (.+)$/, (m) => ({ k: 'tierShare', sec: 'tier', t: m[1] })],
+    [/^Tier list non più condivisa: (.+)$/, (m) => ({ undo: ['tierShare'], t: m[1] })],
     [/^Tier list: (.+)$/, (m) => ({ k: 'tier', sec: 'tier', t: m[1] })],
     [/^Obiettivi (\d+) \(.+?\): fatto (.+)$/, (m) => ({ k: 'goalDone', sec: null, t: m[2], year: m[1] })],
     [/^Obiettivi (\d+) \(.+?\): tolta la spunta a (.+)$/, (m) => ({ undo: ['goalDone'], t: m[2] })],
@@ -99,7 +102,7 @@ const Diary = (() => {
     [/^Tolta console: (.+)$/, (m) => ({ undo: ['console'], t: m[1] })],
     [/^Tolto dai preferiti: (.+)$/, (m) => ({ undo: ['fav'], t: m[1] })],
     [/^Da leggere: (.+)$/, (m) => ({ undo: ['read'], t: m[1] })],
-    [/^Tier list eliminata: (.+)$/, (m) => ({ undo: ['tier'], t: m[1] })],
+    [/^Tier list eliminata: (.+)$/, (m) => ({ undo: ['tier', 'tierShare'], t: m[1] })],
     [/^Eliminato gioco: (.+)$/, (m) => ({ undo: ['plat', 'finish', 'drop', 'start', 'resume', 'hours', 'rank', 'fav'], t: m[1] })],
     [/^Eliminato: (.+)$/, (m) => ({ undo: ['finish', 'drop', 'seen', 'read', 'start', 'eps', 'vols', 'volsUpd', 'own', 'lib', 'todo', 'buy', 'favEps', 'fav'], t: m[1] })],
   ];
@@ -199,8 +202,8 @@ const Diary = (() => {
     });
     // tante cose uguali insieme (es. 40 giochi in collezione): una cartolina che le riassume
     const out = []; const bulk = new Map();
-    groups.forEach((g) => { const b = `${g.u.id}|${g.k}|${g.sec}`; if (!bulk.has(b)) bulk.set(b, []); bulk.get(b).push(g); });
-    const NO_BULK = ['plat', 'finish', 'eps', 'start'];
+    groups.forEach((g) => { const b = `${g.u.id}|${g.k}|${g.sec || (g.k === 'buy' ? 'games' : null)}`; if (!bulk.has(b)) bulk.set(b, []); bulk.get(b).push(g); });
+    const NO_BULK = ['plat', 'finish', 'eps', 'start', 'tierShare'];
     bulk.forEach((gs, b) => {
       if (gs.length < 4 || NO_BULK.includes(gs[0].k)) { out.push(...gs); return; }
       gs.sort((x, y) => y.at - x.at);
@@ -307,9 +310,11 @@ const Diary = (() => {
     const s = d.toLocaleDateString('it-IT', { ...(short ? {} : { weekday: 'long' }), day: 'numeric', month: 'long', ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) });
     return s[0].toUpperCase() + s.slice(1);
   }
-  const likesOf = (id) => (st.likes || []).find((x) => x.id === id)?.by || [];
+  // una cartolina che riassume tiene anche i cuori messi quando le novità erano ancora separate
+  const idsOf = (g) => [g.id, ...(g.many || []).map((x) => x.id)];
+  const likesOf = (g) => [...new Set((st.likes || []).filter((x) => idsOf(g).includes(x.id)).flatMap((x) => x.by))];
   function likeHTML(g) {
-    const names = new Map(st.users().map((u) => [u.id, u.name])); const by = likesOf(g.id).filter((x) => names.has(x));
+    const names = new Map(st.users().map((u) => [u.id, u.name])); const by = likesOf(g).filter((x) => names.has(x));
     const mine = by.includes(me().id); const own = g.u.id === me().id;
     if (own && !by.length) return '';
     const who = by.map((x) => names.get(x)).join(', ');
@@ -333,18 +338,22 @@ const Diary = (() => {
       covers = seen.slice(0, 4).map((m) => cov('movies', m.cover, m.title, ''));
       if (seen.length) d.sub = `${seen.slice(0, 3).map((m) => m.title).join(', ')}${seen.length > 3 ? ` e ${seen.length - 3 === 1 ? 'un altro' : `altri ${seen.length - 3}`}` : ''}`;
     } else if (g.many) covers = g.many.slice(0, 4).map((x, i) => cov(x.sec || hits[i]?.sec, hits[i]?.cover, x.t, ''));
+    // tier list condivisa: le prime copertine e il pulsante per guardarla
+    const tl = g.sec === 'tier' && !g.many ? (await file(g.u, 'tiers')).find((l) => l.shared && key(l.name) === key(g.t)) : null;
+    if (tl) covers = tl.rows.flatMap((r) => tl.items.filter((i) => i.row === r.id)).slice(0, 4).map((i) => cov('games', i.cover, i.title, ''));
     if (g.k === 'join') covers = [`<img class="di-bigav" src="${esc(A().avatarUrl(g.u.avatar))}" alt="">`];
     else if (g.sec === 'goals') covers = [`<span class="cover di-year" aria-hidden="true">${esc(d.title.replace(/\D/g, ''))}</span>`];
     else if (!covers?.length) covers = [cov(g.sec || hit?.sec, hit?.cover, g.t, '')];
     const tone = SEC[g.sec || hit?.sec] ? (g.sec || hit.sec) : 'other';
     const add = await canAdd(g, hit);
     const like = likeHTML(g);
+    const see = tl && A().sections().includes('games') ? `<a class="di-add" href="#classifica/tier/${encodeURIComponent(g.u.id)}/${encodeURIComponent(tl.id)}">Guarda la tier list</a>` : '';
     const addBtn = add ? `<button type="button" class="di-add" data-di-add="${esc(g.id)}">+ ${esc(SEC[hit.sec].toLabel)}</button>` : '';
     return `<article class="di-card" data-di="${esc(g.id)}">
       <div class="di-who">${avatar(g.u)}<span><strong>${esc(g.u.name)}</strong> ${esc(d.verb)}</span><time>${time(g.at)}</time></div>
       <div class="di-main di-${tone}"><div class="di-covers n${covers.length}">${covers.join('')}</div>
         <div class="di-text"><h3>${esc(d.title)}</h3>${d.sub ? `<p>${esc(d.sub)}</p>` : ''}${d.score != null ? `<span class="di-score score ${A().scoreClass(d.score)}" aria-label="Voto ${d.score}">${d.score}</span>` : ''}</div></div>
-      ${like || addBtn ? `<div class="di-actions">${like}${addBtn}</div>` : ''}</article>`;
+      ${like || addBtn || see ? `<div class="di-actions">${like}${see}${addBtn}</div>` : ''}</article>`;
   }
 
   const box = () => $('#diary');
@@ -370,7 +379,7 @@ const Diary = (() => {
       list = await Promise.all(cards(day).map(cardHTML));
     } catch (e) { if (seq === st.seq) box().innerHTML = errorHTML(e.message); return; }
     if (seq !== st.seq) return;
-    st.shown = day;
+    st.shown = day; st.today = today;
     shell(day, list.join(''), !st.day && day !== today ? 'Oggi ancora niente di nuovo: ecco l\'ultima giornata con novità.' : '');
     markSeen();
     if (!keep) window.scrollTo(0, 0);
@@ -407,11 +416,11 @@ const Diary = (() => {
   async function like(id) {
     const g = findCard(id); if (!g || st.liking) return;
     if (!A().canWrite()) { A().toast('Per mettere "Mi piace" serve il token GitHub (⚙ Impostazioni).', 'error'); return; }
-    const pid = me().id; const on = !likesOf(id).includes(pid);
+    const pid = me().id; const on = !likesOf(g).includes(pid); const ids = idsOf(g);
     const mutate = (list) => {
       const x = list.find((l) => l.id === id);
       if (on) { if (!x) list.push({ id, by: [pid] }); else if (!x.by.includes(pid)) x.by.push(pid); return list; }
-      if (x) x.by = x.by.filter((p) => p !== pid);
+      list.forEach((l) => { if (ids.includes(l.id)) l.by = l.by.filter((p) => p !== pid); });
       return list.filter((l) => l.by.length);
     };
     const before = st.likes || []; st.liking = true;
@@ -476,6 +485,7 @@ const Diary = (() => {
     boot();
     if (st.users().length < 2) { $('#diary-card').hidden = true; }
     if (st.log) { dot(); homeCard(); }
+    if (st.view && !st.day && st.today && st.today !== dayOf(Date.now())) render(true); // è passata la mezzanotte
     if (!force && Date.now() - st.last < 600000) return;
     const n = st.log?.[0]?.[0];
     try { await refresh(); } catch { return; } // senza rete o oltre il limite di GitHub: resta quello che c'è
