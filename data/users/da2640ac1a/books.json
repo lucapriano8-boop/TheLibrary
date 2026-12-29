@@ -317,5 +317,18 @@
     "notes": "",
     "addedAt": "2026-12-29T23:48:45.321Z",
     "updatedAt": "2026-12-29T23:49:53.300Z"
+  },
+  {
+    "id": "8ebbf5aa-27e5-46a7-b763-5d6dd9c6f1ad",
+    "title": "Loveless",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/5/5d/Loveless_graphic_novel_-_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Alice Oseman",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T23:51:55.267Z"
   }
 ]
