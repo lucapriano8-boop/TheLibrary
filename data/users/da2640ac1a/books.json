@@ -343,5 +343,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T23:53:41.051Z"
+  },
+  {
+    "id": "a3fe4806-b343-4479-8ffd-2d9a9a1ea306",
+    "title": "Facciamo finta che non finirà",
+    "cover": "",
+    "author": "Alena Armas",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T23:54:19.999Z"
   }
 ]
