@@ -307,7 +307,7 @@
   {
     "id": "abe8464a-ade4-45cc-9d06-f67c57a8eb95",
     "title": "Nocticadia",
-    "cover": "",
+    "cover": "https://m.media-amazon.com/images/I/81WLwyEBcHL._AC_UF1000,1000_QL80_.jpg",
     "author": "Keri Lake",
     "format": "Cartaceo",
     "saga": "",
@@ -315,6 +315,7 @@
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T23:48:45.321Z"
+    "addedAt": "2026-12-29T23:48:45.321Z",
+    "updatedAt": "2026-12-29T23:49:53.300Z"
   }
 ]
