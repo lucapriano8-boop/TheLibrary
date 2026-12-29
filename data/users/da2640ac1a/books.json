@@ -261,7 +261,7 @@
   {
     "id": "4b450cd5-368b-4c9e-af14-5c40c2d3631f",
     "title": "Deviant 1: Eclissi di Marte",
-    "cover": "",
+    "cover": "https://www.sperling.it/content/uploads/2025/09/978885544358HIG.JPG",
     "author": "Elle B. Luin",
     "format": "Cartaceo",
     "saga": "Deviant Saga",
@@ -269,7 +269,8 @@
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T12:40:04.408Z"
+    "addedAt": "2026-12-29T12:40:04.408Z",
+    "updatedAt": "2026-12-29T23:21:02.312Z"
   },
   {
     "id": "51037be0-8013-4106-bebf-af8b1eb5ae25",
