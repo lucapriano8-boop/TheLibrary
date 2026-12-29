@@ -1983,5 +1983,16 @@
     "value": null,
     "notes": "",
     "addedAt": "2026-12-29T23:48:17.215Z"
+  },
+  {
+    "id": "67e3c99d-3fbc-4649-a4fc-b356eb80faeb",
+    "title": "Final Fantasy VII Rebirth",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/75/Boxart_for_Final_Fantasy_VII_Rebirth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-29T23:49:37.950Z"
   }
 ]
