@@ -1972,5 +1972,16 @@
     "edition": "",
     "notes": "",
     "addedAt": "2026-12-27T20:11:00.367Z"
+  },
+  {
+    "id": "a8bb9cb6-36ed-448e-8ff7-e30719e80837",
+    "title": "Final Fantasy VII Remake",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2026-12-29T23:48:17.215Z"
   }
 ]
