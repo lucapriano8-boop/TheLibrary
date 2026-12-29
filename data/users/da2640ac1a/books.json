@@ -409,5 +409,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:57:02.226Z"
+  },
+  {
+    "id": "d75aa2b7-d210-4293-b51d-1d8bbc40724c",
+    "title": "Finalmente vicini",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:58:06.477Z"
   }
 ]
