@@ -105,5 +105,18 @@
     "readYear": 2025,
     "notes": "",
     "addedAt": "2026-12-29T12:31:14.909Z"
+  },
+  {
+    "id": "1fc1c529-4fd8-4eac-b61a-5c2f28247f97",
+    "title": "Restore Me",
+    "cover": "",
+    "author": "Tahereh Mafi",
+    "format": "Cartaceo",
+    "saga": "Shatter Me Series",
+    "pub": "ongoing",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T12:31:53.523Z"
   }
 ]
