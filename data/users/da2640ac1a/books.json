@@ -193,7 +193,7 @@
   {
     "id": "1f8968c1-925e-4877-a89b-61071a8b5e9e",
     "title": "Love on the brain",
-    "cover": "",
+    "cover": "https://m.media-amazon.com/images/I/71qIv76O9EL._AC_UF1000,1000_QL80_.jpg",
     "author": "Ali Hazelwood",
     "format": "Cartaceo",
     "saga": "",
@@ -201,7 +201,8 @@
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T12:35:09.710Z"
+    "addedAt": "2026-12-29T12:35:09.710Z",
+    "updatedAt": "2026-12-29T23:25:06.955Z"
   },
   {
     "id": "7e31585e-4a0c-45b5-8f4d-1ba89602bdb7",
