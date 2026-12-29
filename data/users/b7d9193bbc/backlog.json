@@ -426,7 +426,11 @@
     "console": "PC",
     "notes": "",
     "owned": "yes",
-    "time": null,
+    "time": {
+      "main": 48,
+      "extra": null,
+      "complete": null
+    },
     "addedAt": "2026-12-29T23:49:39.605Z"
   }
 ]
