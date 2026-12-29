@@ -81,15 +81,16 @@
   },
   {
     "id": "5d95c67d-77e7-4854-a648-da254997963d",
-    "title": "Threshinig Day",
+    "title": "Threshing Day",
     "cover": "",
-    "author": "",
+    "author": "Rebecca Yarros",
     "format": "Cartaceo",
-    "saga": "",
-    "pub": "",
+    "saga": "Fourth Wing Saga",
+    "pub": "ongoing",
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T12:27:11.998Z"
+    "addedAt": "2026-12-29T12:27:11.998Z",
+    "updatedAt": "2026-12-29T12:28:22.180Z"
   }
 ]
