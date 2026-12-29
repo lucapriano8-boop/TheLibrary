@@ -166,7 +166,7 @@
   {
     "id": "18b20307-23b4-4bc6-818e-eed8bcce8676",
     "title": "Mate",
-    "cover": "",
+    "cover": "https://m.media-amazon.com/images/I/71BPpzqRkmL._AC_UF1000,1000_QL80_.jpg",
     "author": "Ali Hazelwood",
     "format": "Cartaceo",
     "saga": "",
@@ -174,7 +174,8 @@
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T12:34:05.159Z"
+    "addedAt": "2026-12-29T12:34:05.159Z",
+    "updatedAt": "2026-12-29T23:26:07.341Z"
   },
   {
     "id": "c6a33497-da03-4be4-b0a9-d83d86861c04",
