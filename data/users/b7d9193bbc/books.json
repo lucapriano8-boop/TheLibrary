@@ -45,9 +45,11 @@
     "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShfrkPntx5ay_EK8w2ZbxK4507DztelfoBl7LYBi-lbQ&s=10",
     "author": "J. K. Rowling",
     "format": "Cartaceo",
-    "read": false,
+    "read": true,
     "notes": "",
-    "addedAt": "2026-11-20T09:29:57.565Z"
+    "addedAt": "2026-11-20T09:29:57.565Z",
+    "readYear": 2026,
+    "updatedAt": "2026-12-29T11:56:57.681Z"
   },
   {
     "id": "166b71f9-f9ad-4a67-b1a7-7c94f86bff7d",
