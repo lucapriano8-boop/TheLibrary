@@ -11,5 +11,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T23:32:22.588Z"
+  },
+  {
+    "id": "a9a813e0-74ff-4368-b555-b3721250ed35",
+    "title": "Lo Hobbit",
+    "cover": "https://cs.ilgiardinodeilibri.it/data/prod/orig/h/hobbit-schizzi-bozzetti-alan-lee-libro.jpg?_=1730209356",
+    "author": "J. R. R. Tolkien",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:33:35.801Z"
   }
 ]
