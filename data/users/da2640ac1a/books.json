@@ -52,5 +52,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T11:49:08.884Z"
+  },
+  {
+    "id": "e10b2406-153d-4a79-b184-bfe433407fae",
+    "title": "Onyx Storm",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9d/Onyx_Storm_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Rebecca Yarros",
+    "format": "Cartaceo",
+    "saga": "Fourth Wing Saga",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T11:49:38.290Z"
   }
 ]
