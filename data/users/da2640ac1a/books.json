@@ -435,5 +435,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:58:54.833Z"
+  },
+  {
+    "id": "31f080f0-ccd4-446f-85cb-47c170fd5f67",
+    "title": "Senza regole",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:59:23.138Z"
   }
 ]
