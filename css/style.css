@@ -2235,3 +2235,13 @@ button.di-like, .di-add { cursor: pointer; }
 .tier-share-on { display: flex; flex-direction: column; gap: 6px; margin: 0; line-height: 1.45; }
 .tier-share-b { display: flex; flex-wrap: wrap; gap: 8px; }
 a.di-add { text-decoration: none; }
+
+/* libri: spunta letto / da leggere (mostra lo stato, si tocca per cambiarlo) */
+.m-check { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; flex: none; }
+.m-check i { width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid #8b8a92; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.m-check svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.m-check[aria-checked="true"] i { background: #1f8f50; border-color: #1f8f50; }
+.m-check[aria-checked="true"] svg { opacity: 1; }
+.toast-act { margin: -8px -8px -8px 10px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .18); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.toast:not([hidden]):has(.toast-act) { display: flex; align-items: center; gap: 6px; text-align: left; }
+.toast-act { flex: none; }

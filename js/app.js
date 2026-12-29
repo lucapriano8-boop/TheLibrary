@@ -202,13 +202,20 @@
     }
   }
 
-  function toast(msg, type = 'ok') {
+  // action = { label, run }: pulsante dentro il messaggio (es. Annulla), che resta visibile un po' di più
+  function toast(msg, type = 'ok', action = null) {
     const el = $('#toast');
     el.textContent = msg;
+    if (action) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'toast-act'; b.textContent = action.label;
+      b.addEventListener('click', () => { clearTimeout(toast._t); el.hidden = true; action.run(); }, { once: true });
+      el.append(b);
+    }
     el.className = `toast ${type}`;
     el.hidden = false;
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => { el.hidden = true; }, type === 'error' ? 7000 : 3000);
+    toast._t = setTimeout(() => { el.hidden = true; }, type === 'error' ? 7000 : action ? 6000 : 3000);
   }
 
   function setBusy(on, label) {
