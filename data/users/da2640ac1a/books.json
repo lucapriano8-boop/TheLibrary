@@ -289,7 +289,7 @@
   {
     "id": "3b7399a3-551d-4f77-bfca-7ad8d4557327",
     "title": "Deviant 3: Cosmogonia",
-    "cover": "",
+    "cover": "https://www.sperling.it/content/uploads/2026/01/978885544378HIG.JPG",
     "author": "Elle B. Luin",
     "format": "Cartaceo",
     "saga": "Deviant Saga",
@@ -297,6 +297,7 @@
     "read": false,
     "readYear": null,
     "notes": "",
-    "addedAt": "2026-12-29T12:40:55.681Z"
+    "addedAt": "2026-12-29T12:40:55.681Z",
+    "updatedAt": "2026-12-29T23:21:43.886Z"
   }
 ]
