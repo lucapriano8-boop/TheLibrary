@@ -356,5 +356,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T23:54:19.999Z"
+  },
+  {
+    "id": "14595e51-18c0-4106-95e5-30bce7ebfbe1",
+    "title": "Un amore sotto il letto",
+    "cover": "",
+    "author": "Rosie Danan",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2024,
+    "notes": "",
+    "addedAt": "2026-12-29T23:55:04.950Z"
   }
 ]
