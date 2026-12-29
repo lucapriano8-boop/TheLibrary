@@ -1,0 +1,14 @@
+[
+  {
+    "year": 2027,
+    "books": 10,
+    "lists": {
+      "books": [
+        {
+          "title": "Fourth Wing",
+          "cover": "https://upload.wikimedia.org/wikipedia/en/d/dd/Fourth_Wing_Cover_Art.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  }
+]
