@@ -102,6 +102,7 @@ const Diary = (() => {
     [/^Tolta console: (.+)$/, (m) => ({ undo: ['console'], t: m[1] })],
     [/^Tolto dai preferiti: (.+)$/, (m) => ({ undo: ['fav'], t: m[1] })],
     [/^Da leggere: (.+)$/, (m) => ({ undo: ['read'], t: m[1] })],
+    [/^Di nuovo letto: (.+)$/, (m) => ({ redo: ['read'], t: m[1] })], // "Annulla" della spunta: rimette la lettura tolta quel giorno, se c'era
     [/^Tier list eliminata: (.+)$/, (m) => ({ undo: ['tier', 'tierShare'], t: m[1] })],
     [/^Eliminato gioco: (.+)$/, (m) => ({ undo: ['plat', 'finish', 'drop', 'start', 'resume', 'hours', 'rank', 'fav'], t: m[1] })],
     [/^Eliminato: (.+)$/, (m) => ({ undo: ['finish', 'drop', 'seen', 'read', 'start', 'eps', 'vols', 'volsUpd', 'own', 'lib', 'todo', 'buy', 'favEps', 'fav'], t: m[1] })],
@@ -182,10 +183,12 @@ const Diary = (() => {
   function cards(day) {
     const list = days().get(day); if (!list) return [];
     const byName = new Map(st.users().map((u) => [u.name, u]));
-    const events = [];
+    const events = []; const undone = [];
     for (const e of list.slice().reverse()) { // dal mattino alla sera
       const u = byName.get(e.who); if (!u) continue;
-      if (e.undo) { for (let i = events.length - 1; i >= 0; i--) if (events[i].u === u && key(events[i].t) === key(e.t) && e.undo.includes(events[i].k)) events.splice(i, 1); continue; }
+      const same = (x, kinds) => x.u === u && key(x.t) === key(e.t) && kinds.includes(x.k);
+      if (e.undo) { for (let i = events.length - 1; i >= 0; i--) if (same(events[i], e.undo)) undone.push(...events.splice(i, 1)); continue; }
+      if (e.redo) { const i = undone.findLastIndex((x) => same(x, e.redo)); if (i >= 0) events.push(...undone.splice(i, 1)); continue; }
       events.push({ ...e, u });
     }
     // stesso profilo e stesso titolo: una cartolina sola
@@ -249,9 +252,11 @@ const Diary = (() => {
     return null;
   }
   // i numeri di adesso (ore, volumi) valgono per quel giorno solo se il titolo non è stato più toccato dopo
+  // (preferiti, cuori e numerazione degli episodi non cambiano né ore né voto)
+  const HARMLESS = /^(?:Aggiunto ai preferiti|Tolto dai preferiti|Episodi preferiti|Numeri degli episodi|Mi piace|Tolto mi piace): /;
   const untouched = (g) => {
     const end = ` ${g.t} [${g.u.name}]`; const last = Math.max(...g.ev.map((e) => e.at));
-    return !(st.log || []).some(([, iso, msg]) => msg.endsWith(end) && Date.parse(iso) > last);
+    return !(st.log || []).some(([, iso, msg]) => msg.endsWith(end) && Date.parse(iso) > last && !HARMLESS.test(msg));
   };
 
   function describe(g, hit) {
@@ -330,6 +335,8 @@ const Diary = (() => {
     if (hit.sec === 'games') await Promise.all(SEC.games.files.map((k) => file(me(), k)));
     return !(await lookup(me(), hit.sec, g.t));
   }
+  // la tier list condivisa di una cartolina: per nome o, se poi è stata rinominata, per il momento in cui è stata condivisa
+  const findShared = (all, g) => { const l = all.filter((x) => x.shared); return l.find((x) => key(x.name) === key(g.t)) || l.find((x) => Math.abs(Date.parse(x.sharedAt) - g.at) < 120000); };
   async function cardHTML(g) {
     const hits = await Promise.all((g.many || [g]).slice(0, 4).map((x) => (x.sec === 'join' || x.sec === 'tier' || x.sec === 'goals' ? null : lookup(x.u, x.sec, x.t))));
     const hit = hits[0]; const d = describe(g, hit);
@@ -341,7 +348,7 @@ const Diary = (() => {
       if (seen.length) d.sub = `${seen.slice(0, 3).map((m) => m.title).join(', ')}${seen.length > 3 ? ` e ${seen.length - 3 === 1 ? 'un altro' : `altri ${seen.length - 3}`}` : ''}`;
     } else if (g.many) covers = g.many.slice(0, 4).map((x, i) => cov(x.sec || hits[i]?.sec, hits[i]?.cover, x.t, ''));
     // tier list condivisa: le prime copertine e il pulsante per guardarla
-    const tl = g.sec === 'tier' && !g.many ? (await file(g.u, 'tiers')).find((l) => l.shared && key(l.name) === key(g.t)) : null;
+    const tl = g.sec === 'tier' && !g.many ? findShared(await file(g.u, 'tiers'), g) : null;
     if (tl) covers = tl.rows.flatMap((r) => tl.items.filter((i) => i.row === r.id)).slice(0, 4).map((i) => cov('games', i.cover, i.title, ''));
     if (g.k === 'join') covers = [`<img class="di-bigav" src="${esc(A().avatarUrl(g.u.avatar))}" alt="">`];
     else if (g.sec === 'goals') covers = [`<span class="cover di-year" aria-hidden="true">${esc(d.title.replace(/\D/g, ''))}</span>`];
