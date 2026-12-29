@@ -448,5 +448,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:59:23.138Z"
+  },
+  {
+    "id": "0d00c1c6-9807-4803-9286-d53ed4d550b6",
+    "title": "Finalmente soli",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:59:44.638Z"
   }
 ]
