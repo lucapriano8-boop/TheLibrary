@@ -666,7 +666,7 @@ const Media = (() => {
     return row({ kind: 'books', id: b.id, cov: b.cover, title: b.title,
       sub: [b.author, b.saga].filter(Boolean).join(' · '),
       tags: [tag(esc(b.format || 'Cartaceo')), b.read ? tag(b.readYear ? `✓ Letto nel ${b.readYear}` : '✓ Letto', 'ok') : tag('Da leggere', 'warn'), pubTag(b.pub)].filter(Boolean),
-      side: `${star('books', b.id, b.favorite)}<button type="button" class="btn small${b.read ? ' ghost' : ' primary'}" data-m="toggle-read" data-mid="${esc(b.id)}">${b.read ? 'Non letto' : '✓ Letto'}</button>` });
+      side: `${star('books', b.id, b.favorite)}<button type="button" class="m-check" role="checkbox" aria-checked="${!!b.read}" data-m="toggle-read" data-mid="${esc(b.id)}" aria-label="${esc(b.title)}: letto" title="${b.read ? 'Letto: tocca per segnarlo da leggere' : 'Da leggere: tocca quando lo hai letto'}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></i></button>` });
   }
   function wishRow(kind, w, buttons) {
     return row({ kind, id: w.id, cov: w.cover, title: w.title, sub: [w.year, w.author || w.director, w.where].filter(Boolean).join(' · '),
@@ -1299,6 +1299,17 @@ const Media = (() => {
     const ok = await add('books', { id: A().uid(), title: w.title, cover: w.cover || '', author: w.author || '', format: 'Cartaceo', read: false, notes: w.notes || '', addedAt: now() }, `Comprato: ${w.title}`, true);
     if (ok) { await remove('books-wishlist', w.id, `Tolto dai libri da comprare: ${w.title}`); A().toast(`“${w.title}” è in libreria`); }
   }
+  // la spunta mostra com'è il libro adesso; "Annulla" rimette anche l'anno di lettura di prima
+  function toggleRead(id) {
+    const b = find('books', id); if (!b || !canWrite()) return;
+    const was = !!b.read; const readYear = b.readYear ?? null; const pid = cache.pid;
+    update('books', id, { read: !was, readYear: b.readYear || (was ? null : thisYear()) }, `${was ? 'Da leggere' : 'Letto'}: ${b.title}`);
+    A().toast(was ? `“${b.title}” è da leggere` : `“${b.title}” segnato come letto`, 'ok', { label: 'Annulla', run: () => {
+      if (cache.pid !== pid || !find('books', id)) return; // nel frattempo è cambiato profilo o il libro non c'è più
+      // "Di nuovo letto" e non "Letto": nel diario non è una lettura nuova
+      update('books', id, { read: was, readYear }, `${was ? 'Di nuovo letto' : 'Da leggere'}: ${b.title}`);
+    } });
+  }
   function toggleFav(kind, id) {
     const it = find(kind, id); if (!it || !canWrite()) return;
     const on = !it.favorite;
@@ -1394,7 +1405,7 @@ const Media = (() => {
     if (m === 'buy') openBuy(id);
     if (m === 'progress') openProgress(id);
     if (m === 'filter') { cur.filter[el.dataset.key] = el.dataset.val; if (el.dataset.key === 'series-sort') { try { localStorage.setItem(SORT_KEY, el.dataset.val); } catch { /* ignore */ } } render(); }
-    if (m === 'toggle-read') { const b = find('books', id); if (b && canWrite()) update('books', id, { read: !b.read, readYear: b.readYear || (b.read ? null : new Date().getFullYear()) }, `${b.read ? 'Da leggere' : 'Letto'}: ${b.title}`); }
+    if (m === 'toggle-read') toggleRead(id);
     if (m === 'reload') loadSection();
     if (m === 'bought-book') once(id, () => boughtBook(id));
     if (m === 'seen-movie') openRate({ type: 'movie', id });
