@@ -387,14 +387,15 @@
     "id": "8ea69fb3-56e5-4678-8e7d-1a66155fbc12",
     "title": "Finalmente ci sei",
     "cover": "",
-    "author": "Tajan",
+    "author": "Tijan",
     "format": "Cartaceo",
     "saga": "Finalmente Saga",
     "pub": "ended",
     "read": true,
     "readYear": 2020,
     "notes": "",
-    "addedAt": "2026-12-29T23:56:35.706Z"
+    "addedAt": "2026-12-29T23:56:35.706Z",
+    "updatedAt": "2026-12-29T23:57:17.872Z"
   },
   {
     "id": "c7ee674b-40ae-46cf-879d-f6f37f8cb283",
