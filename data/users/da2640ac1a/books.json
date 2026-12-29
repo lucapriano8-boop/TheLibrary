@@ -39,5 +39,18 @@
     "readYear": 2024,
     "notes": "",
     "addedAt": "2026-12-01T21:00:19.382Z"
+  },
+  {
+    "id": "0c09d3eb-68f2-4518-9109-e8f16ea37678",
+    "title": "Iron Flame",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/10/Iron_Flame_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Rebecca Yarros",
+    "format": "Cartaceo",
+    "saga": "Fourth Wing Saga",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T11:49:08.884Z"
   }
 ]
