@@ -250,5 +250,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T12:38:32.053Z"
+  },
+  {
+    "id": "4b450cd5-368b-4c9e-af14-5c40c2d3631f",
+    "title": "Deviant 1: Eclissi di Marte",
+    "cover": "",
+    "author": "Elle B. Luin",
+    "format": "Cartaceo",
+    "saga": "Deviant Saga",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T12:40:04.408Z"
   }
 ]
