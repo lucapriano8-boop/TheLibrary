@@ -395,5 +395,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:56:35.706Z"
+  },
+  {
+    "id": "c7ee674b-40ae-46cf-879d-f6f37f8cb283",
+    "title": "Finalmente con te",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:57:02.226Z"
   }
 ]
