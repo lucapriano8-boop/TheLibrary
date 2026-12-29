@@ -369,5 +369,18 @@
     "readYear": 2024,
     "notes": "",
     "addedAt": "2026-12-29T23:55:04.950Z"
+  },
+  {
+    "id": "24b0a213-ba34-451c-b7c6-e991db33eafd",
+    "title": "Finalmente noi",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:56:07.684Z"
   }
 ]
