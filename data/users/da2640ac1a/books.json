@@ -131,5 +131,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T12:32:15.159Z"
+  },
+  {
+    "id": "2dff6014-ecf2-473d-b083-51402fa0ee61",
+    "title": "Imagine Me",
+    "cover": "",
+    "author": "Tahereh Mafi",
+    "format": "Cartaceo",
+    "saga": "Shatter Me Series",
+    "pub": "ongoing",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-29T12:32:43.161Z"
   }
 ]
