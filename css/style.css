@@ -2245,3 +2245,7 @@ a.di-add { text-decoration: none; }
 .toast-act { margin: -8px -8px -8px 10px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .18); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
 .toast:not([hidden]):has(.toast-act) { display: flex; align-items: center; gap: 6px; text-align: left; }
 .toast-act { flex: none; }
+
+/* numeri degli episodi: della stagione o di tutta la serie */
+.m-epnum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+.m-epnum > span { color: var(--muted); font-size: .84rem; margin-right: 2px; }

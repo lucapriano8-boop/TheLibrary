@@ -253,7 +253,6 @@ const Diary = (() => {
     const end = ` ${g.t} [${g.u.name}]`; const last = Math.max(...g.ev.map((e) => e.at));
     return !(st.log || []).some(([, iso, msg]) => msg.endsWith(end) && Date.parse(iso) > last);
   };
-  const ep = ([s, e]) => `S${s} · E${e}`;
 
   function describe(g, hit) {
     if (g.many) {
@@ -263,7 +262,10 @@ const Diary = (() => {
         title: g.k === 'fav' ? `${n} preferiti` : g.k === 'goalDone' ? `${n} obiettivi` : `${n} ${g.k === 'tier' ? 'tier list' : (known || s).many}`,
         sub: `${names.join(', ')}${n > 3 ? ` e ${n - 3 === 1 ? 'un altro' : `altri ${n - 3}`}` : ''}` };
     }
-    const it = hit?.item; const live = it && untouched(g); const sub = []; let { verb } = KINDS[g.k]; let title = g.t; let sc = g.score;
+    const it = hit?.item;
+    // con epAbs chi guarda conta gli episodi dall'inizio della serie: i messaggi hanno sempre il numero della stagione
+    const ep = ([s, e]) => `S${s} · E${it?.epAbs && Array.isArray(it.seasons) && s - 1 <= it.seasons.length ? it.seasons.slice(0, s - 1).reduce((a, b) => a + b, e) : e}`;
+    const live = it && untouched(g); const sub = []; let { verb } = KINDS[g.k]; let title = g.t; let sc = g.score;
     const has = (k) => g.ev.some((e) => e.k === k);
     const sum = (k) => g.ev.filter((e) => e.k === k).reduce((a, e) => a + (e.n || 0), 0);
     if (g.k === 'todo') verb = SEC[g.sec]?.wish || verb;
