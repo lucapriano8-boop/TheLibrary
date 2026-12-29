@@ -187,7 +187,11 @@ const Media = (() => {
     if (!s.at) return 0;
     return s.seasons.slice(0, s.at.s - 1).reduce((a, b) => a + b, 0) + s.at.e;
   }
-  const epLabel = (at) => (at && at.e ? `S${at.s} · E${at.e}` : 'Non iniziata');
+  // numero di un episodio come lo vuole chi guarda: della stagione (S2 · E9) o, con epAbs, contato dall'inizio della serie (S2 · E35).
+  // Nei dati e nei messaggi di salvataggio resta sempre quello della stagione: qui cambia solo come si vede
+  const epsBefore = (s, se) => (s.seasons || []).slice(0, se - 1).reduce((a, b) => a + b, 0);
+  const epNum = (s, { s: se, e }) => (s?.epAbs && e && se - 1 <= (s.seasons || []).length ? epsBefore(s, se) + e : e);
+  const epLabel = (at, s = null) => (at && at.e ? `S${at.s} · E${epNum(s, at)}` : 'Non iniziata');
   function nextEp(s, at = s.at) {
     const a = at && at.e ? at : { s: 1, e: 0 };
     if (a.e < (s.seasons[a.s - 1] || 0)) return { s: a.s, e: a.e + 1 };
@@ -266,8 +270,8 @@ const Media = (() => {
         pools: [{ key: 'on', label: 'In corso', items: pickSeries(), on: true }],
         card: (s) => {
           const nx = nextEp(s); const left = s.seasons[nx.s - 1] - nx.e;
-          return { cover: s.cover, title: s.title, where: s.at?.e ? `Sei arrivato a <b>${epLabel(s.at)}</b>` : 'Non l\'hai ancora iniziata',
-            label: nx.e === 1 && nx.s > 1 ? 'Si comincia la nuova stagione' : 'Prossimo episodio', big: `S${nx.s} · E${nx.e}`,
+          return { cover: s.cover, title: s.title, where: s.at?.e ? `Sei arrivato a <b>${epLabel(s.at, s)}</b>` : 'Non l\'hai ancora iniziata',
+            label: nx.e === 1 && nx.s > 1 ? 'Si comincia la nuova stagione' : 'Prossimo episodio', big: epLabel(nx, s),
             sub: left ? `Stagione ${nx.s}: dopo questo ne mancano ${left}` : nx.s === s.seasons.length ? 'È l\'ultimo episodio della serie' : `È l'ultimo della stagione ${nx.s}`,
             bar: { n: s.seasons[nx.s - 1], done: nx.e - 1 } };
         } });
@@ -339,7 +343,7 @@ const Media = (() => {
     return d.toLocaleDateString('it-IT', days < 7 ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: days > 300 ? 'numeric' : undefined });
   };
   const tvNext = (x) => (linked(x) ? TVmaze.cached(x.tvmazeId)?.next : null);
-  const tvNextLabel = (x) => { const n = tvNext(x); return n ? `S${n.s} · E${n.e} ${tvDate(n.date)}` : ''; };
+  const tvNextLabel = (x) => { const n = tvNext(x); return n ? `${epLabel(n, x)} ${tvDate(n.date)}` : ''; };
   const TV_SRC = '<p class="muted small tv-src">Dati da <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze.com</a> (CC BY-SA)</p>';
 
   // controlla le serie collegate (una per volta, dalla memoria se recenti) e, solo alla fine, ridisegna se qualcosa è cambiato:
@@ -372,7 +376,7 @@ const Media = (() => {
       .sort((a, b) => tvNext(a).date.localeCompare(tvNext(b).date));
     if (!soon.length) return '';
     return `<div class="card">${cardHead('Prossimi episodi')}<ol class="mini-list">${soon.map((x) => { const n = tvNext(x);
-      return `<li class="mini-item">${cover(x.cover, x.title, 'xs')}<span class="mini-main"><span class="mini-title">${esc(x.title)}</span><span class="mini-sub">S${n.s} · E${n.e}${n.name ? ` · ${esc(n.name)}` : ''}</span></span><span class="mini-date">${esc(tvDate(n.date))}</span></li>`; }).join('')}</ol>${TV_SRC}</div>`;
+      return `<li class="mini-item">${cover(x.cover, x.title, 'xs')}<span class="mini-main"><span class="mini-title">${esc(x.title)}</span><span class="mini-sub">${epLabel(n, x)}${n.name ? ` · ${esc(n.name)}` : ''}</span></span><span class="mini-date">${esc(tvDate(n.date))}</span></li>`; }).join('')}</ol>${TV_SRC}</div>`;
   }
   function tvLinkPrompt() {
     const n = tvKinds.reduce((a, k) => a + list(k).filter((x) => !linked(x) && !x.tvmazeNo && (k !== 'series' || x.status !== 'Abbandonata')).length, 0);
@@ -478,7 +482,7 @@ const Media = (() => {
       ctx.isDone = (t, year) => list('movies').some((m) => same(m.title, t) && m.score != null && fromYear(movieYear(m), year));
     }
     if (section === 'series') {
-      ctx.candidates = [...list('series').filter((x) => x.status === 'In corso').map((x) => C(x, `In corso · ${epLabel(x.at)}`)), ...list('series-watchlist').map((w) => C(w, 'Da vedere'))];
+      ctx.candidates = [...list('series').filter((x) => x.status === 'In corso').map((x) => C(x, `In corso · ${epLabel(x.at, x)}`)), ...list('series-watchlist').map((w) => C(w, 'Da vedere'))];
       ctx.isDone = (t, year) => list('series').some((x) => same(x.title, t) && x.status === 'Completata' && fromYear(x.finishedYear ?? yearOf(x.updatedAt || x.addedAt), year));
     }
     return ctx;
@@ -707,13 +711,13 @@ const Media = (() => {
     if (!items.length) return '';
     const open = cur.open.has('epfav');
     return `<div class="card">${cardHead('★ Episodi preferiti')}<ol class="mini-list">${(open ? items : items.slice(0, 5)).map(({ s, x }) => `<li class="mini-item m-click" data-m="epfav" data-mid="${esc(s.id)}" data-v="${x.s}">${cover(s.cover, s.title, 'xs')}
-        <span class="mini-main"><span class="mini-title">${esc(x.name || s.title)}</span>${x.name ? `<span class="mini-sub">${esc(s.title)}</span>` : ''}</span><span class="m-ep">${epLabel(x)}</span></li>`).join('')}</ol>
+        <span class="mini-main"><span class="mini-title">${esc(x.name || s.title)}</span>${x.name ? `<span class="mini-sub">${esc(s.title)}</span>` : ''}</span><span class="m-ep">${epLabel(x, s)}</span></li>`).join('')}</ol>
       ${items.length > 5 ? `<button type="button" class="btn small ghost m-more" data-m="epfav-all">${open ? 'Mostra meno' : `Mostra tutti (${items.length})`}</button>` : ''}</div>`;
   }
   function rankRows(kind, items) {
     return withRanks(items).map(({ x, rank }) => row({ kind, id: x.id, cov: x.cover, title: x.title, rank,
       sub: kind === 'series' ? seasonsLabel(x) : [x.year, x.director].filter(Boolean).join(' · '),
-      tags: kind === 'series' ? [tag(x.status === 'Abbandonata' ? `Abbandonata${x.at?.e ? ` a ${epLabel(x.at)}` : ''}` : 'Completata', x.status === 'Abbandonata' ? 'red' : 'ok'), epFavChip(x)] : [],
+      tags: kind === 'series' ? [tag(x.status === 'Abbandonata' ? `Abbandonata${x.at?.e ? ` a ${epLabel(x.at, x)}` : ''}` : 'Completata', x.status === 'Abbandonata' ? 'red' : 'ok'), epFavChip(x)] : [],
       side: `${scoreBadge(x.score)}${star(kind, x.id, x.favorite)}` })).join('');
   }
   function renderMovies() {
@@ -783,7 +787,7 @@ const Media = (() => {
     const nx = nextEp(s);
     const nLeft = Math.max(0, totalEps(s) - seenEps(s));
     const leftTxt = nLeft ? `${nLeft === 1 ? 'manca 1 episodio' : `mancano ${fmtInt.format(nLeft)} episodi`}` : 'hai visto tutti gli episodi';
-    const side = `<span class="m-ep">${epLabel(s.at)}</span>${nx ? `<button type="button" class="btn small primary" data-m="plus-ep" data-mid="${esc(s.id)}" title="Segna visto S${nx.s} · E${nx.e}">+1 ep.</button>` : ''}`;
+    const side = `<span class="m-ep">${epLabel(s.at, s)}</span>${nx ? `<button type="button" class="btn small primary" data-m="plus-ep" data-mid="${esc(s.id)}" title="Segna visto ${epLabel(nx, s)}">+1 ep.</button>` : ''}`;
     if (compact) {
       return `<li class="mini-item m-click" data-m="progress" data-kind="series" data-mid="${esc(s.id)}">${cover(s.cover, s.title, 'xs')}
         <span class="mini-main"><span class="mini-title">${esc(s.title)}</span><span class="mini-sub">${seriesSort() === 'close' ? leftTxt : arcCount(s) || `${seenEps(s)}/${totalEps(s)} episodi`}${tvNext(s) ? `${seriesSort() !== 'close' && arcOf(s) ? 'Prossimo' : ' · prossimo'} ${esc(tvNextLabel(s))}` : ''}</span>${seasonBars(s)}</span>
@@ -871,7 +875,10 @@ const Media = (() => {
         const favs = w.favs.map((x) => ({ ...x, name: x.name || epName(s, w.names, x) || undefined }));
         commit('series', (l) => l.map((x) => (x.id === w.id ? { ...x, favEps: favs } : x)), `Episodi preferiti: ${s.title}`);
       }
-      if (w.epDirty) update('series', w.id, { at: w.at }, `Arrivato a ${epLabel(w.at)}: ${s.title}`);
+      // anche la numerazione non tocca updatedAt; insieme agli episodi visti basta un salvataggio solo
+      const num = !!w.epAbs !== !!s.epAbs ? { epAbs: w.epAbs || undefined } : null;
+      if (num && !w.epDirty) commit('series', (l) => l.map((x) => (x.id === w.id ? { ...x, ...num } : x)), `Numeri degli episodi: ${s.title}`);
+      if (w.epDirty) update('series', w.id, { at: w.at, ...num }, `Arrivato a ${epLabel(w.at)}: ${s.title}`);
     }
   }
 
@@ -945,12 +952,12 @@ const Media = (() => {
   // allunga con gli episodi visti. Le saghe non ancora iniziate restano nascoste (niente spoiler) finché non si chiede di vederle
   const isFav = (s, e) => work.favs.some((x) => x.s === s && x.e === e);
   function epGrid(s, sel, at) {
-    const n = s.seasons[sel - 1]; const before = s.seasons.slice(0, sel - 1).reduce((a, b) => a + b, 0);
+    const n = s.seasons[sel - 1]; const before = epsBefore(s, sel);
     const cells = (from, to) => `<div class="m-ep-grid">${range(from, to).map((e) => {
       const seen = sel < at.s || (sel === at.s && e <= at.e); const isCur = sel === at.s && e === at.e;
-      const fav = isFav(sel, e); const cls = `m-epb${isCur ? ' cur' : seen ? ' seen' : ''}${fav ? ' fav' : ''}`;
-      if (work.fmode) return `<button type="button" class="${cls}" data-m="epf" data-s="${sel}" data-v="${e}" aria-pressed="${fav}" ${seen || fav ? '' : 'disabled'} aria-label="Stagione ${sel} episodio ${e} preferito">${e}</button>`;
-      return `<button type="button" class="${cls}" data-m="ep" data-v="${e}" aria-label="Stagione ${sel} episodio ${e}${fav ? ', preferito' : ''}">${e}</button>`; }).join('')}</div>`;
+      const fav = isFav(sel, e); const no = epNum(s, { s: sel, e }); const cls = `m-epb${isCur ? ' cur' : seen ? ' seen' : ''}${fav ? ' fav' : ''}`;
+      if (work.fmode) return `<button type="button" class="${cls}" data-m="epf" data-s="${sel}" data-v="${e}" aria-pressed="${fav}" ${seen || fav ? '' : 'disabled'} aria-label="Stagione ${sel} episodio ${no} preferito">${no}</button>`;
+      return `<button type="button" class="${cls}" data-m="ep" data-v="${e}" aria-label="Stagione ${sel} episodio ${no}${fav ? ', preferito' : ''}">${no}</button>`; }).join('')}</div>`;
     const title = `<h3>${work.fmode ? 'Tocca gli episodi che ti sono piaciuti di più' : 'Tocca l\'ultimo episodio che hai visto'}</h3>`;
     const arcs = (Arcs.list(s.tvmazeId) || []).map((a) => ({ ...a, to: Math.min(a.to || Infinity, totalEps(s)) }))
       .filter((a) => a.from <= before + n && a.to > before);
@@ -974,8 +981,8 @@ const Media = (() => {
   function favList(s) {
     const items = favEps({ ...s, favEps: work.favs });
     const rows = items.map((x) => { const name = x.name || epName(s, work.names, x);
-      return `<li><span class="m-ep">${epLabel(x)}</span><span class="m-favname">${name ? esc(name) : `Episodio ${x.e}`}</span>
-        <button type="button" class="star on" data-m="epf" data-s="${x.s}" data-v="${x.e}" aria-label="Togli ${epLabel(x)} dai preferiti" title="Togli dai preferiti">★</button></li>`; }).join('');
+      return `<li><span class="m-ep">${epLabel(x, s)}</span><span class="m-favname">${name ? esc(name) : `Episodio ${epNum(s, x)}`}</span>
+        <button type="button" class="star on" data-m="epf" data-s="${x.s}" data-v="${x.e}" aria-label="Togli ${epLabel(x, s)} dai preferiti" title="Togli dai preferiti">★</button></li>`; }).join('');
     return `<h3>I tuoi preferiti${items.length ? ` <span class="muted">(${items.length})</span>` : ''}</h3>
       ${items.length ? `<ul class="m-favlist">${rows}</ul>` : '<p class="muted small">Ancora nessuno: tocca il numero di un episodio qui sopra.</p>'}
       ${items.length && linked(s) ? `<p class="muted small">Titoli degli episodi da <a class="link" href="${TVmaze.url(s.tvmazeId)}" target="_blank" rel="noopener">TVmaze</a>.</p>` : ''}`;
@@ -996,9 +1003,10 @@ const Media = (() => {
     $(`.m-epb[data-s="${s}"][data-v="${e}"]`, dlg())?.focus({ preventScroll: true });
   }
   function openProgress(id, season, keepScroll = false, fav = false) {
-    const s = find('series', id); if (!s) return;
+    let s = find('series', id); if (!s) return;
     const done = s.status !== 'In corso'; // finita o abbandonata: si segnano solo i preferiti
-    if (!work || work.type !== 'progress' || work.id !== id) { flushWork(); work = { type: 'progress', id, at: s.at ? { ...s.at } : null, favs: favEps(s), fmode: fav || done, dirty: false }; }
+    if (!work || work.type !== 'progress' || work.id !== id) { flushWork(); work = { type: 'progress', id, at: s.at ? { ...s.at } : null, favs: favEps(s), fmode: fav || done, epAbs: !!s.epAbs, dirty: false }; }
+    s = { ...s, epAbs: work.epAbs };
     if (work.fmode) loadEpNames(s);
     const at = s.status === 'Completata' ? { s: s.seasons.length, e: s.seasons[s.seasons.length - 1] } : work.at && work.at.e ? work.at : { s: 1, e: 0 };
     const sel = Math.min(season || work.season || (s.status === 'Completata' ? 1 : at.s) || 1, s.seasons.length);
@@ -1006,12 +1014,15 @@ const Media = (() => {
     const scroll = dlg().scrollTop;
     openDialog(esc(s.title), `
       <div class="m-dlg-top">${cover(s.cover, s.title, 'md')}<div class="m-main"><span class="m-sub">${seasonsLabel(s)}</span>
-        ${s.status === 'Completata' ? `<span>${tag('Completata', 'ok')}</span>` : `<span>${done ? 'Abbandonata a' : 'Arrivato a'} <strong class="m-ep">${epLabel(work.at)}</strong></span>${done ? '' : arcLine(s, work.at)}`}${seasonBars(s, at)}</div>${star('series', s.id, s.favorite)}</div>
+        ${s.status === 'Completata' ? `<span>${tag('Completata', 'ok')}</span>` : `<span>${done ? 'Abbandonata a' : 'Arrivato a'} <strong class="m-ep">${epLabel(work.at, s)}</strong></span>${done ? '' : arcLine(s, work.at)}`}${seasonBars(s, at)}</div>${star('series', s.id, s.favorite)}</div>
       ${done ? '' : `<div class="segmented m-vmode" role="group" aria-label="Cosa segni toccando un episodio">
         <button type="button" data-m="fmode" data-v="" aria-selected="${!work.fmode}">Dove sei arrivato</button>
         <button type="button" data-m="fmode" data-v="1" aria-selected="${!!work.fmode}">★ Preferiti</button></div>`}
       <h3>Stagione</h3>
       <div class="m-filters">${s.seasons.map((n, i) => `<button type="button" class="chip m-chip${i + 1 === sel ? ' on' : ''}" data-m="season" data-v="${i + 1}">S${i + 1} <span class="muted">(${n})</span></button>`).join('')}</div>
+      ${s.seasons.length > 1 ? `<div class="m-epnum" role="group" aria-label="Numeri degli episodi"><span>Numeri</span>
+        <button type="button" class="chip m-chip${s.epAbs ? '' : ' on'}" data-m="epnum" data-v="" aria-pressed="${!s.epAbs}">Della stagione</button>
+        <button type="button" class="chip m-chip${s.epAbs ? ' on' : ''}" data-m="epnum" data-v="1" aria-pressed="${!!s.epAbs}">Di tutta la serie</button></div>` : ''}
       ${epGrid(s, sel, at)}
       ${work.fmode ? favList(s) : ''}
       <p class="muted small">Le modifiche si salvano quando chiudi.</p>
@@ -1030,7 +1041,7 @@ const Media = (() => {
     if (!nx || !canWrite()) return;
     update('series', id, { at: nx }, `Visto ${epLabel(nx)}: ${s.title}`);
     if (isLastEp(s, nx)) openRate({ type: 'finish', id, status: 'Completata' });
-    else A().toast(`${s.title}: visto ${epLabel(nx)}`);
+    else A().toast(`${s.title}: visto ${epLabel(nx, s)}`);
   }
 
   // ---------- moduli ----------
@@ -1128,13 +1139,13 @@ const Media = (() => {
     const posSelects = (allowZero) => {
       const s = Math.min(at?.s || 1, seasons.length);
       return `<div class="form-grid m-pos"><label>${allowZero ? 'Arrivato alla stagione' : 'Lasciata alla stagione'}<select name="at_s">${seasons.map((_, i) => `<option value="${i + 1}" ${i + 1 === s ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label>
-        <label>Episodio<select name="at_e">${epOptions(seasons[s - 1], allowZero, at?.e)}</select></label></div>`;
+        <label>Episodio<select name="at_e">${epOptions(seasons[s - 1], allowZero, at?.e, item.epAbs ? epsBefore({ seasons }, s) : 0)}</select></label></div>`;
     };
     if (st === 'In corso') box.innerHTML = `${posSelects(true)}<p class="muted small">Serie in corso: niente voto, lo darai quando la finisci.</p>`;
     else if (st === 'Abbandonata') box.innerHTML = `${posSelects(false)}<div class="form-grid">${scoreField(item.score ?? 60)}</div>`;
     else box.innerHTML = `<div class="form-grid">${scoreField(item.score ?? 85)}</div>`;
   }
-  const epOptions = (n, allowZero, selected) => range(allowZero ? 0 : 1, n || 1).map((e) => `<option value="${e}" ${e === selected ? 'selected' : ''}>${e === 0 ? 'Nessuno' : e}</option>`).join('');
+  const epOptions = (n, allowZero, selected, before = 0) => range(allowZero ? 0 : 1, n || 1).map((e) => `<option value="${e}" ${e === selected ? 'selected' : ''}>${e === 0 ? 'Nessuno' : before + e}</option>`).join('');
   function refreshEpSelect() {
     const f = $('#m-form')?.elements; if (!f?.at_s) return;
     const seasons = readSeasons();
@@ -1142,7 +1153,7 @@ const Media = (() => {
     f.at_s.innerHTML = seasons.map((_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
     f.at_s.value = Math.min(+prev || 1, seasons.length);
     const e = +f.at_e.value;
-    f.at_e.innerHTML = epOptions(seasons[f.at_s.value - 1], f.status.value === 'In corso', e);
+    f.at_e.innerHTML = epOptions(seasons[f.at_s.value - 1], f.status.value === 'In corso', e, find('series', work?.id)?.epAbs ? epsBefore({ seasons }, +f.at_s.value) : 0);
   }
 
   function readScore(f) {
@@ -1250,7 +1261,7 @@ const Media = (() => {
     const text = {
       movie: 'Dagli un voto: il film esce da “Da vedere” ed entra in classifica.',
       series: 'Dagli un voto: la serie esce da “Da vedere” ed entra in classifica.',
-      finish: ctx.status === 'Completata' ? 'Hai finito la serie! Dagli un voto: entra in classifica come completata.' : `Abbandonata${item.at?.e ? ` a ${epLabel(item.at)}` : ''}: dagli un voto, entra in classifica come abbandonata.`,
+      finish: ctx.status === 'Completata' ? 'Hai finito la serie! Dagli un voto: entra in classifica come completata.' : `Abbandonata${item.at?.e ? ` a ${epLabel(item.at, item)}` : ''}: dagli un voto, entra in classifica come abbandonata.`,
     }[ctx.type];
     openDialog(`“${esc(item.title)}”`, `<p class="muted">${text}</p><form id="m-form" class="form" novalidate><div class="form-grid">${scoreField(80)}
       ${ctx.type === 'series' ? select('status', 'Stato', ['Completata', 'Abbandonata'], 'Completata', { span: true }) : ''}</div></form>`,
@@ -1437,6 +1448,7 @@ const Media = (() => {
     if (m === 'spoiler') { work.spoiler = !work.spoiler; openProgress(work.id, work.season, true); $('[data-m="spoiler"]', dlg())?.focus({ preventScroll: true }); }
     if (m === 'ep') setEp(+v);
     if (m === 'epf') toggleEpFav(+el.dataset.s, +v);
+    if (m === 'epnum' && canWrite()) { work.epAbs = !!v; work.dirty = true; openProgress(work.id, work.season, true); $(`[data-m="epnum"][data-v="${v}"]`, dlg())?.focus({ preventScroll: true }); }
     if (m === 'fmode') { work.fmode = !!v; openProgress(work.id, work.season, true); $(`[data-m="fmode"][data-v="${v}"]`, dlg())?.focus({ preventScroll: true }); }
     if (m === 'epfav') openProgress(id, +v || undefined, false, true);
     if (m === 'epfav-all') { if (cur.open.has('epfav')) cur.open.delete('epfav'); else cur.open.add('epfav'); render(); }
