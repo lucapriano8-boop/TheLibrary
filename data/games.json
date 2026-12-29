@@ -3155,18 +3155,18 @@
     "id": "0c0dae32-8676-4159-ab42-ae35be84f5f9",
     "title": "Resident Evil 7: Biohazard",
     "cover": "https://upload.wikimedia.org/wikipedia/en/f/fd/Resident_Evil_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "developer": "",
-    "genre": "",
-    "franchise": "",
-    "console": "",
-    "score": null,
+    "developer": "Capcom",
+    "genre": "Survival horror",
+    "franchise": "Resident Evil",
+    "console": "PS5",
+    "score": 95,
     "hours": 21,
-    "status": "In corso",
-    "releaseYear": null,
+    "status": "Completato",
+    "releaseYear": 2017,
     "playedYear": 2026,
     "review": "",
     "startedAt": "2026-12-27",
     "createdAt": "2026-12-27T15:53:18.157Z",
-    "updatedAt": "2026-12-29T17:33:59.364Z"
+    "updatedAt": "2026-12-29T17:34:28.957Z"
   }
 ]
