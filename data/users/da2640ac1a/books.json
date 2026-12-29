@@ -422,5 +422,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:58:06.477Z"
+  },
+  {
+    "id": "c945043a-fff9-4751-be9b-8b1039a861c6",
+    "title": "Finalmente insieme",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-29T23:58:54.833Z"
   }
 ]
