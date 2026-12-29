@@ -418,5 +418,15 @@
       "complete": null
     },
     "addedAt": "2026-12-27T20:10:57.697Z"
+  },
+  {
+    "id": "6e10cc6b-317d-417c-a3d9-0e9df101d123",
+    "title": "Final Fantasy VII Remake",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PC",
+    "notes": "",
+    "owned": "yes",
+    "time": null,
+    "addedAt": "2026-12-29T23:48:19.051Z"
   }
 ]
