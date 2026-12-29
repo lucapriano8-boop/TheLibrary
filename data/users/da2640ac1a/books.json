@@ -210,5 +210,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-29T12:35:54.611Z"
+  },
+  {
+    "id": "c0c95267-f9b2-41ce-b836-ea5a02afe396",
+    "title": "Doctor Dream 1: Tra sogno e incubo",
+    "cover": "",
+    "author": "Claudia Castiello",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ongoing",
+    "read": true,
+    "readYear": 2024,
+    "notes": "",
+    "addedAt": "2026-12-29T12:37:11.990Z"
   }
 ]
