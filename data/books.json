@@ -24,5 +24,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:33:35.801Z"
+  },
+  {
+    "id": "aeb1c62d-a0b2-4dad-9b55-3094657e7ad2",
+    "title": "Harry Potter e la pietra filosofale",
+    "cover": "https://img.illibraio.it/images/9788893817028_92_310_0_75.jpg",
+    "author": "J. K. Rowling",
+    "format": "Cartaceo",
+    "saga": "Harry Potter",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2021,
+    "notes": "",
+    "addedAt": "2026-12-29T23:35:11.990Z"
   }
 ]
