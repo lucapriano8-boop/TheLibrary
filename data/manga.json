@@ -625,5 +625,22 @@
     "variants": {},
     "addedAt": "2026-12-30T23:57:09.768Z",
     "updatedAt": "2026-12-30T23:57:50.570Z"
+  },
+  {
+    "id": "24b5ad1a-d093-44f5-841a-d33f717f9bfe",
+    "title": "God of War",
+    "cover": "https://m.media-amazon.com/images/I/81WaB4dxP0L._AC_UF1000,1000_QL80_.jpg",
+    "author": "Chris Roberson",
+    "pub": "",
+    "total": 2,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {
+      "1": "own",
+      "2": "own"
+    },
+    "variants": {},
+    "addedAt": "2026-12-30T23:59:40.262Z"
   }
 ]
