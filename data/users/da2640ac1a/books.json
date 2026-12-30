@@ -1716,5 +1716,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:37:11.677Z"
+  },
+  {
+    "id": "6eecc91b-e630-435a-b3cd-616aea02b6ae",
+    "title": "Un buon posto in cui fermarsi",
+    "cover": "",
+    "author": "Bussola",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:37:35.713Z"
   }
 ]
