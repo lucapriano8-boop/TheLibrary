@@ -500,5 +500,18 @@
     "readYear": 2022,
     "notes": "",
     "addedAt": "2026-12-30T00:03:18.254Z"
+  },
+  {
+    "id": "c3adfd8d-faaf-4a58-ab77-24ef2f8c9da6",
+    "title": "Stigma",
+    "cover": "",
+    "author": "Erin Doom",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2026,
+    "notes": "",
+    "addedAt": "2026-12-30T00:03:53.264Z"
   }
 ]
