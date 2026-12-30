@@ -565,5 +565,18 @@
     "readYear": 2022,
     "notes": "",
     "addedAt": "2026-12-30T00:09:48.714Z"
+  },
+  {
+    "id": "88b550a6-ed3f-4af8-b030-d9bea139558f",
+    "title": "Better 2: collisione",
+    "cover": "",
+    "author": "Carrie Leighton",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2023,
+    "notes": "",
+    "addedAt": "2026-12-30T00:11:01.348Z"
   }
 ]
