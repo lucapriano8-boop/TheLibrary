@@ -1521,5 +1521,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:25:31.346Z"
+  },
+  {
+    "id": "bea9f082-336b-4710-8139-573e5fc748d6",
+    "title": "Bad Love",
+    "cover": "",
+    "author": "Jay Crownover",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2018,
+    "notes": "",
+    "addedAt": "2026-12-30T01:26:50.357Z"
   }
 ]
