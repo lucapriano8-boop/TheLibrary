@@ -1287,5 +1287,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:12:48.176Z"
+  },
+  {
+    "id": "45a8a0bf-d73b-485f-988f-8395648c8d05",
+    "title": "Hollywood, Hollywood!",
+    "cover": "",
+    "author": "Charles Bukowski",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:13:24.038Z"
   }
 ]
