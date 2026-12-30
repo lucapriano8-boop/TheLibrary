@@ -1729,5 +1729,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:37:35.713Z"
+  },
+  {
+    "id": "40a42362-20c9-4805-b78a-3875f9f1fa61",
+    "title": "Ogni giorno della mia vita",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/49/Firstsightcover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Nicholas Sparks",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:37:52.025Z"
   }
 ]
