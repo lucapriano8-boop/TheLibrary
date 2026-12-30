@@ -909,5 +909,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:36:06.858Z"
+  },
+  {
+    "id": "a593d1ca-6c76-4cb1-a4e9-8c138d35ccdb",
+    "title": "Il diario del vampiro - Scende la notte",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:36:38.815Z"
   }
 ]
