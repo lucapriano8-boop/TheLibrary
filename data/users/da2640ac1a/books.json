@@ -1495,5 +1495,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T01:24:48.812Z"
+  },
+  {
+    "id": "c83c3c3f-0e04-4584-854d-c441009e9443",
+    "title": "Queen",
+    "cover": "",
+    "author": "Meghan March",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T01:25:13.415Z"
   }
 ]
