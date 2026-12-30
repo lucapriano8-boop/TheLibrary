@@ -1130,5 +1130,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T01:03:30.931Z"
+  },
+  {
+    "id": "c05947a8-80ae-467d-9354-3ce2b42d29e3",
+    "title": "The Chemist",
+    "cover": "",
+    "author": "Stephenie Meyer",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2019,
+    "notes": "",
+    "addedAt": "2026-12-30T01:03:51.165Z"
   }
 ]
