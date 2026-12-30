@@ -883,5 +883,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:33:53.838Z"
+  },
+  {
+    "id": "5c33a303-307c-4bc8-bf9f-e42be9360a48",
+    "title": "Awakened",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/Awakenedcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:34:11.936Z"
   }
 ]
