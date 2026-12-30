@@ -1235,5 +1235,18 @@
     "readYear": 2015,
     "notes": "",
     "addedAt": "2026-12-30T01:10:56.155Z"
+  },
+  {
+    "id": "d7f5d043-f1fd-4697-a0cc-8ad309eb1975",
+    "title": "I racconti gotici",
+    "cover": "",
+    "author": "Lovecraft",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:11:40.273Z"
   }
 ]
