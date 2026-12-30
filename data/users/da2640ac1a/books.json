@@ -1052,5 +1052,18 @@
     "readYear": 2019,
     "notes": "",
     "addedAt": "2026-12-30T00:45:04.326Z"
+  },
+  {
+    "id": "9d1cd1c5-a14a-4881-be39-33219f6cf044",
+    "title": "Twilight",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/1d/Twilightbook.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Stephenie Meyer",
+    "format": "Cartaceo",
+    "saga": "Twilight saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:45:34.682Z"
   }
 ]
