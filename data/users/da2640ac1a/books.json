@@ -1104,5 +1104,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:59:49.737Z"
+  },
+  {
+    "id": "68c18dcf-7c32-4e2d-bfc1-6e6062eb395a",
+    "title": "Call me micheal",
+    "cover": "",
+    "author": "Giorgia Fiorella",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2024,
+    "notes": "",
+    "addedAt": "2026-12-30T01:03:09.738Z"
   }
 ]
