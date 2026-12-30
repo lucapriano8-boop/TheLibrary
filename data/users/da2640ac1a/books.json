@@ -1469,5 +1469,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T01:23:27.965Z"
+  },
+  {
+    "id": "aac32236-eac5-4236-b350-49e88b49bf66",
+    "title": "Before",
+    "cover": "",
+    "author": "Anna Todd",
+    "format": "Cartaceo",
+    "saga": "After Saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:23:52.518Z"
   }
 ]
