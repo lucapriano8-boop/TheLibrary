@@ -844,5 +844,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T00:32:52.556Z"
+  },
+  {
+    "id": "8d1505ba-1b7e-4a83-88d3-0a6f26723324",
+    "title": "Untamed",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/Untamedcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:33:18.110Z"
   }
 ]
