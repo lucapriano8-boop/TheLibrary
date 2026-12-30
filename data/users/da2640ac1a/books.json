@@ -617,5 +617,18 @@
     "readYear": 2026,
     "notes": "",
     "addedAt": "2026-12-30T00:16:28.184Z"
+  },
+  {
+    "id": "77e4c2f2-6150-4d0a-959e-f91c302cc0b3",
+    "title": "Manuale di storia del design",
+    "cover": "",
+    "author": "Domitilla Tardi e Vanni Pasca",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2026,
+    "notes": "",
+    "addedAt": "2026-12-30T00:16:59.308Z"
   }
 ]
