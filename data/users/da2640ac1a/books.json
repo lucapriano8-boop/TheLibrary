@@ -1638,5 +1638,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-30T01:33:29.702Z"
+  },
+  {
+    "id": "33603e05-5e44-4be9-a3ae-49205576f38b",
+    "title": "I ragazzi della via Pál",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/5/55/PaulStreetBoysBookCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Ferenc Molnár",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:33:57.707Z"
   }
 ]
