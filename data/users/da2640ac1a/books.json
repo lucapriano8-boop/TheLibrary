@@ -1300,5 +1300,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:13:24.038Z"
+  },
+  {
+    "id": "cee03681-6da7-4a3f-9cc6-607f396dbe3c",
+    "title": "Storia di ordinaria follia",
+    "cover": "",
+    "author": "Charles Bukowski",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:13:59.766Z"
   }
 ]
