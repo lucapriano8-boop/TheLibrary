@@ -1807,5 +1807,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:39:23.964Z"
+  },
+  {
+    "id": "754e55a1-bfca-4b9b-b9af-15bfd625e5e2",
+    "title": "1000 Tatoos",
+    "cover": "",
+    "author": "Taschen",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2026,
+    "notes": "",
+    "addedAt": "2026-12-30T01:40:32.102Z"
   }
 ]
