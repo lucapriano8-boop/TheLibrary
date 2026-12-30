@@ -734,5 +734,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:25:23.537Z"
+  },
+  {
+    "id": "c00b5603-5026-4afd-a351-03ee1d6fe85f",
+    "title": "Se questo è un uomo",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/3/3c/IfThisIsaMan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Primo Levi",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:26:03.901Z"
   }
 ]
