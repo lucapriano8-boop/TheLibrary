@@ -591,5 +591,18 @@
     "readYear": 2023,
     "notes": "",
     "addedAt": "2026-12-30T00:13:58.632Z"
+  },
+  {
+    "id": "91ce0ab4-d9ca-466e-84fc-6a7992bf1ae3",
+    "title": "Il libro del design",
+    "cover": "",
+    "author": "Gribaudo",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:15:39.679Z"
   }
 ]
