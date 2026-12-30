@@ -1026,5 +1026,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T00:43:22.907Z"
+  },
+  {
+    "id": "83b6b6f2-a2f7-47f4-8c8a-7054e624277b",
+    "title": "Passion",
+    "cover": "",
+    "author": "Lauren Kate",
+    "format": "Cartaceo",
+    "saga": "Fallen saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T00:43:53.536Z"
   }
 ]
