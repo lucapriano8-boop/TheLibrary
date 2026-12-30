@@ -1586,5 +1586,18 @@
     "readYear": 2015,
     "notes": "",
     "addedAt": "2026-12-30T01:29:23.441Z"
+  },
+  {
+    "id": "96d5746b-4db6-4ebd-9b78-938be4842842",
+    "title": "O Pequeno Principe",
+    "cover": "",
+    "author": "Antoine De Saint-exupery",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:31:25.504Z"
   }
 ]
