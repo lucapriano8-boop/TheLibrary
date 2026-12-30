@@ -461,5 +461,18 @@
     "readYear": 2020,
     "notes": "",
     "addedAt": "2026-12-29T23:59:44.638Z"
+  },
+  {
+    "id": "2a5a9a45-f2db-44f0-8dab-ecdd5a901d35",
+    "title": "Finalmente per sempre",
+    "cover": "",
+    "author": "Tijan",
+    "format": "Cartaceo",
+    "saga": "Finalmente Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2020,
+    "notes": "",
+    "addedAt": "2026-12-30T00:00:55.310Z"
   }
 ]
