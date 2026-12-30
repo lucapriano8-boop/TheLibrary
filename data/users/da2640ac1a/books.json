@@ -974,5 +974,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:38:12.723Z"
+  },
+  {
+    "id": "bafb05c0-89f2-4674-b965-a9cec07f2967",
+    "title": "Il diario del vampiro - La genesi",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:38:43.980Z"
   }
 ]
