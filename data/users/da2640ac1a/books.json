@@ -831,5 +831,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T00:32:33.942Z"
+  },
+  {
+    "id": "8f0094a3-7a40-4af2-909e-d7d12fd476dd",
+    "title": "Chosen",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/0/06/Chosencast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T00:32:52.556Z"
   }
 ]
