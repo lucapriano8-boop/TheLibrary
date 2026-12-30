@@ -948,5 +948,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:37:18.764Z"
+  },
+  {
+    "id": "37c20778-aff4-49ad-9dbf-0dda27bad0dc",
+    "title": "Il diario del vampiro - Mezzanotte e L’alba",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:37:48.871Z"
   }
 ]
