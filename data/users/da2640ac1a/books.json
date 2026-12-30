@@ -773,5 +773,18 @@
     "readYear": 2025,
     "notes": "",
     "addedAt": "2026-12-30T00:28:17.773Z"
+  },
+  {
+    "id": "cd3b7fe6-b1b0-45eb-acfb-dcc56657d487",
+    "title": "Lo scudo di Talos",
+    "cover": "",
+    "author": "Valerio Massimo Manfredi",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:28:52.317Z"
   }
 ]
