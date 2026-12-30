@@ -286,7 +286,7 @@
     "id": "33edb422-5c2b-4f80-bbb1-d0430f082e73",
     "title": "Bloodborne",
     "cover": "https://m.media-amazon.com/images/I/815R6XNaQdL._AC_UF1000,1000_QL80_.jpg",
-    "author": "Piotr Kowalsky",
+    "author": "Cosmo Fantasy",
     "total": 6,
     "notes": "",
     "vols": {
@@ -298,7 +298,11 @@
       "6": "read"
     },
     "addedAt": "2026-11-18T11:52:35.724Z",
-    "updatedAt": "2026-11-18T11:52:42.727Z"
+    "updatedAt": "2026-12-30T23:56:33.472Z",
+    "pub": "",
+    "tags": [],
+    "single": null,
+    "variants": {}
   },
   {
     "id": "c2d0bb14-d294-4efa-bcfd-99828a4013e5",
