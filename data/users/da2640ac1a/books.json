@@ -1781,5 +1781,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:38:46.119Z"
+  },
+  {
+    "id": "f9cc9c94-f9f8-4110-85dd-55a2f1a3a468",
+    "title": "Le notti di Salem",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%27Salem%27s_Lot_%281975%29_front_cover%2C_first_edition.jpg/500px-%27Salem%27s_Lot_%281975%29_front_cover%2C_first_edition.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Stephen King",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:39:07.067Z"
   }
 ]
