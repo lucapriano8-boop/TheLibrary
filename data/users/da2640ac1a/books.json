@@ -922,5 +922,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:36:38.815Z"
+  },
+  {
+    "id": "688b2ea3-776c-449a-a4a2-293f98a4616a",
+    "title": "Il diario del vampiro - L'anima nera",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:37:00.799Z"
   }
 ]
