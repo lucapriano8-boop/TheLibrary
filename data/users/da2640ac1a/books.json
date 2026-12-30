@@ -818,5 +818,18 @@
     "notes": "",
     "addedAt": "2026-12-30T00:31:26.644Z",
     "updatedAt": "2026-12-30T00:32:14.629Z"
+  },
+  {
+    "id": "0ea64ca6-045e-4641-afbb-535243b118cd",
+    "title": "Marked",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/87/House_of_Night-Marked_coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T00:32:33.942Z"
   }
 ]
