@@ -1664,5 +1664,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:34:33.085Z"
+  },
+  {
+    "id": "7c542cd8-fb84-4717-b55d-db2f09aaee4e",
+    "title": "Test e giochi matematici",
+    "cover": "",
+    "author": "Casa editrice",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T01:35:08.112Z"
   }
 ]
