@@ -857,5 +857,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:33:18.110Z"
+  },
+  {
+    "id": "7b01fcca-0c55-4a87-a433-dda7bb3112d1",
+    "title": "Tempted",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d8/Temptedcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:33:38.108Z"
   }
 ]
