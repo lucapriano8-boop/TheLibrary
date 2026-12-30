@@ -870,5 +870,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:33:38.108Z"
+  },
+  {
+    "id": "a52f9820-d648-4e5b-8ced-b57efedac89f",
+    "title": "Burned",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/4/48/Burnedcast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "La casa della notte saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:33:53.838Z"
   }
 ]
