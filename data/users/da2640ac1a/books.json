@@ -1339,5 +1339,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:15:28.452Z"
+  },
+  {
+    "id": "93e0a9f7-31aa-4886-aa2c-2b4241382df0",
+    "title": "La favola di amore e psiche",
+    "cover": "",
+    "author": "Apuleio",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:16:00.261Z"
   }
 ]
