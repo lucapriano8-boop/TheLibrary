@@ -656,5 +656,18 @@
     "readYear": 2013,
     "notes": "",
     "addedAt": "2026-12-30T00:21:08.635Z"
+  },
+  {
+    "id": "d70efa05-4a9b-43bb-b5c8-ce68c084cc89",
+    "title": "Cime tempestose",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Houghton_Lowell_1238.5_%28A%29_-_Wuthering_Heights%2C_1847.jpg/500px-Houghton_Lowell_1238.5_%28A%29_-_Wuthering_Heights%2C_1847.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Emily Brontë",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:22:11.967Z"
   }
 ]
