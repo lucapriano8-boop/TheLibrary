@@ -1573,5 +1573,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:28:52.217Z"
+  },
+  {
+    "id": "82c81cbd-e794-4e4a-93a0-61eb987a4bc5",
+    "title": "Nel mare ci sono i coccodrilli",
+    "cover": "",
+    "author": "Fabio Geda",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2015,
+    "notes": "",
+    "addedAt": "2026-12-30T01:29:23.441Z"
   }
 ]
