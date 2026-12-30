@@ -804,5 +804,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:30:04.924Z"
+  },
+  {
+    "id": "73ec574e-1d4e-43b6-a58e-6069a9ae1793",
+    "title": "Betrayed",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/18/BetrayedPCCast.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "P. C. Cast, Kristin Cast",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T00:31:26.644Z"
   }
 ]
