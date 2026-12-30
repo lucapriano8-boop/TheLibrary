@@ -1248,5 +1248,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:11:40.273Z"
+  },
+  {
+    "id": "056d3119-5dd6-43dc-bb3c-bd8e01639a94",
+    "title": "Favole di Esopo",
+    "cover": "",
+    "author": "Esopo",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:12:01.440Z"
   }
 ]
