@@ -687,7 +687,7 @@
   {
     "id": "5f5017e1-3b10-40c9-ba6c-dd3d8378d35f",
     "title": "Il signore delle mosche",
-    "cover": "https://upload.wikimedia.org/wikipedia/en/9/9b/LordOfTheFliesBookCover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "cover": "",
     "author": "William Golding",
     "format": "Cartaceo",
     "saga": "",
@@ -695,7 +695,8 @@
     "read": true,
     "readYear": 2023,
     "notes": "",
-    "addedAt": "2026-12-30T00:23:19.855Z"
+    "addedAt": "2026-12-30T00:23:19.855Z",
+    "updatedAt": "2026-12-30T00:29:22.229Z"
   },
   {
     "id": "1b7216ae-45ed-4191-bd8a-aa1c0ec1e083",
