@@ -555,5 +555,19 @@
     "variants": {},
     "readYears": {},
     "addedAt": "2026-12-26T02:22:32.752Z"
+  },
+  {
+    "id": "72031255-44fc-4aa6-9825-344d27747cef",
+    "title": "One Piece",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/9/90/One_Piece%2C_Volume_61_Cover_%28Japanese%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Eiichirō Oda",
+    "pub": "",
+    "total": 116,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {},
+    "variants": {},
+    "addedAt": "2026-12-30T23:53:51.350Z"
   }
 ]
