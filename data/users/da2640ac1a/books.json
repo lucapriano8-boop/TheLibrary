@@ -630,5 +630,18 @@
     "readYear": 2026,
     "notes": "",
     "addedAt": "2026-12-30T00:16:59.308Z"
+  },
+  {
+    "id": "ede9c71c-e31b-4777-a9c8-7d58668f7d2d",
+    "title": "Cibo per la mente",
+    "cover": "",
+    "author": "Dario de Toffoli e Dario Zaccariotto",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:18:55.166Z"
   }
 ]
