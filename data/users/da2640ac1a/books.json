@@ -674,7 +674,7 @@
   {
     "id": "773e0825-bc34-4ce7-816c-56ca962a3996",
     "title": "La fattoria degli animali",
-    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Animal_Farm_-_1st_edition.jpg/500px-Animal_Farm_-_1st_edition.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "cover": "",
     "author": "George Orwell",
     "format": "Cartaceo",
     "saga": "",
@@ -682,7 +682,8 @@
     "read": true,
     "readYear": 2023,
     "notes": "",
-    "addedAt": "2026-12-30T00:22:53.550Z"
+    "addedAt": "2026-12-30T00:22:53.550Z",
+    "updatedAt": "2026-12-30T00:29:30.935Z"
   },
   {
     "id": "5f5017e1-3b10-40c9-ba6c-dd3d8378d35f",
