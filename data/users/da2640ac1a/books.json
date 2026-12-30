@@ -987,5 +987,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:38:43.980Z"
+  },
+  {
+    "id": "fc5dd140-4e92-4b7e-bf80-7e40088cf44c",
+    "title": "Nina la bambina della sesta luna",
+    "cover": "",
+    "author": "Moony Witcher",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2015,
+    "notes": "",
+    "addedAt": "2026-12-30T00:40:12.002Z"
   }
 ]
