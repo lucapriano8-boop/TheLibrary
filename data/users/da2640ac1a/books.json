@@ -721,5 +721,18 @@
     "readYear": 2022,
     "notes": "",
     "addedAt": "2026-12-30T00:24:32.946Z"
+  },
+  {
+    "id": "2adfe57f-8ef7-48af-b49b-706d2843f85e",
+    "title": "Gabriella, garofano e cannella",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/8/82/GabrielaCravoECanela.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Jorge Amado",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:25:23.537Z"
   }
 ]
