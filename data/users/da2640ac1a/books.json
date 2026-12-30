@@ -1534,5 +1534,18 @@
     "readYear": 2018,
     "notes": "",
     "addedAt": "2026-12-30T01:26:50.357Z"
+  },
+  {
+    "id": "8d47c7b9-d0f9-4c63-95ec-201cd22e7024",
+    "title": "Naked",
+    "cover": "",
+    "author": "Kevin Brooks",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:27:14.707Z"
   }
 ]
