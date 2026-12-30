@@ -609,7 +609,7 @@
   {
     "id": "4973ba4f-3ea0-4572-9388-386bd988182f",
     "title": "Dark Souls",
-    "cover": "",
+    "cover": "https://www.editorialecosmo.it/wp-content/uploads/2019/02/Dark-Souls-1-cover.jpg",
     "author": "Cosmo Fantasy",
     "pub": "",
     "total": 4,
@@ -623,6 +623,7 @@
       "4": "own"
     },
     "variants": {},
-    "addedAt": "2026-12-30T23:57:09.768Z"
+    "addedAt": "2026-12-30T23:57:09.768Z",
+    "updatedAt": "2026-12-30T23:57:50.570Z"
   }
 ]
