@@ -526,5 +526,18 @@
     "readYear": 2026,
     "notes": "",
     "addedAt": "2026-12-30T00:04:15.431Z"
+  },
+  {
+    "id": "6fb30979-d50d-40ae-9fd2-9f13b5df6276",
+    "title": "Dangerously mine",
+    "cover": "",
+    "author": "A.J. Foster",
+    "format": "Cartaceo",
+    "saga": "Mine saga",
+    "pub": "ongoing",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:06:55.807Z"
   }
 ]
