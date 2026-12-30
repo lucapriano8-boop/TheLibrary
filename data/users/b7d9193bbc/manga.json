@@ -334,11 +334,14 @@
       "Marvel"
     ],
     "vols": {
-      "1": "own"
+      "1": "read"
     },
     "variants": {},
-    "readYears": {},
-    "addedAt": "2026-12-28T14:35:10.028Z"
+    "readYears": {
+      "1": 2026
+    },
+    "addedAt": "2026-12-28T14:35:10.028Z",
+    "updatedAt": "2026-12-30T11:57:54.364Z"
   },
   {
     "id": "2bbfd2ba-e255-45d2-9feb-451ba58f7915",
