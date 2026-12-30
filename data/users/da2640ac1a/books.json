@@ -1755,5 +1755,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:38:05.385Z"
+  },
+  {
+    "id": "6a6c848e-96b2-48e8-8b17-8f6a4aaad89b",
+    "title": "Ho cercato il tuo nome",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/1/14/The_Hardback_Cover_of_The_Lucky_One.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Nicholas Sparks",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:38:19.913Z"
   }
 ]
