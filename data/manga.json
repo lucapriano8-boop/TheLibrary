@@ -605,5 +605,24 @@
       "90": 2026
     },
     "updatedAt": "2026-12-30T23:55:19.915Z"
+  },
+  {
+    "id": "4973ba4f-3ea0-4572-9388-386bd988182f",
+    "title": "Dark Souls",
+    "cover": "",
+    "author": "Cosmo Fantasy",
+    "pub": "",
+    "total": 4,
+    "notes": "",
+    "tags": [],
+    "single": null,
+    "vols": {
+      "1": "own",
+      "2": "own",
+      "3": "own",
+      "4": "own"
+    },
+    "variants": {},
+    "addedAt": "2026-12-30T23:57:09.768Z"
   }
 ]
