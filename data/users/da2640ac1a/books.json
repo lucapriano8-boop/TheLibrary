@@ -1677,5 +1677,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T01:35:08.112Z"
+  },
+  {
+    "id": "3c4333b1-21c0-483b-93a7-6a01c9b4bd13",
+    "title": "Il principe felice",
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Plate_1_of_The_Happy_Prince_and_Other_Tales_%281888%29.png/500px-Plate_1_of_The_Happy_Prince_and_Other_Tales_%281888%29.png?utm_source=it.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Oscar Wilde",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2015,
+    "notes": "",
+    "addedAt": "2026-12-30T01:35:38.286Z"
   }
 ]
