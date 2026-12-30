@@ -3131,7 +3131,8 @@
     "review": "",
     "startedAt": "2026-12-11",
     "createdAt": "2026-12-11T19:22:02.302Z",
-    "updatedAt": "2026-12-20T16:49:17.663Z"
+    "updatedAt": "2026-12-20T16:49:17.663Z",
+    "favorite": true
   },
   {
     "id": "58bee966-53b6-4e15-950b-4ed497efe0ef",
