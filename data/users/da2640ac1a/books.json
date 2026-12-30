@@ -1065,5 +1065,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:45:34.682Z"
+  },
+  {
+    "id": "1843557b-9ccf-4663-a3ba-c53cb025976f",
+    "title": "Eclipse",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/20/Eclipsecover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Stephenie Meyer",
+    "format": "Cartaceo",
+    "saga": "Twilight saga",
+    "pub": "ended",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:45:56.115Z"
   }
 ]
