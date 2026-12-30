@@ -3168,5 +3168,23 @@
     "startedAt": "2026-12-27",
     "createdAt": "2026-12-27T15:53:18.157Z",
     "updatedAt": "2026-12-29T17:34:28.957Z"
+  },
+  {
+    "id": "e958b9b6-f8d4-476e-8481-928b80c00005",
+    "title": "Resident Evil Village",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/2/2c/Resident_Evil_Village.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PS5",
+    "score": null,
+    "hours": null,
+    "status": "In corso",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "startedAt": "2026-12-30",
+    "createdAt": "2026-12-30T02:00:47.209Z",
+    "updatedAt": "2026-12-30T02:00:47.209Z"
   }
 ]
