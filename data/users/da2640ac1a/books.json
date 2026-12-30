@@ -1547,5 +1547,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:27:14.707Z"
+  },
+  {
+    "id": "f5850603-1ece-467d-a097-855d4826b8ee",
+    "title": "Il piccolo libro dell’Ikigai",
+    "cover": "",
+    "author": "Mogi",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:27:58.992Z"
   }
 ]
