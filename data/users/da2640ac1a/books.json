@@ -1690,5 +1690,18 @@
     "readYear": 2015,
     "notes": "",
     "addedAt": "2026-12-30T01:35:38.286Z"
+  },
+  {
+    "id": "25d00405-3e71-4c36-bb4d-5519543c5e03",
+    "title": "Il gabbiano Jonathan Livingston",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7b/Johnathan_Livingston_Seagull.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Richard Bach",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T01:36:37.333Z"
   }
 ]
