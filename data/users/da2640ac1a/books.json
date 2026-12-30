@@ -1404,5 +1404,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:20:02.070Z"
+  },
+  {
+    "id": "78bea314-6c92-4e6c-96eb-699d2cf260e3",
+    "title": "La ballata del carcere di Reading",
+    "cover": "",
+    "author": "Oscar Wilde",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:20:34.745Z"
   }
 ]
