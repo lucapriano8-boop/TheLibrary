@@ -1443,5 +1443,18 @@
     "readYear": 2017,
     "notes": "",
     "addedAt": "2026-12-30T01:22:32.088Z"
+  },
+  {
+    "id": "3f84b64e-051d-4704-9cdd-4c8da1a2cb3f",
+    "title": "After 3",
+    "cover": "",
+    "author": "Anna Todd",
+    "format": "Cartaceo",
+    "saga": "After Saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T01:23:04.914Z"
   }
 ]
