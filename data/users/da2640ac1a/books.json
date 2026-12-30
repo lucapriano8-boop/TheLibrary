@@ -791,5 +791,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:28:52.317Z"
+  },
+  {
+    "id": "e26d8fc5-6f69-4a48-85e4-3a44aca732d9",
+    "title": "Il treno dei bambini",
+    "cover": "",
+    "author": "Viola Ardone",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:30:04.924Z"
   }
 ]
