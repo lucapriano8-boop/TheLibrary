@@ -1378,5 +1378,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T01:18:42.843Z"
+  },
+  {
+    "id": "7dd4c04d-f72c-4001-b7fa-acd18f61d99c",
+    "title": "Iliade",
+    "cover": "",
+    "author": "Omero",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:19:37.717Z"
   }
 ]
