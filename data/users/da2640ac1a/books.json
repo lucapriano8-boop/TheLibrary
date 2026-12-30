@@ -552,5 +552,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:07:24.780Z"
+  },
+  {
+    "id": "141dacf2-4711-4745-a0f9-f97ca7095117",
+    "title": "Better: dannazione",
+    "cover": "",
+    "author": "Carrie Leighton",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2022,
+    "notes": "",
+    "addedAt": "2026-12-30T00:09:48.714Z"
   }
 ]
