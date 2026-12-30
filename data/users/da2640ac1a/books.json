@@ -961,5 +961,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:37:48.871Z"
+  },
+  {
+    "id": "f8670b46-0a03-42f9-bdf9-180fa6a0f8dd",
+    "title": "Il diario del vampiro - La maschera",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:38:12.723Z"
   }
 ]
