@@ -702,15 +702,16 @@
   {
     "id": "1b7216ae-45ed-4191-bd8a-aa1c0ec1e083",
     "title": "La via del vizio",
-    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Shamrock1875.jpg/500px-Shamrock1875.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "cover": "",
     "author": "Bram Stoker",
     "format": "Cartaceo",
     "saga": "",
     "pub": "",
     "read": true,
-    "readYear": 2023,
+    "readYear": 2019,
     "notes": "",
-    "addedAt": "2026-12-30T00:23:56.050Z"
+    "addedAt": "2026-12-30T00:23:56.050Z",
+    "updatedAt": "2026-12-30T01:04:25.879Z"
   },
   {
     "id": "9a5abc6f-ddc2-4369-8b53-e0992ae6231c",
