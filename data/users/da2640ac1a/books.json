@@ -539,5 +539,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:06:55.807Z"
+  },
+  {
+    "id": "2c970214-f1cd-48f2-99f1-c83baf73ff53",
+    "title": "Strangely Mine",
+    "cover": "",
+    "author": "A.J. Foster",
+    "format": "Cartaceo",
+    "saga": "Mine saga",
+    "pub": "ongoing",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T00:07:24.780Z"
   }
 ]
