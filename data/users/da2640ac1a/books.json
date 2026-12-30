@@ -1599,5 +1599,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:31:25.504Z"
+  },
+  {
+    "id": "9d868d0d-ae31-4568-b5e9-35c7e5544bac",
+    "title": "Resta anche domani",
+    "cover": "",
+    "author": "Gayle Forman",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T01:32:02.167Z"
   }
 ]
