@@ -1560,5 +1560,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:27:58.992Z"
+  },
+  {
+    "id": "08418b28-c5d1-40ba-84db-80581c0eb11d",
+    "title": "Le Chateau de Ma mere",
+    "cover": "",
+    "author": "Maroel Pagnol",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:28:52.217Z"
   }
 ]
