@@ -1352,5 +1352,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:16:00.261Z"
+  },
+  {
+    "id": "b4c4824a-320a-43a1-a15e-6d53091d4fbd",
+    "title": "Il ritratto di Dorian Gray",
+    "cover": "l",
+    "author": "Oscar Wilde",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2022,
+    "notes": "",
+    "addedAt": "2026-12-30T01:16:59.407Z"
   }
 ]
