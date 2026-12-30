@@ -1820,5 +1820,18 @@
     "readYear": 2026,
     "notes": "",
     "addedAt": "2026-12-30T01:40:32.102Z"
+  },
+  {
+    "id": "f0f85749-8dce-41ad-8bf3-13ed879ac3d5",
+    "title": "Il gioco di Gerald",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/b/b4/GeraldsGame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Stephen King",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:40:47.730Z"
   }
 ]
