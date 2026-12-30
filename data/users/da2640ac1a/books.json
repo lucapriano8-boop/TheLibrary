@@ -896,5 +896,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:34:11.936Z"
+  },
+  {
+    "id": "9852bbd3-0604-487c-878f-426ff2b08ec6",
+    "title": "Il diario del vampiro - Il risveglio",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:36:06.858Z"
   }
 ]
