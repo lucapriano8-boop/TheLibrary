@@ -604,5 +604,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:15:39.679Z"
+  },
+  {
+    "id": "21633607-7560-47c0-80b8-6a71d3d9330c",
+    "title": "Disney: ricette da fiaba",
+    "cover": "",
+    "author": "Disney",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2026,
+    "notes": "",
+    "addedAt": "2026-12-30T00:16:28.184Z"
   }
 ]
