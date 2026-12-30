@@ -1742,5 +1742,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:37:52.025Z"
+  },
+  {
+    "id": "4bc6a2b3-2b79-4ecb-b67f-0a1478f496bf",
+    "title": "Le pagine della nostra vita",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/d/d9/The_Notebook_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Nicholas Sparks",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": false,
+    "readYear": null,
+    "notes": "",
+    "addedAt": "2026-12-30T01:38:05.385Z"
   }
 ]
