@@ -1482,5 +1482,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T01:23:52.518Z"
+  },
+  {
+    "id": "957a0026-7edc-49f3-b31b-6fc46153ac25",
+    "title": "King",
+    "cover": "",
+    "author": "Meghan March",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2017,
+    "notes": "",
+    "addedAt": "2026-12-30T01:24:48.812Z"
   }
 ]
