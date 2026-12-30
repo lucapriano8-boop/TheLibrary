@@ -513,5 +513,18 @@
     "readYear": 2026,
     "notes": "",
     "addedAt": "2026-12-30T00:03:53.264Z"
+  },
+  {
+    "id": "d476121b-628e-474d-b168-dbbb673dfa1c",
+    "title": "Arcadia",
+    "cover": "",
+    "author": "Erin Doom",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2026,
+    "notes": "",
+    "addedAt": "2026-12-30T00:04:15.431Z"
   }
 ]
