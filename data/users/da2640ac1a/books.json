@@ -643,5 +643,18 @@
     "readYear": null,
     "notes": "",
     "addedAt": "2026-12-30T00:18:55.166Z"
+  },
+  {
+    "id": "4ee67b76-9e55-4c0e-aaa0-2868d2f0baeb",
+    "title": "Sogni da raccontare",
+    "cover": "",
+    "author": "Save the Children Italia Onlus / OVS",
+    "format": "Cartaceo",
+    "saga": "",
+    "pub": "",
+    "read": true,
+    "readYear": 2013,
+    "notes": "",
+    "addedAt": "2026-12-30T00:21:08.635Z"
   }
 ]
