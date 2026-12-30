@@ -3186,5 +3186,23 @@
     "startedAt": "2026-12-30",
     "createdAt": "2026-12-30T02:00:47.209Z",
     "updatedAt": "2026-12-30T02:00:47.209Z"
+  },
+  {
+    "id": "5089a02d-2ba7-4032-8823-4690984411ab",
+    "title": "Onimusha: Way of the Sword",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/6/6a/Onimusha_Way_of_the_Sword.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "developer": "",
+    "genre": "",
+    "franchise": "",
+    "console": "PS5",
+    "score": null,
+    "hours": null,
+    "status": "In corso",
+    "releaseYear": null,
+    "playedYear": 2026,
+    "review": "",
+    "startedAt": "2026-12-30",
+    "createdAt": "2026-12-30T02:00:58.200Z",
+    "updatedAt": "2026-12-30T02:00:58.200Z"
   }
 ]
