@@ -935,5 +935,18 @@
     "readYear": 2016,
     "notes": "",
     "addedAt": "2026-12-30T00:37:00.799Z"
+  },
+  {
+    "id": "587c1f19-e8c9-4245-bf65-8579986155a7",
+    "title": "Il diario del vampiro - L'ombra del male",
+    "cover": "",
+    "author": "L. J. Smith",
+    "format": "Cartaceo",
+    "saga": "Il diario del vampiro saga",
+    "pub": "ended",
+    "read": true,
+    "readYear": 2016,
+    "notes": "",
+    "addedAt": "2026-12-30T00:37:18.764Z"
   }
 ]
