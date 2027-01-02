@@ -3209,20 +3209,20 @@
   },
   {
     "id": "4e64f918-e008-4a7f-b15c-8b94c55c9b38",
-    "title": "Doki Doki Literature Club!",
+    "title": "Doki Doki Literature Club Plus!",
     "cover": "https://upload.wikimedia.org/wikipedia/en/7/7c/Doki_Doki_Literature_Club_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "developer": "",
-    "genre": "",
+    "developer": "Team Salvato",
+    "genre": "Visual novel",
     "franchise": "",
     "console": "PS5",
-    "score": null,
+    "score": 86,
     "hours": 10,
-    "status": "In corso",
-    "releaseYear": null,
+    "status": "Completato",
+    "releaseYear": 2021,
     "playedYear": 2027,
     "review": "",
     "startedAt": "2027-01-02",
     "createdAt": "2027-01-02T12:49:27.465Z",
-    "updatedAt": "2027-01-02T12:49:39.773Z"
+    "updatedAt": "2027-01-02T12:51:43.997Z"
   }
 ]
