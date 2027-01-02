@@ -3216,13 +3216,13 @@
     "franchise": "",
     "console": "PS5",
     "score": null,
-    "hours": null,
+    "hours": 10,
     "status": "In corso",
     "releaseYear": null,
     "playedYear": 2027,
     "review": "",
     "startedAt": "2027-01-02",
     "createdAt": "2027-01-02T12:49:27.465Z",
-    "updatedAt": "2027-01-02T12:49:27.465Z"
+    "updatedAt": "2027-01-02T12:49:39.773Z"
   }
 ]
