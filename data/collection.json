@@ -3850,5 +3850,16 @@
     "edition": "",
     "notes": "",
     "addedAt": "2026-12-27T20:03:48.622Z"
+  },
+  {
+    "id": "2803323a-d51b-4fb1-8d6e-c5dbd9ca4ebb",
+    "title": "Doki Doki Literature Club!",
+    "cover": "https://upload.wikimedia.org/wikipedia/en/7/7c/Doki_Doki_Literature_Club_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "console": "PS5",
+    "format": "digital",
+    "edition": "",
+    "value": null,
+    "notes": "",
+    "addedAt": "2027-01-02T12:49:10.345Z"
   }
 ]
